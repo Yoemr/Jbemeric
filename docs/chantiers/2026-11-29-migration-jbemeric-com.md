@@ -68,7 +68,9 @@ Aucune entrée n'est ajoutée sans accord de Yoan.
 ## 6. L'ordre des opérations
 
 1. Fusionner la branche de travail dans `main`, vérifier `jbemeric.netlify.app`.
-2. Reprendre sur le nouveau site les ajouts WordPress des pages reprises (palmarès).
+2. Reprendre sur le nouveau site les ajouts WordPress des pages reprises. Comparaison du 29 novembre : contact, mentions légales et karting enfant n'ont pas bougé depuis juin 2026 ou avant. Le palmarès (modifié le 18 novembre) a les mêmes années et les mêmes résultats de 1986 à 2025 des deux côtés. Deux écarts, à trancher par Yoan ou JB :
+   - une photo ajoutée sur WordPress en novembre 2026, `wp-content/uploads/2026/11/PAU-GRILLE-DE-DEPART-JPG-LEGER.jpg` (grille de départ à Pau), absente du nouveau site ;
+   - l'année 2026 : WordPress dit « Recherche de budget, avec coaching en karting et voiture personnelle, ou sur notre Peugeot 206 S 16 préparée course » ; le nouveau site (`site-data.js`) annonce un « calendrier international actif » avec des dates Interséries 2026 (Brands Hatch, Zandvoort, Mugello), à vérifier.
 3. Créer `ancien.jbemeric.com` (DNS OVH, certificat Plesk), vérifier qu'il sert WordPress.
 4. Écrire la table de redirections, éprouver chaque ligne sur un aperçu Netlify.
 5. Changer l'adresse de WordPress en `ancien.jbemeric.com`, puis aussitôt pointer `jbemeric.com` et `www` vers Netlify. Ces deux gestes vont ensemble, au même moment, JB prévenu.

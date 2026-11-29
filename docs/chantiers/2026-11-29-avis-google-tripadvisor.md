@@ -1,0 +1,61 @@
+# Avis Google et TripAdvisor, en direct et gratuits
+
+29 novembre 2026. Suite de D-219 (fonction `avis-google`, 12 novembre).
+
+**Règle de Yoan** : de vrais avis, lus automatiquement, un clic mène à l'original, et on ne paie jamais rien. Aucune carte d'exemple, aucun avis écrit à la main.
+
+## Ce que le visiteur verra
+
+Sur l'Académie (seule page retenue pour l'instant, Yoan reverra la question) :
+
+1. **La note Google** : « 4,7 ★ · 38 avis Google · tous les avis », lien vers la fiche.
+2. **Les avis Google qui parlent de karting** (filtre `kart` déjà en place), nom, date, étoiles, texte. Un clic ouvre la fiche Google.
+3. **Le widget officiel TripAdvisor « Extraits d'avis »** : note 4,8, classement n°1 à Aubagne, titres des derniers avis, lien vers TripAdvisor.
+4. **Sans réponse de Google** : seulement les liens vers les deux fiches. Plus jamais de cartes d'exemple.
+
+Trustpilot : pas affiché (un seul avis, 5 étoiles, mais Trustpilot affiche 3,7 faute de volume).
+
+## Ce qui se fait maintenant, sans attendre Google
+
+- Retirer les trois cartes d'exemple « [Vrai avis Google d'un parent…] » de l'Académie et de l'accueil. Elles sont visibles aujourd'hui.
+- Accueil : le bandeau « Avis vérifiés · Google et Trustpilot » devient « Avis vérifiés · Google ». Le bloc reste en place, il n'affiche rien tant qu'il n'a pas de vrais avis.
+- Lien TripAdvisor : la fiche Gémenos (`g488288`) remplacée par la fiche Aubagne (`g644128`), dans `site-data.js` et l'Académie.
+- Lien Google : la fiche `https://www.google.com/maps?cid=13338509783129353695` dans `site-data.js`.
+- Widget TripAdvisor posé sur l'Académie, dès que Claude Bureau a rapporté son code.
+- Politique de confidentialité : une ligne sur le widget TripAdvisor (script chargé depuis TripAdvisor), exigée par leurs conditions.
+- Les trois avis saisis à la main dans la table `avis` sortent du site quand les avis Google arrivent (`visible = false`, aucune suppression).
+
+## Google : API Business Profile, pas Places
+
+| | Places API (D-219, code écrit) | API Business Profile (retenue) |
+|---|---|---|
+| Carte bancaire | obligatoire | aucune |
+| Avis | 5, choisis par Google | tous (38) |
+| Clic | l'avis précis | la fiche Google |
+
+- Demande d'accès envoyée le 29/11/2026, n° 6-6149000041857, projet Google Cloud `jb-emeric-site` (n° 152948714377), compte yoan.emeric@gmail.com. Réponse attendue sous 7 à 10 jours ouvrés. Rappel programmé le 10 décembre. Ne pas renvoyer de demande.
+- Préalable : valider la fiche (bandeau « Validation requise »).
+- Une fois l'accès accordé : la fonction `avis-google` lit l'API Business Profile avec le compte propriétaire (identifiants OAuth dans Netlify, jamais dans le code). Lecture **une fois par semaine**, gardée sept jours par Netlify.
+- Si Google refuse : Places API, avec la carte, plafond 10 requêtes par jour et alerte budgétaire à 1 €.
+
+## TripAdvisor
+
+L'API Content a été retirée le 31 août 2026 au profit de « Terra », sans gratuité mensuelle ni arrêt automatique : refusée. Widget officiel gratuit à la place. Fiche n° 12031338.
+
+## La fiche Google Business, textes à proposer (piste 2)
+
+À coller une fois la fiche validée. Brouillon, à relire par Yoan et JB.
+
+- **Horaires** : « Sur rendez-vous » à la place de « Ouvert 24h/24 ».
+- **Service « Les Véhicules »** : à retirer, le parc n'existe plus.
+- **Lien Twitter** ajouté par Google : à retirer s'il n'est pas à JB.
+- **Site web** : `https://www.jbemeric.com/` reste jusqu'au transfert du nouveau site sur ce domaine.
+- **Description** (proposition, 750 caractères au plus) :
+
+> Jean-Baptiste Emeric enseigne le pilotage depuis 1989. Diplômé BPJEPS sport automobile et karting, il forme lui-même chaque élève : enfants dès 7 ans, adolescents et adultes, débutants ou pilotes qui visent la compétition. Karting à la journée sur le circuit de Brignoles, coaching sur votre voiture et sur le circuit de votre choix, accompagnement en course. Chaque session commence par un briefing et se termine par un débriefing vidéo. 37 ans d'enseignement, un palmarès de pilote et une méthode transmise à des centaines d'élèves. Réservation et dates sur le site.
+
+Les faits de cette description viennent du site (âges, Brignoles, 37 ans) et de la fiche elle-même (BPJEPS, 1989). « Débriefing vidéo » et « des centaines d'élèves » sont à confirmer par JB.
+
+## Hors de cette fiche
+
+Afficher les avis sur d'autres pages que l'Académie. Trustpilot. L'inventaire des avis pour en tirer des textes (piste 3), possible dès que l'API Business Profile donne les 38 avis.

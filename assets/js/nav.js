@@ -20,8 +20,9 @@
     { type:'link', href:R.index,    key:'index',    label:'Accueil' },
     { type:'sub',  href:R.academie, key:'academie', label:'Acad&eacute;mie',
       subs:[
-        { href:R.kartingEnfant, route:'kartingEnfant', label:'Karting enfant' },
-        { href:R.karting,       route:'karting',       label:'Karting adulte' },
+        { href:R.academie + '#enfant', route:'academie', label:'Karting enfant' },
+        { href:R.academie + '#adulte', route:'academie', label:'Karting adulte' },
+        { href:R.competitionKarting, route:'competitionKarting', label:'Comp&eacute;tition karting' },
         { href:R.competition,   route:'competition',   label:'Vers la Comp&eacute;tition' },
       ]
     },
@@ -78,7 +79,7 @@
   // ── Détecter la page active via ROUTES.matchCurrent ─────────────
   var current = R.matchCurrent && R.matchCurrent()
   // Les sous-pages académie mappent vers la clé parente 'academie'
-  var activeKey = (current === 'kartingEnfant' || current === 'karting' || current === 'competition') ? 'academie'
+  var activeKey = (current === 'competitionKarting' || current === 'competition') ? 'academie'
                 : (current === 'groupes') ? 'groupes'
                 : (current || '')
 

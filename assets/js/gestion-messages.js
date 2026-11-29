@@ -10,7 +10,7 @@
     { valeur: 'archive',  titre: 'Archivé' },
   ]
   var NOM = {}; STATUTS.forEach(function (s) { NOM[s.valeur] = s.titre })
-  var SUJETS = { karting: 'Karting enfant', 'karting-adulte': 'Karting adulte', entreprise: 'Entreprise ou CE', colonie: 'Colonie', course: 'Course', autre: 'Autre' }
+  var SUJETS = { karting: 'Karting enfant', 'karting-adulte': 'Karting adulte', competition: 'Compétition karting', entreprise: 'Entreprise ou CE', colonie: 'Colonie', course: 'Course', autre: 'Autre' }
 
   function quand(iso) {
     if (!iso) return ''

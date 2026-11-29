@@ -29,8 +29,10 @@
     paddock:    '/paddock.html',
 
     // ── Académie ───────────────────────────────────────────────────
-    kartingEnfant: '/academie/karting-enfant.html',
-    karting:    '/academie/karting-adulte.html',
+    // Karting enfant et adulte vivent dans l'Académie depuis le 30 novembre
+    // 2026 (#enfant, #adulte). L'ancienne page adulte est devenue la page
+    // Compétition karting.
+    competitionKarting: '/academie/competition-karting.html',
     competition:'/academie/competition.html',
 
     // ── Groupes et courses (13 octobre 2026) ───────────────────────

@@ -57,7 +57,7 @@ const REGLES_DE_TEXTE = ['ecriture', 'offres-mortes', 'ton-ia']
 
 // Une cle vaut « PAGE__identifiant », ou PAGE derive du nom de fichier. Le
 // tableau reprend celui de live-editor.js pour les pages renommees.
-const ALIAS = { karting: 'academie/karting-adulte.html' }
+const ALIAS = { karting: 'academie/competition-karting.html', 'karting-entreprise': 'groupes/karting-groupes.html' }
 
 // Le champ « ou » d'une anomalie doit designer une PAGE, jamais la cle brute :
 // c'est lui qui range le defaut dans le perimetre ou dehors. Une cle rangerait

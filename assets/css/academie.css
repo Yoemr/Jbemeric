@@ -558,7 +558,11 @@ body { background: var(--bg-base) }
 .parcours { background: #f0f4ff }
 .parcours .pc-title { font-size: clamp(44px,5.5vw,72px) }
 .parcours .pc-lead { font-size: clamp(16px,1.4vw,18px) }
-.voies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px }
+.voies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; position: relative }
+/* Ancres #enfant et #adulte (30 novembre 2026) : posées à côté des cartes, pas
+   sur elles, pour ne pas changer les clés des textes saisis par JB. Hors de la
+   grille, elles ne prennent aucune case. */
+.voies > .ancre { position: absolute; top: 0; width: 0; height: 0; scroll-margin-top: 90px }
 .voies .tl-step.voie {
   padding: 0; min-height: 0; gap: 0; border-top: 0; border-radius: 10px;
   background: #0a1a4a; box-shadow: 0 24px 60px rgba(4,10,30,.25);

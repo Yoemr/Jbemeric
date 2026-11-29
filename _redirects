@@ -23,7 +23,7 @@
 
 # ── Raccourcis SEO-friendly ─────────────────────────────────────
 /stages          /evenements.html                     301
-/karting         /academie/karting-adulte.html        301
+/karting         /academie.html                       301
 /coaching        /coaching.html                       301
 /palmares        /paddock/palmares.html               301
 /contact         /admin/legal/contact.html            301
@@ -33,7 +33,7 @@
 /groupes         /groupes/karting-groupes.html             301
 
 # Fusion du 30 novembre 2026 : les deux pages de groupe deviennent une seule.
-# Point d'exclamation obligatoire, les anciens fichiers existent encore.
+# Les anciens fichiers sont archives dans old/groupes/ (accord de Yoan).
 /groupes/karting-entreprise.html  /groupes/karting-groupes.html#entreprises  301!
 /groupes/karting-colonie.html     /groupes/karting-groupes.html#colonies     301!
 /courses         /courses-karting.html                301
@@ -42,7 +42,7 @@
 /academie-pilotage /academie.html                     301
 
 # ── Anciennes URLs (compat rétro après réorganisation) ──────────
-/academie-karting.html      /academie/karting-adulte.html           301
+/academie-karting.html      /academie.html#adulte                   301
 /academie-competition.html  /academie/competition.html       301
 /palmares.html              /paddock/palmares.html           301
 /articles.html              /paddock/articles.html           301
@@ -57,9 +57,15 @@
 
 # Renommage du 6 aout 2026 : karting.html devient karting-adulte.html, pour
 # etre symetrique de karting-enfant.html. L'ancien chemin a pu etre indexe.
-/academie/karting.html      /academie/karting-adulte.html    301
-/karting-enfant             /academie/karting-enfant.html    301
-/karting-adulte             /academie/karting-adulte.html    301
+/academie/karting.html      /academie.html#adulte            301
+/karting-enfant             /academie.html#enfant            301
+
+# 30 novembre 2026 : enfant et adulte entrent dans l'Academie, l'ancienne page
+# adulte devient la Competition karting. Les deux fichiers ne sont plus servis.
+/academie/karting-enfant.html  /academie.html#enfant         301
+/academie/karting-adulte.html  /academie.html#adulte         301
+/competition-karting           /academie/competition-karting.html  301
+/karting-adulte             /academie.html#adulte            301
 
 # ── Atelier : ce qui n'appartient pas au site public ─────────────
 # netlify.toml declare publish = "." donc TOUT le depot est servi.
@@ -88,7 +94,7 @@
 #
 # Deja repris plus haut : /palmares, /contact.
 /mentions-legales               /admin/legal/mentions-legales.html  301
-/nos-voitures/karting-enfant    /academie/karting-enfant.html       301
+/nos-voitures/karting-enfant    /academie.html#enfant               301
 
 # La regle finale, toujours en dernier. Netlify sert d'abord les fichiers
 # qui existent : elle ne prend que ce que le nouveau site n'a pas.

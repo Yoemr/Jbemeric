@@ -42,6 +42,7 @@
     coaching:  'Coaching vidéo',
     karting:   'Karting enfant',
     'karting-adulte': 'Karting adulte',
+    competition: 'Compétition karting',
     entreprise: 'Karting pour une entreprise ou un CE',
     colonie:   'Karting pour une colonie ou un centre de loisirs',
     course:    'Course de karting',

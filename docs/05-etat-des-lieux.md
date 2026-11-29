@@ -977,3 +977,9 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Accueil et Académie : plus de cartes d'exemple. Lien vers la fiche Google, widgets officiels TripAdvisor (« Lire les avis » sur l'accueil, « Extraits d'avis » sur l'Académie).
 - Avis Google en direct : en attente de l'API Business Profile (demande du 29 novembre). Fiche Google Business à valider par Yoan, textes prêts dans la fiche de chantier.
 - Les trois avis de la table `avis` restent en base ; ils sortent (`visible = false`) quand les avis Google arrivent.
+
+## Mise à jour du 30 novembre 2026, trois parcours karting
+
+- Pages publiques karting : Académie (enfant `#enfant`, adulte `#adulte`), Compétition karting (`academie/competition-karting.html`, sur devis), Groupes (`groupes/karting-groupes.html`, `#entreprises`, `#colonies`). Fiche `docs/chantiers/2026-11-30-pages-karting-trois-parcours.md`.
+- Archivées dans `old/` : karting enfant, karting entreprise, karting colonie. Leurs adresses renvoient vers les ancres.
+- `PAGE_ALIASES` : `competition-karting` lit `karting`, `karting-groupes` lit `karting-entreprise`.

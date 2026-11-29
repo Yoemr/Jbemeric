@@ -629,7 +629,7 @@ const PARCOURS = [
   },
   {
     nom: 'FAQ, une sous-page de l Academie recoit les questions du parent',
-    page: 'academie/karting-enfant.html',
+    page: 'academie/competition-karting.html',   // la page enfant est entree dans l'Academie le 30 novembre 2026
     largeur: 1300,
     // Regle donnee par Yoan le 9 aout 2026 : le tag se cree sur la page ou on
     // insere la FAQ, pas pour les sous-pages, ce sont les memes questions. Les

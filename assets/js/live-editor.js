@@ -32,7 +32,7 @@ var PAGE = (location.pathname.split('/').pop().replace('.html','')) || 'index'
 //
 // Une entree ne se retire d'ici que le jour ou la base a ete migree pour de
 // bon, et seulement ce jour-la.
-var PAGE_ALIASES = { 'karting-adulte': 'karting', 'evenements': 'track', 'karting-groupes': 'karting-entreprise' }
+var PAGE_ALIASES = { 'competition-karting': 'karting', 'evenements': 'track', 'karting-groupes': 'karting-entreprise' }
 
 function _reprendreAncienneCle() {
   var ancien = PAGE_ALIASES[PAGE]

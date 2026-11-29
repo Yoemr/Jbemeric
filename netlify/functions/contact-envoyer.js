@@ -11,7 +11,7 @@
 // ignoré sans le dire au robot.
 const B = require('./_boutique')
 const E = require('./_emails')
-const SUJETS = ['karting', 'karting-adulte', 'entreprise', 'colonie', 'course', 'autre']
+const SUJETS = ['karting', 'karting-adulte', 'competition', 'entreprise', 'colonie', 'course', 'autre']
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return B.reponse(405, { erreur: 'POST seulement' })

@@ -21,8 +21,7 @@
 const PAGES = [
   'index.html',
   'academie.html',
-  'academie/karting-enfant.html',
-  'academie/karting-adulte.html',
+  'academie/competition-karting.html', // ancienne page Karting adulte, 30 novembre 2026
   'admin/legal/contact.html',
   'admin/legal/mentions-legales.html',
   'admin/legal/confidentialite.html',
@@ -39,8 +38,6 @@ const MASQUEES = [
   'evenements.html',
   'paddock.html',
   'courses-karting.html',       // masquee le 5 novembre 2026 : JB ne fait plus de courses
-  'groupes/karting-entreprise.html', // fusionnees dans karting-groupes le 30 novembre 2026,
-  'groupes/karting-colonie.html',    // fichiers gardes, adresses redirigees
   'evenement.html',             // la page d'une date suit les Evenements
 ]
 

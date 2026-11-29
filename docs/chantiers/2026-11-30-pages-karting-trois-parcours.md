@@ -2,7 +2,12 @@
 
 30 novembre 2026. Constat de Yoan : « les pages karting enfant, adulte et groupe se ressemblent beaucoup trop. On a peut-être complexifié en faisant plusieurs pages. »
 
-**Statut** : cadrage, à valider par Yoan. Rien n'est codé.
+**Statut** : validé par Yoan le 30 novembre. Fait le 30 novembre :
+
+- **Groupes** : `groupes/karting-groupes.html`, blocs `#entreprises` et `#colonies`. Les deux anciennes pages sont archivées dans `old/groupes/` (accord de Yoan) et leurs adresses renvoient vers les blocs. Les 2 textes de JB sont repris par `PAGE_ALIASES`.
+- **Compétition karting** : l'ancienne page Karting adulte, renommée `academie/competition-karting.html` et réécrite pour la compétition (enfants et adultes, bouton « Demander un devis », sujet `competition` ajouté au formulaire). Publique sur décision de Yoan (« on la met en ligne car on fait un bouton devis »). Ses 18 contenus de JB, dont 4 vidéos, restent attachés par `PAGE_ALIASES` (clé `karting`) : banc visiteur identique avant et après.
+- **Académie** : ancres `#enfant` et `#adulte` posées à côté des cartes (un `id` sur la carte changeait la clé de deux textes de JB, vu par le banc), carte enfant complétée, carte Compétition karting visible. La page Karting enfant est archivée dans `old/academie/`, ses adresses renvoient vers `#enfant`.
+- La page Compétition automobile (`academie/competition.html`) ne change pas et reste masquée.
 
 ## 1. Le constat
 

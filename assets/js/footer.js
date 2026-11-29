@@ -47,8 +47,9 @@
     // Académie
     '<div class="ft-col">' +
       '<div class="ft-col-title">Karting</div>' +
-      '<a href="' + R.kartingEnfant + '">Karting enfant</a>' +
-      '<a href="' + R.karting + '">Karting adulte</a>' +
+      '<a href="' + R.academie + '#enfant' + '">Karting enfant</a>' +
+      '<a href="' + R.academie + '#adulte' + '">Karting adulte</a>' +
+      '<a href="' + R.competitionKarting + '">Compétition karting</a>' +
       '<a href="' + R.groupes + '#entreprises' + '">Entreprises et CE</a>' +
       '<a href="' + R.groupes + '#colonies' + '">Colonies</a>' +
       '<a data-route="competition" href="' + R.competition + '">Vers la Compétition</a>' +

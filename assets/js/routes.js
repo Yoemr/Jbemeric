@@ -34,8 +34,10 @@
     competition:'/academie/competition.html',
 
     // ── Groupes et courses (13 octobre 2026) ───────────────────────
-    kartingEntreprise: '/groupes/karting-entreprise.html',
-    kartingColonie:    '/groupes/karting-colonie.html',
+    // Une seule page pour les groupes depuis le 30 novembre 2026 (fiche
+    // pages-karting-trois-parcours) : entreprises en #entreprises, colonies en
+    // #colonies. Les deux anciennes pages renvoient vers ces ancres.
+    groupes:           '/groupes/karting-groupes.html',
     courses:           '/courses-karting.html',
 
     // ── Paddock ────────────────────────────────────────────────────

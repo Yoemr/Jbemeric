@@ -49,8 +49,8 @@
       '<div class="ft-col-title">Karting</div>' +
       '<a href="' + R.kartingEnfant + '">Karting enfant</a>' +
       '<a href="' + R.karting + '">Karting adulte</a>' +
-      '<a href="' + R.kartingEntreprise + '">Entreprises et CE</a>' +
-      '<a href="' + R.kartingColonie + '">Colonies</a>' +
+      '<a href="' + R.groupes + '#entreprises' + '">Entreprises et CE</a>' +
+      '<a href="' + R.groupes + '#colonies' + '">Colonies</a>' +
       '<a data-route="competition" href="' + R.competition + '">Vers la Compétition</a>' +
       '<a data-route="coaching" href="' + R.coaching + '">Coaching vidéo</a>' +
     '</div>' +

@@ -28,8 +28,7 @@ const PAGES = [
   'admin/legal/confidentialite.html',
   'admin/login.html',
   'paddock/palmares.html',        // reaffiche le 13 octobre 2026 (D-207)
-  'groupes/karting-entreprise.html', // offres de groupe et courses (D-209)
-  'groupes/karting-colonie.html',
+  'groupes/karting-groupes.html',   // entreprises et colonies, fusionnees le 30 novembre 2026
 ]
 
 // Masquees le 9 octobre 2026 (theme.css section 5), donc sorties du
@@ -40,6 +39,8 @@ const MASQUEES = [
   'evenements.html',
   'paddock.html',
   'courses-karting.html',       // masquee le 5 novembre 2026 : JB ne fait plus de courses
+  'groupes/karting-entreprise.html', // fusionnees dans karting-groupes le 30 novembre 2026,
+  'groupes/karting-colonie.html',    // fichiers gardes, adresses redirigees
   'evenement.html',             // la page d'une date suit les Evenements
 ]
 

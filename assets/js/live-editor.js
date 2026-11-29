@@ -26,9 +26,13 @@ var PAGE = (location.pathname.split('/').pop().replace('.html','')) || 'index'
 // dire : les track-days ne sont qu'une section parmi celles a venir. 1 contenu
 // en jeu, la video du hero.
 //
+// 30 novembre 2026 : karting-entreprise.html et karting-colonie.html fusionnent
+// dans karting-groupes.html. 2 contenus en jeu, tous deux sous l'ancienne page
+// entreprise ; la page colonie n'en avait aucun.
+//
 // Une entree ne se retire d'ici que le jour ou la base a ete migree pour de
 // bon, et seulement ce jour-la.
-var PAGE_ALIASES = { 'karting-adulte': 'karting', 'evenements': 'track' }
+var PAGE_ALIASES = { 'karting-adulte': 'karting', 'evenements': 'track', 'karting-groupes': 'karting-entreprise' }
 
 function _reprendreAncienneCle() {
   var ancien = PAGE_ALIASES[PAGE]

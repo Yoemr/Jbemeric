@@ -27,10 +27,10 @@
     },
     // Les offres de groupe et les courses, 13 octobre 2026 (D-209). Groupes
     // n'a pas de page à lui : un clic sur ordinateur mène à la première.
-    { type:'sub',  href:R.kartingEntreprise, key:'groupes', label:'Groupes',
+    { type:'sub',  href:R.groupes, key:'groupes', label:'Groupes',
       subs:[
-        { href:R.kartingEntreprise, route:'kartingEntreprise', label:'Entreprises et CE' },
-        { href:R.kartingColonie,    route:'kartingColonie',    label:'Colonies et centres de loisirs' },
+        { href:R.groupes + '#entreprises', route:'groupes', label:'Entreprises et CE' },
+        { href:R.groupes + '#colonies',    route:'groupes', label:'Colonies et centres de loisirs' },
       ]
     },
     { type:'link', href:R.courses, key:'courses', label:'Courses' },
@@ -79,7 +79,7 @@
   var current = R.matchCurrent && R.matchCurrent()
   // Les sous-pages académie mappent vers la clé parente 'academie'
   var activeKey = (current === 'kartingEnfant' || current === 'karting' || current === 'competition') ? 'academie'
-                : (current === 'kartingEntreprise' || current === 'kartingColonie') ? 'groupes'
+                : (current === 'groupes') ? 'groupes'
                 : (current || '')
 
   // ── Construire les items desktop ────────────────────────────────

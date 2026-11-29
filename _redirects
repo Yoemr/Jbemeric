@@ -27,9 +27,15 @@
 /coaching        /coaching.html                       301
 /palmares        /paddock/palmares.html               301
 /contact         /admin/legal/contact.html            301
-/entreprises     /groupes/karting-entreprise.html     301
-/ce              /groupes/karting-entreprise.html     301
-/colonies        /groupes/karting-colonie.html        301
+/entreprises     /groupes/karting-groupes.html#entreprises  301
+/ce              /groupes/karting-groupes.html#entreprises  301
+/colonies        /groupes/karting-groupes.html#colonies     301
+/groupes         /groupes/karting-groupes.html             301
+
+# Fusion du 30 novembre 2026 : les deux pages de groupe deviennent une seule.
+# Point d'exclamation obligatoire, les anciens fichiers existent encore.
+/groupes/karting-entreprise.html  /groupes/karting-groupes.html#entreprises  301!
+/groupes/karting-colonie.html     /groupes/karting-groupes.html#colonies     301!
 /courses         /courses-karting.html                301
 /inscription     /admin/signup.html                   301
 /connexion       /admin/login.html                    301

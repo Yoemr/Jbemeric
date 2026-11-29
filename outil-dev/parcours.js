@@ -1303,7 +1303,7 @@ const PARCOURS = [
       if (!bloc) return 'la page ne declare aucun bloc d avis'
       var n = bloc.querySelectorAll('.av').length
       if (n) return n + ' carte(s) d avis sans aucune source : un avis ecrit dans la page'
-      if (!bloc.querySelector('.avis-lien a[href*="google.com/maps"]')) return 'le lien vers la fiche Google a disparu'
+      if (!bloc.querySelector('.avis-lien a[href*="writereview"]')) return 'le lien pour laisser un avis Google a disparu'
       if (!bloc.querySelector('#TA_selfserveprop146')) return 'le widget TripAdvisor a disparu'
       // La feuille est-elle vraiment branchee ? Sans le <link>, le bloc
       // resterait la, sans fond ni cartes, et le reste du parcours passerait.

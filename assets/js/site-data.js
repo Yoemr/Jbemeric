@@ -38,7 +38,7 @@ window.JBEMERIC_DATA = {
     linkedin:  { url: 'https://www.linkedin.com/in/jbemeric/', relations: '~1 500' },
     vimeo:     { url: 'https://vimeo.com/jbemeric' },
     tripadvisor: { url: 'https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html', id: 12031338 },
-    google:      { url: 'https://www.google.com/maps?cid=13338509783129353695', nom: 'Stages de Pilotage et Coaching Automobile - JB EMERIC à Marseille' }
+    google:      { url: 'https://www.google.com/maps?cid=13338509783129353695', placeId: 'ChIJz4t8wJKjyRIR321_MPrnG7k', laisserAvis: 'https://search.google.com/local/writereview?placeid=ChIJz4t8wJKjyRIR321_MPrnG7k', nom: 'Stages de Pilotage et Coaching Automobile - JB EMERIC à Marseille' }
   },
 
   /* ── INTRO PALMARÈS ───────────────────────────────────────────── */
@@ -141,7 +141,8 @@ window.JBEMERIC_DATA = {
         'assets/images/palmares/presse/1988-revanche.jpg',
         'assets/images/palmares/presse/1988-echappement-pau-arnos.jpg',
         'assets/images/palmares/presse/1988-echappement-ricard.jpg',
-        'assets/images/palmares/presse/1988-malchance-mars.jpg'
+        'assets/images/palmares/presse/1988-malchance-mars.jpg',
+        'assets/images/palmares/presse/1988-pau-grille-de-depart.jpg'  // grille du GP de Pau 1988, envoyée par Jessica le 18 novembre 2026 (pilotes connus)
       ],
       citations: [
         { texte: 'Un pilote à suivre', source: 'Presse nationale' },

@@ -9,6 +9,12 @@
 
   // data-route : une page masquée disparaît du pied de page par la règle
   // de la section 5 de theme.css, sans que ce fichier ait à le savoir.
+  // lien() : une page masquée qui a un équivalent sur l'ancien WordPress y
+  // mène, avec sa flèche (routes.js, 29 novembre 2026).
+  function lien(k, label) {
+    var l = R.lien ? R.lien(k, label) : { href: R[k], label: label, attr: ' data-route="' + k + '"' }
+    return '<a' + l.attr + ' href="' + l.href + '">' + l.label + '</a>'
+  }
 
   var footerHTML =
     '<footer class="footer">' +
@@ -33,9 +39,9 @@
       '<a href="' + R.academie + '">Académie</a>' +
       '<a data-route="courses" href="' + R.courses + '">Courses de karting</a>' +
       '<a href="' + R.palmares + '">Palmarès</a>' +
-      '<a data-route="coaching" href="' + R.coaching + '">Coaching</a>' +
-      '<a data-route="evenements" href="' + R.evenements + '">Événements</a>' +
-      '<a data-route="paddock" href="' + R.paddock + '">Paddock</a>' +
+      lien('coaching', 'Coaching') +
+      lien('evenements', 'Événements') +
+      lien('paddock', 'Paddock') +
     '</div>' +
 
     // Académie

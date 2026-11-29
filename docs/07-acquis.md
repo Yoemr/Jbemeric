@@ -198,6 +198,10 @@ L'instantané de la base du 9 octobre (`visiteur.js --base`) avait été recopi�
 
 Le 5 novembre 2026, le banc de contraste a rendu zéro défaut sur le palmarès et les pages de groupe : le serveur local s'était arrêté, chaque page affichait « This site can't be reached », et une page d'erreur n'a aucun texte pâle. Le relevé des titres l'a trahi. **Avant de croire un zéro, regarder un champ qui prouve que la page a chargé** (le h1, le nombre d'éléments mesurés), et relancer `node outil-dev/dev-server.js` : il s'arrête entre deux sessions.
 
+### 2.21 L'audit lit routes.js ligne par ligne
+
+`contexte.js` prend pour une route toute ligne de `routes.js` de la forme `cle: '/chemin'`, où qu'elle soit dans le fichier. Le 29 novembre 2026, un tableau `{ paddock: '/blog/' }` des adresses de l'ancien site a écrasé la vraie route du Paddock : quatre fausses fautes « pointe vers blog/ ». **Règle** : dans `routes.js`, tout objet qui n'est pas la table des routes s'écrit avec des clés entre guillemets.
+
 ---
 
 ## 3. Ce qui est vérifié, ne pas revérifier

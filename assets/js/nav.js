@@ -53,11 +53,27 @@
     },
   ]
 
+  // ── L'ancien site (29 novembre 2026) ─────────────────────────────
+  // Une entrée dont routes.js connaît l'équivalent WordPress y mène, avec
+  // sa flèche, et perd ses sous-entrées : elles visaient des sections de la
+  // page neuve, qui n'existent pas sur l'ancien site.
+  NAV_ITEMS.forEach(function (item) {
+    if (!R.lien) return
+    var l = R.lien(item.key, item.label)
+    if (!l.ancien) return
+    item.type = 'link'; item.href = l.href; item.label = l.label; item.ancien = true
+    delete item.subs
+  })
+
   // ── Clé de route : c'est elle qui masque une entrée ──────────────
   // Une entrée dont la page est masquée disparaît par la règle de la
   // section 5 de theme.css. Rien n'est filtré ici, pour qu'il n'existe
-  // qu'un seul endroit où décider de ce qui se montre.
-  function attrRoute(k) { return k ? ' data-route="' + k + '"' : '' }
+  // qu'un seul endroit où décider de ce qui se montre. Une entrée qui mène
+  // à l'ancien site porte data-ancien à la place : elle reste visible.
+  function attrRoute(k) {
+    if (!k) return ''
+    return (R.ancien && R.ancien(k)) ? ' data-ancien="' + k + '"' : ' data-route="' + k + '"'
+  }
 
   // ── Détecter la page active via ROUTES.matchCurrent ─────────────
   var current = R.matchCurrent && R.matchCurrent()

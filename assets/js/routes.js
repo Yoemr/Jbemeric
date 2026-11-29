@@ -63,6 +63,34 @@
     tiktok:     'https://www.tiktok.com/@stagepilotagejbemeric',
   }
 
+  // ── L'ancien site, en attendant les pages neuves ────────────────
+  // Décision de Yoan du 29 novembre 2026 (fiche migration-jbemeric-com,
+  // section 5). Une page masquée qui a un équivalent sur l'ancien WordPress
+  // réapparaît dans le menu et le pied de page, marquée d'une flèche, et y
+  // mène. Quand la page neuve est prête : la démasquer (theme.css section 5)
+  // et retirer sa ligne ici. Un seul endroit par chantier.
+  //
+  // ANCIEN_SITE devient 'https://ancien.jbemeric.com' le jour de la bascule
+  // du domaine, et rien d'autre ne change.
+  ROUTES.ANCIEN_SITE = 'https://jbemeric.com'
+  // Clés entre guillemets : l'audit lit chaque ligne « cle: '/chemin' » de ce
+  // fichier comme une route (contexte.js), et prendrait ces chemins pour ceux
+  // des pages neuves.
+  var ANCIEN = {
+    'coaching':   '/coaching-video/',
+    'evenements': '/calendrier/',
+    'paddock':    '/blog/',
+  }
+  ROUTES.ancien = function (k) { return ANCIEN[k] ? ROUTES.ANCIEN_SITE + ANCIEN[k] : null }
+  // Le lien d'une clé : la page neuve, ou l'ancien site avec sa flèche.
+  // attr remplace data-route : une entrée qui mène à l'ancien site ne doit
+  // pas être masquée par la règle de theme.css.
+  ROUTES.lien = function (k, label) {
+    var a = ROUTES.ancien(k)
+    if (a) return { href: a, label: label + '&nbsp;&#8599;', attr: ' data-ancien="' + k + '"', ancien: true }
+    return { href: ROUTES[k], label: label, attr: k ? ' data-route="' + k + '"' : '', ancien: false }
+  }
+
   // Helper : identifier la page courante par son chemin
   // Retourne la clé (ex: 'karting') ou null
   //

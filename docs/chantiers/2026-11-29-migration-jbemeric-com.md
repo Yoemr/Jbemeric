@@ -2,7 +2,7 @@
 
 29 novembre 2026. Demande de Yoan : « on prend tout ce qui marche de notre site, ce qui ne marche pas encore on redirige vers l'ancien WordPress. Ça nous donnera une liste de chantiers. »
 
-**Statut** : cadrage. Validé par Yoan sur le principe, l'adresse `ancien.jbemeric.com` et l'ordre des opérations. Le menu reste à réfléchir (section 5).
+**Statut** : cadrage. Validé par Yoan sur le principe, l'adresse `ancien.jbemeric.com` et l'ordre des opérations. Menu validé et codé (section 5, D-223).
 
 ## 1. Ce que le visiteur verra
 
@@ -57,11 +57,11 @@ Nouvelles pages sans ancêtre : Académie, karting adulte, entreprises, colonies
 
 Coaching, Événements, Compétition, Paddock, Courses : leurs fichiers existent mais sont masqués. Proposition : chacune renvoie en 302 vers son équivalent WordPress (Coaching vers `/coaching-video/`, Événements vers `/calendrier/`, Paddock vers `/blog/`) tant qu'elle n'est pas finie.
 
-## 5. Le menu, à réfléchir
+## 5. Le menu, validé et fait le 29 novembre (D-223)
 
 Deux architectures cohabitent : la nouvelle (Académie, Groupes, Palmarès) et l'ancienne (voitures, calendrier, coaching, blog, boutique).
 
-**Piste proposée, à discuter** : le menu reste celui du nouveau site. Une entrée dont la page est masquée peut recevoir une adresse de l'ancien site dans `routes.js` ; elle réapparaît alors dans le menu, marquée d'une petite flèche ↗, et mène à WordPress. Quand la page neuve est prête, on retire l'adresse ancienne et l'entrée mène à la nouvelle page. Un seul endroit à changer par chantier, `routes.js`.
+Le menu reste celui du nouveau site. Une entrée dont la page est masquée peut recevoir une adresse de l'ancien site dans `routes.js` ; elle réapparaît alors dans le menu, marquée d'une petite flèche ↗, et mène à WordPress. Quand la page neuve est prête, on retire l'adresse ancienne et l'entrée mène à la nouvelle page. Un seul endroit à changer par chantier, `routes.js`.
 
 Aucune entrée n'est ajoutée sans accord de Yoan.
 

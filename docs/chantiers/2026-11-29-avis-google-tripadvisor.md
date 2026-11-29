@@ -35,16 +35,20 @@ Trustpilot : pas affiché (un seul avis, 5 étoiles, mais Trustpilot affiche 3,7
 
 - Demande d'accès envoyée le 29/11/2026, n° 6-6149000041857, projet Google Cloud `jb-emeric-site` (n° 152948714377), compte yoan.emeric@gmail.com. Réponse attendue sous 7 à 10 jours ouvrés. Rappel programmé le 10 décembre. Ne pas renvoyer de demande.
 - Préalable : valider la fiche (bandeau « Validation requise »).
-- Une fois l'accès accordé : la fonction `avis-google` lit l'API Business Profile avec le compte propriétaire (identifiants OAuth dans Netlify, jamais dans le code). Lecture **une fois par semaine**, gardée sept jours par Netlify.
+- **Code prêt le 29 novembre** : `avis-google` lit l'API Business Profile dès que `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` et `GOOGLE_REFRESH_TOKEN` sont dans Netlify, et retombe sur Places sinon. Éprouvé sur de fausses réponses de Google (deux pages d'avis, traductions, choix de la fiche par son nom, contrôle négatif fait) ; la forme réelle des réponses ne se vérifiera qu'une fois l'accès accordé. Lecture **une fois par semaine**, gardée sept jours par Netlify.
+- Le client OAuth doit être publié « en production » dans Google Cloud : en mode test, Google périme le jeton au bout de sept jours.
 - Si Google refuse : Places API, avec la carte, plafond 10 requêtes par jour et alerte budgétaire à 1 €.
 
 ## TripAdvisor
+
+Rendu vérifié le 29 novembre sur le site d'essai, mobile et bureau : note, classement n°1 à Aubagne, cinq derniers titres d'avis sur l'Académie ; bouton « Lire les avis » sur l'accueil.
+
 
 L'API Content a été retirée le 31 août 2026 au profit de « Terra », sans gratuité mensuelle ni arrêt automatique : refusée. Widget officiel gratuit à la place. Fiche n° 12031338.
 
 ## La fiche Google Business, textes à proposer (piste 2)
 
-À coller une fois la fiche validée. Brouillon, à relire par Yoan et JB.
+À coller une fois la fiche validée. Validés par Yoan le 29 novembre ; « débriefing vidéo » et « des centaines d'élèves » restent à confirmer par JB.
 
 - **Horaires** : « Sur rendez-vous » à la place de « Ouvert 24h/24 ».
 - **Service « Les Véhicules »** : à retirer, le parc n'existe plus.

@@ -183,9 +183,13 @@ http.createServer(function (req, res) {
   //   2. Un code 200 est une REECRITURE : Netlify sert le fichier cible sans
   //      changer l'adresse. Renvoyer un Location transforme la reecriture en
   //      redirection, et l'URL de l'evenement disparaitrait de la barre.
+  // Deux comportements de Netlify, ajoutes le 29 novembre 2026 avec la regle
+  // finale vers l'ancien WordPress (/* en 302) : les fonctions /.netlify/ ne
+  // passent jamais par _redirects, et une regle vaut avec ou sans la barre
+  // finale (/mentions-legales/ comme /mentions-legales).
   if (!resolved) {
-    var rule = REDIRECTS[pathname]
-    if (!rule) {
+    var rule = pathname.indexOf('/.netlify/') === 0 ? null : (REDIRECTS[pathname] || REDIRECTS[pathname.replace(/\/+$/, '')])
+    if (!rule && pathname.indexOf('/.netlify/') !== 0) {
       // Les regles a joker, dans l'ordre du fichier : la premiere qui couvre
       // le chemin gagne, comme chez Netlify.
       for (var cle2 in REDIRECTS) {
@@ -202,7 +206,10 @@ http.createServer(function (req, res) {
           return
         }
       } else {
-        res.writeHead(rule.code, { 'Location': rule.to })
+        // :splat, comme Netlify : la partie du chemin couverte par le joker.
+        var splat = rule.motif ? pathname.slice(rule.motif.length) : ''
+        var qs = req.url.indexOf('?') !== -1 ? req.url.slice(req.url.indexOf('?')) : ''
+        res.writeHead(rule.code, { 'Location': rule.to.replace(':splat', splat) + (rule.to.indexOf(':splat') !== -1 ? qs : '') })
         res.end()
         return
       }

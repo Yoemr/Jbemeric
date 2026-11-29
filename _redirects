@@ -72,3 +72,20 @@
 /CLAUDE.md       /404-atelier    404!
 /old/*           /404-atelier    404!
 /serveur.bat     /404-atelier    404!
+
+# ── L'ancien site WordPress ─────────────────────────────────────
+# Fiche docs/chantiers/2026-11-29-migration-jbemeric-com.md, section 4.
+# Ce que le nouveau site reprend part en 301 vers la page neuve ; tout le
+# reste part en 302 vers la meme adresse sur l'ancien site. Chaque adresse
+# qui tombe dans la regle finale est un chantier : le jour ou sa page neuve
+# existe, elle recoit sa ligne 301 ici, au-dessus de la regle finale.
+#
+# Deja repris plus haut : /palmares, /contact.
+/mentions-legales               /admin/legal/mentions-legales.html  301
+/nos-voitures/karting-enfant    /academie/karting-enfant.html       301
+
+# La regle finale, toujours en dernier. Netlify sert d'abord les fichiers
+# qui existent : elle ne prend que ce que le nouveau site n'a pas.
+# L'adresse devient https://ancien.jbemeric.com le jour de la bascule du
+# domaine, en meme temps que ROUTES.ANCIEN_SITE dans assets/js/routes.js.
+/*                              https://jbemeric.com/:splat         302

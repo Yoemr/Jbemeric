@@ -8,6 +8,10 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 29 novembre 2026, les avis Google et TripAdvisor
 
+### D-224, Le garde-fou de trois publications par jour est suspendu
+
+Yoan, 29 et 30 novembre 2026 : « tu peux push sans limite », puis « pas de garde-fou, on est large, continuons de push ». Le crochet `outil-dev/hooks/pre-push` reste en place et le compteur continue de compter ; les publications passent par `git push --no-verify` jusqu'à ce que Yoan rétablisse la limite. Le plafond de 300 par mois reste le seul vrai plafond (CLAUDE.md section 3 bis).
+
 ### D-223, Le menu mène à l'ancien site pour les pages pas encore refaites
 
 Validé par Yoan le 29 novembre 2026 (fiche `2026-11-29-migration-jbemeric-com.md`, section 5). Une page masquée qui a un équivalent WordPress réapparaît dans le menu et le pied de page avec une flèche ↗ et y mène : Coaching vers `/coaching-video/`, Événements vers `/calendrier/`, Paddock vers `/blog/`. La table est dans `routes.js` (`ANCIEN`), lue par `ROUTES.lien()` ; l'entrée porte `data-ancien` au lieu de `data-route` pour échapper au masquage. Compétition et Courses n'ont pas d'équivalent : elles restent cachées. `ROUTES.ANCIEN_SITE` passera de `https://jbemeric.com` à `https://ancien.jbemeric.com` le jour de la bascule. Contrôle négatif fait : une ligne retirée de la table, l'entrée disparaît.

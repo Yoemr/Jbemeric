@@ -21,13 +21,15 @@ Une page par **façon d'acheter**, pas par âge :
 | Page | Pour qui | Comment on achète |
 |---|---|---|
 | **Karting** (l'Académie) | enfants dès 7 ans et adultes, découverte et loisir | une date, 195 € payés en ligne |
-| **Compétition** | enfants et adultes qui veulent courir (Yoan : « les enfants aussi peuvent faire de la compétition ») | un programme sur la saison, plus cher, sur dossier |
+| **Compétition karting** | enfants et adultes qui veulent courir en kart (Yoan : « les enfants aussi peuvent faire de la compétition ») | un programme sur la saison, plus cher, sur dossier |
 | **Groupes** | entreprises et colonies (Yoan : « vrai potentiel » pour les colonies) | un devis pour une date à eux |
 
 ## 3. Ce que devient chaque page
 
 - **Académie** devient la page Karting. Elle absorbe Karting enfant et Karting adulte : deux blocs dédiés, l'un pour les parents (âges, sécurité, ce que fait l'enfant), l'autre pour les adultes (ce qu'on apprend en une journée). Le reste n'existe qu'une fois : la journée, Brignoles, les dates, JB, les avis, les vidéos, la FAQ. La progression en cinq niveaux de la page adulte passe à la Compétition.
-- **Compétition** est réécrite pour le karting. La page actuelle (masquée) parle de voitures fournies et d'écurie, le modèle d'avant. Elle portera le programme : niveaux, saison, courses, équipement, prix, pour enfants et adultes.
+- **Compétition** : la page actuelle (`academie/competition.html`, masquée) traite de la compétition **automobile** : voiture fournie, écurie, projets clé en main. Yoan, 30 novembre : « la compétition karting n'est pas la même que la compétition voiture, donc on ne réécrit pas ». Elle reste telle quelle. Deux possibilités, à trancher :
+  - **A. Deux pages** : une page Compétition karting neuve (niveaux, saison, courses, équipement, prix, enfants et adultes), et la page automobile actuelle, inchangée. Deux publics, deux budgets, deux recherches Google distinctes (« compétition karting enfant » et « course automobile »). Recommandée.
+  - **B. Une page, deux parties** : la page actuelle garde sa partie automobile et reçoit une partie karting au-dessus. Une seule adresse, mais deux discours très différents sur la même page.
 - **Groupes** fusionne Entreprise et Colonie : les sections communes une fois, puis un bloc Entreprises et un bloc Colonies et centres de loisirs, aussi visible l'un que l'autre. Le formulaire demande le type de groupe.
 
 ## 4. Le référencement, la crainte de Yoan
@@ -45,4 +47,4 @@ Pour la Compétition, rien ne s'écrit sans lui : niveaux, durée, nombre de cou
 
 ## 6. Hors de cette fiche
 
-La phrase « Ce que propose JB » de l'accueil (retouche à part, Yoan ne l'aime pas). Le reste de l'accueil.
+Le reste de l'accueil. La phrase « Ce que propose JB » a été retirée le 30 novembre (choix 3 de Yoan : rien du tout), banc visiteur identique avant et après.

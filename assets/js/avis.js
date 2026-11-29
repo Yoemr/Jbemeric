@@ -30,6 +30,9 @@
 // est toujours la question de quelqu'un sur quelque chose. Les deux règles
 // sont opposées, et c'est voulu.
 //
+// ── Abandonné le 29 novembre 2026 (D-222) : la page n'écrit plus aucun avis,
+// le filet est le lien vers la fiche Google et le widget TripAdvisor. Le
+// raisonnement d'origine, gardé pour mémoire :
 // ── Pourquoi le HTML garde ses avis ─────────────────────────────────────────
 // Deux raisons, une de plus que la FAQ. Le filet d'abord : si Supabase ne
 // répond pas, le visiteur lit les avis d'avant plutôt qu'un trou. Le

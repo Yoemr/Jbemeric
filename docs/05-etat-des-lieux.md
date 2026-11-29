@@ -971,3 +971,9 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Emails Brevo (réservation, bon cadeau, message de contact) : code prêt, éteint jusqu'à `BREVO_API_KEY`. JB a déjà un compte Brevo ; domaine jbemeric.com chez OVH, DNS à régler.
 - Formulaire de contact : envoi direct, messages rangés dans le dashboard.
 - Restent : avis Google (clé), Trustpilot et TripAdvisor, passage PayPal en réel, réunir les deux comptes Netlify.
+
+## Mise à jour du 29 novembre 2026, les avis (D-222)
+
+- Accueil et Académie : plus de cartes d'exemple. Lien vers la fiche Google, widgets officiels TripAdvisor (« Lire les avis » sur l'accueil, « Extraits d'avis » sur l'Académie).
+- Avis Google en direct : en attente de l'API Business Profile (demande du 29 novembre). Fiche Google Business à valider par Yoan, textes prêts dans la fiche de chantier.
+- Les trois avis de la table `avis` restent en base ; ils sortent (`visible = false`) quand les avis Google arrivent.

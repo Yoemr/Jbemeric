@@ -1283,15 +1283,16 @@ const PARCOURS = [
     })()`,
   },
   {
-    nom: 'Avis, la base coupee laisse les avis ecrits dans la page',
+    nom: 'Avis, la base et Google coupes ne montrent aucun faux avis',
     page: 'academie.html',
     largeur: 1300,
-    // Le HTML garde ses avis, et pour une raison de plus que la FAQ : c'est
-    // la preuve sociale, et un moteur de recherche ne lit que le HTML.
+    // Regle de Yoan, 29 novembre 2026 : aucun avis ecrit dans la page, plus
+    // de cartes d'exemple. Sans source, le bloc garde seulement les liens
+    // vers les fiches Google et TripAdvisor (fiche avis-google-tripadvisor).
     prelude: `(function () {
       var vrai = window.fetch
       window.fetch = function (u) {
-        if (String(u).indexOf('/avis?') !== -1) return Promise.reject(new Error('coupee'))
+        if (String(u).indexOf('/avis?') !== -1 || String(u).indexOf('avis-google') !== -1) return Promise.reject(new Error('coupee'))
         return vrai.apply(this, arguments)
       }
     })()`,
@@ -1301,8 +1302,9 @@ const PARCOURS = [
       var bloc = document.querySelector('[data-avis]')
       if (!bloc) return 'la page ne declare aucun bloc d avis'
       var n = bloc.querySelectorAll('.av').length
-      if (!n) return 'le bloc d avis est vide alors que la page en portait'
-      if (!bloc.querySelector('.avis-lien a')) return 'le lien TripAdvisor a disparu'
+      if (n) return n + ' carte(s) d avis sans aucune source : un avis ecrit dans la page'
+      if (!bloc.querySelector('.avis-lien a[href*="google.com/maps"]')) return 'le lien vers la fiche Google a disparu'
+      if (!bloc.querySelector('#TA_selfserveprop146')) return 'le widget TripAdvisor a disparu'
       // La feuille est-elle vraiment branchee ? Sans le <link>, le bloc
       // resterait la, sans fond ni cartes, et le reste du parcours passerait.
       // C'est la variable qui le dit : elle n'existe que dans avis.css.

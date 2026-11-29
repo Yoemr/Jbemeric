@@ -118,8 +118,11 @@
 
 .avis-lien a:hover { opacity: 1 }
 
-/* Carte d'exemple, en attendant les vrais avis (6 novembre 2026) */
-.av--exemple { border: 1px dashed var(--avis-filet) }
+/* Le widget officiel TripAdvisor : il pose son propre encadré blanc, on ne
+   fait que le centrer et lui laisser ses 240 px (fiche du 29 novembre 2026). */
+.avis-ta { display: flex; justify-content: center; margin-top: 28px }
+.avis-ta > div { min-width: 240px; max-width: 100% }
+.avis-list:empty { display: none }
 
 /* Résumé des vrais avis (note moyenne, nombre, lien) et lien vers l'avis d'origine */
 .avis-resume { margin: 0 0 18px; font-size: 15px; color: var(--avis-texte) }

@@ -6,6 +6,18 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 29 novembre 2026, les avis Google et TripAdvisor
+
+### D-222, Plus aucun avis écrit dans la page, TripAdvisor par ses widgets officiels
+
+Demande de Yoan : « je veux pas un truc fake », et ne jamais rien payer. Les trois cartes d'exemple (« [Vrai avis Google d'un parent…] ») étaient visibles sur l'accueil et l'Académie : retirées. Sans source, le bloc ne montre que le lien vers la fiche Google et le widget TripAdvisor ; le parcours qui exigeait des avis écrits en filet exige maintenant leur absence (contrôle négatif fait). Ceci renverse D-120 sur le filet HTML des avis.
+
+TripAdvisor : l'API Content est retirée depuis le 31 août 2026 et son successeur, Terra, n'a ni gratuité mensuelle ni arrêt automatique. Widgets officiels gratuits, collés tels quels : « Extraits d'avis » sur l'Académie, « Lire les avis » sur l'accueil. La note TripAdvisor n'est jamais écrite en dur ailleurs (conditions des widgets). Ligne ajoutée à la politique de confidentialité.
+
+Google : on attend l'API Business Profile (gratuite, sans carte, tous les avis), demande n° 6-6149000041857 du 29 novembre, rappel le 10 décembre. Places API (D-219) reste le repli, avec carte. La réponse de `avis-google` est gardée sept jours au lieu de six heures. Fiche : `docs/chantiers/2026-11-29-avis-google-tripadvisor.md`.
+
+---
+
 ## 12 novembre 2026, la boutique PayPal
 
 ### D-218, Réserver et payer une journée, offrir un bon cadeau

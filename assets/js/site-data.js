@@ -37,7 +37,8 @@ window.JBEMERIC_DATA = {
     instagram: { handle: '@jbemeric.ecoledepilotage', abonnes: '~800' },
     linkedin:  { url: 'https://www.linkedin.com/in/jbemeric/', relations: '~1 500' },
     vimeo:     { url: 'https://vimeo.com/jbemeric' },
-    tripadvisor: { url: 'https://www.tripadvisor.fr/Attraction_Review-g488288-d12031338-Reviews-JB_EMERIC-Gemenos_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html' }
+    tripadvisor: { url: 'https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html', id: 12031338 },
+    google:      { url: 'https://www.google.com/maps?cid=13338509783129353695', nom: 'Stages de Pilotage et Coaching Automobile - JB EMERIC à Marseille' }
   },
 
   /* ── INTRO PALMARÈS ───────────────────────────────────────────── */

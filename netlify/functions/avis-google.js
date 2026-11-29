@@ -8,8 +8,9 @@
 //   GOOGLE_PLACES_KEY   la clé de l'API (Google Cloud, Places API (New) activée)
 //   GOOGLE_PLACE_ID     l'identifiant de la fiche de JB
 //
-// La réponse est gardée six heures par le réseau de Netlify : quelques appels
-// à Google par jour au plus, dans la gratuité de Google. Sans les deux
+// La réponse est gardée sept jours par le réseau de Netlify : une lecture par
+// semaine, plus une après chaque publication (Netlify vide son cache), loin
+// de la gratuité de Google (décision du 29 novembre 2026). Sans les deux
 // variables, la fonction répond « inactive » et les pages gardent leurs avis.
 exports.handler = async () => {
   const cle = process.env.GOOGLE_PLACES_KEY, lieu = process.env.GOOGLE_PLACE_ID
@@ -33,7 +34,7 @@ exports.handler = async () => {
     })).filter(a => a.texte)
     return {
       statusCode: 200,
-      headers: Object.assign(entetes, { 'Cache-Control': 'public, max-age=3600', 'Netlify-CDN-Cache-Control': 'public, max-age=21600, stale-while-revalidate=86400' }),
+      headers: Object.assign(entetes, { 'Cache-Control': 'public, max-age=3600', 'Netlify-CDN-Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' }),
       body: JSON.stringify({ active: true, source: 'Google', note: j.rating || null, nombre: j.userRatingCount || 0, lien: j.googleMapsUri || null, avis }),
     }
   } catch (e) {

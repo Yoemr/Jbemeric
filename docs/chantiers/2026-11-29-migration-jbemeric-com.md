@@ -74,7 +74,7 @@ Aucune entrée n'est ajoutée sans accord de Yoan.
 3. Créer `ancien.jbemeric.com` (DNS OVH, certificat Plesk), vérifier qu'il sert WordPress.
 4. Écrire la table de redirections, éprouver chaque ligne sur un aperçu Netlify. **Fait le 29 novembre** dans `_redirects` (section « L'ancien site WordPress ») : 301 pour les quatre pages reprises, puis la règle finale `/*` en 302 vers `https://jbemeric.com/:splat`, à changer en `https://ancien.jbemeric.com/:splat` à la bascule. Le serveur local (`dev-server.js`) applique maintenant `:splat`, la barre finale et l'exception `/.netlify/` comme Netlify.
 5. Changer l'adresse de WordPress en `ancien.jbemeric.com`, puis aussitôt pointer `jbemeric.com` et `www` vers Netlify. Ces deux gestes vont ensemble, au même moment, JB prévenu.
-6. Après la bascule : adresses canoniques et plan du site du nouveau site en `www.jbemeric.com`, adresses autorisées chez Supabase et PayPal, Search Console.
+6. Après la bascule : adresses canoniques et plan du site du nouveau site en `www.jbemeric.com`, adresses autorisées chez Supabase et PayPal, Search Console. Google Cloud, projet `jb-emeric-site`, page Branding de l'écran de consentement : page d'accueil et règles de confidentialité passent de `jbemeric.netlify.app` à `www.jbemeric.com` (même chemin `/admin/legal/confidentialite.html`), domaine autorisé `jbemeric.com`. Le jeton des avis n'en dépend pas.
 
 ## 8. La zone DNS, relevée le 30 novembre 2026
 

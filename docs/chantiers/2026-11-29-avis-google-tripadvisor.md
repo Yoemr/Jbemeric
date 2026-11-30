@@ -34,7 +34,8 @@ Trustpilot : pas affiché (un seul avis, 5 étoiles, mais Trustpilot affiche 3,7
 | Clic | l'avis précis | la fiche Google |
 
 - Demande d'accès envoyée le 29/11/2026, n° 6-6149000041857, projet Google Cloud `jb-emeric-site` (n° 152948714377), compte yoan.emeric@gmail.com. Réponse attendue sous 7 à 10 jours ouvrés. Rappel programmé le 10 décembre. Ne pas renvoyer de demande.
-- Préalable : valider la fiche (bandeau « Validation requise »).
+- Fiche Google Business **validée** (constat du 30 novembre : 100 %, « Vous gérez cette fiche », plus de bandeau).
+- Application OAuth `JB EMERIC site` **en production** le 30 novembre (portée `business.manage`, non sensible, aucune validation Google). Branding : `jbemeric.netlify.app` et sa page de confidentialité, à passer en `www.jbemeric.com` après la migration. Variables Netlify : `GOOGLE_CLIENT_ID` ordinaire, `GOOGLE_CLIENT_SECRET` et `GOOGLE_REFRESH_TOKEN` en valeurs secrètes (la portée Functions seule est payante chez Netlify).
 - **Code prêt le 29 novembre** : `avis-google` lit l'API Business Profile dès que `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` et `GOOGLE_REFRESH_TOKEN` sont dans Netlify, et retombe sur Places sinon. Éprouvé sur de fausses réponses de Google (deux pages d'avis, traductions, choix de la fiche par son nom, contrôle négatif fait) ; la forme réelle des réponses ne se vérifiera qu'une fois l'accès accordé. Lecture **une fois par semaine**, gardée sept jours par Netlify.
 - Le client OAuth doit être publié « en production » dans Google Cloud : en mode test, Google périme le jeton au bout de sept jours.
 - Si Google refuse : Places API, avec la carte, plafond 10 requêtes par jour et alerte budgétaire à 1 €.

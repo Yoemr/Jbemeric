@@ -76,8 +76,27 @@ Aucune entrée n'est ajoutée sans accord de Yoan.
 5. Changer l'adresse de WordPress en `ancien.jbemeric.com`, puis aussitôt pointer `jbemeric.com` et `www` vers Netlify. Ces deux gestes vont ensemble, au même moment, JB prévenu.
 6. Après la bascule : adresses canoniques et plan du site du nouveau site en `www.jbemeric.com`, adresses autorisées chez Supabase et PayPal, Search Console.
 
+## 8. La zone DNS, relevée le 30 novembre 2026
+
+Relevé fait par Yoan dans l'espace client OVH. Compte `ej93172-ovh`, au nom de JB (organisation Promotion Sport Auto) ; Yoan y a son utilisateur `ej93172-ovh/YOEMRHOT`, groupe ADMIN. Le compte porte aussi `jbemeric.fr`. Renouvellement de `jbemeric.com` en octobre 2027. Serveurs DNS : `dns13.ovh.net`, `ns13.ovh.net`.
+
+**La messagerie est sur le serveur IONOS, pas chez OVH.** OVH n'a aucune boîte (offre « redirect »). Les boîtes `@jbemeric.com` vivent sur le serveur Plesk 212.227.225.207 : `MX 1 serveur.jbemeric.com` et `MX 10 jbemeric.com`. Les noms `mail`, `webmail`, `smtp`, `imap`, `pop` et `ftp` sont des CNAME vers `jbemeric.com`.
+
+**Conséquence** : pointer `jbemeric.com` vers Netlify sans autre geste enverrait le MX 10 et ces six noms chez Netlify, qui n'a pas de messagerie. Les logiciels de courrier réglés sur `mail.jbemeric.com` ou `imap.jbemeric.com` cesseraient de fonctionner.
+
+**Les gestes DNS de la bascule, dans cet ordre :**
+
+1. Avant la bascule, sans effet visible : `MX 10` vers `serveur.jbemeric.com` ; CNAME `mail`, `webmail`, `smtp`, `imap`, `pop`, `ftp` vers `serveur.jbemeric.com` ; ajouter `ancien.jbemeric.com A 212.227.225.207`. Attendre une heure (TTL 3600). Vérifier que le courrier arrive et part.
+2. Le jour de la bascule : `jbemeric.com A` vers l'adresse de Netlify (indiquée par Netlify au moment d'ajouter le domaine), `www.jbemeric.com` en CNAME vers `jbemeric.netlify.app`. Supprimer les deux entrées A en double.
+3. Ne pas toucher : `MX 1`, `serveur.jbemeric.com`, les entrées Brevo (`brevo1`, `brevo2`, `brevo-code`, `_dmarc`, `news` délégué), `mail._domainkey`.
+4. Le SPF `v=spf1 a mx ptr ip4:94.143.19.54 ~all` : son `a` désignera Netlify après la bascule, sans conséquence puisque le serveur de courrier reste couvert par `mx` (`serveur.jbemeric.com`). À revoir avec Brevo, qui n'y figure pas.
+
+**À nettoyer, sans urgence** : deux MX au nom mal saisi (`jbemeric.com.jbemeric.com`), les entrées `autoconfig`, `autodiscover` et les SRV qui pointent vers OVH sans boîte derrière, les TXT `1|www.jbemeric.com` et `3|welcome` (restes de la redirection et de la page d'accueil OVH).
+
+**Risque à garder en tête** : résilier un jour l'hébergement IONOS coupe aussi la messagerie. Déménager les boîtes avant, si cela arrive.
+
 ## 7. À fournir
 
 - Yoan, par Claude Bureau : qui détient l'hébergement IONOS, les serveurs DNS réels du domaine, l'accès Plesk.
-- Yoan : un accès OVH à son nom (ou la présence de JB le jour de la bascule).
+- ~~Yoan : un accès OVH à son nom~~ : fait, `ej93172-ovh/YOEMRHOT` (30 novembre).
 - JB : prévenu qu'après la bascule il publie sur `ancien.jbemeric.com/wp-admin`.

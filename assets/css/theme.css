@@ -219,7 +219,11 @@
 [data-route="articles"],
 [data-route="signup"],
 [data-route="boutique"],
-[data-route="courses"] {
+[data-route="courses"],
+/* 30 novembre 2026, Yoan : Groupes et Compétition karting se refont dans une
+   conversation à part ; masquées en attendant, focus sur enfant et adulte. */
+[data-route="groupes"],
+[data-route="competitionKarting"] {
   display: none !important;
 }
 

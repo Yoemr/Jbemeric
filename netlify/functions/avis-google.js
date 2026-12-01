@@ -27,10 +27,15 @@ const FICHE = 'https://www.google.com/maps?cid=13338509783129353695'
 const NOM_FICHE = /jb\s*emeric/i
 const ETOILES = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 }
 
+// L'étape en cours, rendue en cas d'échec (1er décembre 2026) : « jeton » dit
+// que Google refuse les identifiants, « comptes » ou « avis » que l'accès à
+// l'API n'est pas encore accordé. Aucun secret n'y figure.
+let etape = ''
+
 async function json(url, options) {
   const r = await fetch(url, options)
   const j = await r.json().catch(() => ({}))
-  if (!r.ok) throw new Error((j.error && (j.error.message || j.error)) || j.error_description || 'HTTP ' + r.status)
+  if (!r.ok) { const e = new Error((j.error && (j.error.message || j.error)) || j.error_description || 'HTTP ' + r.status); e.statut = r.status; throw e }
   return j
 }
 
@@ -56,6 +61,7 @@ function texteOriginal(c) {
 }
 
 async function parBusinessProfile() {
+  etape = 'jeton'
   const jeton = await json('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -68,6 +74,7 @@ async function parBusinessProfile() {
   })
   const auth = { headers: { Authorization: 'Bearer ' + jeton.access_token } }
 
+  etape = 'comptes'
   let lieu = process.env.GOOGLE_LOCATION
   if (!lieu) {
     const comptes = (await json('https://mybusinessaccountmanagement.googleapis.com/v1/accounts', auth)).accounts || []
@@ -80,6 +87,7 @@ async function parBusinessProfile() {
     if (!lieu) throw new Error('fiche JB EMERIC introuvable dans les comptes de ce jeton')
   }
 
+  etape = 'avis'
   let avis = [], page = '', note = null, nombre = 0
   do {
     const j = await json('https://mybusiness.googleapis.com/v4/' + lieu + '/reviews?pageSize=50' +
@@ -139,6 +147,6 @@ exports.handler = async () => {
     }
   } catch (err) {
     console.error('[avis-google]', err.message)
-    return { statusCode: 502, headers: entetes, body: JSON.stringify({ active: false, erreur: 'Google ne répond pas' }) }
+    return { statusCode: 502, headers: entetes, body: JSON.stringify({ active: false, erreur: 'Google ne répond pas', etape: etape, statut: err.statut || null, detail: String(err.message || '').slice(0, 160) }) }
   }
 }

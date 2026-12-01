@@ -100,3 +100,7 @@ Relevé fait par Yoan dans l'espace client OVH. Compte `ej93172-ovh`, au nom de 
 - Accès au serveur 212.227.225.207 : le 1er décembre 2026, l'informaticien de JB a transmis l'accès administrateur total (root) par WhatsApp. **Le mot de passe n'est écrit nulle part dans le dépôt.** Serveur administré par cet informaticien, interface Plesk. À demander : un compte Plesk au nom de Yoan, et le changement du mot de passe root une fois la migration finie (il a circulé en clair). Reste à savoir qui paie le serveur chez IONOS.
 - ~~Yoan : un accès OVH à son nom~~ : fait, `ej93172-ovh/YOEMRHOT` (30 novembre).
 - JB : prévenu qu'après la bascule il publie sur `ancien.jbemeric.com/wp-admin`.
+
+## 9. Après la migration : sortir du serveur IONOS (chantier à part, sans urgence)
+
+Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus besoin de l'informaticien ? » Pour la migration, oui. Pour la durée, non : tant que le serveur existe, il faut l'entretenir (mises à jour de sécurité, licence Plesk, pannes). Après la bascule, il ne porte plus que l'ancien WordPress et les mails. Les mails peuvent partir vers un service géré (OVH ou Google Workspace, quelques euros par boîte et par mois), le WordPress s'éteindre à mesure que ses pages sont refaites. Sans serveur, plus d'entretien ni d'informaticien.

@@ -97,6 +97,6 @@ Relevé fait par Yoan dans l'espace client OVH. Compte `ej93172-ovh`, au nom de 
 
 ## 7. À fournir
 
-- Yoan, par Claude Bureau : qui détient l'hébergement IONOS, les serveurs DNS réels du domaine, l'accès Plesk.
+- Accès au serveur 212.227.225.207 : le 1er décembre 2026, l'informaticien de JB a transmis l'accès administrateur total (root) par WhatsApp. **Le mot de passe n'est écrit nulle part dans le dépôt.** Serveur administré par cet informaticien, interface Plesk. À demander : un compte Plesk au nom de Yoan, et le changement du mot de passe root une fois la migration finie (il a circulé en clair). Reste à savoir qui paie le serveur chez IONOS.
 - ~~Yoan : un accès OVH à son nom~~ : fait, `ej93172-ovh/YOEMRHOT` (30 novembre).
 - JB : prévenu qu'après la bascule il publie sur `ancien.jbemeric.com/wp-admin`.

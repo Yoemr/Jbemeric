@@ -54,7 +54,9 @@ const FUSEAU        = 'Europe/Paris'
 
 function duReflog() {
   const vus = []
-  for (const ref of ['refs/remotes/origin/main', 'refs/remotes/origin/claude/redesign-competition-page-pNx0Y']) {
+  // Seul main coûte. Les pushes de branche ne sont plus enregistrés : chacun
+  // aurait laissé le registre modifié derrière le push qui l'emporte.
+  for (const ref of ['refs/remotes/origin/main']) {
     let sortie = ''
     try {
       sortie = execFileSync('git', ['reflog', 'show', '--date=iso-strict', ref],
@@ -79,7 +81,7 @@ function duRegistre() {
 
 function toutes() {
   const parCle = new Map()
-  for (const p of duRegistre().concat(duReflog())) {
+  for (const p of duRegistre().concat(duReflog()).filter(p => p.ou === PROD)) {
     const cle = p.le.slice(0, 19) + '|' + (p.ou || '')
     if (!parCle.has(cle)) parCle.set(cle, p)
   }

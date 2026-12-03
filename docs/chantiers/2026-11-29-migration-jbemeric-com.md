@@ -137,3 +137,19 @@ Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus beso
 - Disque : 232 Go, 160 Go libres. Serveur en marche depuis 436 jours.
 
 **3 décembre 2026, 04 h UTC** : les 18 mises à jour sont appliquées (aucun redémarrage demandé, jbemeric.com et webmail vérifiés après). Alerte d'échec de sauvegarde vers yoan.emeric@gmail.com. Mail envoyé à JB : sa lettre « Karting enfants » bloquée par Orange (passer par Brevo), et la question des boîtes à garder (cecilia@, marie@, jessica@).
+
+## 13. Finir la migration, plan du 3 décembre 2026
+
+Yoan, 3 décembre : « je veux qu'on en finisse avec la migration », et réunir le site avec GymBro sur son compte Netlify payant.
+
+**Deux comptes Netlify.** Le site est dans l'équipe `JBemeric` (compte yoan.emeric@gmail.com, offre gratuite, 300 crédits). GymBro est dans l'équipe `Yoemr's team` (compte yoemr@hotmail.fr, connexion GitHub, offre Personal à 9 $ par mois, 1 000 crédits). Le connecteur Netlify de Claude voit le second compte seulement.
+
+**Ordre retenu :**
+1. **Déménager le site dans l'équipe payante, avant la bascule.** Le domaine ne se déclare qu'une fois, dans l'équipe définitive. Nouveau projet importé du dépôt GitHub `Yoemr/Jbemeric` (branche `main`), variables d'environnement reprises (les valeurs secrètes ne se relisent pas dans Netlify : Yoan les recolle depuis leur source). L'ancien projet reste en place jusqu'après la bascule, comme secours.
+2. **`ancien.jbemeric.com` dans Plesk** : alias de l'abonnement `jbemeric.com`, web seulement, sans zone DNS ni mail ; certificat Let's Encrypt réémis avec le nom en plus, les noms actuels gardés (la messagerie s'en sert).
+3. **Le code de la bascule est prêt** sur la branche `bascule-jbemeric-com` (commit `53fb5fc`) : canonicals, og, sitemap et robots en `https://www.jbemeric.com` ; `ROUTES.ANCIEN_SITE` et la règle finale de `_redirects` vers `https://ancien.jbemeric.com` ; adresse des emails de réservation (`_emails.js`), qui pointait sur un vieil aperçu `deploy-preview-2--jbemeric.netlify.app`. Audit sans faute (contrôle négatif fait sur la canonique), parcours tous verts, base Supabase sans adresse `netlify.app`.
+4. **Jour J, d'un seul tenant** (JB prévenu) : WordPress passe en `ancien.jbemeric.com` (WP Toolkit) ; domaine `jbemeric.com` déclaré dans le nouveau projet Netlify ; OVH : `jbemeric.com A` et `www CNAME` vers Netlify ; fusion de `bascule-jbemeric-com` dans `main` (une mise en ligne) ; Plesk : certificat de la messagerie réémis sans `jbemeric.com` ni `www` (`ancien`, `mail`, `webmail`) ; contrôles de la section 10 ; Supabase (Site URL et adresses de retour) et Google Branding en `www.jbemeric.com`.
+
+Risque accepté : un téléphone réglé sur le serveur `jbemeric.com` au lieu de `mail.jbemeric.com` cesse de relever le courrier le soir de la bascule. Correction : changer le nom du serveur dans le téléphone.
+
+**3 décembre, 15 h (Brisbane)** : `ancien.jbemeric.com` en service (alias Plesk sans redirection 301, `www.ancien` ajouté chez OVH pour le certificat ; certificat réémis jusqu'au 3 mars 2027, messagerie toujours couverte). Nouveau projet Netlify `jbemeric-site` (Project ID `4f428dea-b5b2-4cd0-b85d-30ab013c13af`) dans l'équipe payante, branché sur `Yoemr/Jbemeric` `main`. **Piège** : l'équipe protège par défaut tous ses projets par une connexion Netlify (« SSO team login », réglé sur tous les déploiements), ce qui aurait fermé le site public après la bascule ; ramené aux seuls déploiements hors production, comme GymBro. Variables d'environnement à recopier avant la bascule.

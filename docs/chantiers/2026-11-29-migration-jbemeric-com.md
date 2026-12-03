@@ -135,3 +135,5 @@ Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus beso
 - **Les sauvegardes** sont sur le serveur lui-même (`/var/lib/psa/dumps`), sans copie ailleurs, alerte d'échec désactivée (adresse de l'informaticien, Darius Computer). Proposé : alerte vers Yoan, et une copie mensuelle de la sauvegarde complète sur le Google Drive de Yoan. Les extensions payantes (4 à 14 $ par mois) ne valent pas la peine, le serveur étant appelé à disparaître (section 9).
 - **Les 18 mises à jour** (openssl, PHP interne de Plesk, SASL, rsyslog, nghttp2) ne demandent pas de redémarrage. Feu vert donné le 3 décembre.
 - Disque : 232 Go, 160 Go libres. Serveur en marche depuis 436 jours.
+
+**3 décembre 2026, 04 h UTC** : les 18 mises à jour sont appliquées (aucun redémarrage demandé, jbemeric.com et webmail vérifiés après). Alerte d'échec de sauvegarde vers yoan.emeric@gmail.com. Mail envoyé à JB : sa lettre « Karting enfants » bloquée par Orange (passer par Brevo), et la question des boîtes à garder (cecilia@, marie@, jessica@).

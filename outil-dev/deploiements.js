@@ -1,45 +1,39 @@
 #!/usr/bin/env node
-// deploiements.js : le compteur de publications Netlify.
+// deploiements.js : le compteur de crédits Netlify.
 //
-// ── Pourquoi ce fichier existe ───────────────────────────────────────────────
-// Demande de Yoan, 9 aout 2026 : « ca coute cher. Alors tu as le droit, mais
-// maximum 3 fois par tranche de 24 h pour ne pas depasser les 300. M'afficher
-// un compteur mensuel pourrait etre cool. »
+// ── Ce que Netlify fait payer, relevé le 3 décembre 2026 ────────────────────
+// Mail de Netlify du 3 décembre : « 50 % of your 300 credit allowance in the
+// current billing cycle from November 18 to December 17 ». La règle d'août
+// (« 300 publications par mois ») était une erreur de lecture : ce sont 300
+// CRÉDITS, et une mise en ligne en production en coûte 15. Soit 20 mises en
+// ligne par cycle, visites et fonctions comprises dans le même budget.
 //
-// Yoan paie le PUSH, pas le commit. Un commit reste sur la machine et ne
-// declenche rien. Un push envoie tout ce qui s'est accumule et declenche une
-// construction Netlify, quel que soit le nombre de commits qu'il porte.
+// Source : docs Netlify, « How credits work ». Seul un déploiement de
+// production réussi coûte (15 crédits). Les pushes sur une branche de travail
+// (branch deploys, deploy previews) sont gratuits. Un déploiement qui échoue
+// aussi.
 //
-// Le 9 aout 2026, seize pushes sont partis en vingt-deux heures. Une regle
-// ecrite dans un document ne m'a pas arrete. Ce fichier est donc une porte,
-// pas une note : le crochet pre-push refuse au-dela.
+// Donc : on ne compte que les pushes vers origin/main. Pousser la branche de
+// travail est libre.
 //
-// ── Une hypothese prudente, non verifiee ─────────────────────────────────────
-// Ce compteur compte TOUT push comme une construction, y compris sur une
-// branche de travail. C'est certain pour la branche de production. Pour une
-// branche, ca depend des reglages Netlify « branch deploys » et « deploy
-// previews » : s'ils sont desactives, ces pushes ne coutent rien.
+// ── La porte ────────────────────────────────────────────────────────────────
+// Le crochet pre-push appelle --peut-on avec la branche visée. Hors de main,
+// toujours oui. Vers main : une mise en ligne par jour (heure de Gemenos), et
+// jamais au point d'entamer la réserve gardée pour la bascule de jbemeric.com.
+// Accord de Yoan, 3 décembre 2026. Pour passer outre : git push --no-verify.
 //
-// Personne n'a pu le verifier depuis ce poste, qui n'a pas acces au tableau de
-// bord Netlify. Le compteur se trompe donc du bon cote : il fait economiser
-// plus que necessaire plutot que de laisser filer le budget.
+// ── D'où il tient ses chiffres ──────────────────────────────────────────────
+// Du reflog de origin/main (ce qui est réellement parti), recopié dans
+// deploiements.json pour survivre au conteneur jetable.
 //
-// ── Ce qu'il compte, et d'ou il le tient ─────────────────────────────────────
-// Du reflog de la branche distante, c'est-a-dire de ce qui est reellement
-// parti. Un registre tenu a la main derive ; le reflog, non.
+// Les visites et les fonctions consomment aussi des crédits, que ce poste ne
+// voit pas. Le chiffre affiché est donc un minimum : le vrai solde est dans
+// le tableau de bord Netlify, page Billing.
 //
-// Le reflog meurt avec le conteneur, qui est jetable. Les publications vues
-// sont donc recopiees dans deploiements.json, versionne. Les deux sources sont
-// fusionnees et dedoublonnees a la seconde : ce qui a ete vu une fois reste
-// compte, meme sur une machine neuve.
-//
-// ── Usage ────────────────────────────────────────────────────────────────────
+// ── Usage ───────────────────────────────────────────────────────────────────
 //   node outil-dev/deploiements.js             affiche le compteur
-//   node outil-dev/deploiements.js --court     une seule ligne
-//   node outil-dev/deploiements.js --peut-on   sort en 1 si le quota est plein
-//
-// --peut-on est ce qu'appelle le crochet pre-push. Il n'ecrit rien : c'est le
-// push lui-meme qui laisse sa trace dans le reflog, donc dans le compteur.
+//   node outil-dev/deploiements.js --court     deux lignes, pour l'ouverture de session
+//   node outil-dev/deploiements.js --peut-on refs/heads/main   la porte
 
 const fs = require('fs')
 const path = require('path')
@@ -47,51 +41,30 @@ const { execFileSync } = require('child_process')
 
 const RACINE   = path.resolve(__dirname, '..')
 const REGISTRE = path.join(__dirname, 'deploiements.json')
-// Regle precisee par Yoan le 10 aout 2026 : « ce que je paie c'est les 300
-// pushes par mois. Tu te demerdes pour en regrouper plein et en faire le moins
-// possible par jour, pour qu'on puisse travailler tout le mois sans
-// restriction. »
-//
-// Le budget est donc mensuel. Le plafond du jour n'est qu'un garde-fou contre
-// la journee du 9 aout, seize pushes en vingt-deux heures.
-//
-// Premiere version fausse : une fenetre glissante de 24 heures. Elle punissait
-// aujourd'hui pour les pushes d'hier soir et bloquait le travail alors que le
-// budget du mois etait large. Un jour calendaire repart a zero le matin, comme
-// Yoan se le represente.
-const PAR_JOUR = 3      // garde-fou, jour calendaire de Gemenos
-const PAR_MOIS = 300    // le vrai budget, mot de Yoan
-const FUSEAU   = 'Europe/Paris'
 
-const MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin',
-              'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre']
+// Le contrat Netlify. À changer ici seulement si l'offre change (par exemple
+// si le site passe dans l'équipe payante de Yoan, 1 000 crédits par cycle).
+const CREDITS_CYCLE = 300   // offre gratuite, équipe JBemeric
+const PAR_MISE      = 15    // une mise en ligne en production
+const JOUR_CYCLE    = 18    // le cycle va du 18 au 17
+const RESERVE       = 30    // deux mises en ligne gardées pour la bascule
+const PAR_JOUR      = 1     // mises en ligne sur main par jour
+const PROD          = 'origin/main'
+const FUSEAU        = 'Europe/Paris'
 
-// ── Ce qui est reellement parti, vu par git ───────────────────────────────────
 function duReflog() {
-  let refs = []
-  try {
-    refs = execFileSync('git', ['for-each-ref', '--format=%(refname)', 'refs/remotes/origin'],
-      { cwd: RACINE, encoding: 'utf8' }).trim().split('\n').filter(Boolean)
-  } catch {
-    return []
-  }
   const vus = []
-  for (const ref of refs) {
+  for (const ref of ['refs/remotes/origin/main', 'refs/remotes/origin/claude/redesign-competition-page-pNx0Y']) {
     let sortie = ''
     try {
       sortie = execFileSync('git', ['reflog', 'show', '--date=iso-strict', ref],
-        { cwd: RACINE, encoding: 'utf8' })
-    } catch {
-      continue                      // une ref sans reflog n'est pas une erreur
-    }
+        { cwd: RACINE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    } catch { continue }
     for (const ligne of sortie.split('\n')) {
-      // « <sha> refs/remotes/...@{2026-08-09T22:50:08+00:00}: update by push »
       const m = ligne.match(/@\{([^}]+)\}:\s*(.*)$/)
-      if (!m) continue
-      if (!/push/.test(m[2])) continue
+      if (!m || !/push/.test(m[2])) continue
       const t = Date.parse(m[1])
-      if (Number.isNaN(t)) continue
-      vus.push({ le: new Date(t).toISOString(), ou: ref.replace('refs/remotes/', '') })
+      if (!Number.isNaN(t)) vus.push({ le: new Date(t).toISOString(), ou: ref.replace('refs/remotes/', '') })
     }
   }
   return vus
@@ -101,14 +74,9 @@ function duRegistre() {
   try {
     const j = JSON.parse(fs.readFileSync(REGISTRE, 'utf8'))
     return Array.isArray(j.publications) ? j.publications : []
-  } catch {
-    return []
-  }
+  } catch { return [] }
 }
 
-// Fusion a la seconde. Le reflog et le registre decrivent les memes
-// publications ; les compter deux fois donnerait un compteur alarmiste, ce qui
-// est aussi faux qu'un compteur rassurant.
 function toutes() {
   const parCle = new Map()
   for (const p of duRegistre().concat(duReflog())) {
@@ -118,125 +86,64 @@ function toutes() {
   return [...parCle.values()].sort((a, b) => a.le.localeCompare(b.le))
 }
 
-function enregistrer(pubs) {
-  fs.writeFileSync(REGISTRE, JSON.stringify({ publications: pubs }, null, 2) + '\n')
-}
-
-// Ce qui est commite mais pas encore parti. Sans ce chiffre, la ligne de
-// publications se lit comme un nombre de commits, ce qui est arrive.
-function commitsEnAttente() {
-  try {
-    const branche = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'],
-      { cwd: RACINE, encoding: 'utf8' }).trim()
-    const n = execFileSync('git', ['rev-list', '--count', `origin/${branche}..HEAD`],
-      { cwd: RACINE, encoding: 'utf8' }).trim()
-    return parseInt(n, 10) || 0
-  } catch {
-    return 0                       // pas de branche distante, rien a dire
-  }
-}
-
-// Le jour de Gemenos, pas celui d'UTC : Yoan raisonne en journees de travail.
 function jourLocal(t) {
   return new Date(t).toLocaleDateString('fr-CA', { timeZone: FUSEAU })   // AAAA-MM-JJ
 }
-function moisLocal(t) {
-  return jourLocal(t).slice(0, 7)
+
+// Début du cycle de facturation en cours (le 18 du mois, ou du mois d'avant).
+function debutCycle(maintenant) {
+  const [a, m, j] = jourLocal(maintenant).split('-').map(Number)
+  const d = j >= JOUR_CYCLE ? new Date(Date.UTC(a, m - 1, JOUR_CYCLE)) : new Date(Date.UTC(a, m - 2, JOUR_CYCLE))
+  return d.toISOString().slice(0, 10)
 }
 
-function comptes(pubs, maintenant) {
-  const jour = jourLocal(maintenant)
-  const mois = moisLocal(maintenant)
-  return {
-    duJour: pubs.filter(p => jourLocal(p.le) === jour).length,
-    duMois: pubs.filter(p => moisLocal(p.le) === mois).length,
-    total:  pubs.length,
-  }
+function etat(pubs, maintenant) {
+  const debut = debutCycle(maintenant)
+  const prod = pubs.filter(p => p.ou === PROD)
+  const duCycle = prod.filter(p => jourLocal(p.le) >= debut).length
+  const duJour = prod.filter(p => jourLocal(p.le) === jourLocal(maintenant)).length
+  const depense = duCycle * PAR_MISE
+  const fin = new Date(Date.parse(debut) + 0)
+  fin.setUTCMonth(fin.getUTCMonth() + 1); fin.setUTCDate(JOUR_CYCLE - 1)
+  return { debut, fin: fin.toISOString().slice(0, 10), duCycle, duJour, depense,
+           reste: CREDITS_CYCLE - depense,
+           possibles: Math.max(0, Math.floor((CREDITS_CYCLE - RESERVE - depense) / PAR_MISE)) }
 }
 
 function main() {
   const args = process.argv.slice(2)
   const maintenant = new Date()
   const pubs = toutes()
+  if (pubs.length !== duRegistre().length) {
+    fs.writeFileSync(REGISTRE, JSON.stringify({ publications: pubs }, null, 2) + '\n')
+  }
+  const e = etat(pubs, maintenant)
 
-  // Le registre suit ce que le reflog a montre, pour que le compte survive au
-  // conteneur. On n'ecrit que si quelque chose a change.
-  if (pubs.length !== duRegistre().length) enregistrer(pubs)
-
-  const c = comptes(pubs, maintenant)
-  const nomMois = MOIS[maintenant.getUTCMonth()] + ' ' + maintenant.getUTCFullYear()
-
-  // ── La porte, appelee par le crochet pre-push ─────────────────────────────
   if (args.includes('--peut-on')) {
-    if (c.duMois >= PAR_MOIS) {
-      console.error('')
-      console.error(`  PUSH REFUSE   ${c.duMois} publications en ${nomMois}, le budget du mois`)
-      console.error(`                est de ${PAR_MOIS}. C'est celui-la que Yoan paie.`)
-      console.error('')
+    const cible = args[args.indexOf('--peut-on') + 1] || ''
+    if (cible !== 'refs/heads/main') return          // branche de travail : gratuit
+    if (e.possibles <= 0) {
+      console.error(`\n  MISE EN LIGNE REFUSEE   ${e.depense} credits sur ${CREDITS_CYCLE} deja pris (cycle ${e.debut} au ${e.fin}).`)
+      console.error(`                          La reserve de ${RESERVE} credits est gardee pour la bascule.`)
+      console.error(`  Pousser sur la branche reste libre. Passer outre : git push --no-verify (Yoan)\n`)
       process.exit(1)
     }
-    if (c.duJour >= PAR_JOUR) {
-      console.error('')
-      console.error(`  PUSH REFUSE   ${c.duJour} publications deja parties aujourd'hui,`)
-      console.error(`                le garde-fou est de ${PAR_JOUR} par jour.`)
-      console.error(`                Budget du mois : ${c.duMois} sur ${PAR_MOIS}, il en reste ${PAR_MOIS - c.duMois}.`)
-      console.error('')
-      console.error(`  Les commits en attente partiront TOUS ENSEMBLE au prochain push,`)
-      console.error(`  et ne couteront qu'une seule publication. En regrouper plein est`)
-      console.error(`  exactement ce qu'il faut faire.`)
-      console.error('')
-      console.error(`  La porte rouvre demain matin, heure de Gemenos.`)
-      console.error(`  Si ca ne peut pas attendre, c'est a Yoan de le dire :`)
-      console.error(`  git push --no-verify`)
-      console.error('')
+    if (e.duJour >= PAR_JOUR) {
+      console.error(`\n  MISE EN LIGNE REFUSEE   deja ${e.duJour} aujourd'hui sur main, la regle est ${PAR_JOUR} par jour.`)
+      console.error(`  Pousser sur la branche reste libre. Passer outre : git push --no-verify (Yoan)\n`)
       process.exit(1)
     }
-    console.error(`  Publication ${c.duJour + 1} / ${PAR_JOUR} aujourd'hui, ${c.duMois + 1} / ${PAR_MOIS} en ${nomMois}.`)
+    console.error(`  Mise en ligne : ${PAR_MISE} credits. Apres elle, ${e.depense + PAR_MISE} / ${CREDITS_CYCLE} pris sur le cycle.`)
     return
   }
 
-  // ── L'affichage ───────────────────────────────────────────────────────────
-  //
-  // Le 10 aout, Yoan a lu « 14 / 3 dans les 24 h » comme un nombre de commits.
-  // Le nombre compte les publications DEJA PARTIES, pas le travail en attente :
-  // les regrouper n'y change rien, et c'est justement ce qu'il faut faire.
-  const enAttente = commitsEnAttente()
-
-  if (args.includes('--court')) {
-    let ligne = `  PUBLICATIONS   ${c.duJour} / ${PAR_JOUR} aujourd'hui`
-              + `   ${c.duMois} / ${PAR_MOIS} en ${nomMois}`
-    if (enAttente > 0) {
-      ligne += `\n  EN ATTENTE     ${enAttente} commit${enAttente > 1 ? 's' : ''} en local, `
-             + (enAttente > 1 ? `qui partiront ensemble en une seule publication`
-                              : `qui partira a la prochaine publication`)
-    }
-    if (c.duJour >= PAR_JOUR) ligne += `\n  PORTE FERMEE   jusqu'a demain matin`
-    console.log(ligne)
-    return
+  const ligne = `  NETLIFY   ${e.duCycle} mise(s) en ligne sur main depuis le ${e.debut}, ${e.depense} / ${CREDITS_CYCLE} credits au minimum`
+              + `\n            encore ${e.possibles} possible(s) avant la reserve de bascule, ${e.duJour} / ${PAR_JOUR} aujourd'hui. Branche : gratuit.`
+  console.log(ligne)
+  if (!args.includes('--court')) {
+    console.log(`\n  Les visites et les fonctions prennent aussi des credits : le vrai solde`)
+    console.log(`  est dans Netlify, Billing. Ce compteur ne voit que les mises en ligne.\n`)
   }
-
-  console.log('')
-  console.log('  PUBLICATIONS NETLIFY')
-  console.log('  ' + '-'.repeat(66))
-  console.log(`  Aujourd'hui   ${c.duJour} sur ${PAR_JOUR}`)
-  console.log(`  En ${nomMois}   ${c.duMois} sur ${PAR_MOIS}, il en reste ${PAR_MOIS - c.duMois}`)
-  console.log(`  En attente en local   ${enAttente} commit(s), qui partiront ensemble`)
-  console.log('')
-  console.log(`  Le budget que Yoan paie est mensuel : ${PAR_MOIS} publications.`)
-  console.log(`  Le plafond du jour n'est qu'un garde-fou. Regrouper beaucoup de`)
-  console.log(`  commits en une publication est la bonne facon de travailler.`)
-  console.log('')
-
-  const dernieres = pubs.slice(-6).reverse()
-  if (dernieres.length) {
-    console.log('  Les dernieres :')
-    for (const p of dernieres) {
-      console.log(`    ${p.le.slice(0, 16).replace('T', ' ')}   ${p.ou}`)
-    }
-  } else {
-    console.log('  Aucune publication vue.')
-  }
-  console.log('')
 }
 
 main()

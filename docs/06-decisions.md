@@ -6,6 +6,14 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 3 décembre 2026, les crédits Netlify
+
+### D-225, Une mise en ligne sur main coûte 15 crédits ; la branche est gratuite
+
+Mail de Netlify du 3 décembre : 50 % des 300 crédits du cycle (18 novembre au 17 décembre) consommés. Une mise en ligne en production coûte 15 crédits, les pushes de branche ne coûtent rien (docs Netlify, « How credits work »). La règle d'août, « 300 publications par mois », était une erreur de lecture : c'est 20 mises en ligne par cycle. Onze pushes sur `main` depuis le 18 novembre, soit 165 crédits. Sur l'offre gratuite, crédits épuisés veut dire site en pause jusqu'au cycle suivant.
+
+Validé par Yoan le 3 décembre (« je suis toutes tes propositions ») : branche poussée librement ; une mise en ligne sur `main` par jour au plus ; 30 crédits gardés pour la bascule. Le crochet `pre-push` ne regarde plus que les pushes vers `main` et applique ces deux limites ; `deploiements.js` compte en crédits sur le cycle. Contrôles faits : push vers `main` refusé (3 déjà partis aujourd'hui), push de branche accepté. Remplace D-224. CLAUDE.md section 3 bis réécrite.
+
 ## 29 novembre 2026, les avis Google et TripAdvisor
 
 ### D-224, Le garde-fou de trois publications par jour est suspendu

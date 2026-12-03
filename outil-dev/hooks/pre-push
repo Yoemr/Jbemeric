@@ -1,14 +1,13 @@
 #!/bin/sh
-# Crochet pre-push : le garde-fou du jour et le budget du mois.
+# Crochet pre-push : la porte des mises en ligne Netlify.
 #
-# Regle de Yoan : 300 publications par mois, c'est ce qu'il paie. Un garde-fou de
-# trois par jour calendaire contre les journees a seize pushes.
-#
-# Pourquoi un crochet et pas une consigne. Le 9 aout, seize pushes sont partis
-# en vingt-deux heures alors que CLAUDE.md disait « jamais de push ». Une regle
-# qu'on peut oublier n'est pas une regle, c'est un souhait.
+# Seul un push vers main met le site en ligne et coute 15 credits Netlify
+# (300 par cycle sur l'offre gratuite). Pousser une branche de travail est
+# gratuit et passe toujours. Regle detaillee dans outil-dev/deploiements.js.
 #
 # Pour passer outre, quand Yoan le demande : git push --no-verify
 
-node "$(dirname "$0")/../deploiements.js" --peut-on || exit 1
+while read local_ref local_sha remote_ref remote_sha; do
+  node "$(dirname "$0")/../deploiements.js" --peut-on "$remote_ref" || exit 1
+done
 exit 0

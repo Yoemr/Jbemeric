@@ -29,24 +29,22 @@ Le reste de l'écriture est libre.
 ## 3. Gouvernance
 
 - Travail **en local**. Modifications de fichiers et commits sur branche de travail : autorisés.
-- **Publier coûte.** 300 publications par mois, c'est le budget que Yoan paie. Regrouper beaucoup de commits en une seule publication. Détail et porte en section 3 bis.
+- **Publier coûte.** Une mise en ligne sur `main` coûte 15 crédits Netlify sur 300 par cycle. Pousser la branche est gratuit. Une mise en ligne par jour au plus. Détail et porte en section 3 bis.
 - **Aucune page, aucune entrée de menu, aucune section n'est créée sans accord explicite de Yoan.** Des pages ont été créées sans autorisation par le passé, c'est une cause directe du désordre actuel.
 - **Aucune suppression de fichier sans validation individuelle.**
 - `docs/00` à `04` : modification sur validation. `docs/05` et `06` : écriture libre, avec résumé en fin de chantier.
 
 ---
 
-## 3 bis. Publications, 300 par mois
+## 3 bis. Mises en ligne Netlify : 300 crédits par cycle
 
-Chaque push déclenche une construction Netlify. **Ce que Yoan paie, c'est 300 publications par mois.** C'est le seul vrai plafond.
+**Ce que Netlify fait payer** (mail du 3 décembre 2026, docs « How credits work ») : 300 **crédits** par cycle, du 18 au 17. **Une mise en ligne sur `main` coûte 15 crédits**, soit 20 par cycle au plus. Les visites et les fonctions prennent aussi sur ce budget. La règle d'août (« 300 publications par mois ») était une erreur de lecture.
 
-Mot de Yoan, 10 août 2026 : « tu te démerdes pour en regrouper plein et en faire le moins possible par jour, pour qu'on puisse travailler tout le mois sans restriction. »
+**Pousser la branche de travail est gratuit.** Seul un push vers `main` met le site en ligne et coûte. Donc : commits et pushes sur la branche librement, et une seule mise en ligne sur `main` par jour au plus, quand il y a quelque chose à montrer en ligne.
 
-**Commiter n'est pas publier.** Un commit local ne coûte rien et ne déclenche rien. Vingt commits qui partent ensemble coûtent une publication, pas vingt. Travailler par petits commits et publier une fois est la bonne façon de faire.
+**Une réserve de 30 crédits** reste intacte pour la bascule de jbemeric.com.
 
-Un garde-fou de **trois par jour calendaire**, heure de Gemenos, contre la journée du 9 août où seize pushes sont partis en vingt-deux heures. Il repart à zéro chaque matin.
-
-Ce n'est pas une consigne, c'est une porte. Le crochet `outil-dev/hooks/pre-push` refuse au-delà. Le compteur s'affiche à chaque ouverture de session, sous l'audit, avec le nombre de commits en attente.
+Ce n'est pas une consigne, c'est une porte. Le crochet `outil-dev/hooks/pre-push` refuse un push vers `main` au-delà d'un par jour (heure de Gemenos) ou s'il entame la réserve. Le compteur (`outil-dev/deploiements.js`) s'affiche à chaque ouverture de session. Il ne voit que les mises en ligne : le vrai solde est dans Netlify, page Billing.
 
 Le crochet demande une ligne, une seule fois par machine :
 
@@ -54,9 +52,7 @@ Le crochet demande une ligne, une seule fois par machine :
 git config core.hooksPath outil-dev/hooks
 ```
 
-Pour passer outre, quand Yoan le demande : `git push --no-verify`.
-
-**Une fenêtre glissante de 24 heures a été essayée et retirée** : elle punissait la journée en cours pour les pushes de la veille au soir, et bloquait le travail alors que le budget du mois était largement disponible.
+Pour passer outre, quand Yoan le demande : `git push --no-verify`. Accord de Yoan du 3 décembre 2026 (D-225).
 
 ---
 

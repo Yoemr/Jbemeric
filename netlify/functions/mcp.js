@@ -29,7 +29,7 @@ const CONSIGNES = [
 ].join('\n')
 
 const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits']
-const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut. veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible.' }
+const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible.' }
 
 // outil → appel de la fonction assistant
 const OUTILS = [

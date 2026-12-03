@@ -21,7 +21,7 @@
    "Valeurs": {
     "type": "object",
     "additionalProperties": true,
-    "description": "Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo (adresse d'image), resume, description. formules : libelle, prix_conseille, places_defaut, actif, bon_cadeau, ordre, description, unite. reservations : statut (attente_paiement, payee, confirmee, annulee), notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, traite). veille : statut. faq : question, reponse, tags (pages : academie, index…), ordre, visible. avis : auteur, contexte, texte, note (1 à 5), tags, ordre, visible."
+    "description": "Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo (adresse d'image), resume, description. formules : libelle, prix_conseille, places_defaut, actif, bon_cadeau, ordre, description, unite. reservations : statut (attente_paiement, payee, confirmee, annulee), notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags (pages : academie, index…), ordre, visible. avis : auteur, contexte, texte, note (1 à 5), tags, ordre, visible."
    },
    "Fichiers": {
     "type": "array",

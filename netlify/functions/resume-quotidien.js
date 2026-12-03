@@ -30,7 +30,7 @@ exports.handler = async () => {
         '<ul style="font-size:15px;line-height:1.6">' + messages.map(m =>
           '<li>' + E.ech(m.prenom + ' ' + m.nom) + ', le ' + E.quand(String(m.created_at).slice(0, 10)) +
           (m.sujet ? ' (' + E.ech(m.sujet) + ')' : '') + ' : « ' + E.ech(String(m.message || '').slice(0, 120)) + (String(m.message || '').length > 120 ? '…' : '') + ' »</li>').join('') + '</ul>' +
-        p('Quand vous avez répondu, passez le message en « traité » dans le tableau de bord, ou dites-le à votre assistant ChatGPT.')
+        p('Quand vous avez répondu, passez le message en « répondu » dans le tableau de bord, ou dites-le à votre assistant ChatGPT.')
     }
     if (resas.length) {
       corps += p('<b>' + resas.length + ' nouvelle' + (resas.length > 1 ? 's' : '') + ' réservation' + (resas.length > 1 ? 's' : '') + ' depuis hier :</b>') +

@@ -45,7 +45,7 @@ const TABLES = {
   formules: {
     table: 'formules', titre: 'les formules', une: 'la formule',
     lire: 'id,cle,libelle,nature,unite,prix_conseille,places_defaut,actif,bon_cadeau,ordre,description',
-    ecrire: ['libelle', 'unite', 'prix_conseille', 'places_defaut', 'actif', 'bon_cadeau', 'ordre', 'description'],
+    ecrire: ['libelle', 'nature', 'unite', 'prix_conseille', 'places_defaut', 'actif', 'bon_cadeau', 'ordre', 'description'],
     creer: true, argent: ['prix_conseille'], masquer: 'actif', tri: 'ordre.asc',
     page: SITE + '/academie.html',
     nommer: l => 'la formule « ' + (l.libelle || l.id) + ' »',
@@ -108,7 +108,7 @@ const CHAMP = {
   date_event: 'la date', type: 'le nom affiché', status: 'le statut', prix: 'le prix par personne',
   nb_places: 'le nombre de places', circuit_id: 'le circuit', formule_id: 'la formule',
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
-  libelle: 'le nom', unite: 'l\'unité', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
+  libelle: 'le nom', nature: 'pour qui (karting à la personne ou en groupe)', unite: 'le prix est pour (journee, demi-journee, session, forfait)', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
   actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
   notes: 'les notes', telephone: 'le téléphone', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
   message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
@@ -343,12 +343,27 @@ async function creer(nom, corps) {
     if (!v.date_event) return rep(400, { erreur: 'Il faut une date (date_event, au format AAAA-MM-JJ).' })
     v = await completerDate(v)
   }
+  // Une formule : comme dans le tableau de bord, karting par défaut, à la
+  // journée par défaut, et sa clé technique tirée du nom (demande de JB du
+  // 3 décembre : une formule à la demi-journée).
+  if (d.table === 'formules') {
+    if (!v.libelle) return rep(400, { erreur: 'Il faut un nom de formule (libelle).' })
+    if (['karting', 'groupe'].indexOf(v.nature) === -1) v.nature = 'karting'
+    if (['journee', 'demi-journee', 'session', 'forfait', 'place'].indexOf(v.unite) === -1) v.unite = 'journee'
+    if (v.actif == null) v.actif = true
+    if (v.ordre == null) v.ordre = 200
+  }
   const touche = d.argent.filter(k => v[k] != null)
   if (touche.length && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
     return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + val(k, v[k])).join(', ') +
       '. Ce prix sera celui que paieront les clients en ligne.')
   }
-  const l = (await B.sb(d.table, { methode: 'POST', corps: d.essai ? Object.assign({ essai: B.config().essai }, v) : v }))[0]
+  let ecrit = d.essai ? Object.assign({ essai: B.config().essai }, v) : v
+  if (d.table === 'formules') {
+    const cle = String(v.libelle).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
+    ecrit = Object.assign({ cle: cle + '-' + Date.now().toString(36) }, v)
+  }
+  const l = (await B.sb(d.table, { methode: 'POST', corps: ecrit }))[0]
   const cr = 'J\'ai créé ' + d.nommer(l) + ' dans ' + d.titre + '.\n' +
     Object.keys(v).map(k => '• ' + (CHAMP[k] || k) + ' : ' + val(k, v[k])).join('\n')
   const numero = await noter({ action: 'creer', table_cible: d.table, cle: String(l.id), avant: null, apres: v, page: d.page || null, compte_rendu: cr })

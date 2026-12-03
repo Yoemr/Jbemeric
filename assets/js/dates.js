@@ -80,9 +80,14 @@
   var auj = new Date()
   var iso = auj.getFullYear() + '-' + ('0' + (auj.getMonth() + 1)).slice(-2) + '-' + ('0' + auj.getDate()).slice(-2)
 
+  // Le site d'essai (branche « essai » de Netlify) montre les dates d'essai,
+  // que le public ne peut pas lire : il les demande à la fonction dates-essai
+  // (fiche 2026-12-03-reservation-essai-et-reel).
+  var essai = /--jbemeric-site\.netlify\.app$/.test(location.hostname)
   Promise.all([
-    fetch(SB + 'events?visible_site=eq.true&date_event=gte.' + iso +
-          '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id', H)
+    fetch(essai ? '/.netlify/functions/dates-essai'
+                : SB + 'events?visible_site=eq.true&date_event=gte.' + iso +
+          '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id', essai ? {} : H)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() }),
     // Les circuits à part : une jointure renvoyait une erreur 400 (index-sb.js).
     fetch(SB + 'circuits?select=id,nom', H)

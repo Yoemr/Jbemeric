@@ -12,6 +12,13 @@
 //
 // Tant que l'une manque, la boutique se déclare éteinte (paiement-config) et
 // le site garde son bouton vers le formulaire de contact.
+//
+// ── Essai et réel (fiche 2026-12-03-reservation-essai-et-reel) ─────────────
+// Le site en production (jbemeric.com) vend pour de vrai : PayPal « live »
+// exigé. Toute autre version (branche essai, aperçu) est un essai : PayPal
+// « sandbox » exigé, et tout ce qu'elle écrit porte essai = true. Un réglage
+// qui ne concorde pas avec le site ferme la boutique : jamais de vrai argent
+// sur un essai, jamais un faux paiement sur jbemeric.com.
 
 const SB = 'https://fyaybxamuabawerqzuud.supabase.co/rest/v1/'
 
@@ -23,9 +30,11 @@ function config() {
     ppSecret: env.PAYPAL_SECRET || '',
     ppBase: env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com',
     ppEnv: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox',
+    essai: env.CONTEXT !== 'production',
   }
 }
-function active() { const c = config(); return !!(c.sbCle && c.ppId && c.ppSecret) }
+function concorde() { const c = config(); return c.essai ? c.ppEnv === 'sandbox' : c.ppEnv === 'live' }
+function active() { const c = config(); return !!(c.sbCle && c.ppId && c.ppSecret) && concorde() }
 
 function reponse(statut, corps) {
   return { statusCode: statut, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(corps) }
@@ -92,4 +101,4 @@ async function dateEtLieu(eventId) {
 function texte(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200) }
 function emailValide(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '')) }
 
-module.exports = { config, active, reponse, sb, paypal, euros, codeCadeau, texte, emailValide, dateEtLieu }
+module.exports = { config, active, concorde, reponse, sb, paypal, euros, codeCadeau, texte, emailValide, dateEtLieu }

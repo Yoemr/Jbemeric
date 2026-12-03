@@ -28,6 +28,9 @@ function reglages() {
     jb: e.EMAIL_JB || 'emeric.jb@gmail.com',
     reponse: e.EMAIL_REPONSE || 'emeric.jb@gmail.com',
     site: e.URL_SITE || SITE,
+    // Hors production (site d'essai) : rien pour JB, et le testeur voit
+    // [ESSAI] dans l'objet (fiche 2026-12-03-reservation-essai-et-reel).
+    essai: e.CONTEXT !== 'production',
   }
 }
 
@@ -53,6 +56,8 @@ const p = t => '<p style="font-size:15px;line-height:1.6">' + t + '</p>'
 const petit = t => '<p style="font-size:12px;line-height:1.6;color:#6b7390">' + t + '</p>'
 
 async function envoyer(a, objet, html, r) {
+  if (r.essai && a === r.jb) return
+  if (r.essai) objet = '[ESSAI] ' + objet
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': r.cle, 'Content-Type': 'application/json', Accept: 'application/json' },

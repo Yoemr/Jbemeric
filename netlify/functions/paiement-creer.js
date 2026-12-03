@@ -13,9 +13,11 @@ const E = require('./_emails')
 
 async function journee(d) {
   const ev = (await B.sb('events?id=eq.' + encodeURIComponent(d.event_id) +
-    '&select=id,date_event,type,prix,nb_places,nb_inscrits,status,visible_site,formule_id'))[0]
+    '&select=id,date_event,type,prix,nb_places,nb_inscrits,status,visible_site,formule_id,essai'))[0]
   const aujourdhui = new Date().toISOString().slice(0, 10)
-  if (!ev || !ev.visible_site || ev.status !== 'Open' || ev.date_event < aujourdhui) return B.reponse(409, { erreur: 'Cette date n\'est plus ouverte aux réservations.' })
+  const essai = B.config().essai
+  // Le site réel ne vend que des dates réelles, le site d'essai que des dates d'essai.
+  if (!ev || ev.essai !== essai || !ev.visible_site || ev.status !== 'Open' || ev.date_event < aujourdhui) return B.reponse(409, { erreur: 'Cette date n\'est plus ouverte aux réservations.' })
   if (ev.nb_places > 0 && (ev.nb_inscrits || 0) >= ev.nb_places) return B.reponse(409, { erreur: 'Cette date est complète.' })
   if (!(ev.prix > 0)) return B.reponse(409, { erreur: 'Le prix de cette date n\'est pas fixé, appelez JB.' })
 
@@ -26,12 +28,13 @@ async function journee(d) {
     telephone: B.texte(d.telephone, 30) || null,
     age: d.age ? Math.max(0, Math.min(99, parseInt(d.age, 10) || 0)) || null : null,
     montant: ev.prix,
+    essai,
   }
 
   // Un bon cadeau payé, valable et non utilisé règle la journée sans PayPal.
   if (d.bon_code) {
     const code = B.texte(d.bon_code, 20).toUpperCase()
-    const bon = (await B.sb('bons_cadeaux?code=eq.' + encodeURIComponent(code) + '&select=id,statut,valable_jusqu,montant'))[0]
+    const bon = (await B.sb('bons_cadeaux?code=eq.' + encodeURIComponent(code) + '&essai=eq.' + essai + '&select=id,statut,valable_jusqu,montant'))[0]
     if (!bon || bon.statut !== 'paye') return B.reponse(409, { erreur: 'Ce code cadeau n\'est pas valable ou a déjà servi.' })
     if (bon.valable_jusqu && bon.valable_jusqu < aujourdhui) return B.reponse(409, { erreur: 'Ce code cadeau a expiré.' })
     const ins = (await B.sb('inscriptions', { methode: 'POST', corps: Object.assign(fiche, { statut: 'confirmee', bon_code: code, paye_le: new Date().toISOString() }) }))[0]
@@ -60,7 +63,7 @@ async function cadeau(d) {
   if (!nom || !B.emailValide(email)) return B.reponse(400, { erreur: 'Il manque votre nom ou un email valide.' })
   const bon = (await B.sb('bons_cadeaux', { methode: 'POST', corps: {
     code: B.codeCadeau(), formule_id: f.id, libelle: f.libelle, montant: f.prix_conseille,
-    acheteur_nom: nom, acheteur_email: email,
+    acheteur_nom: nom, acheteur_email: email, essai: B.config().essai,
     beneficiaire: B.texte(d.beneficiaire, 120) || null, message: B.texte(d.message, 500) || null,
   } }))[0]
   const commande = await B.paypal('/v2/checkout/orders', {

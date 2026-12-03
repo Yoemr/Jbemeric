@@ -1,0 +1,136 @@
+// mcp : l'assistant de JB vu par ChatGPT, au format MCP.
+//
+// Le 3 décembre 2026, OpenAI annonce le retrait des GPT personnalisés le
+// 11 décembre et la fin de leurs « actions ». Ce qui les remplace : un
+// serveur MCP branché comme plugin dans ChatGPT. Cette fonction en est un.
+// Elle ne fait rien elle-même : chaque outil est traduit en appel de la
+// fonction « assistant », qui garde toutes ses règles (liste fermée,
+// comptes rendus, confirmation pour l'argent, journal, annulation).
+//
+// Adresse : https://jbemeric.com/api/mcp/<ASSISTANT_CLE>. ChatGPT n'accepte
+// pour un serveur MCP que OAuth ou aucune authentification : la clé est donc
+// dans l'adresse elle-même, qui ne doit être donnée à personne.
+// Protocole : JSON-RPC 2.0 par POST, réponses JSON (« Streamable HTTP » sans
+// flux, permis par la spécification).
+
+const crypto = require('crypto')
+const A = require('./assistant')
+
+const CONSIGNES = [
+  'Tu es l\'assistant de Jean-Baptiste Emeric, dit JB, 65 ans, moniteur de pilotage. Tu gères son site jbemeric.com avec ces outils. Tu ne touches jamais au code du site.',
+  'Parle simplement, phrases courtes, aucun mot technique, une question à la fois.',
+  'Avant de modifier un texte ou une image, lis la page (lire_page) et si plusieurs éléments correspondent, montre-les à JB et demande lequel.',
+  'Après chaque action, recopie à JB le compte_rendu renvoyé, en entier, mot pour mot, puis donne l\'adresse de la page pour vérifier.',
+  'Si une réponse contient a_confirmer, rien n\'est fait : explique à JB ce qui va changer et pour quel montant, demande oui ou non, et seulement s\'il dit oui refais le même appel avec code_confirmation.',
+  'Pour retirer quelque chose du site, on le masque (visible_site, visible ou actif à false). On n\'efface jamais.',
+  'Pour revenir en arrière : annuler_modification avec le numéro (lire_journal s\'il ne le connaît pas).',
+  'Si JB demande une chose qu\'aucun outil ne permet, dis-le simplement et utilise transmettre_demande pour prévenir Yoan.',
+].join('\n')
+
+const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits']
+const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut. veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible.' }
+
+// outil → appel de la fonction assistant
+const OUTILS = [
+  { name: 'lister_pages', description: 'Liste les pages du site que l\'on peut modifier.', lecture: true,
+    inputSchema: { type: 'object', properties: {} },
+    appel: () => ['GET', 'pages'] },
+  { name: 'lire_page', description: 'Textes et images d\'une page, chacun avec sa référence (cle), son endroit en clair et sa valeur actuelle.', lecture: true,
+    inputSchema: { type: 'object', required: ['page'], properties: { page: { type: 'string', enum: ['index', 'academie', 'contact', 'mentions-legales', 'confidentialite', 'palmares'] }, recherche: { type: 'string', description: 'Un mot pour filtrer (conseillé pour palmares)' } } },
+    appel: a => ['GET', 'pages/' + encodeURIComponent(a.page), a.recherche ? { recherche: a.recherche } : {}] },
+  { name: 'modifier_texte', description: 'Remplace un texte d\'une page. Lire la page d\'abord pour avoir la cle.',
+    inputSchema: { type: 'object', required: ['cle', 'texte'], properties: { cle: { type: 'string' }, texte: { type: 'string' } } },
+    appel: a => ['POST', 'textes', {}, { cle: a.cle, texte: a.texte }] },
+  { name: 'remplacer_image', description: 'Remplace une image d\'une page par une image en ligne (adresse https).',
+    inputSchema: { type: 'object', required: ['cle', 'adresse_image'], properties: { cle: { type: 'string' }, adresse_image: { type: 'string' }, description: { type: 'string', description: 'Ce que montre l\'image' } } },
+    appel: a => ['POST', 'images', {}, a] },
+  { name: 'deposer_photo', description: 'Copie une image en ligne (adresse https) dans les photos du site et renvoie sa nouvelle adresse, par exemple pour la photo d\'une date.',
+    inputSchema: { type: 'object', required: ['adresse_image'], properties: { adresse_image: { type: 'string' } } },
+    appel: a => ['POST', 'photos', {}, a] },
+  { name: 'lister_tableau', description: 'Lit une table du tableau de bord : dates, formules, réservations, bons cadeaux, messages, veille, FAQ, avis, circuits.', lecture: true,
+    inputSchema: { type: 'object', required: ['table'], properties: { table: { type: 'string', enum: TABLES }, a_venir: { type: 'boolean', description: 'dates : seulement celles à venir' }, statut: { type: 'string' }, limite: { type: 'integer' } } },
+    appel: a => ['GET', 'tableau/' + a.table, { a_venir: a.a_venir ? 'true' : undefined, statut: a.statut, limite: a.limite }] },
+  { name: 'creer_ligne', description: 'Crée une ligne (dates, formules, faq, avis). Une date reprend le nom, le prix et les places de sa formule. Un prix demande la confirmation de JB.',
+    inputSchema: { type: 'object', required: ['table', 'valeurs'], properties: { table: { type: 'string', enum: ['dates', 'formules', 'faq', 'avis'] }, valeurs: VALEURS, code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'tableau/' + a.table, {}, { valeurs: a.valeurs, code_confirmation: a.code_confirmation }] },
+  { name: 'modifier_ligne', description: 'Modifie une ligne du tableau de bord. Pour retirer du site : visible_site=false (dates), visible=false (faq, avis), actif=false (formules). Ce qui touche à l\'argent demande la confirmation de JB.',
+    inputSchema: { type: 'object', required: ['table', 'id', 'valeurs'], properties: { table: { type: 'string', enum: TABLES }, id: { type: 'string' }, valeurs: VALEURS, code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'tableau/' + a.table + '/' + encodeURIComponent(a.id), {}, { valeurs: a.valeurs, code_confirmation: a.code_confirmation }] },
+  { name: 'lire_journal', description: 'Les dernières modifications faites par l\'assistant, avec leur numéro.', lecture: true,
+    inputSchema: { type: 'object', properties: { depuis: { type: 'string', description: 'AAAA-MM-JJ' }, limite: { type: 'integer' } } },
+    appel: a => ['GET', 'journal', { depuis: a.depuis, limite: a.limite }] },
+  { name: 'annuler_modification', description: 'Annule une modification par son numéro : tout revient comme avant.',
+    inputSchema: { type: 'object', required: ['numero'], properties: { numero: { type: 'integer' } } },
+    appel: a => ['POST', 'journal/' + Number(a.numero) + '/annuler'] },
+  { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet.',
+    inputSchema: { type: 'object', required: ['demande'], properties: { demande: { type: 'string' }, pourquoi: { type: 'string' }, detail: { type: 'string', description: 'Précisions techniques pour Yoan' } } },
+    appel: a => ['POST', 'demandes', {}, a] },
+]
+
+function egal(a, b) {
+  const x = Buffer.from(String(a)), y = Buffer.from(String(b))
+  return x.length === y.length && crypto.timingSafeEqual(x, y)
+}
+function json(statut, corps) {
+  return { statusCode: statut, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: corps == null ? '' : JSON.stringify(corps) }
+}
+const ok = (id, result) => ({ jsonrpc: '2.0', id, result })
+const ko = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } })
+
+async function appeler(outil, args) {
+  const [methode, chemin, q, corps] = outil.appel(args || {})
+  const query = {}
+  for (const k of Object.keys(q || {})) if (q[k] != null) query[k] = String(q[k])
+  const r = await A.handler({
+    httpMethod: methode, path: '/api/assistant/' + chemin, queryStringParameters: query,
+    headers: { authorization: 'Bearer ' + process.env.ASSISTANT_CLE },
+    body: corps ? JSON.stringify(corps) : null,
+  })
+  return { content: [{ type: 'text', text: r.body }], isError: r.statusCode >= 400 }
+}
+
+async function traiter(m) {
+  const id = m.id
+  switch (m.method) {
+    case 'initialize':
+      return ok(id, {
+        protocolVersion: (m.params && m.params.protocolVersion) || '2025-06-18',
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: { name: 'jbemeric', title: 'Site de JB EMERIC', version: '1.0.0' },
+        instructions: CONSIGNES,
+      })
+    case 'ping':
+      return ok(id, {})
+    case 'tools/list':
+      return ok(id, { tools: OUTILS.map(o => ({ name: o.name, description: o.description, inputSchema: o.inputSchema,
+        annotations: { readOnlyHint: !!o.lecture, destructiveHint: false, openWorldHint: false } })) })
+    case 'tools/call': {
+      const o = OUTILS.find(x => x.name === (m.params && m.params.name))
+      if (!o) return ko(id, -32602, 'Outil inconnu')
+      return ok(id, await appeler(o, m.params.arguments))
+    }
+    default:
+      if (id === undefined || id === null) return null   // notification : pas de réponse
+      return ko(id, -32601, 'Méthode inconnue')
+  }
+}
+
+exports.handler = async (event) => {
+  const cle = process.env.ASSISTANT_CLE
+  const fourni = ((event.path || '').split('/mcp/')[1] || '').split('/')[0]
+  if (!cle || !fourni || !egal(fourni, cle)) return json(404, { erreur: 'Rien ici.' })
+  if (event.httpMethod !== 'POST') return json(405, { erreur: 'POST seulement.' })
+  let m
+  try { m = JSON.parse(event.body || '') } catch (e) { return json(400, ko(null, -32700, 'JSON illisible')) }
+  try {
+    if (Array.isArray(m)) {
+      const r = (await Promise.all(m.map(traiter))).filter(Boolean)
+      return r.length ? json(200, r) : json(202, null)
+    }
+    const r = await traiter(m)
+    return r ? json(200, r) : json(202, null)
+  } catch (e) {
+    console.error('[mcp]', e.message)
+    return json(200, ko(m && m.id, -32603, 'Échec : ' + e.message.slice(0, 200)))
+  }
+}

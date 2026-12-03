@@ -49,12 +49,14 @@
     var complet = places === 0
     var contact = (window.ROUTES && window.ROUTES.contact) || '/admin/legal/contact.html'
     var jauge = (e.nb_places > 0) ? Math.round(100 * Math.min(e.nb_places, e.nb_inscrits || 0) / e.nb_places) : null
-    return '<article class="date-carte' + (complet ? ' date-carte--complet' : '') + '">' +
+    // La photo de la date, si JB en a mis une (onglet Dates karting).
+    var photo = e.photo ? '<img class="date-photo" src="' + ech(e.photo) + '" alt="' + ech(e.type) + '" loading="lazy">' : ''
+    return '<article class="date-carte' + (complet ? ' date-carte--complet' : '') + (photo ? ' date-carte--photo' : '') + '">' +
       '<div class="date-jour">' +
         '<span class="date-semaine">' + JOURS[d.getDay()] + '</span>' +
         '<span class="date-num">' + d.getDate() + '</span>' +
         '<span class="date-mois">' + MOIS[d.getMonth()] + ' ' + d.getFullYear() + '</span>' +
-      '</div>' +
+      '</div>' + photo +
       '<div class="date-info">' +
         '<span class="date-type">' + ech(e.type) + '</span>' +
         (lieu ? '<span class="date-lieu">' + ech(lieu) + '</span>' : '') +
@@ -87,7 +89,7 @@
   Promise.all([
     fetch(essai ? '/.netlify/functions/dates-essai'
                 : SB + 'events?visible_site=eq.true&date_event=gte.' + iso +
-          '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id', essai ? {} : H)
+          '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo', essai ? {} : H)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() }),
     // Les circuits à part : une jointure renvoyait une erreur 400 (index-sb.js).
     fetch(SB + 'circuits?select=id,nom', H)

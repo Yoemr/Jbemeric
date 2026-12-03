@@ -79,6 +79,8 @@
         aide: 'Vide : les places de la formule.' },
       { cle: 'status', titre: 'Statut', type: 'choix', options: STATUTS, defaut: 'Open' },
       { cle: 'visible_site', titre: 'Afficher sur le site', type: 'bascule', defaut: true, oui: 'en ligne' },
+      { cle: 'photo', titre: 'Photo', type: 'image',
+        aide: 'Facultatif. Elle s\'affiche sur la carte de la date.' },
     ],
 
     completer: function (corps) {

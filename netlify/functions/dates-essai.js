@@ -11,7 +11,7 @@ exports.handler = async () => {
   const auj = new Date().toISOString().slice(0, 10)
   try {
     const dates = await B.sb('events?essai=eq.true&visible_site=eq.true&date_event=gte.' + auj +
-      '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id')
+      '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo')
     return B.reponse(200, dates || [])
   } catch (e) {
     console.error('[dates-essai]', e.message)

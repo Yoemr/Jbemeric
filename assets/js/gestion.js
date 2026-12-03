@@ -99,6 +99,18 @@ window.JBE = (function () {
                + '<input type="checkbox" value="' + ech(o.valeur) + '"' + (coche ? ' checked' : '') + '>'
                + ech(o.titre) + '</label>'
         }).join('') + '</div>'
+    } else if (champ.type === 'image') {
+      // Une photo : envoyée dans le stockage « media » de Supabase (comme
+      // l'éditeur du site), son adresse rangée dans la colonne. Demande de
+      // Yoan du 3 décembre 2026 : une photo par date.
+      corps = '<div class="g-image">'
+            + '<img class="g-image-apercu" src="' + ech(v) + '" alt=""' + (v ? '' : ' hidden') + '>'
+            + '<input class="g-champ" id="' + id + '" type="hidden" value="' + ech(v) + '">'
+            + '<label class="g-image-choisir">Choisir une photo'
+            + '<input type="file" accept="image/*" data-envoi-image hidden></label>'
+            + '<button type="button" class="g-image-retirer" data-retirer-image' + (v ? '' : ' hidden') + '>Retirer</button>'
+            + '<span class="g-image-etat"></span>'
+            + '</div>'
     } else if (champ.type === 'bascule') {
       corps = '<label class="g-bascule"><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + '>'
             + '<span>' + ech(champ.oui || 'oui') + '</span></label>'
@@ -123,6 +135,43 @@ window.JBE = (function () {
     if (champ.type === 'number') return v === '' ? null : Number(v)
     return v === '' ? null : v
   }
+
+  // ── L'envoi d'une photo (champ « image ») ─────────────────────────────────
+  // Un seul écouteur pour tous les formulaires, ceux d'aujourd'hui et ceux
+  // qu'un onglet ajoutera : les champs sont fabriqués en texte.
+  var STOCKAGE = 'https://fyaybxamuabawerqzuud.supabase.co/storage/v1/object/'
+  function majImage(boite, url) {
+    boite.querySelector('.g-champ').value = url || ''
+    var img = boite.querySelector('.g-image-apercu')
+    img.src = url || ''; img.hidden = !url
+    boite.querySelector('[data-retirer-image]').hidden = !url
+  }
+  document.addEventListener('change', function (e) {
+    var entree = e.target
+    if (!entree.matches || !entree.matches('[data-envoi-image]') || !entree.files || !entree.files[0]) return
+    var boite = entree.closest('.g-image'), etat = boite.querySelector('.g-image-etat')
+    var f = entree.files[0]
+    var chemin = 'evenements/' + Date.now() + '-' + f.name.replace(/[^a-zA-Z0-9.\-_]/g, '-')
+    etat.textContent = 'Envoi en cours…'
+    fetch(STOCKAGE + 'media/' + chemin, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + (jeton || SB_KEY), 'Content-Type': f.type || 'application/octet-stream' },
+      body: f,
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('HTTP ' + r.status)) })
+      majImage(boite, STOCKAGE + 'public/media/' + chemin)
+      etat.textContent = 'Photo prête. Pensez à enregistrer.'
+    }).catch(function (err) {
+      etat.textContent = 'La photo n\'est pas partie : ' + err.message
+    })
+  })
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-retirer-image]')
+    if (!b) return
+    var boite = b.closest('.g-image')
+    majImage(boite, '')
+    boite.querySelector('.g-image-etat').textContent = 'Photo retirée. Pensez à enregistrer.'
+  })
 
   // ── Un onglet ─────────────────────────────────────────────────────────────
   function onglet(def) { onglets.push(def) }

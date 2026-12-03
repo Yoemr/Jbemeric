@@ -21,7 +21,7 @@
 |---|---|
 | Textes des pages | lire le plan d'une page (chaque texte modifiable, son endroit décrit en clair, sa valeur actuelle) ; modifier un texte |
 | Images | remplacer une image d'une page ; ajouter une photo (dépôt `media` de Supabase, comme l'éditeur du site) |
-| Dates | lister, créer, modifier (prix : validation), ouvrir, fermer, masquer |
+| Dates | lister, créer, modifier (prix : validation), ouvrir, fermer, masquer ; **mettre une photo** (demande de Yoan du 3 décembre : une photo envoyée dans la conversation part dans le stockage `media` et se range dans `events.photo`) |
 | Réservations | lister, confirmer ; annuler (validation si payée) |
 | FAQ, avis manuels, messages du formulaire | lire, ajouter, modifier, masquer |
 | Bons cadeaux | consulter |
@@ -48,3 +48,7 @@
 ## Hors de cette fiche
 
 Le code du site, les pages, le menu. Les réseaux sociaux. Le WordPress de `ancien.jbemeric.com`.
+
+## Validation
+
+Yoan, 3 décembre : il préférerait éviter le « bricolage » de ChatGPT qui clique dans Chrome ; la porte d'entrée avec le plan des textes est retenue (« si c'est la seule option, alors allons-y »).

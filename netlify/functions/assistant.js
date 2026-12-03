@@ -452,20 +452,21 @@ async function annuler(numero) {
 // des questions à JB avec ses réponses, un avis critique et une solution
 // moderne. Le serveur refuse une demande qui n'a pas ces quatre parties :
 // la règle ne dépend pas de la bonne volonté de ChatGPT.
-const CADRAGE = 'Avant de transmettre, cadrez la demande avec JB : (1) le probleme de fond, ce qu\'il veut obtenir et pour qui, pas la solution qu\'il imagine ; ' +
+const CADRAGE = 'Avant de transmettre, cadrez la demande avec JB : (1) le probleme de fond, ce qu\'il veut obtenir et pour qui ; (1 bis) le systeme qu\'il a en tête, décrit étape par étape tel qu\'il l\'imagine (qui fait quoi, dans quel ordre, avec quel outil) ; ' +
   '(2) au moins trois questions posées à JB avec ses réponses (qui fait quoi aujourd\'hui, combien de fois, ce qui coûte du temps ou de l\'argent, ce qui se passe si on ne fait rien) ; ' +
   '(3) votre avis critique : en quoi sa solution est datée, ou trop compliquée ; (4) une alternative moderne et automatisée, la plus simple possible pour lui et ses clients.'
 async function demande(corps) {
   const d = {
     demande: B.texte(corps.demande, 2000),
     probleme: B.texte(corps.probleme, 2000),
+    systeme_imagine: B.texte(corps.systeme_imagine, 3000),
     questions_reponses: B.texte(corps.questions_reponses, 4000),
     avis: B.texte(corps.avis, 3000),
     alternative: B.texte(corps.alternative, 3000),
     pourquoi: B.texte(corps.pourquoi, 2000) || null,
     detail: B.texte(corps.detail, 4000) || null,
   }
-  const manque = ['demande', 'probleme', 'questions_reponses', 'avis', 'alternative'].filter(k => !d[k] || d[k].length < 20)
+  const manque = ['demande', 'probleme', 'systeme_imagine', 'questions_reponses', 'avis', 'alternative'].filter(k => !d[k] || d[k].length < 20)
   const questions = (d.questions_reponses.match(/\?/g) || []).length
   if (manque.length || questions < 3) {
     return rep(400, {
@@ -479,6 +480,7 @@ async function demande(corps) {
     'Demande de JB à son assistant ChatGPT, ' + new Date().toISOString() + '\n\n' +
     'CE QUE JB DEMANDE\n' + d.demande + '\n\n' +
     'LE PROBLÈME DE FOND\n' + d.probleme + '\n\n' +
+    'LE SYSTÈME QUE JB A EN TÊTE\n' + d.systeme_imagine + '\n\n' +
     'QUESTIONS POSÉES À JB ET SES RÉPONSES\n' + d.questions_reponses + '\n\n' +
     'AVIS CRITIQUE DE L\'ASSISTANT\n' + d.avis + '\n\n' +
     'ALTERNATIVE MODERNE PROPOSÉE\n' + d.alternative + '\n\n' +

@@ -5,7 +5,7 @@
 ## Ce que Yoan verra à la fin
 
 - **jbemeric.com** : les vraies dates de JB, payées par le vrai PayPal de JB. L'argent arrive sur son compte.
-- **essai--jbemeric-site.netlify.app** (réservé aux comptes Netlify de l'équipe, donc à Yoan) : le même site, avec des dates d'essai et le PayPal de test (faux comptes acheteur, aucun argent réel).
+- **essai--jbemeric-site.netlify.app** (ouvert sans connexion pour que Claude puisse tester ; Netlify l'interdit aux moteurs de recherche, et les paiements y sont factices) : le même site, avec des dates d'essai et le PayPal de test (faux comptes acheteur, aucun argent réel).
 - **Le tableau de bord de JB** : uniquement les vraies réservations. Les essais n'y apparaissent pas.
 
 ## L'état aujourd'hui
@@ -36,3 +36,13 @@
 ## Hors de cette fiche
 
 Les pages CE, Colonies, Compétition. Le contenu des pages karting.
+
+## Avancement, 3 décembre 2026
+
+Validée par Yoan (« je valide, il faut le faire nous-mêmes en urgence »).
+
+- Base : colonne `essai` sur `events`, `inscriptions`, `bons_cadeaux` ; règles de lecture du public et de JB réécrites (`outil-dev/migrations/2026-12-03-reservation-essai.sql`). Contrôle fait par la lecture publique : une date d'essai est invisible, la même sans la marque apparaît.
+- Fonctions : le mode se déduit du site (`CONTEXT` de Netlify). Production exige `PAYPAL_ENV = live`, toute autre version `sandbox` ; sinon la boutique se déclare fermée et le bouton mène au formulaire de contact. En essai, JB ne reçoit aucun mail, le testeur reçoit le sien avec [ESSAI] dans l'objet. Nouvelle fonction `dates-essai`, muette en production.
+- Deux dates d'essai en base : 15 juin 2027 (enfant) et 16 juin 2027 (adulte), 195 €, 8 places, Brignoles.
+- Branche `essai` poussée ; protection par connexion Netlify retirée des versions hors production du projet `jbemeric-site`.
+- **Conséquence immédiate sur jbemeric.com** : tant que la production est en `sandbox`, la boutique y est fermée (bouton vers le formulaire de contact). C'est voulu : aucune vente réelle sans PayPal réel.

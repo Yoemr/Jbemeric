@@ -985,3 +985,5 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Pages publiques karting : Académie (enfant `#enfant`, adulte `#adulte`), Compétition karting (`academie/competition-karting.html`, sur devis), Groupes (`groupes/karting-groupes.html`, `#entreprises`, `#colonies`). Fiche `docs/chantiers/2026-11-30-pages-karting-trois-parcours.md`.
 - Archivées dans `old/` : karting enfant, karting entreprise, karting colonie. Leurs adresses renvoient vers les ancres.
 - `PAGE_ALIASES` : `competition-karting` lit `karting`, `karting-groupes` lit `karting-entreprise`.
+
+**3 décembre 2026, menu agrandi** (demande de JB, mesure raisonnable selon Yoan) : onglets en 12 px et 80 % d'opacité (10 px et 55 % avant), 11 px entre 700 et 1199 px de large ; bouton de connexion en 11 px. Défaut antérieur relevé, non corrigé : entre 700 et 1000 px environ (tablette), le bouton « Se connecter » sort de l'écran à droite (mesuré avant et après le changement : 947 px pour un écran de 768).

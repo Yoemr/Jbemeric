@@ -179,7 +179,10 @@ function nomPage(p) {
     'mentions-legales': 'la page Mentions légales', confidentialite: 'la page Confidentialité', palmares: 'la page Palmarès' }
   return n[p.page] || 'la page ' + p.page
 }
+// Pour un titre, la « partie » relevée est celle d'avant : le titre ouvre la
+// suivante (constat du 3 décembre, « Hébergement » annoncé dans « Éditeur du site »).
 function endroit(el) {
+  if (/titre/.test(el.nature)) return el.nature + (el.section ? ', juste après la partie « ' + court(el.section, 70) + ' »' : ', en haut de la page')
   return el.nature + (el.section ? ', dans la partie « ' + court(el.section, 70) + ' »' : ', en haut de la page')
 }
 async function contenusDe(prefixe) {

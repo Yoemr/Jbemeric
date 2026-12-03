@@ -10,6 +10,8 @@
 >
 > Ce que le document garde d'utile : l'historique daté, les causes racines, et tout ce qui relève du jugement plutôt que de la mesure.
 
+> **3 décembre 2026, bascule de jbemeric.com.** Le nouveau site est servi sur `https://jbemeric.com` (projet Netlify `jbemeric-site`, équipe payante de Yoan), `www` y redirige. L'ancien WordPress répond sur `https://ancien.jbemeric.com` ; tout ce que le nouveau site n'a pas part en 302 vers lui. Canoniques, plan du site et emails de réservation en `https://jbemeric.com`. L'ancien projet Netlify `jbemeric` (compte yoan.emeric@gmail.com) existe encore et se construit toujours à chaque push sur `main`.
+
 ---
 
 ## 1. Les pages

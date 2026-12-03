@@ -6,7 +6,11 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
-## 3 décembre 2026, les crédits Netlify
+## 3 décembre 2026, les crédits Netlify et la bascule
+
+### D-226, jbemeric.com passe sur le nouveau site, dans l'équipe Netlify payante
+
+Demande de Yoan du 3 décembre : « on en finit avec la migration » et réunir le site avec GymBro sur l'offre Personal (9 $ par mois, 1 000 crédits). Nouveau projet `jbemeric-site` importé du dépôt, variables recopiées (secrets recollés par Yoan depuis leurs sources, clé Supabase legacy `service_role`). Domaine principal `jbemeric.com` sans www : c'est celui que Netlify a retenu et celui de l'ancien site, donc celui que Google connaît. WordPress déplacé sur `ancien.jbemeric.com` (constantes `WP_HOME` et `WP_SITEURL` de `wp-config.php`, par WP-CLI). DNS OVH : `@ A 75.2.60.5`, `www CNAME jbemeric-site.netlify.app`. Messagerie inchangée. Détail et contrôles dans la fiche de migration, section 13.
 
 ### D-225, Une mise en ligne sur main coûte 15 crédits ; la branche est gratuite
 

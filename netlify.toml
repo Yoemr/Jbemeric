@@ -7,6 +7,15 @@
   # bloquee par une indisponibilite de Supabase.
   command = "node outil-dev/build-cache.js"
 
+# Les versions d'essai (branche essai, aperçus) ne doivent pas être lues par
+# les moteurs de recherche : Netlify n'envoie aucun « noindex » sur une
+# branche. Leur robots.txt interdit tout (fiche
+# 2026-12-03-reservation-essai-et-reel). La production garde le sien.
+[context.branch-deploy]
+  command = "node outil-dev/build-cache.js && printf 'User-agent: *\\nDisallow: /\\n' > robots.txt"
+[context.deploy-preview]
+  command = "node outil-dev/build-cache.js && printf 'User-agent: *\\nDisallow: /\\n' > robots.txt"
+
 [[headers]]
   for = "/*"
   [headers.values]

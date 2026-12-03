@@ -98,6 +98,6 @@
 
 # La regle finale, toujours en dernier. Netlify sert d'abord les fichiers
 # qui existent : elle ne prend que ce que le nouveau site n'a pas.
-# L'adresse devient https://ancien.jbemeric.com le jour de la bascule du
-# domaine, en meme temps que ROUTES.ANCIEN_SITE dans assets/js/routes.js.
-/*                              https://jbemeric.com/:splat         302
+# Depuis la bascule du domaine, l'ancien WordPress repond sur
+# ancien.jbemeric.com (meme adresse dans ROUTES.ANCIEN_SITE, routes.js).
+/*                              https://ancien.jbemeric.com/:splat  302

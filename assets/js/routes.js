@@ -74,9 +74,9 @@
   // mène. Quand la page neuve est prête : la démasquer (theme.css section 5)
   // et retirer sa ligne ici. Un seul endroit par chantier.
   //
-  // ANCIEN_SITE devient 'https://ancien.jbemeric.com' le jour de la bascule
-  // du domaine, et rien d'autre ne change.
-  ROUTES.ANCIEN_SITE = 'https://jbemeric.com'
+  // Depuis la bascule du domaine, l'ancien WordPress répond sur
+  // ancien.jbemeric.com (même adresse dans la règle finale de _redirects).
+  ROUTES.ANCIEN_SITE = 'https://ancien.jbemeric.com'
   // Clés entre guillemets : l'audit lit chaque ligne « cle: '/chemin' » de ce
   // fichier comme une route (contexte.js), et prendrait ces chemins pour ceux
   // des pages neuves.

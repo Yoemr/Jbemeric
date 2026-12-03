@@ -1,0 +1,466 @@
+// assistant : la porte d'entrée de l'assistant ChatGPT de JB.
+//
+// Fiche docs/chantiers/2026-12-03-assistant-chatgpt.md. Décisions de Yoan du
+// 3 décembre 2026 : l'assistant administre le site (textes, images, tableau
+// de bord) mais jamais le code ; chaque action est appliquée tout de suite et
+// suivie d'un compte rendu détaillé, écrit pour un homme de 65 ans ; tout ce
+// qui touche à l'argent attend la confirmation de JB ; une demande que
+// l'assistant ne sait pas satisfaire part par mail à Yoan.
+//
+// Sécurité :
+//   - une clé secrète (ASSISTANT_CLE, variable secrète Netlify), recopiée par
+//     Yoan dans la configuration du GPT. Sans elle, rien ne répond ;
+//   - une liste fermée de tables et de colonnes (TABLES ci-dessous). Rien
+//     d'autre n'est lisible ni modifiable, ni le code, ni les réglages ;
+//   - jamais de suppression : on masque. Les lignes d'essai sont invisibles ;
+//   - l'argent : la première demande renvoie une explication et un code ; rien
+//     ne se fait sans le second appel portant ce code. C'est le serveur qui
+//     l'exige, pas ChatGPT ;
+//   - tout est inscrit au journal (journal_assistant), avec l'avant et
+//     l'après, et s'annule par son numéro.
+//
+// Adresse : https://jbemeric.com/api/assistant/... (_redirects).
+
+const crypto = require('crypto')
+const B = require('./_boutique')
+const E = require('./_emails')
+const PLAN = require('./_plan-textes.json')
+
+const SITE = 'https://jbemeric.com'
+const STOCKAGE = 'https://fyaybxamuabawerqzuud.supabase.co/storage/v1/object/'
+
+// ── Les tables du tableau de bord ───────────────────────────────────────────
+// lire : colonnes rendues ; ecrire : colonnes modifiables ; creer : l'assistant
+// peut ajouter une ligne ; argent : colonnes qui exigent la confirmation de JB ;
+// masquer : la colonne qui retire une ligne du site sans l'effacer.
+const TABLES = {
+  dates: {
+    table: 'events', titre: 'les dates de stage', une: 'la date', essai: true,
+    lire: 'id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,formule_id,visible_site,photo,resume,description',
+    ecrire: ['date_event', 'type', 'status', 'prix', 'nb_places', 'circuit_id', 'formule_id', 'visible_site', 'photo', 'resume', 'description'],
+    creer: true, argent: ['prix'], masquer: 'visible_site', tri: 'date_event.desc',
+    page: SITE + '/academie.html#dates',
+    nommer: l => 'la date du ' + jour(l.date_event) + (l.type ? ' (' + l.type + ')' : ''),
+  },
+  formules: {
+    table: 'formules', titre: 'les formules', une: 'la formule',
+    lire: 'id,cle,libelle,nature,unite,prix_conseille,places_defaut,actif,bon_cadeau,ordre,description',
+    ecrire: ['libelle', 'unite', 'prix_conseille', 'places_defaut', 'actif', 'bon_cadeau', 'ordre', 'description'],
+    creer: true, argent: ['prix_conseille'], masquer: 'actif', tri: 'ordre.asc',
+    page: SITE + '/academie.html',
+    nommer: l => 'la formule « ' + (l.libelle || l.id) + ' »',
+  },
+  reservations: {
+    table: 'inscriptions', titre: 'les réservations', une: 'la réservation', essai: true,
+    lire: 'id,created_at,prenom,nom,age,email,telephone,statut,montant,paye_le,bon_code,notes,events(date_event,type)',
+    ecrire: ['statut', 'notes', 'telephone'],
+    creer: false, argent: ['statut'], tri: 'created_at.desc',
+    page: SITE + '/admin/gestion.html',
+    nommer: l => 'la réservation de ' + [l.prenom, l.nom].filter(Boolean).join(' '),
+  },
+  bons: {
+    table: 'bons_cadeaux', titre: 'les bons cadeaux', une: 'le bon cadeau', essai: true,
+    lire: 'id,code,libelle,montant,acheteur_nom,acheteur_email,beneficiaire,message,statut,cree_le,paye_le,valable_jusqu,utilise_le',
+    ecrire: ['statut', 'valable_jusqu', 'beneficiaire', 'message'],
+    creer: false, argent: ['statut', 'valable_jusqu', 'beneficiaire', 'message'], tri: 'cree_le.desc',
+    page: SITE + '/admin/gestion.html',
+    nommer: l => 'le bon cadeau ' + (l.code || l.id),
+  },
+  messages: {
+    table: 'messages', titre: 'les messages du formulaire', une: 'le message',
+    lire: 'id,created_at,prenom,nom,email,telephone,sujet,message,statut',
+    ecrire: ['statut'], creer: false, argent: [], tri: 'created_at.desc',
+    page: SITE + '/admin/gestion.html',
+    nommer: l => 'le message de ' + [l.prenom, l.nom].filter(Boolean).join(' '),
+  },
+  veille: {
+    table: 'veille_candidats', titre: 'la veille des événements', une: 'l\'événement repéré',
+    lire: 'id,date_event,titre,statut,circuit_nom,organisateur,prix,lien,resume',
+    ecrire: ['statut'], creer: false, argent: [], tri: 'date_event.asc',
+    page: SITE + '/admin/gestion.html',
+    nommer: l => 'l\'événement repéré « ' + (l.titre || l.id) + ' »',
+  },
+  faq: {
+    table: 'faq', titre: 'la foire aux questions', une: 'la question',
+    lire: 'id,question,reponse,tags,ordre,visible',
+    ecrire: ['question', 'reponse', 'tags', 'ordre', 'visible'],
+    creer: true, argent: [], masquer: 'visible', tri: 'ordre.asc',
+    page: SITE + '/academie.html#faq',
+    nommer: l => 'la question « ' + court(l.question, 60) + ' »',
+  },
+  avis: {
+    table: 'avis', titre: 'les avis écrits à la main', une: 'l\'avis',
+    lire: 'id,auteur,contexte,texte,note,tags,ordre,visible',
+    ecrire: ['auteur', 'contexte', 'texte', 'note', 'tags', 'ordre', 'visible'],
+    creer: true, argent: [], masquer: 'visible', tri: 'ordre.asc',
+    page: SITE + '/academie.html#avis',
+    nommer: l => 'l\'avis de ' + (l.auteur || l.id),
+  },
+  circuits: {
+    table: 'circuits', titre: 'les circuits', une: 'le circuit',
+    lire: 'id,nom,region,type,pays', ecrire: [], creer: false, argent: [], tri: 'nom.asc',
+    nommer: l => 'le circuit ' + l.nom,
+  },
+}
+
+// Le nom en clair d'une colonne, pour le compte rendu de JB.
+const CHAMP = {
+  date_event: 'la date', type: 'le nom affiché', status: 'le statut', prix: 'le prix par personne',
+  nb_places: 'le nombre de places', circuit_id: 'le circuit', formule_id: 'la formule',
+  visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
+  libelle: 'le nom', unite: 'l\'unité', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
+  actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
+  notes: 'les notes', telephone: 'le téléphone', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
+  message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
+  visible: 'l\'affichage sur le site', auteur: 'l\'auteur', contexte: 'le contexte', texte: 'le texte', note: 'la note',
+}
+
+// ── Petits outils ───────────────────────────────────────────────────────────
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+function jour(iso) {
+  if (!iso) return '?'
+  const d = new Date(String(iso).slice(0, 10) + 'T12:00:00')
+  return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear()
+}
+function court(t, n) { t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t }
+function enClair(v) {
+  if (v === true) return 'oui'
+  if (v === false) return 'non'
+  if (v == null || v === '') return '(vide)'
+  if (Array.isArray(v)) return v.join(', ') || '(vide)'
+  return String(v)
+}
+function rep(statut, corps) { return B.reponse(statut, corps) }
+
+function egal(a, b) {
+  const x = Buffer.from(String(a)), y = Buffer.from(String(b))
+  return x.length === y.length && crypto.timingSafeEqual(x, y)
+}
+
+// ── La confirmation pour l'argent ───────────────────────────────────────────
+// Le code scelle la demande exacte (quoi, où, quelles valeurs) et vaut 30 min.
+function sceau(demande, expire) {
+  return crypto.createHmac('sha256', process.env.ASSISTANT_CLE).update(expire + '|' + JSON.stringify(demande)).digest('hex').slice(0, 10).toUpperCase()
+}
+function codeConfirmation(demande) {
+  const expire = Math.floor(Date.now() / 1000) + 1800
+  return expire.toString(36).toUpperCase() + '-' + sceau(demande, expire)
+}
+function codeValable(code, demande) {
+  const m = /^([0-9A-Z]+)-([0-9A-F]{10})$/.exec(String(code || '').toUpperCase())
+  if (!m) return false
+  const expire = parseInt(m[1], 36)
+  if (!(expire > Date.now() / 1000)) return false
+  return egal(m[2], sceau(demande, expire))
+}
+
+// ── Le journal ──────────────────────────────────────────────────────────────
+async function noter(entree) {
+  const l = (await B.sb('journal_assistant', { methode: 'POST', corps: entree }))[0]
+  return l.numero
+}
+function finRapport(numero, page) {
+  return (page ? '\nOù le voir : ' + page : '') +
+    '\nCette modification porte le numéro ' + numero + '. Pour revenir en arrière, il suffit de me dire : « annule la modification n° ' + numero + ' ».'
+}
+
+// ── Les pages et leurs textes ───────────────────────────────────────────────
+function pageDe(cle) { return PLAN.pages.find(p => cle.indexOf(p.page + '__') === 0) }
+function elementDe(cle) {
+  const p = pageDe(cle)
+  if (!p) return null
+  return p.textes.find(t => t.cle === cle) || p.images.find(i => i.cle === cle) || null
+}
+function nomPage(p) {
+  const n = { index: 'la page d\'accueil', academie: 'la page Académie', contact: 'la page Contact',
+    'mentions-legales': 'la page Mentions légales', confidentialite: 'la page Confidentialité', palmares: 'la page Palmarès' }
+  return n[p.page] || 'la page ' + p.page
+}
+function endroit(el) {
+  return el.nature + (el.section ? ', dans la partie « ' + court(el.section, 70) + ' »' : ', en haut de la page')
+}
+async function contenusDe(prefixe) {
+  const l = await B.sb('site_content?id=like.' + encodeURIComponent(prefixe + '__*') + '&select=id,content,media_type,alt_text')
+  const m = {}
+  for (const r of l || []) m[r.id] = r
+  return m
+}
+
+async function listerPages() {
+  return rep(200, {
+    pages: PLAN.pages.map(p => ({ page: p.page, nom: nomPage(p), adresse: p.adresse, textes: p.textes.length, images: p.images.length })),
+    note: 'Pour voir les textes d\'une page : /pages/{page}, avec ?recherche=mot pour filtrer.',
+  })
+}
+
+async function lirePage(nom, q) {
+  const p = PLAN.pages.find(x => x.page === nom)
+  if (!p) return rep(404, { erreur: 'Page inconnue. Pages possibles : ' + PLAN.pages.map(x => x.page).join(', ') })
+  const db = await contenusDe(p.page)
+  const recherche = (q.recherche || '').toLowerCase()
+  const textes = p.textes.map(t => ({ cle: t.cle, endroit: endroit(t), texte: (db[t.cle] && db[t.cle].content) || t.texte }))
+    .filter(t => !recherche || (t.texte + ' ' + t.endroit).toLowerCase().indexOf(recherche) !== -1)
+  const images = p.images.map(i => ({ cle: i.cle, endroit: endroit(i), adresse: (db[i.cle] && db[i.cle].content) || i.adresse, description: (db[i.cle] && db[i.cle].alt_text) || i.description }))
+    .filter(i => !recherche || (i.endroit + ' ' + i.description).toLowerCase().indexOf(recherche) !== -1)
+  const max = 150
+  return rep(200, {
+    page: p.page, nom: nomPage(p), adresse: p.adresse,
+    textes: textes.slice(0, max), images: images.slice(0, 60),
+    tronque: textes.length > max ? 'Seuls les ' + max + ' premiers textes sur ' + textes.length + ' : précisez ?recherche=.' : undefined,
+  })
+}
+
+async function modifierTexte(corps) {
+  const cle = String(corps.cle || '')
+  const el = elementDe(cle)
+  const p = pageDe(cle)
+  if (!el || !p || el.nature === 'image' || el.nature === 'vidéo') return rep(404, { erreur: 'Ce texte n\'existe pas. Lisez d\'abord la page avec /pages/{page} pour trouver la bonne référence (cle).' })
+  const texte = B.texte(corps.texte, 5000)
+  if (!texte) return rep(400, { erreur: 'Le nouveau texte est vide. Pour retirer un texte, demandez à Yoan.' })
+  const db = await contenusDe(p.page)
+  const avant = (db[cle] && db[cle].content) || el.texte
+  await B.sb('site_content?on_conflict=id', { methode: 'POST', corps: { id: cle, content: texte, updated_at: new Date().toISOString() }, entetes: { Prefer: 'resolution=merge-duplicates,return=representation' } })
+  const cr = 'J\'ai modifié un texte sur ' + nomPage(p) + '.\n' +
+    'Adresse de la page : ' + p.adresse + '\n' +
+    'Endroit : ' + endroit(el) + '.\n' +
+    'Avant : « ' + avant + ' »\n' +
+    'Maintenant : « ' + texte + ' »'
+  const numero = await noter({ action: 'texte', table_cible: 'site_content', cle, avant: db[cle] ? { content: db[cle].content } : null, apres: { content: texte }, page: p.adresse, compte_rendu: cr })
+  return rep(200, { ok: true, numero, compte_rendu: cr + finRapport(numero, p.adresse) })
+}
+
+// ── Les photos ──────────────────────────────────────────────────────────────
+// ChatGPT transmet une image jointe à la conversation par openaiFileIdRefs
+// (un lien de téléchargement temporaire). Elle part dans le stockage « media ».
+async function deposer(corps) {
+  const ref = (corps.openaiFileIdRefs || [])[0]
+  const lien = typeof ref === 'string' ? ref : ref && (ref.download_link || ref.url)
+  const source = lien || corps.adresse_image
+  if (!source || !/^https:\/\//.test(source)) return null
+  const r = await fetch(source)
+  if (!r.ok) throw new Error('Image injoignable (' + r.status + ')')
+  const type = (ref && ref.mime_type) || r.headers.get('content-type') || 'image/jpeg'
+  if (!/^image\//.test(type)) throw new Error('Ce fichier n\'est pas une image.')
+  const octets = Buffer.from(await r.arrayBuffer())
+  if (octets.length > 12 * 1024 * 1024) throw new Error('Image trop lourde (12 Mo au plus).')
+  const nom = ((ref && ref.name) || 'photo.jpg').replace(/[^a-zA-Z0-9.\-_]/g, '-')
+  const chemin = 'uploads/' + Date.now() + '-' + nom
+  const cle = B.config().sbCle
+  const d = await fetch(STOCKAGE + 'media/' + chemin, { method: 'POST', headers: { apikey: cle, Authorization: 'Bearer ' + cle, 'Content-Type': type }, body: octets })
+  if (!d.ok) throw new Error('Stockage : ' + d.status + ' ' + (await d.text()).slice(0, 120))
+  return STOCKAGE + 'public/media/' + chemin
+}
+
+async function photo(corps) {
+  const adresse = await deposer(corps)
+  if (!adresse) return rep(400, { erreur: 'Aucune image reçue. Joignez la photo à la conversation.' })
+  return rep(200, { ok: true, adresse, note: 'Photo déposée. Utilisez cette adresse pour une image de page (/images) ou la photo d\'une date (champ photo).' })
+}
+
+async function remplacerImage(corps) {
+  const cle = String(corps.cle || '')
+  const el = elementDe(cle)
+  const p = pageDe(cle)
+  if (!el || !p || !(el.nature === 'image' || el.nature === 'vidéo')) return rep(404, { erreur: 'Cette image n\'existe pas. Lisez d\'abord la page avec /pages/{page}.' })
+  const adresse = await deposer(corps)
+  if (!adresse) return rep(400, { erreur: 'Aucune image reçue. Joignez la photo à la conversation.' })
+  const db = await contenusDe(p.page)
+  const avant = db[cle] || null
+  const description = B.texte(corps.description, 200) || (avant && avant.alt_text) || el.description || ''
+  await B.sb('site_content?on_conflict=id', { methode: 'POST', corps: { id: cle, content: adresse, media_type: 'image', alt_text: description, updated_at: new Date().toISOString() }, entetes: { Prefer: 'resolution=merge-duplicates,return=representation' } })
+  const cr = 'J\'ai remplacé une image sur ' + nomPage(p) + '.\n' +
+    'Adresse de la page : ' + p.adresse + '\n' +
+    'Endroit : ' + endroit(el) + '.\n' +
+    'Ancienne image : ' + ((avant && avant.content) || el.adresse) + '\n' +
+    'Nouvelle image : ' + adresse
+  const numero = await noter({ action: 'image', table_cible: 'site_content', cle, avant: avant ? { content: avant.content, media_type: avant.media_type, alt_text: avant.alt_text } : null, apres: { content: adresse, media_type: 'image', alt_text: description }, page: p.adresse, compte_rendu: cr })
+  return rep(200, { ok: true, numero, compte_rendu: cr + finRapport(numero, p.adresse) })
+}
+
+// ── Le tableau de bord ──────────────────────────────────────────────────────
+// Les tables qui ont une colonne « essai » : le site réel ne voit que le réel,
+// le site d'essai que l'essai (fiche 2026-12-03-reservation-essai-et-reel).
+function def(nom) {
+  const d = TABLES[nom]
+  if (!d) return null
+  return Object.assign({}, d, { filtre: d.essai ? 'essai=eq.' + B.config().essai : '' })
+}
+function nettoyer(d, valeurs) {
+  const v = {}
+  for (const k of Object.keys(valeurs || {})) if (d.ecrire.indexOf(k) !== -1) v[k] = valeurs[k]
+  return v
+}
+
+async function lister(nom, q) {
+  const d = def(nom)
+  if (!d) return rep(404, { erreur: 'Table inconnue. Tables possibles : ' + Object.keys(TABLES).join(', ') })
+  let chemin = d.table + '?select=' + d.lire + '&order=' + d.tri + '&limit=' + Math.min(parseInt(q.limite, 10) || 50, 200)
+  if (d.filtre) chemin += '&' + d.filtre
+  if (q.a_venir && d.table === 'events') chemin += '&date_event=gte.' + new Date().toISOString().slice(0, 10)
+  if (q.statut) chemin += '&' + (d.table === 'events' ? 'status' : 'statut') + '=eq.' + encodeURIComponent(q.statut)
+  return rep(200, { table: nom, titre: d.titre, lignes: await B.sb(chemin) })
+}
+
+async function lireLigne(d, id) {
+  return (await B.sb(d.table + '?id=eq.' + encodeURIComponent(id) + (d.filtre ? '&' + d.filtre : '') + '&select=' + d.lire.replace(/,events\([^)]*\)/, '')))[0] || null
+}
+
+// La date créée suit la formule, comme dans le tableau de bord.
+async function completerDate(v) {
+  if (!v.formule_id) return v
+  const f = (await B.sb('formules?id=eq.' + Number(v.formule_id) + '&select=libelle,prix_conseille,places_defaut'))[0]
+  if (f) {
+    if (!v.type) v.type = f.libelle
+    if (v.prix == null) v.prix = f.prix_conseille
+    if (v.nb_places == null) v.nb_places = f.places_defaut
+  }
+  if (!v.status) v.status = 'Open'
+  if (v.visible_site == null) v.visible_site = true
+  return v
+}
+
+function demandeArgent(op, nom, id, v, explication) {
+  const demande = { op, nom, id: id || null, v }
+  return rep(200, {
+    a_confirmer: true,
+    explication,
+    code_confirmation: codeConfirmation(demande),
+    consigne: 'Rien n\'est fait. Expliquez ceci à JB avec des mots simples et demandez-lui de répondre oui. S\'il dit oui, refaites exactement le même appel en ajoutant code_confirmation. Le code vaut 30 minutes.',
+  })
+}
+
+async function creer(nom, corps) {
+  const d = def(nom)
+  if (!d || !d.creer) return rep(403, { erreur: 'L\'assistant ne peut pas créer de ligne dans ' + (d ? d.titre : 'cette table') + '. Utilisez /demandes pour le signaler à Yoan.' })
+  let v = nettoyer(d, corps.valeurs)
+  if (d.table === 'events') {
+    if (!v.date_event) return rep(400, { erreur: 'Il faut une date (date_event, au format AAAA-MM-JJ).' })
+    v = await completerDate(v)
+  }
+  const touche = d.argent.filter(k => v[k] != null)
+  if (touche.length && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
+    return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + enClair(v[k]) + (k.indexOf('prix') === 0 ? ' €' : '')).join(', ') +
+      '. Ce prix sera celui que paieront les clients en ligne.')
+  }
+  const l = (await B.sb(d.table, { methode: 'POST', corps: d.essai ? Object.assign({ essai: B.config().essai }, v) : v }))[0]
+  const cr = 'J\'ai créé ' + d.nommer(l) + ' dans ' + d.titre + '.\n' +
+    Object.keys(v).map(k => '• ' + (CHAMP[k] || k) + ' : ' + enClair(v[k])).join('\n')
+  const numero = await noter({ action: 'creer', table_cible: d.table, cle: String(l.id), avant: null, apres: v, page: d.page || null, compte_rendu: cr })
+  return rep(200, { ok: true, numero, id: l.id, compte_rendu: cr + finRapport(numero, d.page) })
+}
+
+async function modifier(nom, id, corps) {
+  const d = def(nom)
+  if (!d || !d.ecrire.length) return rep(403, { erreur: 'L\'assistant ne peut rien modifier dans ' + (d ? d.titre : 'cette table') + '.' })
+  const avant = await lireLigne(d, id)
+  if (!avant) return rep(404, { erreur: 'Ligne introuvable.' })
+  const v = nettoyer(d, corps.valeurs)
+  const changes = Object.keys(v).filter(k => JSON.stringify(v[k]) !== JSON.stringify(avant[k]))
+  if (!changes.length) return rep(200, { ok: true, compte_rendu: 'Rien à changer : ' + d.nommer(avant) + ' a déjà ces valeurs.' })
+  // Une réservation : seul le changement de statut d'une réservation payée
+  // touche à l'argent (l'annuler veut dire rembourser).
+  let touche = changes.filter(k => d.argent.indexOf(k) !== -1)
+  if (nom === 'reservations' && !/payee|confirmee/.test(avant.statut || '')) touche = []
+  const finale = {}
+  for (const k of changes) finale[k] = v[k]
+  if (touche.length && !codeValable(corps.code_confirmation, { op: 'modifier', nom, id: String(id), v: finale })) {
+    const lignes = touche.map(k => CHAMP[k] + ' passerait de « ' + enClair(avant[k]) + ' » à « ' + enClair(finale[k]) + ' »')
+    const plus = nom === 'reservations' ? ' Attention : cette personne a déjà payé. Annuler ici ne la rembourse pas : le remboursement se fait dans PayPal.' : ''
+    return demandeArgent('modifier', nom, String(id), finale, 'Pour ' + d.nommer(avant) + ', ' + lignes.join(' ; ') + '.' + plus)
+  }
+  await B.sb(d.table + '?id=eq.' + encodeURIComponent(id) + (d.filtre ? '&' + d.filtre : ''), { methode: 'PATCH', corps: finale })
+  const cr = 'J\'ai modifié ' + d.nommer(avant) + ' (' + d.titre + ').\n' +
+    changes.map(k => '• ' + (CHAMP[k] || k) + ' : avant « ' + enClair(avant[k]) + ' », maintenant « ' + enClair(finale[k]) + ' »').join('\n')
+  const ancien = {}
+  for (const k of changes) ancien[k] = avant[k]
+  const numero = await noter({ action: 'modifier', table_cible: d.table, cle: String(id), avant: ancien, apres: finale, page: d.page || null, compte_rendu: cr })
+  return rep(200, { ok: true, numero, compte_rendu: cr + finRapport(numero, d.page) })
+}
+
+// ── Le journal : lire et annuler ────────────────────────────────────────────
+async function journal(q) {
+  let chemin = 'journal_assistant?select=numero,quand,action,compte_rendu,annule_par&order=numero.desc&limit=' + Math.min(parseInt(q.limite, 10) || 30, 100)
+  if (q.depuis) chemin += '&quand=gte.' + encodeURIComponent(q.depuis)
+  return rep(200, { modifications: await B.sb(chemin) })
+}
+
+async function annuler(numero) {
+  const e = (await B.sb('journal_assistant?numero=eq.' + Number(numero) + '&select=*'))[0]
+  if (!e) return rep(404, { erreur: 'Aucune modification n° ' + numero + '.' })
+  if (e.annule_par) return rep(409, { erreur: 'La modification n° ' + numero + ' a déjà été annulée (n° ' + e.annule_par + ').' })
+  if (e.action === 'annulation') return rep(409, { erreur: 'On n\'annule pas une annulation : refaites la modification.' })
+  let cr
+  if (e.table_cible === 'site_content') {
+    if (e.avant) {
+      await B.sb('site_content?id=eq.' + encodeURIComponent(e.cle), { methode: 'PATCH', corps: Object.assign({ updated_at: new Date().toISOString() }, e.avant) })
+    } else {
+      // Avant la modification, la page montrait son texte d'origine : on retire
+      // la valeur ajoutée, la page le retrouve.
+      await B.sb('site_content?id=eq.' + encodeURIComponent(e.cle), { methode: 'DELETE' })
+    }
+    cr = 'J\'ai annulé la modification n° ' + e.numero + ' : ' + (e.action === 'image' ? 'l\'image' : 'le texte') + ' est revenu comme avant.\nAdresse de la page : ' + e.page
+  } else {
+    const d = Object.keys(TABLES).map(def).find(t => t.table === e.table_cible)
+    if (e.action === 'creer') {
+      if (!d || !d.masquer) return rep(409, { erreur: 'Cette création ne peut pas être retirée par l\'assistant. Demandez à Yoan.' })
+      await B.sb(d.table + '?id=eq.' + encodeURIComponent(e.cle), { methode: 'PATCH', corps: { [d.masquer]: false } })
+      cr = 'J\'ai annulé la modification n° ' + e.numero + ' : ce que j\'avais créé est retiré du site (masqué, pas effacé).'
+    } else {
+      await B.sb(e.table_cible + '?id=eq.' + encodeURIComponent(e.cle), { methode: 'PATCH', corps: e.avant })
+      cr = 'J\'ai annulé la modification n° ' + e.numero + ' : les valeurs d\'avant sont remises.\n' +
+        Object.keys(e.avant || {}).map(k => '• ' + (CHAMP[k] || k) + ' : de nouveau « ' + enClair(e.avant[k]) + ' »').join('\n')
+    }
+  }
+  const n = await noter({ action: 'annulation', table_cible: e.table_cible, cle: e.cle, avant: e.apres, apres: e.avant, page: e.page, compte_rendu: cr })
+  await B.sb('journal_assistant?numero=eq.' + e.numero, { methode: 'PATCH', corps: { annule_par: n } })
+  return rep(200, { ok: true, numero: n, compte_rendu: cr + (e.page ? '\nOù le voir : ' + e.page : '') })
+}
+
+// ── Les demandes pour Yoan ──────────────────────────────────────────────────
+async function demande(corps) {
+  const d = { demande: B.texte(corps.demande, 2000), pourquoi: B.texte(corps.pourquoi, 2000) || null, detail: B.texte(corps.detail, 4000) || null }
+  if (!d.demande) return rep(400, { erreur: 'Décrivez la demande.' })
+  const l = (await B.sb('demandes_assistant', { methode: 'POST', corps: d }))[0]
+  await E.sansRisque(() => E.pourYoan('[Assistant JB] Demande n° ' + l.id + ' : ' + court(d.demande, 70),
+    'Demande de JB à son assistant ChatGPT, ' + new Date().toISOString() + '\n\n' +
+    'CE QU\'IL VOULAIT\n' + d.demande + '\n\n' +
+    'POURQUOI L\'ASSISTANT N\'A PAS PU\n' + (d.pourquoi || '(non précisé)') + '\n\n' +
+    'DÉTAIL TECHNIQUE\n' + (d.detail || '(aucun)') + '\n\n' +
+    'Rangée dans la table demandes_assistant, n° ' + l.id + '.'))
+  return rep(200, { ok: true, numero: l.id, compte_rendu: 'J\'ai transmis votre demande à Yoan (demande n° ' + l.id + '). Il vous dira si c\'est possible.' })
+}
+
+// ── L'aiguillage ────────────────────────────────────────────────────────────
+exports.handler = async (event) => {
+  if (!process.env.ASSISTANT_CLE) return rep(503, { erreur: 'Assistant pas encore branché (ASSISTANT_CLE absente).' })
+  const auth = (event.headers.authorization || event.headers.Authorization || '').replace(/^Bearer\s+/i, '')
+  if (!auth || !egal(auth, process.env.ASSISTANT_CLE)) return rep(401, { erreur: 'Clé absente ou fausse.' })
+
+  const morceaux = (event.path || '').split('/assistant')[1] || ''
+  const p = morceaux.split('/').filter(Boolean)
+  const q = event.queryStringParameters || {}
+  let corps = {}
+  if (event.body) { try { corps = JSON.parse(event.body) } catch (e) { return rep(400, { erreur: 'Corps illisible (JSON attendu).' }) } }
+  const m = event.httpMethod
+
+  try {
+    if (p[0] === 'pages' && m === 'GET') return p[1] ? lirePage(p[1], q) : listerPages()
+    if (p[0] === 'textes' && m === 'POST') return modifierTexte(corps)
+    if (p[0] === 'images' && m === 'POST') return remplacerImage(corps)
+    if (p[0] === 'photos' && m === 'POST') return photo(corps)
+    if (p[0] === 'tableau' && p[1] && m === 'GET') return lister(p[1], q)
+    if (p[0] === 'tableau' && p[1] && !p[2] && m === 'POST') return creer(p[1], corps)
+    if (p[0] === 'tableau' && p[1] && p[2] && (m === 'PATCH' || m === 'POST')) return modifier(p[1], p[2], corps)
+    if (p[0] === 'journal' && !p[1] && m === 'GET') return journal(q)
+    if (p[0] === 'journal' && p[1] && p[2] === 'annuler' && m === 'POST') return annuler(p[1])
+    if (p[0] === 'demandes' && m === 'POST') return demande(corps)
+    return rep(404, { erreur: 'Action inconnue.' })
+  } catch (e) {
+    console.error('[assistant]', e.message)
+    return rep(502, { erreur: 'Échec : ' + court(e.message, 200) })
+  }
+}
+
+// Pour les essais en local.
+exports._interne = { TABLES, codeConfirmation, codeValable, elementDe }

@@ -13,6 +13,9 @@
 #
 # L'ordre compte : la regle exacte passe avant le joker, sinon
 # /evenements tomberait sur le patron d'une date qui n'existe pas.
+# L'assistant ChatGPT de JB (netlify/functions/assistant.js).
+/api/assistant/*  /.netlify/functions/assistant/:splat  200
+
 /evenements      /evenements.html                     200
 /evenements/     /evenements.html                     200
 /evenements/*    /evenement.html                      200

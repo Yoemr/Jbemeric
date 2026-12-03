@@ -149,4 +149,14 @@ async function sansRisque(fn) {
   try { return await fn() } catch (e) { console.error('[emails]', e.message); return 'echec' }
 }
 
-module.exports = { reservation, cadeau, message, sansRisque }
+// Un mail simple à Yoan (demandes de l'assistant ChatGPT de JB). L'adresse
+// est dans la variable EMAIL_YOAN, jamais dans le dépôt, qui est public.
+async function pourYoan(objet, texte) {
+  const r = reglages()
+  const a = process.env.EMAIL_YOAN
+  if (!r.cle || !a) return 'eteint'
+  await envoyer(a, objet, gabarit(objet, '<pre style="white-space:pre-wrap;font-size:14px;font-family:Helvetica,Arial,sans-serif">' + ech(texte) + '</pre>', r.site), Object.assign({}, r, { essai: false }))
+  return 'envoye'
+}
+
+module.exports = { reservation, cadeau, message, pourYoan, sansRisque }

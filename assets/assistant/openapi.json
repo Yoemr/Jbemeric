@@ -1,0 +1,530 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Assistant JB EMERIC",
+  "version": "1.0.0",
+  "description": "Administre le site jbemeric.com pour Jean-Baptiste Emeric : textes et images des pages, dates de stage, formules, réservations, bons cadeaux, messages, FAQ, avis. Chaque réponse d'écriture contient un compte_rendu à recopier tel quel à JB. Une réponse a_confirmer:true veut dire que rien n'est fait : expliquer à JB, attendre son oui, puis refaire le même appel avec code_confirmation."
+ },
+ "servers": [
+  {
+   "url": "https://jbemeric.com/api/assistant"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "cle": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  },
+  "schemas": {
+   "Valeurs": {
+    "type": "object",
+    "additionalProperties": true,
+    "description": "Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo (adresse d'image), resume, description. formules : libelle, prix_conseille, places_defaut, actif, bon_cadeau, ordre, description, unite. reservations : statut (attente_paiement, payee, confirmee, annulee), notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, traite). veille : statut. faq : question, reponse, tags (pages : academie, index…), ordre, visible. avis : auteur, contexte, texte, note (1 à 5), tags, ordre, visible."
+   },
+   "Fichiers": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "Photo jointe à la conversation par JB."
+   }
+  }
+ },
+ "security": [
+  {
+   "cle": []
+  }
+ ],
+ "paths": {
+  "/pages": {
+   "get": {
+    "operationId": "listerPages",
+    "summary": "Liste les pages du site modifiables",
+    "responses": {
+     "200": {
+      "description": "Pages",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/pages/{page}": {
+   "get": {
+    "operationId": "lirePage",
+    "summary": "Textes et images d'une page, chacun avec sa référence (cle), son endroit en clair et sa valeur actuelle",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "index",
+        "academie",
+        "contact",
+        "mentions-legales",
+        "confidentialite",
+        "palmares"
+       ]
+      }
+     },
+     {
+      "name": "recherche",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Un mot pour filtrer (conseillé pour palmares)"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Plan de la page",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/textes": {
+   "post": {
+    "operationId": "modifierTexte",
+    "summary": "Remplace un texte d'une page. Lire la page d'abord pour avoir la cle.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "cle",
+         "texte"
+        ],
+        "properties": {
+         "cle": {
+          "type": "string"
+         },
+         "texte": {
+          "type": "string",
+          "description": "Le nouveau texte, en texte simple"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Compte rendu",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/images": {
+   "post": {
+    "operationId": "remplacerImage",
+    "summary": "Remplace une image d'une page par une photo jointe à la conversation",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "cle"
+        ],
+        "properties": {
+         "cle": {
+          "type": "string"
+         },
+         "description": {
+          "type": "string",
+          "description": "Ce que montre la photo (pour l'accessibilité)"
+         },
+         "openaiFileIdRefs": {
+          "$ref": "#/components/schemas/Fichiers"
+         },
+         "adresse_image": {
+          "type": "string",
+          "description": "Ou une adresse https d'image déjà déposée"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Compte rendu",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/photos": {
+   "post": {
+    "operationId": "deposerPhoto",
+    "summary": "Dépose une photo jointe et renvoie son adresse (pour la photo d'une date, par exemple)",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "openaiFileIdRefs": {
+          "$ref": "#/components/schemas/Fichiers"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Adresse de la photo",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tableau/{table}": {
+   "get": {
+    "operationId": "listerTableau",
+    "summary": "Lit une table du tableau de bord",
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "dates",
+        "formules",
+        "reservations",
+        "bons",
+        "messages",
+        "veille",
+        "faq",
+        "avis",
+        "circuits"
+       ]
+      }
+     },
+     {
+      "name": "a_venir",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "dates : seulement celles à venir"
+     },
+     {
+      "name": "statut",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limite",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Lignes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "creerLigne",
+    "summary": "Crée une ligne (dates, formules, faq, avis). Une date reprend le nom, le prix et les places de sa formule.",
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "dates",
+        "formules",
+        "faq",
+        "avis"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "valeurs"
+        ],
+        "properties": {
+         "valeurs": {
+          "$ref": "#/components/schemas/Valeurs"
+         },
+         "code_confirmation": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Compte rendu ou demande de confirmation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tableau/{table}/{id}": {
+   "post": {
+    "operationId": "modifierLigne",
+    "summary": "Modifie une ligne. Pour retirer du site : visible_site=false (dates), visible=false (faq, avis), actif=false (formules). Jamais d'effacement.",
+    "parameters": [
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "dates",
+        "formules",
+        "reservations",
+        "bons",
+        "messages",
+        "veille",
+        "faq",
+        "avis",
+        "circuits"
+       ]
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "valeurs"
+        ],
+        "properties": {
+         "valeurs": {
+          "$ref": "#/components/schemas/Valeurs"
+         },
+         "code_confirmation": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Compte rendu ou demande de confirmation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/journal": {
+   "get": {
+    "operationId": "lireJournal",
+    "summary": "Les dernières modifications faites par l'assistant",
+    "parameters": [
+     {
+      "name": "depuis",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "AAAA-MM-JJ"
+     },
+     {
+      "name": "limite",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Journal",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/journal/{numero}/annuler": {
+   "post": {
+    "operationId": "annulerModification",
+    "summary": "Annule une modification par son numéro",
+    "parameters": [
+     {
+      "name": "numero",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Compte rendu",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/demandes": {
+   "post": {
+    "operationId": "transmettreDemande",
+    "summary": "Transmet à Yoan ce que JB voudrait faire et que l'assistant ne sait pas faire",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "demande"
+        ],
+        "properties": {
+         "demande": {
+          "type": "string"
+         },
+         "pourquoi": {
+          "type": "string"
+         },
+         "detail": {
+          "type": "string",
+          "description": "Précisions techniques pour Yoan"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Accusé",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

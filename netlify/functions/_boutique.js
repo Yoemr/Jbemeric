@@ -52,7 +52,7 @@ async function sb(chemin, options) {
   const c = config()
   const r = await fetch(SB + chemin, {
     method: options.methode || 'GET',
-    headers: { apikey: c.sbCle, Authorization: 'Bearer ' + c.sbCle, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+    headers: Object.assign({ apikey: c.sbCle, Authorization: 'Bearer ' + c.sbCle, 'Content-Type': 'application/json', Prefer: 'return=representation' }, options.entetes || {}),
     body: options.corps ? JSON.stringify(options.corps) : undefined,
   })
   const texte = await r.text()

@@ -159,4 +159,13 @@ async function pourYoan(objet, texte) {
   return 'envoye'
 }
 
-module.exports = { reservation, cadeau, message, pourYoan, sansRisque }
+// Le rappel quotidien de JB (resume-quotidien.js) : un mail mis en forme
+// comme les autres, vers l'adresse donnée.
+async function rappel(a, objet, corps) {
+  const r = reglages()
+  if (!r.cle || !a) return 'eteint'
+  await envoyer(a, objet, gabarit(objet, corps, r.site), r)
+  return 'envoye'
+}
+
+module.exports = { reservation, cadeau, message, pourYoan, rappel, sansRisque, ech, quand }

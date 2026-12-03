@@ -1,0 +1,48 @@
+// resume-quotidien : le rappel du soir de JB, sur son Gmail.
+//
+// Demande de Yoan, 4 décembre 2026 : les mails du site arrivent sur
+// jbemeric@jbemeric.com, plus professionnel, mais JB doit être sûr de ne rien
+// laisser sans réponse. Une fois par jour, s'il y a quelque chose à traiter,
+// un mail court part sur son Gmail (EMAIL_JB_RAPPEL) : les messages du
+// formulaire encore « nouveau », les réservations des dernières 24 heures.
+// Rien à signaler : aucun mail.
+//
+// Lancée par Netlify chaque jour à 17 h UTC, soit 18 h à Gémenos en hiver et
+// 19 h en été (netlify.toml, [functions."resume-quotidien"]). Les fonctions
+// planifiées ne tournent qu'en production.
+const B = require('./_boutique')
+const E = require('./_emails')
+
+exports.handler = async () => {
+  if (B.config().essai) return { statusCode: 200, body: 'essai : rien' }
+  const a = process.env.EMAIL_JB_RAPPEL
+  if (!a) return { statusCode: 200, body: 'pas d\'adresse' }
+  const hier = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
+  try {
+    const messages = await B.sb('messages?statut=eq.nouveau&order=created_at.asc&select=created_at,prenom,nom,sujet,message') || []
+    const resas = await B.sb('inscriptions?essai=eq.false&created_at=gte.' + hier + '&statut=in.(payee,confirmee)&select=prenom,nom,montant,events(date_event,type)') || []
+    if (!messages.length && !resas.length) return { statusCode: 200, body: 'rien à signaler' }
+
+    const p = t => '<p style="font-size:15px;line-height:1.6">' + t + '</p>'
+    let corps = p('Bonsoir,')
+    if (messages.length) {
+      corps += p('<b>' + messages.length + ' message' + (messages.length > 1 ? 's' : '') + ' du site attend' + (messages.length > 1 ? 'ent' : '') + ' une réponse</b> (vous ' + (messages.length > 1 ? 'les avez reçus' : 'l\'avez reçu') + ' sur jbemeric@jbemeric.com) :') +
+        '<ul style="font-size:15px;line-height:1.6">' + messages.map(m =>
+          '<li>' + E.ech(m.prenom + ' ' + m.nom) + ', le ' + E.quand(String(m.created_at).slice(0, 10)) +
+          (m.sujet ? ' (' + E.ech(m.sujet) + ')' : '') + ' : « ' + E.ech(String(m.message || '').slice(0, 120)) + (String(m.message || '').length > 120 ? '…' : '') + ' »</li>').join('') + '</ul>' +
+        p('Quand vous avez répondu, passez le message en « traité » dans le tableau de bord, ou dites-le à votre assistant ChatGPT.')
+    }
+    if (resas.length) {
+      corps += p('<b>' + resas.length + ' nouvelle' + (resas.length > 1 ? 's' : '') + ' réservation' + (resas.length > 1 ? 's' : '') + ' depuis hier :</b>') +
+        '<ul style="font-size:15px;line-height:1.6">' + resas.map(r =>
+          '<li>' + E.ech(r.prenom + ' ' + r.nom) + ' : ' + E.ech((r.events && r.events.type) || 'journée') + ' du ' + E.quand(r.events && r.events.date_event) + ', ' + E.ech(r.montant) + ' €</li>').join('') + '</ul>'
+    }
+    corps += p('<a href="https://jbemeric.com/admin/gestion.html" style="color:#0A3D91">Ouvrir le tableau de bord</a>')
+    const objet = 'JB EMERIC, à traiter : ' + [messages.length ? messages.length + ' message' + (messages.length > 1 ? 's' : '') : '', resas.length ? resas.length + ' réservation' + (resas.length > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')
+    const r = await E.sansRisque(() => E.rappel(a, objet, corps))
+    return { statusCode: 200, body: r }
+  } catch (e) {
+    console.error('[resume-quotidien]', e.message)
+    return { statusCode: 200, body: 'échec' }
+  }
+}

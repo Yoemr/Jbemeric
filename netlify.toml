@@ -136,3 +136,9 @@
   for = "/admin/gestion.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Le rappel du soir de JB sur son Gmail (resume-quotidien.js) : 17 h UTC,
+# 18 h à Gémenos en hiver. Netlify ne lance les fonctions planifiées qu'en
+# production.
+[functions."resume-quotidien"]
+  schedule = "0 17 * * *"

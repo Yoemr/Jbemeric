@@ -20,6 +20,12 @@ const CONDITIONS = 'Les journées ont lieu même sous la pluie. Un report de dat
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
 const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']
 
+// Le contexte Netlify, écrit à la construction par outil-dev/contexte.js :
+// CONTEXT n'existe pas quand la fonction tourne.
+function contexte() {
+  try { return require('./_contexte.json').contexte } catch (e) { return process.env.CONTEXT || 'local' }
+}
+
 function reglages() {
   const e = process.env
   return {
@@ -30,7 +36,7 @@ function reglages() {
     site: e.URL_SITE || SITE,
     // Hors production (site d'essai) : rien pour JB, et le testeur voit
     // [ESSAI] dans l'objet (fiche 2026-12-03-reservation-essai-et-reel).
-    essai: e.CONTEXT !== 'production',
+    essai: contexte() !== 'production',
   }
 }
 

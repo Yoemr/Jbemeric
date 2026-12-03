@@ -22,6 +22,12 @@
 
 const SB = 'https://fyaybxamuabawerqzuud.supabase.co/rest/v1/'
 
+// Le contexte Netlify, écrit à la construction par outil-dev/contexte.js :
+// CONTEXT n'existe pas quand la fonction tourne.
+function contexte() {
+  try { return require('./_contexte.json').contexte } catch (e) { return process.env.CONTEXT || 'local' }
+}
+
 function config() {
   const env = process.env
   return {
@@ -30,7 +36,7 @@ function config() {
     ppSecret: env.PAYPAL_SECRET || '',
     ppBase: env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com',
     ppEnv: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox',
-    essai: env.CONTEXT !== 'production',
+    essai: contexte() !== 'production',
   }
 }
 function concorde() { const c = config(); return c.essai ? c.ppEnv === 'sandbox' : c.ppEnv === 'live' }
@@ -101,4 +107,4 @@ async function dateEtLieu(eventId) {
 function texte(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200) }
 function emailValide(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '')) }
 
-module.exports = { config, active, concorde, reponse, sb, paypal, euros, codeCadeau, texte, emailValide, dateEtLieu }
+module.exports = { config, active, concorde, contexte, reponse, sb, paypal, euros, codeCadeau, texte, emailValide, dateEtLieu }

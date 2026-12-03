@@ -110,6 +110,6 @@ Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus beso
 1. Fiche Google Business : le champ Site web vaut `https://jbemeric.com/`. Rien à changer ; vérifier que le lien ouvre le nouveau site.
 2. Liens des réseaux (YouTube, Instagram, TikTok) vers `jbemeric.com`. L'adresse profonde de TikTok, `/coaching-en-pilotage-automobile`, existe sur WordPress (200, testé le 3 décembre) et passe par la règle finale de `_redirects` : vérifier après la bascule qu'elle ouvre `ancien.jbemeric.com/coaching-en-pilotage-automobile/`.
 3. Google Auth Platform, Branding : page d'accueil, confidentialité et domaine autorisé de `jbemeric.netlify.app` vers `www.jbemeric.com` (voir l'étape 6).
-4. Avis Google : tous affichés, négatifs compris (décision du 3 décembre).
+4. Avis Google : filtre karting gardé sur l'Académie et l'accueil (décision du 3 décembre).
 5. Netlify se déclare **le jour même** et pas avant : un domaine principal déclaré fait rediriger `jbemeric.netlify.app` vers lui, qui serait encore le WordPress.
 6. Certificat de la messagerie dans Plesk : s'il est le certificat Let's Encrypt de `jbemeric.com`, son renouvellement échouera après la bascule (le domaine ne pointe plus sur le serveur). À vérifier dans le relevé Plesk, et à remplacer par un certificat pour `serveur.jbemeric.com` ou `mail.jbemeric.com`.

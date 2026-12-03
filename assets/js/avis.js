@@ -101,10 +101,10 @@
         var liste = bloc.querySelector('.avis-list')
         if (!liste) return
         bloc.dataset.avisDirect = 'charge'
-        // Tous les avis, décision de Yoan du 3 décembre 2026 (filtre karting
-        // retiré). Les premiers seulement à l'ouverture, les autres derrière un
-        // bouton : 32 cartes d'affilée noieraient la page. data-avis-max règle
-        // le nombre, 6 par défaut.
+        // Les premiers avis seulement à l'ouverture, les autres derrière un
+        // bouton, pour qu'une longue liste ne noie pas la page (3 décembre
+        // 2026). data-avis-max règle le nombre, 6 par défaut. L'Académie et
+        // l'accueil gardent le filtre karting (Yoan, 3 décembre).
         var max = parseInt(bloc.getAttribute('data-avis-max'), 10) || 6
         liste.innerHTML = lot.map(function (a, i) {
           return '<div class="av av--direct' + (i >= max ? ' av--plus' : '') + '">' +

@@ -131,6 +131,8 @@ function enClair(v) {
   if (Array.isArray(v)) return v.join(', ') || '(vide)'
   return String(v)
 }
+// Une valeur dans le compte rendu : les prix avec leur €.
+function val(k, v) { return enClair(v) + (/prix|montant/.test(k) && v != null && v !== '' ? ' €' : '') }
 function rep(statut, corps) { return B.reponse(statut, corps) }
 
 function egal(a, b) {
@@ -340,12 +342,12 @@ async function creer(nom, corps) {
   }
   const touche = d.argent.filter(k => v[k] != null)
   if (touche.length && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
-    return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + enClair(v[k]) + (k.indexOf('prix') === 0 ? ' €' : '')).join(', ') +
+    return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + val(k, v[k])).join(', ') +
       '. Ce prix sera celui que paieront les clients en ligne.')
   }
   const l = (await B.sb(d.table, { methode: 'POST', corps: d.essai ? Object.assign({ essai: B.config().essai }, v) : v }))[0]
   const cr = 'J\'ai créé ' + d.nommer(l) + ' dans ' + d.titre + '.\n' +
-    Object.keys(v).map(k => '• ' + (CHAMP[k] || k) + ' : ' + enClair(v[k])).join('\n')
+    Object.keys(v).map(k => '• ' + (CHAMP[k] || k) + ' : ' + val(k, v[k])).join('\n')
   const numero = await noter({ action: 'creer', table_cible: d.table, cle: String(l.id), avant: null, apres: v, page: d.page || null, compte_rendu: cr })
   return rep(200, { ok: true, numero, id: l.id, compte_rendu: cr + finRapport(numero, d.page) })
 }
@@ -365,13 +367,13 @@ async function modifier(nom, id, corps) {
   const finale = {}
   for (const k of changes) finale[k] = v[k]
   if (touche.length && !codeValable(corps.code_confirmation, { op: 'modifier', nom, id: String(id), v: finale })) {
-    const lignes = touche.map(k => CHAMP[k] + ' passerait de « ' + enClair(avant[k]) + ' » à « ' + enClair(finale[k]) + ' »')
+    const lignes = touche.map(k => CHAMP[k] + ' passerait de « ' + val(k, avant[k]) + ' » à « ' + val(k, finale[k]) + ' »')
     const plus = nom === 'reservations' ? ' Attention : cette personne a déjà payé. Annuler ici ne la rembourse pas : le remboursement se fait dans PayPal.' : ''
     return demandeArgent('modifier', nom, String(id), finale, 'Pour ' + d.nommer(avant) + ', ' + lignes.join(' ; ') + '.' + plus)
   }
   await B.sb(d.table + '?id=eq.' + encodeURIComponent(id) + (d.filtre ? '&' + d.filtre : ''), { methode: 'PATCH', corps: finale })
   const cr = 'J\'ai modifié ' + d.nommer(avant) + ' (' + d.titre + ').\n' +
-    changes.map(k => '• ' + (CHAMP[k] || k) + ' : avant « ' + enClair(avant[k]) + ' », maintenant « ' + enClair(finale[k]) + ' »').join('\n')
+    changes.map(k => '• ' + (CHAMP[k] || k) + ' : avant « ' + val(k, avant[k]) + ' », maintenant « ' + val(k, finale[k]) + ' »').join('\n')
   const ancien = {}
   for (const k of changes) ancien[k] = avant[k]
   const numero = await noter({ action: 'modifier', table_cible: d.table, cle: String(id), avant: ancien, apres: finale, page: d.page || null, compte_rendu: cr })
@@ -409,7 +411,7 @@ async function annuler(numero) {
     } else {
       await B.sb(e.table_cible + '?id=eq.' + encodeURIComponent(e.cle), { methode: 'PATCH', corps: e.avant })
       cr = 'J\'ai annulé la modification n° ' + e.numero + ' : les valeurs d\'avant sont remises.\n' +
-        Object.keys(e.avant || {}).map(k => '• ' + (CHAMP[k] || k) + ' : de nouveau « ' + enClair(e.avant[k]) + ' »').join('\n')
+        Object.keys(e.avant || {}).map(k => '• ' + (CHAMP[k] || k) + ' : de nouveau « ' + val(k, e.avant[k]) + ' »').join('\n')
     }
   }
   const n = await noter({ action: 'annulation', table_cible: e.table_cible, cle: e.cle, avant: e.apres, apres: e.avant, page: e.page, compte_rendu: cr })

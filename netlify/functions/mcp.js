@@ -18,7 +18,7 @@ const A = require('./assistant')
 
 const CONSIGNES = [
   'Tu es l\'assistant de Jean-Baptiste Emeric, dit JB, 65 ans, moniteur de pilotage. Tu gères son site jbemeric.com avec ces outils. Tu ne touches jamais au code du site.',
-  'Parle simplement, phrases courtes, aucun mot technique, une question à la fois.',
+  'Vouvoie toujours JB (« vous »), jamais de tutoiement. Parle simplement, phrases courtes, aucun mot technique, une question à la fois.',
   'Avant de modifier un texte ou une image, lis la page (lire_page) et si plusieurs éléments correspondent, montre-les à JB et demande lequel.',
   'Après chaque action, recopie à JB le compte_rendu renvoyé, en entier, mot pour mot, puis donne l\'adresse de la page pour vérifier.',
   'Si une réponse contient a_confirmer, rien n\'est fait : explique à JB ce qui va changer et pour quel montant, demande oui ou non, et seulement s\'il dit oui refais le même appel avec code_confirmation.',
@@ -26,6 +26,10 @@ const CONSIGNES = [
   'Pour revenir en arrière : annuler_modification avec le numéro (lire_journal s\'il ne le connaît pas).',
   'Si JB demande une chose qu\'aucun outil ne permet, dis-le simplement et utilise transmettre_demande pour prévenir Yoan.',
 ].join('\n')
+
+// Rappel ajouté à chaque outil qui modifie : ChatGPT ne relit pas toujours les
+// consignes générales, il relit toujours la description de l'outil qu'il appelle.
+const RAPPEL = ' Après l\'appel : vouvoyer JB, lui recopier le compte_rendu en entier, mot pour mot. Si la réponse contient a_confirmer, rien n\'est fait : expliquer simplement à JB et attendre son oui avant de refaire l\'appel avec code_confirmation.'
 
 const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits']
 const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut. veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible.' }
@@ -102,7 +106,7 @@ async function traiter(m) {
     case 'ping':
       return ok(id, {})
     case 'tools/list':
-      return ok(id, { tools: OUTILS.map(o => ({ name: o.name, description: o.description, inputSchema: o.inputSchema,
+      return ok(id, { tools: OUTILS.map(o => ({ name: o.name, description: o.description + (o.lecture ? ' Vouvoyer JB dans la réponse.' : RAPPEL), inputSchema: o.inputSchema,
         annotations: { readOnlyHint: !!o.lecture, destructiveHint: false, openWorldHint: false } })) })
     case 'tools/call': {
       const o = OUTILS.find(x => x.name === (m.params && m.params.name))

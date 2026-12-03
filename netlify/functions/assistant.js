@@ -108,7 +108,7 @@ const CHAMP = {
   date_event: 'la date', type: 'le nom affiché', status: 'le statut', prix: 'le prix par personne',
   nb_places: 'le nombre de places', circuit_id: 'le circuit', formule_id: 'la formule',
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
-  libelle: 'le nom', nature: 'pour qui (karting à la personne ou en groupe)', unite: 'le prix est pour (journee, demi-journee, session, forfait)', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
+  libelle: 'le nom', nature: 'pour qui', unite: 'le prix est pour', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
   actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
   notes: 'les notes', telephone: 'le téléphone', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
   message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
@@ -132,7 +132,12 @@ function enClair(v) {
   return String(v)
 }
 // Une valeur dans le compte rendu : les prix avec leur €.
-function val(k, v) { return enClair(v) + (/prix|montant/.test(k) && v != null && v !== '' ? ' €' : '') }
+const EN_CLAIR = { journee: 'la journée', 'demi-journee': 'la demi-journée', session: 'la session', forfait: 'le forfait', place: 'la place',
+  karting: 'karting à la personne', groupe: 'karting en groupe', Open: 'ouvert aux réservations', Full: 'complet', Potential: 'en préparation', Draft: 'brouillon' }
+function val(k, v) {
+  if ((k === 'unite' || k === 'nature' || k === 'status') && EN_CLAIR[v]) return EN_CLAIR[v]
+  return enClair(v) + (/prix|montant/.test(k) && v != null && v !== '' ? ' €' : '')
+}
 function rep(statut, corps) { return B.reponse(statut, corps) }
 
 function egal(a, b) {

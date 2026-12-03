@@ -163,3 +163,14 @@ Risque accepté : un téléphone réglé sur le serveur `jbemeric.com` au lieu d
 - **Reste à faire** : `BREVO_API_KEY` (attend JB), puis une mise en ligne ; certificat Plesk réémis sans `jbemeric.com` ni `www` avant le 3 mars 2027 ; Supabase (Site URL et adresses de retour) et Google Branding en `https://jbemeric.com` ; arrêter les constructions de l'ancien projet Netlify `jbemeric` (il coûte 15 crédits à chaque push sur `main`) ; contrôles de la section 10.
 
 **Suite, 3 décembre (16 h 55, Brisbane)** : ancien projet Netlify `jbemeric` en « Stopped builds » (rien supprimé). Supabase, Authentication > URL Configuration : Site URL passée de `http://localhost:3000` (les liens des emails d'authentification menaient donc sur localhost) à `https://jbemeric.com`, adresse de retour `https://jbemeric.com/**`. Google Branding : accueil et confidentialité en `https://jbemeric.com`, domaines autorisés `jbemeric.netlify.app` et `jbemeric.com` ; la vérification du branding n'est pas lancée (inutile, l'application ne sert qu'à lire les avis). Restent : redéploiement de `jbemeric-site` pour la clé Brevo (collée après la mise en ligne de 06 h 34 UTC), certificat Plesk sans `jbemeric.com` ni `www`.
+
+## 15. Migration terminée, un point daté qui reste (3 décembre 2026, 17 h, Brisbane)
+
+Clé Brevo active après la mise en ligne `7d8caa3` (le site s'est reconstruit dans `jbemeric-site`, l'ancien projet ne construit plus).
+
+**Certificat de la messagerie** (`Lets Encrypt jbemeric.com`, fin le **3 mars 2027**) : il couvre encore `jbemeric.com` et `www`, qui pointent sur Netlify. Plesk refuse de le réémettre sans le domaine principal (2.25), et la validation HTTP de ces deux noms échoue désormais. Décision de Yoan : ne rien faire maintenant (option C). À traiter **avant février 2027**, par l'une de ces voies :
+- sortir la messagerie du serveur IONOS (section 9), ce qui rend la question caduque ;
+- ou réémettre une fois par validation DNS (`_acme-challenge` dans la zone OVH), à refaire tous les trois mois ;
+- ou un certificat séparé pour `mail` et `webmail` dans Plesk.
+
+Contrôle de bon fonctionnement des mails du site : message de test par le formulaire de contact, à faire par Yoan.

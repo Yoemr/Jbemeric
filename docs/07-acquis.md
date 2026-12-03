@@ -204,6 +204,22 @@ Le 5 novembre 2026, le banc de contraste a rendu zéro défaut sur le palmarès 
 
 ---
 
+### 2.22 Netlify facture les mises en ligne de main, pas les pushes
+
+300 crédits par cycle sur l'offre gratuite, 15 par mise en ligne en production. Les pushes de branche sont gratuits. Le compteur ne garde que `origin/main` : en enregistrant les pushes de branche, il se modifiait lui-même à chaque push (D-225).
+
+### 2.23 Une équipe Netlify payante protège ses nouveaux projets
+
+Un projet créé dans `Yoemr's team` naît avec « SSO team login » sur tous les déploiements, production comprise : le public tombe sur une page de connexion Netlify. Réglage à ramener sur « non_production » (fait pour `jbemeric-site` le 3 décembre).
+
+### 2.24 WordPress : wp-config.php prime sur Réglages > Général
+
+Les constantes `WP_HOME` et `WP_SITEURL` de `wp-config.php` écrasent les options en base. Pour changer l'adresse de l'ancien site, passer par WP-CLI (`wp config set`). Le compte WordPress de Yoan n'est pas administrateur.
+
+### 2.25 Plesk ne réémet pas un certificat sans le domaine principal
+
+Le formulaire Let's Encrypt de l'abonnement `jbemeric.com` grise son bouton si ni `jbemeric.com` ni la case www ne sont cochés. Depuis la bascule, ces deux noms pointent sur Netlify : le renouvellement automatique du certificat de la messagerie échouera (fin le 3 mars 2027). Voir la fiche de migration, section 15.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

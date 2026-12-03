@@ -105,3 +105,12 @@ Constat de Claude Bureau sur le compte Plus de Yoan : création de GPT « indisp
 - **Inconnue** : sur une offre Plus, ChatGPT permet-il les outils qui écrivent, ou seulement la lecture ? Les sources se contredisent ; à vérifier dans le compte (mode développeur).
 - Testé sur le site d'essai : fausse clé refusée, notification acceptée (202), 11 outils listés, lecture des dates, demande de confirmation pour un prix.
 - **Branché le 3 décembre (21 h 40, Brisbane)** sur le compte ChatGPT Plus de Yoan : « Plugins > Ajouter > Ajouter un serveur MCP personnalisé », URL `https://jbemeric.com/api/mcp/<clé>`, « Sans authentification ». Pas de mode développeur à activer. Deux échecs avant : la première clé contenait des symboles, ChatGPT refusait l'adresse sans même l'appeler (aucune requête dans les journaux Netlify). **La clé doit être faite de lettres et de chiffres seulement.** Lecture vérifiée (« aucune date à venir », exact : 0 vraie date future en base). ChatGPT tutoyait : vouvoiement et recopie du compte rendu ajoutés à la description de chaque outil.
+
+## Les demandes de JB : comprendre avant de transmettre (4 décembre 2026)
+
+Yoan : JB décrit souvent une solution d'hier au lieu de son besoin ; l'assistant doit être critique, chercher à moderniser, et poser des questions « pour qu'on comprenne la problématique qu'il souhaite résoudre et le système qu'il a en tête ». Il ne s'agit pas de refuser.
+
+- Consignes du serveur MCP : rôle de conseiller qui modernise, bienveillant mais franchement critique.
+- `transmettre_demande` porte : la demande, le problème de fond, le système que JB a en tête (étape par étape), au moins trois questions posées à JB avec ses réponses, un avis critique, une alternative moderne. Colonnes ajoutées à `demandes_assistant`.
+- Il en manque : le site renvoie `a_cadrer` avec les questions à poser, sans rien transmettre. Si JB ne sait pas ou ne veut pas répondre, `transmettre_quand_meme` envoie la demande, marquée « cadrage incomplet » pour Yoan.
+- Essayé sur le site d'essai : demande nue renvoyée avec les questions ; demande cadrée transmise ; envoi forcé transmis. Demandes d'essai n° 5 à 7 passées en « refusee ».

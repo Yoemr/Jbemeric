@@ -122,6 +122,27 @@
    fait que le centrer et lui laisser ses 240 px (fiche du 29 novembre 2026). */
 .avis-ta { display: flex; justify-content: center; margin-top: 28px }
 .avis-ta > div { max-width: 100% }
+
+/* Le widget TripAdvisor rangé comme une carte (avis.js le déplace dans la
+   liste dès que les avis Google sont là). Ses couleurs suivent celles des
+   cartes ; le logo garde son fond blanc, il est illisible sur le sombre. */
+.avis-ta.av--ta { display: block; margin-top: 0 }
+.av--ta #CDSWIDSSP { width: auto !important; max-width: none !important }
+.av--ta #CDSWIDSSP .widSSPData {
+  background: transparent !important; border: 0 !important;
+  padding: 0 !important; margin: 0 !important; box-shadow: none !important;
+}
+.av--ta #CDSWIDSSP, .av--ta #CDSWIDSSP * {
+  color: var(--avis-texte) !important;
+  font-family: inherit !important;
+  background-color: transparent !important;
+}
+.av--ta #CDSWIDSSP .widSSPH18 { color: var(--avis-titre) !important }
+.av--ta #CDSWIDSSP .widSSPH11 { color: var(--avis-source) !important }
+.av--ta #CDSWIDSSP .widSSPBranding {
+  display: inline-block; background-color: #fff !important;
+  border-radius: 6px; padding: 6px 10px; margin-bottom: 12px;
+}
 .avis-list:empty { display: none }
 
 /* Résumé des vrais avis (note moyenne, nombre, lien) et lien vers l'avis d'origine */

@@ -114,6 +114,11 @@
               (a.lien ? ' · <a href="' + ech(a.lien) + '" target="_blank" rel="noopener">voir sur ' + src.nom + '</a>' : '') +
             '</div></div>'
         }).join('')
+        // Le widget TripAdvisor prend place comme une carte de plus, à la
+        // suite des avis Google (demande de Yoan, 3 décembre 2026). Il reste
+        // sous la liste tant que Google ne répond pas.
+        var ta = bloc.querySelector('.avis-ta')
+        if (ta) { ta.classList.add('av', 'av--ta'); liste.appendChild(ta) }
         if (lot.length > max && !bloc.querySelector('.avis-plus')) {
           var reste = lot.length - max
           var bouton = document.createElement('button')

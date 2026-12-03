@@ -104,3 +104,12 @@ Relevé fait par Yoan dans l'espace client OVH. Compte `ej93172-ovh`, au nom de 
 ## 9. Après la migration : sortir du serveur IONOS (chantier à part, sans urgence)
 
 Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus besoin de l'informaticien ? » Pour la migration, oui. Pour la durée, non : tant que le serveur existe, il faut l'entretenir (mises à jour de sécurité, licence Plesk, pannes). Après la bascule, il ne porte plus que l'ancien WordPress et les mails. Les mails peuvent partir vers un service géré (OVH ou Google Workspace, quelques euros par boîte et par mois), le WordPress s'éteindre à mesure que ses pages sont refaites. Sans serveur, plus d'entretien ni d'informaticien.
+
+## 10. Contrôles après la bascule (liste du 3 décembre 2026)
+
+1. Fiche Google Business : le champ Site web vaut `https://jbemeric.com/`. Rien à changer ; vérifier que le lien ouvre le nouveau site.
+2. Liens des réseaux (YouTube, Instagram, TikTok) vers `jbemeric.com`. L'adresse profonde de TikTok, `/coaching-en-pilotage-automobile`, existe sur WordPress (200, testé le 3 décembre) et passe par la règle finale de `_redirects` : vérifier après la bascule qu'elle ouvre `ancien.jbemeric.com/coaching-en-pilotage-automobile/`.
+3. Google Auth Platform, Branding : page d'accueil, confidentialité et domaine autorisé de `jbemeric.netlify.app` vers `www.jbemeric.com` (voir l'étape 6).
+4. Avis Google : la fonction rend aussi trois avis négatifs (deux à 1 étoile, un à 2). Règle d'affichage à décider par Yoan.
+5. Netlify se déclare **le jour même** et pas avant : un domaine principal déclaré fait rediriger `jbemeric.netlify.app` vers lui, qui serait encore le WordPress.
+6. Certificat de la messagerie dans Plesk : s'il est le certificat Let's Encrypt de `jbemeric.com`, son renouvellement échouera après la bascule (le domaine ne pointe plus sur le serveur). À vérifier dans le relevé Plesk, et à remplacer par un certificat pour `serveur.jbemeric.com` ou `mail.jbemeric.com`.

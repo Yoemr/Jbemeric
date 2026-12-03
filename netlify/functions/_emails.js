@@ -12,7 +12,7 @@
 // jamais un paiement : la réservation est déjà enregistrée, elle reste visible
 // dans le dashboard.
 
-const SITE = 'https://www.jbemeric.com'
+const SITE = 'https://jbemeric.com'
 const TEL = '06 60 18 87 87'
 const CONDITIONS = 'Les journées ont lieu même sous la pluie. Un report de date se demande au moins 15 jours avant. ' +
   'Une annulation se notifie par lettre recommandée : jusqu\'à 11 jours avant, JB conserve l\'acompte de 30 % ; ' +

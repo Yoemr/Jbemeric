@@ -4,7 +4,7 @@
 // description presents. Plus la geographie, qui depuis D-020 s'exprime par les
 // circuits et jamais par une region.
 
-const DOMAINE = 'https://www.jbemeric.com'
+const DOMAINE = 'https://jbemeric.com'
 const REGIONS = ['PACA', 'Provence · Alpes', 'Région PACA']
 
 // Les URL propres declarees dans _redirects, sous la forme

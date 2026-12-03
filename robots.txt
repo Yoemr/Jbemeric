@@ -7,7 +7,7 @@ Disallow: /signup.html
 Disallow: /mot-de-passe-oublie.html
 Disallow: /coming-soon.html
 
-Sitemap: https://www.jbemeric.com/sitemap.xml
+Sitemap: https://jbemeric.com/sitemap.xml
 
 Disallow: /_data/
 

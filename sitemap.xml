@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.jbemeric.com/</loc>
+    <loc>https://jbemeric.com/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.jbemeric.com/academie.html</loc>
+    <loc>https://jbemeric.com/academie.html</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.jbemeric.com/paddock/palmares.html</loc>
+    <loc>https://jbemeric.com/paddock/palmares.html</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.jbemeric.com/admin/legal/contact.html</loc>
+    <loc>https://jbemeric.com/admin/legal/contact.html</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.jbemeric.com/admin/legal/mentions-legales.html</loc>
+    <loc>https://jbemeric.com/admin/legal/mentions-legales.html</loc>
     <lastmod>2026-04-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.jbemeric.com/admin/legal/confidentialite.html</loc>
+    <loc>https://jbemeric.com/admin/legal/confidentialite.html</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
@@ -39,10 +39,10 @@
 <!-- Pages masquées le 9 octobre 2026, le site se limite au karting
      (docs/chantiers/2026-10-09-site-karting-seul.md). Les remettre ici avec
      leur ligne de theme.css et leur bloc noindex de netlify.toml :
-     https://www.jbemeric.com/academie/competition.html
-     https://www.jbemeric.com/coaching.html
-     https://www.jbemeric.com/evenements
-     https://www.jbemeric.com/paddock.html
-     https://www.jbemeric.com/paddock/articles.html
+     https://jbemeric.com/academie/competition.html
+     https://jbemeric.com/coaching.html
+     https://jbemeric.com/evenements
+     https://jbemeric.com/paddock.html
+     https://jbemeric.com/paddock/articles.html
 -->
 </urlset>

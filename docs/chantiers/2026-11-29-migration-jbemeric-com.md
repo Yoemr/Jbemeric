@@ -128,3 +128,10 @@ Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus beso
 1. Les logiciels de courrier (téléphones, ordinateurs) de chaque boîte : serveur entrant et sortant sur `mail.jbemeric.com`, jamais `jbemeric.com`. Sinon ils cessent de fonctionner le soir de la bascule.
 2. Avec l'informaticien : un certificat pour la messagerie qui ne dépende plus de `jbemeric.com` (`mail`, `webmail`, `serveur`), avant janvier 2027 ; la cause des 44 messages différés ; l'emplacement des sauvegardes ; les 18 mises à jour.
 3. `ancien.jbemeric.com` dans Plesk : alias de l'abonnement `jbemeric.com` (même WordPress), avec son certificat. Geste à confirmer avec l'informaticien, le certificat actuel étant partagé avec la messagerie.
+
+## 12. Relevé du serveur, suite (3 décembre 2026)
+
+- **Les 44 mails différés** sont un seul envoi groupé de JB, « Karting enfants – Nouvelles », du 1er décembre, à 44 parents (41 chez Orange et Wanadoo). Orange freine (code 421, trop de connexions), MessageLabs refuse le serveur, deux serveurs ne répondent pas. Les envois groupés doivent passer par Brevo, déjà authentifié sur le domaine.
+- **Les sauvegardes** sont sur le serveur lui-même (`/var/lib/psa/dumps`), sans copie ailleurs, alerte d'échec désactivée (adresse de l'informaticien, Darius Computer). Proposé : alerte vers Yoan, et une copie mensuelle de la sauvegarde complète sur le Google Drive de Yoan. Les extensions payantes (4 à 14 $ par mois) ne valent pas la peine, le serveur étant appelé à disparaître (section 9).
+- **Les 18 mises à jour** (openssl, PHP interne de Plesk, SASL, rsyslog, nghttp2) ne demandent pas de redémarrage. Feu vert donné le 3 décembre.
+- Disque : 232 Go, 160 Go libres. Serveur en marche depuis 436 jours.

@@ -174,3 +174,7 @@ Clé Brevo active après la mise en ligne `7d8caa3` (le site s'est reconstruit d
 - ou un certificat séparé pour `mail` et `webmail` dans Plesk.
 
 Contrôle de bon fonctionnement des mails du site : message de test par le formulaire de contact, à faire par Yoan.
+
+## 16. Retour vers le nouveau site depuis WordPress (3 décembre 2026, 17 h 20, Brisbane)
+
+Constat de Yoan : une fois sur WordPress, on n'en sortait plus (WordPress écrit ses liens en `ancien.jbemeric.com`), et les anciennes pages reprises s'y affichaient encore. Bloc ajouté en tête de `httpdocs/.htaccess` (sauvegarde `.htaccess.avant-redirections`), en 302 pour pouvoir corriger sans cache : sur `ancien.jbemeric.com`, `/` (sans paramètre), `/palmares/`, `/presentation-php/palmares/`, `/contact/`, `/mentions-legales/`, `/kart-enfant/`, `/nos-voitures/karting-enfant/` renvoient vers leur page sur `jbemeric.com`. Vérifié d'ici : les sept adresses redirigent, `/calendrier/`, `/blog/`, `/wp-admin/` et `/?p=483` restent à WordPress. À passer en 301 une fois validé. Chaque page neuve à venir ajoute sa ligne ici en plus de retirer sa règle 302 de `_redirects`.

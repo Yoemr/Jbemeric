@@ -220,6 +220,10 @@ Les constantes `WP_HOME` et `WP_SITEURL` de `wp-config.php` écrasent les option
 
 Le formulaire Let's Encrypt de l'abonnement `jbemeric.com` grise son bouton si ni `jbemeric.com` ni la case www ne sont cochés. Depuis la bascule, ces deux noms pointent sur Netlify : le renouvellement automatique du certificat de la messagerie échouera (fin le 3 mars 2027). Voir la fiche de migration, section 15.
 
+### 2.26 Netlify : CONTEXT n'existe pas dans une fonction
+
+`CONTEXT` (production, branch-deploy, deploy-preview) n'est donné qu'à la construction. Une fonction qui le lit à l'exécution le trouve vide. `outil-dev/contexte.js` l'écrit dans `netlify/functions/_contexte.json` à chaque construction ; les fonctions lisent ce fichier.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

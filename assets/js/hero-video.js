@@ -25,7 +25,7 @@
   // La définition vit dans routes.js (ROUTES.VIDEO_FOND : grand écran, et
   // animations non réduites). Repli identique si ce script passe avant.
   function requeteVideoFond() {
-    return (window.ROUTES && window.ROUTES.VIDEO_FOND) || '(min-width: 700px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)'
+    return (window.ROUTES && window.ROUTES.VIDEO_FOND) || '(min-width: 700px) and (min-height: 450px) and (prefers-reduced-motion: no-preference)'
   }
 
   function charger() {

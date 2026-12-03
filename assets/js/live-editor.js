@@ -817,7 +817,7 @@ function _makeImgFromVideo(vid, url) {
 // Même règle que hero-video.js : ROUTES.VIDEO_FOND, grand écran et
 // animations non réduites.
 function _videoFond() {
-  var q = (window.ROUTES && window.ROUTES.VIDEO_FOND) || '(min-width: 700px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)'
+  var q = (window.ROUTES && window.ROUTES.VIDEO_FOND) || '(min-width: 700px) and (min-height: 450px) and (prefers-reduced-motion: no-preference)'
   return !window.matchMedia || window.matchMedia(q).matches
 }
 

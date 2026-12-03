@@ -130,7 +130,11 @@
   // large et chargeait les 45 Mo de l'accueil. La hauteur l'exclut.
   // Les vidéos YouTube n'en dépendent plus depuis le 13 octobre 2026 :
   // videos.js montre une miniature partout et ne pose le lecteur qu'au clic.
-  ROUTES.GRAND_ECRAN = '(min-width: 700px) and (min-height: 600px)'
+  // 450 px de haut depuis le 3 décembre 2026 (600 avant) : un portable dont
+  // Windows agrandit l'affichage (125 ou 150 %) ou un navigateur zoomé
+  // descendait sous 600 et perdait la vidéo, comme JB. Un téléphone à
+  // l'horizontale reste sous 450 (430 au plus).
+  ROUTES.GRAND_ECRAN = '(min-width: 700px) and (min-height: 450px)'
   // Vidéos de fond : le grand écran, sauf pour un visiteur qui a demandé à
   // son système de réduire les animations. Il garde l'image d'attente, comme
   // un téléphone. Lu par hero-video.js et live-editor.js.

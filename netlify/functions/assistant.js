@@ -98,13 +98,16 @@ const TABLES = {
   },
   circuits: {
     table: 'circuits', titre: 'les circuits', une: 'le circuit',
-    lire: 'id,nom,region,type,pays', ecrire: [], creer: false, argent: [], tri: 'nom.asc',
+    // Création permise depuis le 3 décembre 2026 : JB attendait le circuit du
+    // Rove pour publier six dates (demande n° 2).
+    lire: 'id,nom,region,type,pays', ecrire: ['nom', 'region', 'type', 'pays'], creer: true, argent: [], tri: 'nom.asc',
     nommer: l => 'le circuit ' + l.nom,
   },
 }
 
 // Le nom en clair d'une colonne, pour le compte rendu de JB.
 const CHAMP = {
+  nom: 'le nom', region: 'la région', pays: 'le pays',
   date_event: 'la date', type: 'le nom affiché', status: 'le statut', prix: 'le prix par personne',
   nb_places: 'le nombre de places', circuit_id: 'le circuit', formule_id: 'la formule',
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',

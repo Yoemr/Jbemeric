@@ -466,15 +466,22 @@ async function demande(corps) {
     pourquoi: B.texte(corps.pourquoi, 2000) || null,
     detail: B.texte(corps.detail, 4000) || null,
   }
-  const manque = ['demande', 'probleme', 'systeme_imagine', 'questions_reponses', 'avis', 'alternative'].filter(k => !d[k] || d[k].length < 20)
+  // Yoan, 4 décembre : il ne s'agit pas de refuser, mais de comprendre. Une
+  // demande incomplète revient à l'assistant avec les questions à poser ; si
+  // JB ne sait pas ou ne veut pas répondre, l'assistant la transmet quand
+  // même (transmettre_quand_meme), et Yoan voit ce qui manque.
+  const manque = ['probleme', 'systeme_imagine', 'questions_reponses', 'avis', 'alternative'].filter(k => !d[k] || d[k].length < 20)
   const questions = (d.questions_reponses.match(/\?/g) || []).length
-  if (manque.length || questions < 3) {
-    return rep(400, {
-      erreur: 'Demande pas encore transmise : elle n\'est pas cadrée.' + (manque.length ? ' Il manque : ' + manque.join(', ') + '.' : '') +
-        (questions < 3 ? ' Il faut au moins trois questions posées à JB, avec ses réponses.' : ''),
+  if (!d.demande) return rep(400, { erreur: 'Décrivez la demande.' })
+  if ((manque.length || questions < 3) && !corps.transmettre_quand_meme) {
+    return rep(200, {
+      a_cadrer: true,
       a_faire: CADRAGE,
+      encore_a_comprendre: manque,
+      consigne: 'Rien n\'est encore transmis, et ce n\'est pas un refus : posez d\'abord ces questions à JB, une à la fois, avec bienveillance, pour que Yoan comprenne son besoin et le système qu\'il imagine. Puis refaites l\'appel avec ses réponses. S\'il ne sait pas ou ne veut pas répondre, refaites l\'appel avec transmettre_quand_meme: true.',
     })
   }
+  if (manque.length || questions < 3) d.detail = '[Cadrage incomplet : ' + (manque.join(', ') || 'moins de trois questions') + '] ' + (d.detail || '')
   const l = (await B.sb('demandes_assistant', { methode: 'POST', corps: d }))[0]
   await E.sansRisque(() => E.pourYoan('[Assistant JB] Demande n° ' + l.id + ' : ' + court(d.demande, 70),
     'Demande de JB à son assistant ChatGPT, ' + new Date().toISOString() + '\n\n' +

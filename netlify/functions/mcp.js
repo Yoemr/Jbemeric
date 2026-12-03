@@ -63,8 +63,8 @@ const OUTILS = [
   { name: 'annuler_modification', description: 'Annule une modification par son numéro : tout revient comme avant.',
     inputSchema: { type: 'object', required: ['numero'], properties: { numero: { type: 'integer' } } },
     appel: a => ['POST', 'journal/' + Number(a.numero) + '/annuler'] },
-  { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Le site refuse une demande non cadrée : il faut le problème de fond, le système que JB a en tête, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne.',
-    inputSchema: { type: 'object', required: ['demande', 'probleme', 'systeme_imagine', 'questions_reponses', 'avis', 'alternative'], properties: {
+  { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Pour que Yoan comprenne, la demande comporte le problème de fond, le système que JB a en tête, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne. S\'il en manque, le site renvoie les questions à poser à JB.',
+    inputSchema: { type: 'object', required: ['demande'], properties: {
       demande: { type: 'string', description: 'Ce que JB a demandé, avec ses mots' },
       probleme: { type: 'string', description: 'Le besoin de fond : ce qu\'il veut obtenir, pour qui, et pourquoi' },
       systeme_imagine: { type: 'string', description: 'Le système que JB a en tête, étape par étape, tel qu\'il l\'imagine : qui fait quoi, dans quel ordre, avec quel outil' },
@@ -72,7 +72,8 @@ const OUTILS = [
       avis: { type: 'string', description: 'Avis critique : ce qui est daté ou compliqué dans la solution qu\'il imagine' },
       alternative: { type: 'string', description: 'La solution moderne et automatisée proposée, et ce que JB en a pensé' },
       pourquoi: { type: 'string', description: 'Pourquoi les outils actuels ne suffisent pas' },
-      detail: { type: 'string', description: 'Précisions techniques pour Yoan' } } },
+      detail: { type: 'string', description: 'Précisions techniques pour Yoan' },
+      transmettre_quand_meme: { type: 'boolean', description: 'Seulement si JB ne sait pas ou ne veut pas répondre aux questions' } } },
     appel: a => ['POST', 'demandes', {}, a] },
 ]
 

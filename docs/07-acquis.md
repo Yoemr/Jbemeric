@@ -224,6 +224,10 @@ Le formulaire Let's Encrypt de l'abonnement `jbemeric.com` grise son bouton si n
 
 `CONTEXT` (production, branch-deploy, deploy-preview) n'est donné qu'à la construction. Une fonction qui le lit à l'exécution le trouve vide. `outil-dev/contexte.js` l'écrit dans `netlify/functions/_contexte.json` à chaque construction ; les fonctions lisent ce fichier.
 
+### 2.27 ChatGPT : plus de GPT personnalisés après le 11 décembre 2026
+
+OpenAI retire les GPT personnalisés et leurs actions (schéma OpenAPI). L'assistant de JB passe par un serveur MCP (`netlify/functions/mcp.js`), qui n'accepte que OAuth ou aucune authentification côté ChatGPT : la clé est dans l'adresse.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

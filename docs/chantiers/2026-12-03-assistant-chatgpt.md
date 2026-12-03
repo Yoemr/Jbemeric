@@ -94,3 +94,13 @@ Ce que tu ne sais pas faire
 Photos
 - Si JB t'envoie une photo pour une page : remplacerImage. Pour une date : deposerPhoto, puis modifierLigne sur la date avec photo = l'adresse obtenue.
 ```
+
+## Changement de cap, 3 décembre 2026 (soir) : MCP au lieu d'un GPT
+
+Constat de Claude Bureau sur le compte Plus de Yoan : création de GPT « indisponible », retrait des GPT personnalisés le **11 décembre 2026** pour toutes les offres, remplacés par des « plugins » ; les actions (notre `openapi.json`) ne sont pas reprises. Il faut un serveur MCP.
+
+- `netlify/functions/mcp.js`, adresse `https://jbemeric.com/api/mcp/<ASSISTANT_CLE>` : JSON-RPC (initialize, tools/list, tools/call, ping), 11 outils qui appellent la fonction `assistant` et gardent toutes ses règles. Les consignes de l'assistant sont envoyées par le serveur lui-même (`instructions` de l'initialisation).
+- ChatGPT n'accepte pour un serveur MCP que OAuth ou aucune authentification : la clé est dans l'adresse. Cette adresse ne se donne à personne.
+- Les photos jointes à la conversation ne passent pas (pas d'`openaiFileIdRefs` en MCP) : `remplacer_image` et `deposer_photo` prennent une adresse d'image en ligne. La photo d'une date reste possible depuis le tableau de bord.
+- **Inconnue** : sur une offre Plus, ChatGPT permet-il les outils qui écrivent, ou seulement la lecture ? Les sources se contredisent ; à vérifier dans le compte (mode développeur).
+- Testé sur le site d'essai : fausse clé refusée, notification acceptée (202), 11 outils listés, lecture des dates, demande de confirmation pour un prix.

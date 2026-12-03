@@ -70,3 +70,12 @@ Afficher les avis sur d'autres pages que l'Académie. Trustpilot. L'inventaire d
 Accès à l'API Business Profile accordé par Google le 30 novembre (projet 152948714377, quota 300 requêtes par minute). « Google My Business API » activée par Yoan le 3 décembre. La fonction `avis-google` rend la note (4,7), le nombre (38) et 32 avis avec texte ; 5 parlent de karting et s'affichent sur l'Académie et l'accueil. Note arrondie à un chiffre (Google la rend en flottant). Les 3 avis saisis à la main dans la table `avis` passent en `visible = false`, sans suppression (décision du 29 novembre). Le rappel du 10 décembre est retiré.
 
 Règle d'affichage, Yoan le 3 décembre : **l'Académie et l'accueil gardent le filtre karting** (après un malentendu : le filtre avait été retiré une heure). Le bouton « Afficher les N autres avis » reste en place pour toute liste de plus de 6 avis (`data-avis-max`).
+
+## Fiche Google Business, 3 décembre 2026 (soir)
+
+Après la réponse de JB (horaires de contact distincts des jours de stage, zones de Brignoles à Aix) :
+- **Horaires** : lundi à dimanche, 8 h à 20 h (avant : lundi à samedi 7 h à 19 h, et à l'origine « 24 h/24 »).
+- **Adresse** : reste visible. Google l'impose pour la catégorie « École de pilotage » (impossible de la masquer sans changer de catégorie).
+- **Zones desservies** (20 au plus) : Nîmes, Avignon et le doublon « 13090 Aix-en-Provence » retirés ; Brignoles, Trets et Le Rove ajoutés.
+- **Description** : dernière phrase remplacée par « Stages tous les jours de la semaine, y compris le dimanche, sur réservation. » (693 caractères sur 750).
+Modifications en attente de validation par Google.

@@ -113,3 +113,18 @@ Question de Yoan, 1er décembre : « si on se met sur Plesk, on n'aura plus beso
 4. Avis Google : filtre karting gardé sur l'Académie et l'accueil (décision du 3 décembre).
 5. Netlify se déclare **le jour même** et pas avant : un domaine principal déclaré fait rediriger `jbemeric.netlify.app` vers lui, qui serait encore le WordPress.
 6. Certificat de la messagerie dans Plesk : s'il est le certificat Let's Encrypt de `jbemeric.com`, son renouvellement échouera après la bascule (le domaine ne pointe plus sur le serveur). À vérifier dans le relevé Plesk, et à remplacer par un certificat pour `serveur.jbemeric.com` ou `mail.jbemeric.com`.
+
+## 11. Étape 1 faite et relevé du serveur, 3 décembre 2026
+
+**DNS (OVH, série 2096264261)** : MX 10 et les CNAME `mail`, `webmail`, `smtp`, `imap`, `pop`, `ftp` pointent sur `serveur.jbemeric.com` ; `ancien.jbemeric.com A 212.227.225.207` ajouté. Rien supprimé. La zone d'avant (série 2096245530) est sauvegardée dans le rapport de Claude Bureau du 3 décembre.
+
+**Serveur (Plesk, lecture seule)** : Plesk Obsidian 18.0.82 Web Host, Ubuntu 22.04, nom `serveur.jbemeric.com`, 18 mises à jour système en attente. Abonnement `jbemeric.com` (racine `httpdocs`, PHP 8.3), alias désactivé `pilotage-pas-cher.com`. WordPress géré par WP Toolkit, plus une copie `/staging` en panne. Sauvegardes quotidiennes (dernière le 3 décembre), emplacement non relevé : si elles sont sur le même disque, une panne les emporte avec le reste.
+
+**Messagerie : 5 boîtes** `jbemeric@`, `jessica@`, `marie@` (2,57 Go), `cecilia@`, `postmaster@`, sans redirection. **44 messages différés** dans la file d'envoi, cause inconnue.
+
+**Certificat** : un seul certificat Let's Encrypt pour `jbemeric.com`, `www` et `webmail`, qui protège aussi IMAP, POP et SMTP. Fin le 7 février 2027. Après la bascule, son renouvellement échouera (jbemeric.com et www pointeront sur Netlify).
+
+**Avant la bascule, à faire :**
+1. Les logiciels de courrier (téléphones, ordinateurs) de chaque boîte : serveur entrant et sortant sur `mail.jbemeric.com`, jamais `jbemeric.com`. Sinon ils cessent de fonctionner le soir de la bascule.
+2. Avec l'informaticien : un certificat pour la messagerie qui ne dépende plus de `jbemeric.com` (`mail`, `webmail`, `serveur`), avant janvier 2027 ; la cause des 44 messages différés ; l'emplacement des sauvegardes ; les 18 mises à jour.
+3. `ancien.jbemeric.com` dans Plesk : alias de l'abonnement `jbemeric.com` (même WordPress), avec son certificat. Geste à confirmer avec l'informaticien, le certificat actuel étant partagé avec la messagerie.

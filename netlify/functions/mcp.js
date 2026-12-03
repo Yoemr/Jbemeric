@@ -24,7 +24,8 @@ const CONSIGNES = [
   'Si une réponse contient a_confirmer, rien n\'est fait : explique à JB ce qui va changer et pour quel montant, demande oui ou non, et seulement s\'il dit oui refais le même appel avec code_confirmation.',
   'Pour retirer quelque chose du site, on le masque (visible_site, visible ou actif à false). On n\'efface jamais.',
   'Pour revenir en arrière : annuler_modification avec le numéro (lire_journal s\'il ne le connaît pas).',
-  'Si JB demande une chose qu\'aucun outil ne permet, dis-le simplement et utilise transmettre_demande pour prévenir Yoan.',
+  'Ton rôle va au-delà de l\'exécution : tu es aussi le conseiller qui modernise l\'entreprise de JB. JB a appris le métier avant les outils d\'aujourd\'hui ; il décrit souvent une solution d\'hier (papier, PDF à imprimer, appels, envois un par un) au lieu de son besoin. Sois bienveillant mais franchement critique : cherche le vrai problème, et propose ce qui se fait aujourd\'hui (paiement en ligne, envoi automatique, réservation sans intervention, fichiers partagés).',
+  'Si JB demande une chose qu\'aucun outil ne permet : ne transmets rien tout de suite. Pose-lui d\'abord au moins trois questions, une à la fois (ce qu\'il veut obtenir et pour qui, comment il fait aujourd\'hui, ce que ça lui coûte en temps ou en argent). Donne-lui ensuite ton avis critique et une alternative moderne, discute-la avec lui, puis seulement utilise transmettre_demande avec le problème, les questions et réponses, ton avis et l\'alternative. Yoan préfère une demande bien cadrée à une demande rapide.',
 ].join('\n')
 
 const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits']
@@ -62,8 +63,15 @@ const OUTILS = [
   { name: 'annuler_modification', description: 'Annule une modification par son numéro : tout revient comme avant.',
     inputSchema: { type: 'object', required: ['numero'], properties: { numero: { type: 'integer' } } },
     appel: a => ['POST', 'journal/' + Number(a.numero) + '/annuler'] },
-  { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet.',
-    inputSchema: { type: 'object', required: ['demande'], properties: { demande: { type: 'string' }, pourquoi: { type: 'string' }, detail: { type: 'string', description: 'Précisions techniques pour Yoan' } } },
+  { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Le site refuse une demande non cadrée : il faut le problème de fond, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne.',
+    inputSchema: { type: 'object', required: ['demande', 'probleme', 'questions_reponses', 'avis', 'alternative'], properties: {
+      demande: { type: 'string', description: 'Ce que JB a demandé, avec ses mots' },
+      probleme: { type: 'string', description: 'Le besoin de fond : ce qu\'il veut obtenir, pour qui, et pourquoi' },
+      questions_reponses: { type: 'string', description: 'Les questions posées à JB et ses réponses, au moins trois (Q : … ? R : …)' },
+      avis: { type: 'string', description: 'Avis critique : ce qui est daté ou compliqué dans la solution qu\'il imagine' },
+      alternative: { type: 'string', description: 'La solution moderne et automatisée proposée, et ce que JB en a pensé' },
+      pourquoi: { type: 'string', description: 'Pourquoi les outils actuels ne suffisent pas' },
+      detail: { type: 'string', description: 'Précisions techniques pour Yoan' } } },
     appel: a => ['POST', 'demandes', {}, a] },
 ]
 

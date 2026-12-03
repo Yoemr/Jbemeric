@@ -446,17 +446,46 @@ async function annuler(numero) {
 }
 
 // ── Les demandes pour Yoan ──────────────────────────────────────────────────
+// Yoan, 4 décembre 2026 : JB formule souvent une solution d'hier (« un PDF à
+// imprimer ») au lieu du besoin (« que le client ait son bon tout de suite,
+// sans que j'y touche »). L'assistant doit d'abord cadrer : le vrai problème,
+// des questions à JB avec ses réponses, un avis critique et une solution
+// moderne. Le serveur refuse une demande qui n'a pas ces quatre parties :
+// la règle ne dépend pas de la bonne volonté de ChatGPT.
+const CADRAGE = 'Avant de transmettre, cadrez la demande avec JB : (1) le probleme de fond, ce qu\'il veut obtenir et pour qui, pas la solution qu\'il imagine ; ' +
+  '(2) au moins trois questions posées à JB avec ses réponses (qui fait quoi aujourd\'hui, combien de fois, ce qui coûte du temps ou de l\'argent, ce qui se passe si on ne fait rien) ; ' +
+  '(3) votre avis critique : en quoi sa solution est datée, ou trop compliquée ; (4) une alternative moderne et automatisée, la plus simple possible pour lui et ses clients.'
 async function demande(corps) {
-  const d = { demande: B.texte(corps.demande, 2000), pourquoi: B.texte(corps.pourquoi, 2000) || null, detail: B.texte(corps.detail, 4000) || null }
-  if (!d.demande) return rep(400, { erreur: 'Décrivez la demande.' })
+  const d = {
+    demande: B.texte(corps.demande, 2000),
+    probleme: B.texte(corps.probleme, 2000),
+    questions_reponses: B.texte(corps.questions_reponses, 4000),
+    avis: B.texte(corps.avis, 3000),
+    alternative: B.texte(corps.alternative, 3000),
+    pourquoi: B.texte(corps.pourquoi, 2000) || null,
+    detail: B.texte(corps.detail, 4000) || null,
+  }
+  const manque = ['demande', 'probleme', 'questions_reponses', 'avis', 'alternative'].filter(k => !d[k] || d[k].length < 20)
+  const questions = (d.questions_reponses.match(/\?/g) || []).length
+  if (manque.length || questions < 3) {
+    return rep(400, {
+      erreur: 'Demande pas encore transmise : elle n\'est pas cadrée.' + (manque.length ? ' Il manque : ' + manque.join(', ') + '.' : '') +
+        (questions < 3 ? ' Il faut au moins trois questions posées à JB, avec ses réponses.' : ''),
+      a_faire: CADRAGE,
+    })
+  }
   const l = (await B.sb('demandes_assistant', { methode: 'POST', corps: d }))[0]
   await E.sansRisque(() => E.pourYoan('[Assistant JB] Demande n° ' + l.id + ' : ' + court(d.demande, 70),
     'Demande de JB à son assistant ChatGPT, ' + new Date().toISOString() + '\n\n' +
-    'CE QU\'IL VOULAIT\n' + d.demande + '\n\n' +
-    'POURQUOI L\'ASSISTANT N\'A PAS PU\n' + (d.pourquoi || '(non précisé)') + '\n\n' +
+    'CE QUE JB DEMANDE\n' + d.demande + '\n\n' +
+    'LE PROBLÈME DE FOND\n' + d.probleme + '\n\n' +
+    'QUESTIONS POSÉES À JB ET SES RÉPONSES\n' + d.questions_reponses + '\n\n' +
+    'AVIS CRITIQUE DE L\'ASSISTANT\n' + d.avis + '\n\n' +
+    'ALTERNATIVE MODERNE PROPOSÉE\n' + d.alternative + '\n\n' +
+    'POURQUOI L\'ASSISTANT NE PEUT PAS LE FAIRE\n' + (d.pourquoi || '(non précisé)') + '\n\n' +
     'DÉTAIL TECHNIQUE\n' + (d.detail || '(aucun)') + '\n\n' +
     'Rangée dans la table demandes_assistant, n° ' + l.id + '.'))
-  return rep(200, { ok: true, numero: l.id, compte_rendu: 'J\'ai transmis votre demande à Yoan (demande n° ' + l.id + '). Il vous dira si c\'est possible.' })
+  return rep(200, { ok: true, numero: l.id, compte_rendu: 'J\'ai transmis votre demande à Yoan (demande n° ' + l.id + '), avec vos réponses et la solution que je vous ai proposée. Il vous dira ce qu\'il en pense.' })
 }
 
 // ── L'aiguillage ────────────────────────────────────────────────────────────

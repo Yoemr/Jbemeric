@@ -1647,6 +1647,13 @@ async function jouer(p) {
     // moment ou l'on peut remplacer fetch pour servir des donnees choisies :
     // apres la navigation, le calendrier a deja lance sa requete.
     if (p.prelude) await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: p.prelude })
+    // La fenêtre de gestion vérifie la session avec la vraie bibliothèque
+    // Supabase (cdn.jsdelivr.net). Si elle se charge, elle ne trouve aucun
+    // administrateur et part vers la connexion avant que le parcours ne
+    // simule la sienne. Ces parcours ne passaient que parce que le réseau
+    // bloquait ce serveur ; on la bloque donc ici, quel que soit le réseau
+    // (4 décembre 2026, acquis 2.28).
+    if (p.prelude === PRELUDE_GESTION) await envoyer('Network.setBlockedURLs', { urls: ['*cdn.jsdelivr.net/npm/@supabase*'] })
     await envoyer('Page.navigate', { url: `${BASE}/${p.page}` })
     await dormir(2500)
 

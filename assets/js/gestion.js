@@ -739,5 +739,6 @@ window.JBE = (function () {
   return {
     onglet: onglet, demarrer: demarrer, requete: requete, ech: ech, dire: dire,
     rafraichir: rafraichir, formulaire: formulaire, fermer: fermerModale,
+    editer: editer,   // pour un onglet qui garde « Modifier » sans « Supprimer » (Circuits)
   }
 })()

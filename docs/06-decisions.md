@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 4 décembre 2026, l'assistant et le tableau de bord
+
+### D-227, Tout ce que l'assistant sait faire se fait aussi à la main
+
+Yoan, 4 décembre : « chaque fois que tu permets une action à l'IA, il faudrait aussi améliorer le dashboard pour que ce soit fait manuellement ». Toute table ou colonne ouverte en écriture à l'assistant (`TABLES` de `netlify/functions/assistant.js`) a son équivalent dans la gestion (`admin/gestion.html`). Premier écart comblé : l'onglet **Circuits** (`gestion-circuits.js`, créer et modifier, sans suppression puisque des dates s'y rattachent).
+
 ## 3 décembre 2026, les crédits Netlify et la bascule
 
 ### D-226, jbemeric.com passe sur le nouveau site, dans l'équipe Netlify payante

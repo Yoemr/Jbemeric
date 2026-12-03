@@ -228,6 +228,10 @@ Le formulaire Let's Encrypt de l'abonnement `jbemeric.com` grise son bouton si n
 
 OpenAI retire les GPT personnalisés et leurs actions (schéma OpenAPI). L'assistant de JB passe par un serveur MCP (`netlify/functions/mcp.js`), qui n'accepte que OAuth ou aucune authentification côté ChatGPT : la clé est dans l'adresse.
 
+### 2.28 Les parcours de la gestion dépendaient du réseau
+
+La page de gestion charge `supabase-js` depuis cdn.jsdelivr.net pour vérifier la session. Tant que ce serveur était bloqué, l'import échouait, et les parcours simulaient la session. Le jour où il est devenu joignable (4 décembre 2026), la page partait vers la connexion et cinq parcours échouaient, avant comme après la modification en cours (contrôle fait sur la version précédente). `parcours.js` bloque maintenant ce serveur lui-même pour ces parcours.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

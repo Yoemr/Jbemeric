@@ -68,3 +68,5 @@ Afficher les avis sur d'autres pages que l'Académie. Trustpilot. L'inventaire d
 ## Mise en service, 3 décembre 2026
 
 Accès à l'API Business Profile accordé par Google le 30 novembre (projet 152948714377, quota 300 requêtes par minute). « Google My Business API » activée par Yoan le 3 décembre. La fonction `avis-google` rend la note (4,7), le nombre (38) et 32 avis avec texte ; 5 parlent de karting et s'affichent sur l'Académie et l'accueil. Note arrondie à un chiffre (Google la rend en flottant). Les 3 avis saisis à la main dans la table `avis` passent en `visible = false`, sans suppression (décision du 29 novembre). Le rappel du 10 décembre est retiré.
+
+Règle d'affichage, Yoan le 3 décembre : **tous les avis**, négatifs compris (« laisse tous les avis pour l'instant »). Filtre karting retiré de l'Académie et de l'accueil ; les 6 plus récents s'affichent, les autres derrière « Afficher les N autres avis » (`data-avis-max`, 6 par défaut).

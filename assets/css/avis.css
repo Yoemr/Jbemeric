@@ -128,3 +128,14 @@
 .avis-resume { margin: 0 0 18px; font-size: 15px; color: var(--avis-texte) }
 .avis-resume strong { font-size: 22px; color: var(--avis-titre) }
 .avis-resume a, .av--direct .av-source a { color: var(--avis-lien) }
+
+/* Tous les avis Google, les premiers seulement à l'ouverture (3 décembre 2026) */
+.av--plus { display: none }
+.avis--tout .av--plus { display: block }
+.avis-plus {
+  display: block; margin: 22px auto 0; padding: 12px 22px;
+  background: transparent; border: 1px solid var(--avis-lien); border-radius: 4px;
+  color: var(--avis-lien); font-family: 'DM Mono', monospace; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+}
+.avis-plus:hover { color: var(--avis-titre); border-color: var(--avis-titre) }

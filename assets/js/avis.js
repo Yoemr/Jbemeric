@@ -101,14 +101,31 @@
         var liste = bloc.querySelector('.avis-list')
         if (!liste) return
         bloc.dataset.avisDirect = 'charge'
-        liste.innerHTML = lot.map(function (a) {
-          return '<div class="av av--direct">' +
+        // Tous les avis, décision de Yoan du 3 décembre 2026 (filtre karting
+        // retiré). Les premiers seulement à l'ouverture, les autres derrière un
+        // bouton : 32 cartes d'affilée noieraient la page. data-avis-max règle
+        // le nombre, 6 par défaut.
+        var max = parseInt(bloc.getAttribute('data-avis-max'), 10) || 6
+        liste.innerHTML = lot.map(function (a, i) {
+          return '<div class="av av--direct' + (i >= max ? ' av--plus' : '') + '">' +
             '<div class="av-note" aria-label="' + ech(a.note) + ' sur 5">' + etoiles(a.note) + '</div>' +
             '<p class="av-texte">"' + ech(a.texte) + '"</p>' +
             '<div class="av-source">' + ech(a.auteur) + ' · ' + ech(a.quand) +
               (a.lien ? ' · <a href="' + ech(a.lien) + '" target="_blank" rel="noopener">voir sur ' + src.nom + '</a>' : '') +
             '</div></div>'
         }).join('')
+        if (lot.length > max && !bloc.querySelector('.avis-plus')) {
+          var reste = lot.length - max
+          var bouton = document.createElement('button')
+          bouton.type = 'button'
+          bouton.className = 'avis-plus'
+          bouton.textContent = 'Afficher les ' + reste + ' autres avis'
+          bouton.addEventListener('click', function () {
+            bloc.classList.add('avis--tout')
+            bouton.remove()
+          })
+          liste.parentNode.insertBefore(bouton, liste.nextSibling)
+        }
         var resume = bloc.querySelector('.avis-resume')
         if (!resume) { resume = document.createElement('p'); resume.className = 'avis-resume'; liste.parentNode.insertBefore(resume, liste) }
         // Google rend la note en flottant (4.699999809265137) : un chiffre après la virgule.

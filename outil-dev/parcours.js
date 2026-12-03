@@ -1513,7 +1513,7 @@ const PARCOURS = [
     })()`,
   },
   {
-    nom: 'avis, les vrais avis Google en direct, filtres sur le karting',
+    nom: 'avis, les vrais avis Google en direct, tous affiches, les premiers d abord',
     page: 'academie.html',
     largeur: 1300,
     // La fonction avis-google est simulee : deux avis, dont un seul parle de
@@ -1534,7 +1534,8 @@ const PARCOURS = [
     attendu: `(function () {
       var cartes = document.querySelectorAll('#avis .av--direct')
       var resume = (document.querySelector('#avis .avis-resume') || {}).textContent || ''
-      if (cartes.length !== 1) return 'attendu un avis karting, trouve ' + cartes.length
+      // 3 decembre 2026 : plus de filtre karting, les deux avis sortent.
+      if (cartes.length !== 2) return 'attendu les deux avis, trouve ' + cartes.length
       if (!/4,9/.test(resume) || !/37 avis Google/.test(resume)) return 'resume : ' + resume
       return !!document.querySelector('#avis .av--direct a[href*="maps.google"]') || 'pas de lien vers l avis d origine'
     })()`,

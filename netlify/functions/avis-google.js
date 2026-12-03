@@ -93,7 +93,7 @@ async function parBusinessProfile() {
     const j = await json('https://mybusiness.googleapis.com/v4/' + lieu + '/reviews?pageSize=50' +
       (page ? '&pageToken=' + encodeURIComponent(page) : ''), auth)
     avis = avis.concat(j.reviews || [])
-    note = j.averageRating || note
+    note = j.averageRating ? Math.round(j.averageRating * 10) / 10 : note
     nombre = j.totalReviewCount || nombre
     page = j.nextPageToken
   } while (page && avis.length < 500)

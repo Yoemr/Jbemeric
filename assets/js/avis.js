@@ -111,7 +111,8 @@
         }).join('')
         var resume = bloc.querySelector('.avis-resume')
         if (!resume) { resume = document.createElement('p'); resume.className = 'avis-resume'; liste.parentNode.insertBefore(resume, liste) }
-        resume.innerHTML = '<strong>' + String(d.note).replace('.', ',') + '</strong> ' + etoilesNote(d.note) +
+        // Google rend la note en flottant (4.699999809265137) : un chiffre après la virgule.
+        resume.innerHTML = '<strong>' + (Math.round(d.note * 10) / 10).toFixed(1).replace('.', ',') + '</strong> ' + etoilesNote(d.note) +
           ' · ' + d.nombre + ' avis ' + src.nom +
           (d.lien ? ' · <a href="' + ech(d.lien) + '" target="_blank" rel="noopener">tous les avis</a>' : '')
       })

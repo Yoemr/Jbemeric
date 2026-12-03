@@ -64,3 +64,7 @@ Les faits de cette description viennent du site (âges, Brignoles, 37 ans) et de
 ## Hors de cette fiche
 
 Afficher les avis sur d'autres pages que l'Académie. Trustpilot. L'inventaire des avis pour en tirer des textes (piste 3), possible dès que l'API Business Profile donne les 38 avis.
+
+## Mise en service, 3 décembre 2026
+
+Accès à l'API Business Profile accordé par Google le 30 novembre (projet 152948714377, quota 300 requêtes par minute). « Google My Business API » activée par Yoan le 3 décembre. La fonction `avis-google` rend la note (4,7), le nombre (38) et 32 avis avec texte ; 5 parlent de karting et s'affichent sur l'Académie et l'accueil. Note arrondie à un chiffre (Google la rend en flottant). Les 3 avis saisis à la main dans la table `avis` passent en `visible = false`, sans suppression (décision du 29 novembre). Le rappel du 10 décembre est retiré.

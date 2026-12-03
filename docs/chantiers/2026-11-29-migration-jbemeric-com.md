@@ -178,3 +178,9 @@ Contrôle de bon fonctionnement des mails du site : message de test par le formu
 ## 16. Retour vers le nouveau site depuis WordPress (3 décembre 2026, 17 h 20, Brisbane)
 
 Constat de Yoan : une fois sur WordPress, on n'en sortait plus (WordPress écrit ses liens en `ancien.jbemeric.com`), et les anciennes pages reprises s'y affichaient encore. Bloc ajouté en tête de `httpdocs/.htaccess` (sauvegarde `.htaccess.avant-redirections`), en 302 pour pouvoir corriger sans cache : sur `ancien.jbemeric.com`, `/` (sans paramètre), `/palmares/`, `/presentation-php/palmares/`, `/contact/`, `/mentions-legales/`, `/kart-enfant/`, `/nos-voitures/karting-enfant/` renvoient vers leur page sur `jbemeric.com`. Vérifié d'ici : les sept adresses redirigent, `/calendrier/`, `/blog/`, `/wp-admin/` et `/?p=483` restent à WordPress. À passer en 301 une fois validé. Chaque page neuve à venir ajoute sa ligne ici en plus de retirer sa règle 302 de `_redirects`.
+
+## 17. Boîtes mail, 3 décembre 2026 (soir)
+
+Décision de JB (mail du 3 décembre) : supprimer `cecilia@` et `marie@`, garder `jessica@`. Contrôles avant suppression : PayPal n'utilise pas `marie@` (adresse du compte : `jbemeric@jbemeric.com`) ; sauvegarde de la messagerie faite (1,11 Go), téléchargée sur l'ordinateur de Yoan, copie dans le Gestionnaire de sauvegardes de Plesk (3 décembre, 09:25). **Supprimées** : `cecilia@` (677 Ko), `marie@` (2,57 Go). **Restent** : `jbemeric@` (298 Mo), `jessica@` (60,6 Mo), `postmaster@` (1,06 Mo). Les mails adressés aux boîtes supprimées sont refusés (presque uniquement du spam d'après les journaux ; deux expéditeurs possiblement réels vus sur `marie@` : v8events.fr, colisgourmands.com).
+
+Reste : JB a demandé à recevoir les mails de `marie@` ; ils sont dans la sauvegarde de Yoan.

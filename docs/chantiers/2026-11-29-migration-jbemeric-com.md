@@ -168,7 +168,7 @@ Risque accepté : un téléphone réglé sur le serveur `jbemeric.com` au lieu d
 
 Clé Brevo active après la mise en ligne `7d8caa3` (le site s'est reconstruit dans `jbemeric-site`, l'ancien projet ne construit plus).
 
-**Certificat de la messagerie** (`Lets Encrypt jbemeric.com`, fin le **3 mars 2027**) : il couvre encore `jbemeric.com` et `www`, qui pointent sur Netlify. Plesk refuse de le réémettre sans le domaine principal (2.25), et la validation HTTP de ces deux noms échoue désormais. Décision de Yoan : ne rien faire maintenant (option C). À traiter **avant février 2027**, par l'une de ces voies :
+**Certificat de la messagerie** (`Lets Encrypt jbemeric.com`, fin le **3 mars 2027**) : il couvre encore `jbemeric.com` et `www`, qui pointent sur Netlify. Plesk refuse de le réémettre sans le domaine principal (2.25), et la validation HTTP de ces deux noms échoue désormais. Proposé à Yoan : ne rien faire maintenant (option C). À traiter **avant février 2027**, par l'une de ces voies :
 - sortir la messagerie du serveur IONOS (section 9), ce qui rend la question caduque ;
 - ou réémettre une fois par validation DNS (`_acme-challenge` dans la zone OVH), à refaire tous les trois mois ;
 - ou un certificat séparé pour `mail` et `webmail` dans Plesk.

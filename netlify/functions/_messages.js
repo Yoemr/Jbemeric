@@ -78,13 +78,13 @@ async function repondre(id, brut, source, apercu) {
   const f = mettreEnForme(m, brut)
   if (!f.ok) return { erreur: 'La réponse est trop courte.' }
   const objet = objetDe(m)
-  if (apercu) return { apercu: true, a: m.email, objet, texte: f.texte }
+  const essai = B.config().essai
+  if (apercu) return { apercu: true, a: essai ? 'adresse d\'essai (à la place de ' + m.email + ')' : m.email, objet, texte: f.texte }
 
   const e = process.env
   const de = e.EMAIL_EXPEDITEUR || 'jbemeric@jbemeric.com'
   const retour = e.EMAIL_REPONSE || de
   const site = e.URL_SITE || 'https://jbemeric.com'
-  const essai = B.config().essai
   // Site d'essai : la réponse va à Yoan, jamais au client (les messages sont
   // les vrais, la table n'a pas de version d'essai).
   const dest = essai ? { email: e.EMAIL_YOAN, name: 'Essai pour ' + m.prenom + ' ' + m.nom } : { email: m.email, name: m.prenom + ' ' + m.nom }

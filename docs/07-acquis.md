@@ -244,6 +244,14 @@ Demande de Yoan : que Claude accède aux services sans lui. Les clés sont des �
 
 `node outil-dev/parcours.js` ne démarre pas le serveur : sans `node outil-dev/dev-server.js` lancé avant, les pages ne se chargent pas et 18 parcours échouent (« JBE is not defined », « Cannot read properties of null »), avant comme après n'importe quelle modification. Premier réflexe devant une pluie d'échecs : `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`. Autre piège payé le même jour : une erreur levée dans un `setTimeout` d'une action laisse la promesse sans réponse et le parcours bloqué indéfiniment ; les étapes du parcours Messages cliquent par une fonction qui tolère un bouton absent.
 
+### 2.31 `return promesse` dans un `try` ne rattrape rien
+
+Dans `assistant.js`, chaque action était renvoyée par `return action()` à l'intérieur d'un `try`. Une promesse renvoyée sans `await` sort du `try` avant d'échouer : l'erreur partait brute (trace Node, 502) au lieu du message « Échec : … ». Vu le 4 décembre sur la lecture PayPal. Toutes les routes portent maintenant `return await`.
+
+### 2.32 PayPal : la lecture de l'historique demande une permission à part
+
+`/v1/reporting/transactions` répond 403 « insufficient permissions » tant que l'application PayPal n'a pas la case « Transaction search » cochée (developer.paypal.com, Apps & Credentials, l'application, Features). Une case par application : sandbox et live séparément.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

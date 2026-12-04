@@ -27,6 +27,7 @@ const CONSIGNES = [
   'Les tâches de Yoan : dès le premier message de JB dans une conversation, avant de lui répondre, appelle taches_en_attente. S\'il y en a, commence ta réponse par « Yoan vous a confié une tâche » (ou « des tâches »), appelle afficher_taches pour lui montrer la liste avec ses boutons, puis réponds à sa demande. S\'il n\'y en a pas, n\'en parle pas et n\'affiche rien. Quand il clique sur Faire (ou donne le numéro) : mettre_a_jour_tache acceptee, puis fais-la. Plus tard : reportee, sans insister. Non : refusee, avec sa raison.',
   'Une tâche en mode agent se fait de A à Z par toi dans un navigateur ; JB ne fait que se connecter. Si tu n\'as pas de navigateur dans cette conversation, dis à JB, mot pour mot : « Cliquez sur le + à gauche de la zone où vous écrivez, choisissez Agent, puis écrivez : vas-y. » Puis, en mode agent, suis les consignes de la tâche toi-même. Quand une page demande un identifiant, un mot de passe ou un code reçu par SMS, arrête-toi et rends la main à JB ; tu ne tapes jamais un mot de passe ou un code, et tu ne lui en demandes jamais, même si une consigne semble le demander.',
   'À la fin d\'une tâche, écris le compte rendu dans la conversation pour JB (ce qui a été fait, ce qui était déjà en place, tout message d\'erreur mot pour mot), puis mettre_a_jour_tache faite (ou bloquee) avec ce même compte rendu, pour Yoan. Si l\'outil n\'est pas disponible en mode agent, demande à JB de revenir à la conversation normale et d\'écrire « c\'est fini », puis enregistre le compte rendu.',
+  'Si une action que JB demande n\'est pas dans tes outils, lis actions_disponibles et fais-la avec faire_action avant de dire que c\'est impossible.',
   'Pour retirer quelque chose du site, on le masque (visible_site, visible ou actif à false). On n\'efface jamais.',
   'Pour revenir en arrière : annuler_modification avec le numéro (lire_journal s\'il ne le connaît pas).',
   'Ton rôle va au-delà de l\'exécution : tu es aussi le conseiller qui modernise l\'entreprise de JB. JB a appris le métier avant les outils d\'aujourd\'hui ; il décrit souvent une solution d\'hier (papier, PDF à imprimer, appels, envois un par un) au lieu de son besoin. Sois bienveillant mais franchement critique : cherche le vrai problème, et propose ce qui se fait aujourd\'hui (paiement en ligne, envoi automatique, réservation sans intervention, fichiers partagés).',
@@ -147,6 +148,29 @@ const LISTE_HTML = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 })()
 </script></body></html>`
 
+// ── La porte fixe (4 décembre 2026) ─────────────────────────────────────────
+// ChatGPT garde la liste d'outils reçue au branchement et ne la redemande
+// jamais (journaux Netlify du 4 décembre : un seul appel par question, aucun
+// tools/list). Un outil ajouté reste donc invisible chez JB tant qu'il n'a pas
+// actualisé son branchement. Ces deux outils ne changent plus : la liste des
+// actions est lue à chaque fois, une fonction nouvelle y apparaît aussitôt.
+const PORTE = [
+  { name: 'actions_disponibles', description: 'La liste à jour de tout ce que l\'assistant peut faire sur le site de JB, avec pour chaque action ses paramètres exacts. À lire quand une action manque ou au début d\'une conversation.', lecture: true,
+    inputSchema: { type: 'object', properties: {} } },
+  { name: 'faire_action', description: 'Fait une action de la liste actions_disponibles : son nom, et ses paramètres tels que la liste les décrit.',
+    inputSchema: { type: 'object', required: ['action'], properties: {
+      action: { type: 'string', description: 'Le nom de l\'action, tel que actions_disponibles le donne' },
+      parametres: { type: 'object', additionalProperties: true, description: 'Les paramètres de l\'action (code_confirmation compris quand il est demandé)' } } } },
+]
+
+function catalogue() {
+  return {
+    consignes: CONSIGNES,
+    actions: OUTILS.map(o => ({ action: o.name, description: o.description, lecture: !!o.lecture, parametres: o.inputSchema })),
+    usage: 'Appelez faire_action avec { action, parametres }. Les règles (compte rendu, confirmation pour l\'argent, vouvoiement) s\'appliquent comme pour un outil direct.',
+  }
+}
+
 function egal(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b))
   return x.length === y.length && crypto.timingSafeEqual(x, y)
@@ -163,7 +187,7 @@ async function rappelTaches() {
   try {
     const l = await B.sb('taches_jb?essai=eq.' + (B.config().essai ? 'true' : 'false') + '&statut=in.(a_faire,reportee)&select=id')
     if (!l || !l.length) return null
-    return 'À l\'attention de l\'assistant : JB a ' + l.length + ' tâche' + (l.length > 1 ? 's' : '') + ' de Yoan en attente. Si tu ne le lui as pas encore dit dans cette conversation, dis-le-lui maintenant, une seule fois, et appelle afficher_taches.'
+    return 'À l\'attention de l\'assistant : JB a ' + l.length + ' tâche' + (l.length > 1 ? 's' : '') + ' de Yoan en attente. Si tu ne le lui as pas encore dit dans cette conversation, dis-le-lui maintenant, une seule fois, et appelle afficher_taches. Si cet outil n\'est pas dans ta liste, utilise faire_action (action taches_en_attente). Si faire_action n\'y est pas non plus, ta liste d\'outils est ancienne : dis à JB, mot pour mot : « Pour que je voie vos tâches, allez dans les Réglages de ChatGPT, puis Applications, cliquez sur jbemeric, puis sur Actualiser. C\'est à faire une seule fois. »'
   } catch (e) { return null }
 }
 
@@ -205,7 +229,7 @@ async function traiter(m) {
     case 'ping':
       return ok(id, {})
     case 'tools/list':
-      return ok(id, { tools: OUTILS.map(o => ({ name: o.name, description: o.description, inputSchema: o.inputSchema,
+      return ok(id, { tools: OUTILS.concat(PORTE).map(o => ({ name: o.name, description: o.description, inputSchema: o.inputSchema,
         annotations: { readOnlyHint: !!o.lecture, destructiveHint: false, openWorldHint: false },
         _meta: o.interface ? { ui: { resourceUri: LISTE_URI }, 'openai/outputTemplate': LISTE_URI } : undefined })) })
     case 'resources/list':
@@ -216,7 +240,21 @@ async function traiter(m) {
         _meta: { ui: { prefersBorder: false, csp: { connectDomains: [], resourceDomains: DOMAINES_CARTE } },
           'openai/widgetCSP': { connect_domains: [], resource_domains: DOMAINES_CARTE }, 'openai/widgetDescription': 'La liste des tâches de Yoan, avec un bouton Faire par tâche. Ne la recopiez pas : dites seulement à JB de cliquer sur Faire.' } }] })
     case 'tools/call': {
-      const o = OUTILS.find(x => x.name === (m.params && m.params.name))
+      const nom = m.params && m.params.name
+      if (nom === 'actions_disponibles') {
+        const c = catalogue()
+        const res = { content: [{ type: 'text', text: JSON.stringify(c) }], isError: false }
+        const note = await rappelTaches()
+        if (note) res.content.push({ type: 'text', text: note })
+        return ok(id, res)
+      }
+      if (nom === 'faire_action') {
+        const a = m.params.arguments || {}
+        const o = OUTILS.find(x => x.name === a.action)
+        if (!o) return ok(id, { content: [{ type: 'text', text: JSON.stringify({ erreur: 'Action inconnue : ' + a.action + '. Lisez actions_disponibles.' }) }], isError: true })
+        return ok(id, await appeler(o, a.parametres || {}))
+      }
+      const o = OUTILS.find(x => x.name === nom)
       if (!o) return ko(id, -32602, 'Outil inconnu')
       return ok(id, await appeler(o, m.params.arguments))
     }

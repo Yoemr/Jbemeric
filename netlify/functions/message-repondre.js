@@ -10,24 +10,10 @@
 const B = require('./_boutique')
 const M = require('./_messages')
 
-const SB = 'https://fyaybxamuabawerqzuud.supabase.co/rest/v1/'
-const CLE_PUBLIQUE = 'sb_publishable_9XPoYkZmVACEtI6UfPRhYg_3RAfWXFD'
-
-async function estAdmin(entete) {
-  const jeton = String(entete || '').replace(/^Bearer\s+/i, '')
-  if (!jeton || jeton === CLE_PUBLIQUE) return false
-  const r = await fetch(SB + 'rpc/est_admin', {
-    method: 'POST',
-    headers: { apikey: CLE_PUBLIQUE, Authorization: 'Bearer ' + jeton, 'Content-Type': 'application/json' },
-    body: '{}',
-  })
-  return r.ok && (await r.json()) === true
-}
-
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') return B.reponse(405, { erreur: 'POST seulement.' })
   const h = event.headers || {}
-  if (!(await estAdmin(h.authorization || h.Authorization))) return B.reponse(401, { erreur: 'Réservé à l\'administrateur.' })
+  if (!(await B.estAdmin(h.authorization || h.Authorization))) return B.reponse(401, { erreur: 'Réservé à l\'administrateur.' })
   let d
   try { d = JSON.parse(event.body || '{}') } catch (e) { return B.reponse(400, { erreur: 'Demande illisible.' }) }
   if (!d.id) return B.reponse(400, { erreur: 'Quel message ?' })

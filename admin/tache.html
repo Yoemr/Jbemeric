@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+<title>Compte rendu de tâche · JB EMERIC</title>
+  <meta name="description" content="Compte rendu d'une tâche confiée à JB, rempli par son assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Page sans menu ni lien : l'agent ChatGPT de JB l'ouvre à la fin d'une tâche,
+     par le lien signé que contient la tâche (netlify/functions/_taches.js).
+     Fiche docs/chantiers/2026-12-04-taches-pour-jb.md. -->
+</head>
+<body>
+<div class="auth-form-wrap" style="max-width:640px;margin:0 auto;padding:48px 20px">
+  <div class="auth-box">
+    <h1 class="auth-box-title">Compte <em>rendu</em></h1>
+    <p class="auth-box-sub" id="tache-titre">Chargement de la tâche…</p>
+    <form id="tache-form" style="display:none">
+      <div class="form-group">
+        <span class="form-label">La tâche est</span>
+        <label style="display:block;margin:8px 0"><input type="radio" name="statut" value="faite" id="statut-faite" checked> Faite</label>
+        <label style="display:block;margin:8px 0"><input type="radio" name="statut" value="bloquee" id="statut-bloquee"> Bloquée (je n'ai pas pu la finir)</label>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="compte-rendu">Compte rendu pour Yoan</label>
+        <textarea class="form-input" id="compte-rendu" rows="9" required placeholder="Ce qui a été fait, ce qui était déjà en place, et tout message d'erreur mot pour mot."></textarea>
+      </div>
+      <button class="form-submit" type="submit" id="tache-envoyer">Envoyer le compte rendu →</button>
+    </form>
+    <div id="tache-message" style="display:none;margin-top:18px;padding:14px 16px;border-radius:4px;font-size:15px;line-height:1.5"></div>
+  </div>
+</div>
+<script src="assets/js/tache.js"></script>
+</body>
+</html>

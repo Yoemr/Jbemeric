@@ -191,10 +191,22 @@ const PRELUDE_GESTION = `(function () {
     { id:'m1', created_at:'2099-01-02T10:00:00Z', prenom:'Donna', nom:'Rivera', email:'donna@exemple.test', telephone:null,
       sujet:'karting-adulte', statut:'nouveau', message:'Bonjour,\\nfaites-vous encore des stages ?\\nLigne trois du message, au-dela des 160 premiers caracteres qui etaient seuls visibles avant la refonte de cet onglet, pour verifier que tout se lit.' }
   ]
+  var TACHES = [
+    { id:7, cree_le:'2099-01-01T10:00:00Z', titre:'Cocher Transaction search', pourquoi:'Pour retrouver les paiements.', duree:'5 minutes',
+      mode:'agent', consignes:'1. ...', statut:'a_faire', compte_rendu:null },
+    { id:8, cree_le:'2098-12-01T10:00:00Z', titre:'Tache deja faite', pourquoi:null, duree:null,
+      mode:'agent', consignes:'1. ...', statut:'faite', compte_rendu:'Case deja cochee.' }
+  ]
   window.__envois = []
+  window.open = function () { var f = { location: { href: '' }, close: function () {} }; window.__fenetre = f; return f }
   var vrai = window.fetch
   window.fetch = function (url, opt) {
     var u = String(url); opt = opt || {}
+    // La fonction des taches : capturee, jamais appelee.
+    if (u.indexOf('/.netlify/functions/tache') !== -1) {
+      window.__envois.push({ methode: 'FONCTION', url: 'tache', corps: opt.body, auth: (opt.headers || {}).Authorization })
+      return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve({ url:'https://chatgpt.com/?hints=agent&q=essai' }) } })
+    }
     // La fonction de reponse aux messages : capturee, jamais appelee.
     if (u.indexOf('/.netlify/functions/message-repondre') !== -1) {
       var d = JSON.parse(opt.body || '{}')
@@ -222,6 +234,7 @@ const PRELUDE_GESTION = `(function () {
             : u.indexOf('/veille_reglages?') !== -1 ? REGLAGES
             : u.indexOf('/formules?') !== -1 ? FORMULES
             : u.indexOf('/messages?') !== -1 ? MESSAGES
+            : u.indexOf('/taches_jb?') !== -1 ? TACHES
             : CIRCUITS
     return Promise.resolve({ ok:true, status:200, text:function(){ return Promise.resolve(JSON.stringify(jeu)) }, json:function(){ return Promise.resolve(jeu) } })
   }
@@ -1371,6 +1384,51 @@ const PARCOURS = [
       if (onglets.length < 2) return 'attendu au moins deux onglets, trouve ' + onglets.length
       if (!document.querySelector('.g-onglet.actif')) return 'aucun onglet actif au demarrage'
       if (!document.querySelector('.g-table tbody tr')) return 'le tableau du premier onglet est vide'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Taches : la liste et Faire maintenant',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Fiche docs/chantiers/2026-12-04-taches-pour-jb.md. L'onglet s'ouvre en
+    // premier ; une tache ouverte porte « Faire maintenant », une tache faite
+    // non ; le clic ouvre ChatGPT au lien rendu par la fonction, avec le jeton
+    // de l'administrateur, et passe la tache en « acceptee ».
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          var actif = document.querySelector('.g-onglet.actif')
+          window.__etapes.premier = actif ? actif.dataset.onglet : ''
+          window.__etapes.lignesFiltre = document.querySelectorAll('.g-table tbody tr').length
+          var v = document.querySelector('[data-filtre-vider]'); if (v) v.click()
+          setTimeout(function () {
+            window.__etapes.lignesTout = document.querySelectorAll('.g-table tbody tr').length
+            window.__etapes.boutons = document.querySelectorAll('[data-agir="faire"]').length
+            var b = document.querySelector('[data-agir="faire"]'); if (b) b.click()
+            setTimeout(fini, 600)
+          }, 400)
+        }, 1200)
+      })
+    })()`,
+    attente: 300,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (t.premier !== 'taches') return 'l onglet Taches ne s ouvre pas en premier : ' + t.premier
+      if (t.lignesFiltre !== 1) return 'par defaut, seule la tache ouverte doit s afficher, trouve ' + t.lignesFiltre + ' ligne(s)'
+      if (t.lignesTout !== 2) return 'Tout afficher doit montrer les deux taches, trouve ' + t.lignesTout
+      if (t.boutons !== 1) return 'attendu un seul bouton Faire maintenant (la tache faite n en a pas), trouve ' + t.boutons
+      var f = (window.__envois || []).filter(function (e) { return e.url === 'tache' })[0]
+      if (!f) return 'la fonction tache n a pas ete appelee'
+      var c = JSON.parse(f.corps)
+      if (c.action !== 'lien' || String(c.id) !== '7') return 'mauvaise demande : ' + f.corps
+      if (f.auth !== 'Bearer jeton-d-essai') return 'la demande ne porte pas le jeton de l administrateur'
+      if (!window.__fenetre || window.__fenetre.location.href.indexOf('https://chatgpt.com/') !== 0) return 'ChatGPT ne s ouvre pas'
+      var p = (window.__envois || []).filter(function (e) { return e.methode === 'PATCH' && e.url.indexOf('taches_jb?id=eq.7') === 0 })[0]
+      if (!p || JSON.parse(p.corps).statut !== 'acceptee') return 'la tache n est pas passee en acceptee'
       return true
     })()`,
   },

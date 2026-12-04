@@ -98,6 +98,21 @@ async function paypalLire(chemin) {
   return j
 }
 
+// Le jeton d'une session du tableau de bord est-il celui d'un administrateur ?
+// Supabase le vérifie lui-même (fonction est_admin, la même que les règles des
+// tables). Sert aux fonctions appelées depuis le tableau de bord.
+const CLE_PUBLIQUE = 'sb_publishable_9XPoYkZmVACEtI6UfPRhYg_3RAfWXFD'
+async function estAdmin(entete) {
+  const jeton = String(entete || '').replace(/^Bearer\s+/i, '')
+  if (!jeton || jeton === CLE_PUBLIQUE) return false
+  const r = await fetch(SB + 'rpc/est_admin', {
+    method: 'POST',
+    headers: { apikey: CLE_PUBLIQUE, Authorization: 'Bearer ' + jeton, 'Content-Type': 'application/json' },
+    body: '{}',
+  })
+  return r.ok && (await r.json()) === true
+}
+
 // Un montant en euros, au centime, comme PayPal le veut : « 195.00 ».
 function euros(n) { return (Math.round(Number(n) * 100) / 100).toFixed(2) }
 
@@ -120,4 +135,4 @@ async function dateEtLieu(eventId) {
 function texte(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200) }
 function emailValide(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '')) }
 
-module.exports = { config, active, concorde, contexte, reponse, sb, paypal, paypalLire, euros, codeCadeau, texte, emailValide, dateEtLieu }
+module.exports = { estAdmin, config, active, concorde, contexte, reponse, sb, paypal, paypalLire, euros, codeCadeau, texte, emailValide, dateEtLieu }

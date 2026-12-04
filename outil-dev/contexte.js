@@ -9,6 +9,10 @@
 const fs = require('fs')
 const path = require('path')
 const contexte = process.env.CONTEXT || 'local'
+// L'adresse de cette version du site, pour les liens que fabriquent les
+// fonctions (compte rendu des tâches de JB) : jbemeric.com en production, le
+// site d'essai sinon.
+const adresse = contexte === 'production' ? (process.env.URL || '') : (process.env.DEPLOY_PRIME_URL || '')
 fs.writeFileSync(path.join(__dirname, '..', 'netlify', 'functions', '_contexte.json'),
-  JSON.stringify({ contexte }) + '\n')
+  JSON.stringify({ contexte, adresse }) + '\n')
 console.log('Contexte des fonctions : ' + contexte)

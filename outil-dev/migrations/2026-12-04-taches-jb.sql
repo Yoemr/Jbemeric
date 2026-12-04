@@ -16,3 +16,9 @@ create table if not exists taches_jb (
 );
 alter table taches_jb enable row level security;
 create policy taches_jb_admin on taches_jb for all using (est_admin()) with check (est_admin());
+
+-- Même jour, liste cliquable (fiche, section « Liste cliquable ») : le tableau
+-- de bord ne voit que les vraies tâches, comme les réservations.
+drop policy if exists taches_jb_admin on taches_jb;
+create policy taches_jb_admin on taches_jb for all using (est_admin() and essai = false) with check (est_admin() and essai = false);
+alter table taches_jb add column if not exists rendue_le timestamptz;

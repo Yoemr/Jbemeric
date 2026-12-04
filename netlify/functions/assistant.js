@@ -25,6 +25,7 @@ const crypto = require('crypto')
 const B = require('./_boutique')
 const E = require('./_emails')
 const Msg = require('./_messages')
+const Tch = require('./_taches')
 const PLAN = require('./_plan-textes.json')
 
 const SITE = 'https://jbemeric.com'
@@ -563,13 +564,12 @@ async function paypalTransactions(q) {
 // Yoan (ou Claude) confie une tâche ; l'assistant de JB la lui propose au début
 // de la conversation suivante, le guide, puis rend compte. Chaque changement
 // d'état part par mail à Yoan.
-const STATUTS_TACHE = { acceptee: 'acceptée', reportee: 'reportée', faite: 'faite', bloquee: 'bloquée', refusee: 'refusée', annulee: 'annulée' }
 const essaiFiltre = () => 'essai=eq.' + (B.config().essai ? 'true' : 'false')
 
 async function tachesEnAttente() {
   const l = await B.sb('taches_jb?' + essaiFiltre() + '&statut=in.(a_faire,reportee,acceptee)&order=cree_le.asc&select=id,cree_le,titre,pourquoi,duree,mode,consignes,statut')
   return rep(200, {
-    taches: l || [],
+    taches: (l || []).map(t => Object.assign(t, { lien_faire_maintenant: Tch.lienChatGPT(t) })),
     consigne: (l && l.length)
       ? 'Proposez à JB une seule tâche, la plus ancienne : dites qui la demande (Yoan), pourquoi en une phrase et combien de temps elle prend, puis demandez s\'il veut la faire maintenant. S\'il dit oui, passez-la en acceptee et guidez-le. S\'il dit plus tard, passez-la en reportee sans insister. Pour une tâche en mode agent, voir les consignes générales.'
       : 'Aucune tâche en attente : ne parlez pas de tâches à JB.',
@@ -577,32 +577,14 @@ async function tachesEnAttente() {
 }
 
 async function creerTache(corps) {
-  const t = {
-    titre: B.texte(corps.titre, 200), pourquoi: B.texte(corps.pourquoi, 500), duree: B.texte(corps.duree, 50),
-    mode: corps.mode === 'agent' ? 'agent' : 'conversation', consignes: B.texte(corps.consignes, 8000), essai: B.config().essai,
-  }
-  if (!t.titre || !t.consignes) return rep(400, { erreur: 'Il faut un titre et des consignes.' })
-  const l = (await B.sb('taches_jb', { methode: 'POST', corps: t }))[0]
-  // JB est prévenu sur son Gmail ; sur le site d'essai, c'est Yoan qui reçoit.
-  const a = t.essai ? process.env.EMAIL_YOAN : process.env.EMAIL_JB_RAPPEL
-  const corpsMail = '<p style="font-size:15px;line-height:1.6">Bonjour,</p>' +
-    '<p style="font-size:15px;line-height:1.6">Yoan a besoin de vous pour une petite chose' + (t.duree ? ' (' + E.ech(t.duree) + ')' : '') + ' : <b>' + E.ech(t.titre) + '</b>.' +
-    (t.pourquoi ? ' ' + E.ech(t.pourquoi) : '') + '</p>' +
-    '<p style="font-size:15px;line-height:1.6">Ouvrez ChatGPT et écrivez simplement : <b>« J\'ai une tâche de Yoan ? »</b>. Votre assistant vous expliquera tout et vous guidera.</p>'
-  const envoi = a ? await E.sansRisque(() => E.rappel(a, 'Yoan a besoin de vous : ' + t.titre, corpsMail)) : 'pas d\'adresse'
-  return rep(200, { ok: true, id: l.id, mail: envoi })
+  const r = await Tch.creer(corps)
+  return rep(r.erreur ? 400 : 200, r)
 }
 
 async function majTache(id, corps) {
-  const statut = String(corps.statut || '')
-  if (!STATUTS_TACHE[statut]) return rep(400, { erreur: 'Statut possible : ' + Object.keys(STATUTS_TACHE).join(', ') })
-  const avant = (await B.sb('taches_jb?id=eq.' + Number(id) + '&' + essaiFiltre() + '&select=id,titre,statut,compte_rendu'))[0]
-  if (!avant) return rep(404, { erreur: 'Tâche introuvable.' })
-  const cr = B.texte(corps.compte_rendu, 4000)
-  await B.sb('taches_jb?id=eq.' + avant.id, { methode: 'PATCH', corps: { statut, compte_rendu: cr || avant.compte_rendu, maj_le: new Date().toISOString() } })
-  await E.sansRisque(() => E.pourYoan('[Tâche JB] n° ' + avant.id + ' ' + STATUTS_TACHE[statut] + ' : ' + court(avant.titre, 60),
-    'Tâche n° ' + avant.id + ' : ' + avant.titre + '\nÉtat : ' + STATUTS_TACHE[statut] + ' (avant : ' + avant.statut + ')\n\nCOMPTE RENDU\n' + (cr || '(aucun)')))
-  return rep(200, { ok: true, compte_rendu: 'C\'est noté : la tâche « ' + avant.titre + ' » est ' + STATUTS_TACHE[statut] + '. Yoan est prévenu.' })
+  const r = await Tch.changer(id, String(corps.statut || ''), corps.compte_rendu)
+  if (r.erreur) return rep(r.erreur === 'Tâche introuvable.' ? 404 : 400, r)
+  return rep(200, { ok: true, compte_rendu: 'C\'est noté : la tâche « ' + r.titre + ' » est ' + r.statut + '. Yoan est prévenu.' })
 }
 
 exports.handler = async (event) => {

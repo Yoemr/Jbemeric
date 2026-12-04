@@ -534,7 +534,7 @@ window.JBE = (function () {
           '<h3>' + ech(def.titre) + '</h3>' +
           '<button class="g-fermer" data-fermer>×</button>' +
         '</div>' +
-        (def.sous ? '<p class="g-modale-sous">' + def.sous + '</p>' : '') +
+        (def.sous ? '<div class="g-modale-sous">' + def.sous + '</div>' : '') +
         '<div class="g-modale-corps">' +
           def.champs.map(function (c) {
             return champHtml(c, def.valeurs ? def.valeurs[c.cle] : null)
@@ -740,5 +740,6 @@ window.JBE = (function () {
     onglet: onglet, demarrer: demarrer, requete: requete, ech: ech, dire: dire,
     rafraichir: rafraichir, formulaire: formulaire, fermer: fermerModale,
     editer: editer,   // pour un onglet qui garde « Modifier » sans « Supprimer » (Circuits)
+    jeton: function () { return jeton },   // pour appeler une fonction du site au nom de l'administrateur (Messages)
   }
 })()

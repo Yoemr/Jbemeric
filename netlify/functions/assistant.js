@@ -24,6 +24,7 @@
 const crypto = require('crypto')
 const B = require('./_boutique')
 const E = require('./_emails')
+const Msg = require('./_messages')
 const PLAN = require('./_plan-textes.json')
 
 const SITE = 'https://jbemeric.com'
@@ -498,6 +499,36 @@ async function demande(corps) {
 }
 
 // ── L'aiguillage ────────────────────────────────────────────────────────────
+// ── Répondre à un client (fiche 2026-12-04-messages) ────────────────────────
+// Même voie que l'onglet Messages : mise en forme professionnelle, envoi par
+// Brevo, historique, statut « répondu ». Un mail ne se rattrape pas : rien ne
+// part sans que JB ait vu le mail final et dit oui (code de confirmation lié
+// au texte exact).
+async function lireConversation(id) {
+  const c = await Msg.conversation(id)
+  return c ? rep(200, c) : rep(404, { erreur: 'Message introuvable.' })
+}
+
+async function repondreMessage(id, corps) {
+  const a = await Msg.repondre(id, corps.texte, 'assistant', true)
+  if (a.erreur) return rep(400, a)
+  const demande = { op: 'repondre', id: String(id), v: a.texte }
+  if (!codeValable(corps.code_confirmation, demande)) {
+    return rep(200, {
+      a_confirmer: true,
+      apercu: { a: a.a, objet: a.objet, texte: a.texte },
+      code_confirmation: codeConfirmation(demande),
+      consigne: 'Rien n\'est parti. Montrez à JB le mail ci-dessus en entier (destinataire, objet, texte) et demandez-lui : « Voulez-vous que je l\'envoie ? Répondez oui ou non. » S\'il dit oui, refaites le même appel avec exactement le même texte et code_confirmation. S\'il veut changer quelque chose, refaites l\'appel sans code avec le nouveau texte.',
+    })
+  }
+  const r = await Msg.repondre(id, corps.texte, 'assistant', false)
+  if (r.erreur) return rep(400, r)
+  return rep(200, {
+    ok: true,
+    compte_rendu: 'Votre réponse est partie à ' + r.a + ', objet « ' + r.objet + ' ». Le message est maintenant marqué « Répondu » dans le tableau de bord, et votre réponse est rangée dans l\'historique. Un mail envoyé ne peut pas être annulé.',
+  })
+}
+
 exports.handler = async (event) => {
   if (!process.env.ASSISTANT_CLE) return rep(503, { erreur: 'Assistant pas encore branché (ASSISTANT_CLE absente).' })
   const auth = (event.headers.authorization || event.headers.Authorization || '').replace(/^Bearer\s+/i, '')
@@ -521,6 +552,8 @@ exports.handler = async (event) => {
     if (p[0] === 'journal' && !p[1] && m === 'GET') return journal(q)
     if (p[0] === 'journal' && p[1] && p[2] === 'annuler' && m === 'POST') return annuler(p[1])
     if (p[0] === 'demandes' && m === 'POST') return demande(corps)
+    if (p[0] === 'messages' && p[1] && !p[2] && m === 'GET') return lireConversation(p[1])
+    if (p[0] === 'messages' && p[1] && p[2] === 'repondre' && m === 'POST') return repondreMessage(p[1], corps)
     return rep(404, { erreur: 'Action inconnue.' })
   } catch (e) {
     console.error('[assistant]', e.message)

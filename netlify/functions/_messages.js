@@ -1,0 +1,112 @@
+// _messages.js : répondre à un client, depuis le tableau de bord ou l'assistant.
+//
+// Fiche docs/chantiers/2026-12-04-messages.md. Une seule façon d'écrire au
+// client, quel que soit l'outil :
+//   - la réponse part de jbemeric@jbemeric.com, au nom de JB, et le client
+//     répond à cette même adresse ;
+//   - Yoan, 4 décembre : « que ça garde une formulation très pro […] il faut
+//     se protéger de mon père ». Le texte passe par texte-propre.js (majuscules
+//     oubliées, « !!! »), la formule d'appel, la formule de politesse et la
+//     signature sont posées ici, les familiarités (« salut », « bises »)
+//     remplacées ;
+//   - chaque envoi est rangé dans messages_echanges, et le message passe en
+//     « répondu ».
+const B = require('./_boutique')
+const T = require('../../assets/js/texte-propre.js')
+
+const SIGNATURE = ['Jean-Baptiste Emeric', 'JB EMERIC, école de pilotage depuis 1989', '06 60 18 87 87 · jbemeric.com']
+const SUJETS = { karting: 'karting enfant', 'karting-adulte': 'karting adulte', competition: 'compétition karting', entreprise: 'votre groupe', colonie: 'votre colonie', course: 'la course', autre: '' }
+
+function ech(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+function jour(iso) { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }) }
+
+async function conversation(id) {
+  const m = (await B.sb('messages?id=eq.' + encodeURIComponent(id) + '&select=id,created_at,prenom,nom,email,telephone,sujet,message,statut'))[0]
+  if (!m) return null
+  const echanges = await B.sb('messages_echanges?message_id=eq.' + encodeURIComponent(id) + '&order=quand.asc&select=quand,sens,source,texte') || []
+  return { message: m, echanges }
+}
+
+// Le texte de JB, rendu présentable. Rend { corps, texte } : le corps HTML du
+// mail et sa version texte (rangée dans l'historique).
+function mettreEnForme(m, brut) {
+  let t = String(brut || '').replace(/\r/g, '').trim()
+  t = T.proteger(t, { modele: '', lexique: [m.prenom, m.nom, 'JB', 'EMERIC', 'Brignoles', 'Rove', 'Trets', 'PayPal'] })
+  t = t.replace(/!{2,}/g, '!').replace(/\?{2,}/g, '?').replace(/\.{4,}/g, '…').replace(/[ \t]{2,}/g, ' ')
+  // Phrases tapées en majuscules : remises en minuscules, majuscule en tête de phrase.
+  t = t.replace(/[^.!?\n]+[.!?]*/g, ph => {
+    const l = ph.replace(/[^A-Za-zÀ-ÿ]/g, '')
+    if (l.length < 8 || ph.trim().split(/\s+/).length < 3 || l.replace(/[^A-ZÀ-Þ]/g, '').length / l.length < 0.7) return ph
+    const bas = ph.toLowerCase()
+    return bas.replace(/[a-zà-ÿ]/, c => c.toUpperCase())
+  })
+  // Familiarités en tête (avec le prénom qui suit) et en fin.
+  const prenom = String(m.prenom || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  t = t.replace(new RegExp('^(salut|coucou|hello|yo)\\b[ ,!]*' + (prenom ? '(' + prenom + ')?[ ,!]*' : ''), 'i'), '')
+  t = t.replace(/^[a-zà-ÿ]/, c => c.toUpperCase())
+  t = t.replace(/\n?\s*(bises|bisous|grosses bises|a\+|à \+|ciao)\s*[!.,]*\s*$/i, '').trim()
+  // Signature tapée à la main : la vraie est ajoutée plus bas.
+  t = t.replace(/[\s,.]*(jb|jb emeric|jean[- ]baptiste( emeric)?)\s*\.?\s*$/i, '').trim()
+  if (t && !/[.!?…]$/.test(t)) t += '.'
+  const salutation = /^(bonjour|bonsoir|cher|chère|madame|monsieur)\b/i.test(t) ? '' : 'Bonjour ' + m.prenom + ','
+  const politesse = /(cordialement|salutations|bien à vous|à bientôt|au plaisir|bonne journée|bonne soirée)[ ,.!]*$/i.test(t) ? '' : 'Bien cordialement,'
+  const lignes = [salutation, t, politesse].filter(Boolean)
+  const texte = lignes.join('\n\n') + '\n\n' + SIGNATURE.join('\n')
+  return { texte, ok: t.length >= 15 }
+}
+
+function corpsHtml(m, texte, site) {
+  const para = texte.split(/\n{2,}/).map(b => '<p style="font-size:15px;line-height:1.6;margin:0 0 14px">' + ech(b).replace(/\n/g, '<br>') + '</p>').join('')
+  const cite = '<div style="margin-top:22px;padding:12px 14px;border-left:3px solid #d6dbe8;color:#6b7390;font-size:13px;line-height:1.5">' +
+    'Votre message du ' + ech(jour(m.created_at)) + ' :<br>' + ech(m.message).replace(/\n/g, '<br>') + '</div>'
+  return '<!doctype html><html lang="fr"><body style="margin:0;background:#ffffff;font-family:Helvetica,Arial,sans-serif;color:#0d1530">' +
+    '<div style="max-width:600px;margin:0 auto;padding:20px 22px">' + para + cite +
+    '<div style="margin-top:22px"><img src="' + site + '/assets/images/LOGO/logo-jb-emeric-web.png" alt="JB EMERIC" width="160" style="display:block"></div>' +
+    '</div></body></html>'
+}
+
+function objetDe(m) {
+  const s = SUJETS[m.sujet]
+  return 'Votre demande' + (s ? ' : ' + s : '') + ', JB EMERIC'
+}
+
+// Envoie (ou prépare seulement, apercu = true) la réponse au client.
+async function repondre(id, brut, source, apercu) {
+  const c = await conversation(id)
+  if (!c) return { erreur: 'Message introuvable.' }
+  const m = c.message
+  const f = mettreEnForme(m, brut)
+  if (!f.ok) return { erreur: 'La réponse est trop courte.' }
+  const objet = objetDe(m)
+  if (apercu) return { apercu: true, a: m.email, objet, texte: f.texte }
+
+  const e = process.env
+  const de = e.EMAIL_EXPEDITEUR || 'jbemeric@jbemeric.com'
+  const retour = e.EMAIL_REPONSE || de
+  const site = e.URL_SITE || 'https://jbemeric.com'
+  const essai = B.config().essai
+  // Site d'essai : la réponse va à Yoan, jamais au client (les messages sont
+  // les vrais, la table n'a pas de version d'essai).
+  const dest = essai ? { email: e.EMAIL_YOAN, name: 'Essai pour ' + m.prenom + ' ' + m.nom } : { email: m.email, name: m.prenom + ' ' + m.nom }
+  if (!dest.email) return { erreur: 'Site d\'essai : aucune adresse d\'essai réglée, rien n\'est parti.' }
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': e.BREVO_API_KEY || '', 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'Jean-Baptiste Emeric', email: de },
+      to: [dest],
+      replyTo: { email: retour, name: 'Jean-Baptiste Emeric' },
+      subject: (essai ? '[ESSAI] ' : '') + objet,
+      htmlContent: corpsHtml(m, f.texte, site),
+      textContent: f.texte + '\n\nVotre message du ' + jour(m.created_at) + ' :\n' + m.message,
+    }),
+  })
+  if (!r.ok) return { erreur: 'Le mail n\'est pas parti (Brevo ' + r.status + ').' }
+  // Un essai ne laisse aucune trace sur un vrai message.
+  if (essai) return { ok: true, essai: true, a: 'adresse d\'essai (à la place de ' + m.email + ')', objet, texte: f.texte }
+  await B.sb('messages_echanges', { methode: 'POST', corps: { message_id: m.id, sens: 'envoye', source, texte: f.texte, objet } })
+  await B.sb('messages?id=eq.' + m.id, { methode: 'PATCH', corps: { statut: 'repondu' } })
+  return { ok: true, a: m.email, objet, texte: f.texte }
+}
+
+module.exports = { conversation, repondre, mettreEnForme }

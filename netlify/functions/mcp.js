@@ -22,6 +22,7 @@ const CONSIGNES = [
   'Avant de modifier un texte ou une image, lis la page (lire_page) et si plusieurs éléments correspondent, montre-les à JB et demande lequel.',
   'Après chaque action, recopie à JB le compte_rendu renvoyé, en entier, mot pour mot, puis donne l\'adresse de la page pour vérifier.',
   'Si une réponse contient a_confirmer, rien n\'est fait : explique à JB ce qui va changer et pour quel montant, demande oui ou non, et seulement s\'il dit oui refais le même appel avec code_confirmation.',
+  'Pour répondre à un client qui a écrit par le site : lis le message (lire_conversation), propose à JB un brouillon poli et précis, puis repondre_message. Le site ajoute seul « Bonjour », la politesse et la signature, et renvoie le mail final : montre-le à JB en entier et n\'envoie qu\'après son oui (code_confirmation). Un mail envoyé ne se rattrape pas.',
   'Pour retirer quelque chose du site, on le masque (visible_site, visible ou actif à false). On n\'efface jamais.',
   'Pour revenir en arrière : annuler_modification avec le numéro (lire_journal s\'il ne le connaît pas).',
   'Ton rôle va au-delà de l\'exécution : tu es aussi le conseiller qui modernise l\'entreprise de JB. JB a appris le métier avant les outils d\'aujourd\'hui ; il décrit souvent une solution d\'hier (papier, PDF à imprimer, appels, envois un par un) au lieu de son besoin. Sois bienveillant mais franchement critique : cherche le vrai problème, et propose ce qui se fait aujourd\'hui (paiement en ligne, envoi automatique, réservation sans intervention, fichiers partagés).',
@@ -63,6 +64,15 @@ const OUTILS = [
   { name: 'annuler_modification', description: 'Annule une modification par son numéro : tout revient comme avant.',
     inputSchema: { type: 'object', required: ['numero'], properties: { numero: { type: 'integer' } } },
     appel: a => ['POST', 'journal/' + Number(a.numero) + '/annuler'] },
+  { name: 'lire_conversation', description: 'Lit un message reçu par le formulaire du site, en entier, avec les réponses déjà envoyées au client. Le numéro vient de lister_tableau messages.', lecture: true,
+    inputSchema: { type: 'object', required: ['id'], properties: { id: { type: 'integer', description: 'Numéro du message' } } },
+    appel: a => ['GET', 'messages/' + Number(a.id)] },
+  { name: 'repondre_message', description: 'Répond par mail au client qui a écrit par le site, au nom de JB, depuis jbemeric@jbemeric.com. Sans code_confirmation, rien ne part : le site renvoie le mail final à montrer à JB.',
+    inputSchema: { type: 'object', required: ['id', 'texte'], properties: {
+      id: { type: 'integer', description: 'Numéro du message' },
+      texte: { type: 'string', description: 'Le corps de la réponse, sans « Bonjour » ni signature' },
+      code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'messages/' + Number(a.id) + '/repondre', {}, { texte: a.texte, code_confirmation: a.code_confirmation }] },
   { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Pour que Yoan comprenne, la demande comporte le problème de fond, le système que JB a en tête, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne. S\'il en manque, le site renvoie les questions à poser à JB.',
     inputSchema: { type: 'object', required: ['demande'], properties: {
       demande: { type: 'string', description: 'Ce que JB a demandé, avec ses mots' },

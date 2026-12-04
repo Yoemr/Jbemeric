@@ -10,7 +10,7 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ### D-229, Yoan confie des tâches à JB par son assistant
 
-Yoan, 4 décembre : « que ChatGPT propose des tâches à mon père », et pour une tâche technique, que ChatGPT la fasse « de A à Z sur son navigateur ». Table `taches_jb`, outils `taches_en_attente` et `mettre_a_jour_tache`, mode `agent` qui passe par le mode agent de ChatGPT. JB ne fait que se connecter ; l'assistant ne tape ni ne demande jamais un secret. Yoan est prévenu par mail à chaque changement d'état. Fiche `docs/chantiers/2026-12-04-taches-pour-jb.md`.
+Yoan, 4 décembre : « que ChatGPT propose des tâches à mon père », et pour une tâche technique, que ChatGPT la fasse « de A à Z sur son navigateur ». Table `taches_jb`, outils `taches_en_attente` et `mettre_a_jour_tache`, mode `agent` qui passe par le mode agent de ChatGPT. JB ne fait que se connecter ; l'assistant ne tape ni ne demande jamais un secret. Yoan est prévenu par mail à chaque changement d'état. Fiche `docs/chantiers/2026-12-04-taches-pour-jb.md`. Complété le même soir : un onglet « Tâches » en tête du tableau de bord, un bouton « Faire maintenant » par tâche qui ouvre ChatGPT en mode agent avec la tâche écrite, et un compte rendu que l'agent remplit lui-même sur `admin/tache.html` (lien signé, à usage unique).
 
 ### D-228, JB répond aux clients depuis le site, et la réponse est mise en forme
 

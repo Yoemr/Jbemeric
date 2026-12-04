@@ -34,3 +34,14 @@ Yoan : « on le construit, ça doit fonctionner », et une tâche technique doit
 - Testé sur le site d'essai : 15 outils listés, tâche lue, statut inventé refusé, acceptation enregistrée et mail reçu par Yoan.
 - Pas d'onglet « Tâches » dans le tableau de bord tant que Yoan ne l'a pas demandé (question 1 ouverte) : les tâches se créent par Claude.
 - **Inconnue** : que l'outil du site reste disponible une fois ChatGPT passé en mode agent. Les consignes prévoient le cas contraire (retour en conversation normale pour le compte rendu).
+
+## Liste cliquable, 4 décembre 2026 (soir)
+
+Yoan : « une genre de liste avec des tâches à faire et juste il clique et l'IA la fait pour lui, avec le minimum d'interaction possible ». Accord de Yoan (« go ») pour l'onglet et la page de compte rendu.
+
+- **Onglet « Tâches »**, premier du tableau de bord (`assets/js/gestion-taches.js`) : les tâches ouvertes, un bouton « Faire maintenant » chacune, « + Nouvelle tâche » (création et mail à JB), « Annuler ». Le tableau de bord ne voit que les vraies tâches (règle `est_admin() and essai = false`).
+- **« Faire maintenant »** ouvre `https://chatgpt.com/?hints=agent&q=<la tâche>` : la tâche entière, les règles de sécurité en tête, et à la fin un lien de compte rendu. `q` et `hints=agent` ne sont pas documentés par OpenAI : à vérifier sur le compte de JB ; si le mode agent ne s'ouvre pas seul, JB choisit « Agent » d'un clic.
+- **Le compte rendu** : `admin/tache.html?t=<n°>&j=<sceau>` (sceau HMAC calculé par le serveur, `netlify/functions/_taches.js`), rempli par l'agent dans son navigateur. À usage unique : une tâche faite ne se rouvre pas. Ne dépend pas des outils du site en mode agent.
+- Fonction `tache` : lien (administrateur), création (administrateur), compte rendu (sceau). `outil-dev/contexte.js` écrit aussi l'adresse de la version du site, pour que le lien de compte rendu du site d'essai reste sur le site d'essai.
+- **Vérifié sur le site d'essai** : faux sceau refusé (403) ; lien ChatGPT fabriqué (3 157 caractères) ; page de compte rendu remplie dans un vrai navigateur, tâche passée en « faite », mail reçu par Yoan ; seconde tentative refusée. Parcours `gestion, Taches` (contrôle négatif fait).
+- **Non vérifiable d'ici** : le comportement de ChatGPT lui-même (ouverture en mode agent, suivi des étapes, retour sur la page de compte rendu).

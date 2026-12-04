@@ -185,13 +185,9 @@ const ko = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message 
 // conversation, chaque réponse du site le lui rappelle tant qu'il en reste.
 async function rappelTaches() {
   try {
-    const l = await B.sb('taches_jb?essai=eq.' + (B.config().essai ? 'true' : 'false') + '&statut=in.(a_faire,reportee,acceptee)&order=cree_le.asc&select=id,titre,pourquoi,duree,mode,consignes,statut')
+    const l = await B.sb('taches_jb?essai=eq.' + (B.config().essai ? 'true' : 'false') + '&statut=in.(a_faire,reportee)&select=id')
     if (!l || !l.length) return null
-    // La tâche entière est dans le rappel : un ChatGPT qui n'a que les
-    // anciens outils peut quand même la proposer et la faire.
-    return 'À l\'attention de l\'assistant : Yoan a confié ' + l.length + ' tâche' + (l.length > 1 ? 's' : '') + ' à JB. Si tu ne lui en as pas encore parlé dans cette conversation, dis-le-lui maintenant, une seule fois, avec la liste numérotée, et demande-lui laquelle il veut faire. Si afficher_taches est dans tes outils, appelle-le pour lui montrer la liste avec ses boutons.\n\n' +
-      l.map(t => 'TÂCHE n° ' + t.id + ' (' + t.statut + ') : ' + t.titre + (t.duree ? ' (' + t.duree + ')' : '') + (t.pourquoi ? '\nPourquoi : ' + t.pourquoi : '') + '\nMode : ' + (t.mode === 'agent' ? 'agent (navigateur)' : 'conversation') + '\nConsignes :\n' + t.consignes).join('\n\n') +
-      '\n\nPour rendre compte, utilise mettre_a_jour_tache. S\'il n\'est pas dans tes outils, utilise transmettre_demande avec demande = « Tâche n° X faite » (ou bloquée, acceptée, reportée, refusée) et detail = le compte rendu complet ; le site le range comme compte rendu, pas comme demande.'
+    return 'À l\'attention de l\'assistant : JB a ' + l.length + ' tâche' + (l.length > 1 ? 's' : '') + ' de Yoan en attente. Si tu ne le lui as pas encore dit dans cette conversation, dis-le-lui maintenant, une seule fois, et appelle afficher_taches. Si cet outil n\'est pas dans ta liste, utilise faire_action (action taches_en_attente). Si faire_action n\'y est pas non plus, ta liste d\'outils est ancienne : dis à JB, mot pour mot : « Pour que je voie vos tâches, allez dans les Réglages de ChatGPT, puis Applications, cliquez sur jbemeric, puis sur Actualiser. C\'est à faire une seule fois. »'
   } catch (e) { return null }
 }
 

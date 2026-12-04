@@ -457,7 +457,24 @@ async function annuler(numero) {
 const CADRAGE = 'Avant de transmettre, cadrez la demande avec JB : (1) le probleme de fond, ce qu\'il veut obtenir et pour qui ; (1 bis) le systeme qu\'il a en tête, décrit étape par étape tel qu\'il l\'imagine (qui fait quoi, dans quel ordre, avec quel outil) ; ' +
   '(2) au moins trois questions posées à JB avec ses réponses (qui fait quoi aujourd\'hui, combien de fois, ce qui coûte du temps ou de l\'argent, ce qui se passe si on ne fait rien) ; ' +
   '(3) votre avis critique : en quoi sa solution est datée, ou trop compliquée ; (4) une alternative moderne et automatisée, la plus simple possible pour lui et ses clients.'
+// Un ChatGPT qui a gardé une ancienne liste d'outils (il ne la redemande
+// jamais) n'a pas mettre_a_jour_tache. Le rappel des tâches lui dit de rendre
+// compte par transmettre_demande avec « Tâche n° X faite » (ou bloquée,
+// acceptée, reportée, refusée) : on le reconnaît ici, avant le cadrage.
+const MOT_ETAT = { faite: 'faite', fait: 'faite', terminee: 'faite', bloquee: 'bloquee', acceptee: 'acceptee', commencee: 'acceptee', reportee: 'reportee', refusee: 'refusee' }
+async function compteRenduParDemande(corps) {
+  const t = String(corps.demande || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const m = /^\s*tache\s*n\s*[°o]?\s*(\d+)\s*:?\s*(faite|fait|terminee|bloquee|acceptee|commencee|reportee|refusee)\b/.exec(t)
+  if (!m) return null
+  const cr = [corps.detail, corps.pourquoi, corps.probleme, corps.questions_reponses].filter(Boolean).join('\n\n')
+  const r = await Tch.changer(m[1], MOT_ETAT[m[2]], cr)
+  if (r.erreur) return rep(r.erreur === 'Tâche introuvable.' ? 404 : 400, r)
+  return rep(200, { ok: true, compte_rendu: 'C\'est noté : la tâche « ' + r.titre + ' » est ' + r.statut + '. Yoan est prévenu.' })
+}
+
 async function demande(corps) {
+  const parTache = await compteRenduParDemande(corps)
+  if (parTache) return parTache
   const d = {
     demande: B.texte(corps.demande, 2000),
     probleme: B.texte(corps.probleme, 2000),

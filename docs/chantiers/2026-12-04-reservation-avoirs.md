@@ -24,29 +24,29 @@
 
 Réservation et paiement PayPal par date (`netlify/functions/paiement-*`, table `inscriptions`), essai et réel séparés, mails de confirmation, onglet Réservations. Pas de compte parent, pas d'enfant enregistré, pas d'avoir, pas de tarif qui dépend du nombre d'inscrits.
 
-## Avis critique
+## Ce que Yoan a précisé (appel avec JB, 4 décembre)
 
-Le mécanisme d'avoir sert à une seule chose : faire payer à chaque famille le tarif de groupe que personne ne connaît au moment de réserver. Il a un prix : un registre d'avoirs à tenir des mois, une dette envers les familles, un décalage (on paie toujours le tarif du stage précédent), et le risque même que JB veut supprimer (avoir utilisé deux fois).
+Les deux mécanismes existent : un tarif dégressif pour qui réserve plusieurs places, et un avoir quand la journée se remplit. Yoan : un barème fixe ne couvre pas tous les cas ; il faut un calcul que JB règle lui-même, une proposition automatique qu'il valide, et connaître ses frais et sa marge.
 
-**Alternative plus simple, sans avoir** : le parent paie 290 € en réservant ; après le stage, quand JB valide la journée, le site rembourse automatiquement l'écart par PayPal (remboursement partiel). Chaque famille paie le vrai tarif de son stage, tout de suite, sans registre ni expiration. Coût : PayPal ne rend pas sa commission sur la partie remboursée.
+## Le calcul proposé
 
-**Ce que l'avoir apporte en plus** : il retient la famille (l'argent reste chez JB pour le prochain stage). Si c'est le but, c'est un choix commercial, et il se défend.
+prix par enfant = frais fixes de la journée ÷ nombre d'enfants + frais par enfant + marge
 
-## Questions pour JB (et Yoan)
+- À la réservation : prix calculé pour le nombre de places que la famille réserve.
+- Après la journée : prix recalculé pour le nombre final d'enfants ; l'écart avec ce que la famille a payé par enfant devient un avoir, déduit de sa réservation suivante.
+- Le barème actuel de JB suit déjà à peu près cette forme : environ 127 € de frais fixes partagés et 168 € par enfant, à 11 € près (moindres carrés sur ses six prix).
+- JB règle trois nombres (frais fixes, frais par enfant, marge) et un plafond pour un enfant seul ; le site propose le barème, JB le valide avant qu'il serve.
 
-1. Avoir ou remboursement de l'écart ? Si avoir : pourquoi (fidéliser, trésorerie, habitude) ?
-2. Le tarif final se fige quand : la veille, le matin du stage, ou à la validation après le stage ? Un enfant absent compte-t-il dans le groupe ?
-3. Annulation par le parent : jusqu'à quand, et remboursement ou avoir ?
-4. Un avoir peut-il servir pour un frère ou une sœur, ou seulement pour l'enfant qui l'a gagné ?
-5. Comptes parents : faut-il vraiment un mot de passe ? Un lien envoyé par mail (sans mot de passe) est plus simple pour des parents qui réservent deux fois par an.
-6. Les fichiers V4 et V7 : il faut les voir pour reprendre les avoirs en cours.
+## En attente
 
-## Découpage proposé (après réponses)
+Tâche n° 5 de l'assistant de JB (« Vos coûts pour une journée de karting enfant ») : circuit, kart, autres frais, second moniteur, gain minimum, plafond. Avec ces chiffres, Claude montre à Yoan le barème calculé à côté de celui de JB, avant tout code. Les fichiers Excel V4 et V7 restent à demander pour reprendre les avoirs en cours.
 
-1. Le barème et le tarif final, dans le tableau de bord (JB valide une journée, le site calcule).
-2. Remboursement de l'écart **ou** registre d'avoirs, selon la réponse 1.
-3. L'accès parent et ses enfants.
-4. Exports, liste d'attente, multi-moniteur.
+## Découpage proposé (après les chiffres)
+
+1. Le calcul et sa proposition, réglables dans le tableau de bord et par l'assistant.
+2. La validation d'une journée et le calcul des avoirs.
+3. La réservation qui déduit l'avoir.
+4. Exports, liste d'attente, second moniteur.
 
 ## Ce que Yoan verra à la fin
 

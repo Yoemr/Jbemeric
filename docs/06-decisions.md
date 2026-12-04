@@ -8,6 +8,10 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 4 décembre 2026, l'assistant et le tableau de bord
 
+### D-228, JB répond aux clients depuis le site, et la réponse est mise en forme
+
+Yoan, 4 décembre : répondre depuis le site, voir l'historique, « que ça garde une formulation très pro […] il faut se protéger de mon père ». Une seule voie d'envoi (`netlify/functions/_messages.js`), utilisée par l'onglet Messages (fonction `message-repondre`, réservée à l'administrateur) et par l'assistant (`lire_conversation`, `repondre_message`). Le texte de JB passe par `texte-propre.js` ; « Bonjour <prénom> », « Bien cordialement » et la signature sont posés par le site ; « salut », « bises », les majuscules criées et les « !!! » sont retirés. **Rien ne part sans un aperçu du mail final** : un second clic dans l'onglet, un code de confirmation lié au texte exact pour l'assistant. Chaque envoi est rangé dans `messages_echanges` et le message passe en « Répondu ». Sur le site d'essai, la réponse va à `EMAIL_YOAN`, jamais au client, et rien n'est écrit.
+
 ### D-227, Tout ce que l'assistant sait faire se fait aussi à la main
 
 Yoan, 4 décembre : « chaque fois que tu permets une action à l'IA, il faudrait aussi améliorer le dashboard pour que ce soit fait manuellement ». Toute table ou colonne ouverte en écriture à l'assistant (`TABLES` de `netlify/functions/assistant.js`) a son équivalent dans la gestion (`admin/gestion.html`). Premier écart comblé : l'onglet **Circuits** (`gestion-circuits.js`, créer et modifier, sans suppression puisque des dates s'y rattachent).

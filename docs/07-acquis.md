@@ -240,6 +240,10 @@ Demande de Yoan : que Claude accède aux services sans lui. Les clés sont des �
 - **Brevo** : attend JB.
 - Déjà directs : Supabase et Netlify (connecteurs), Gmail de Yoan (connecteur).
 
+### 2.30 Les parcours sans serveur local : 18 faux échecs
+
+`node outil-dev/parcours.js` ne démarre pas le serveur : sans `node outil-dev/dev-server.js` lancé avant, les pages ne se chargent pas et 18 parcours échouent (« JBE is not defined », « Cannot read properties of null »), avant comme après n'importe quelle modification. Premier réflexe devant une pluie d'échecs : `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`. Autre piège payé le même jour : une erreur levée dans un `setTimeout` d'une action laisse la promesse sans réponse et le parcours bloqué indéfiniment ; les étapes du parcours Messages cliquent par une fonction qui tolère un bouton absent.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

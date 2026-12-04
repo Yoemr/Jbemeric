@@ -232,6 +232,14 @@ OpenAI retire les GPT personnalisés et leurs actions (schéma OpenAPI). L'assis
 
 La page de gestion charge `supabase-js` depuis cdn.jsdelivr.net pour vérifier la session. Tant que ce serveur était bloqué, l'import échouait, et les parcours simulaient la session. Le jour où il est devenu joignable (4 décembre 2026), la page partait vers la connexion et cinq parcours échouaient, avant comme après la modification en cours (contrôle fait sur la version précédente). `parcours.js` bloque maintenant ce serveur lui-même pour ces parcours.
 
+### 2.29 Les accès directs de Claude Code (4 décembre 2026)
+
+Demande de Yoan : que Claude accède aux services sans lui. Les clés sont des « network secrets » de l'environnement cloud (formulaire sécurisé, Yoan colle la valeur, Claude ne la voit jamais, le relais l'ajoute aux requêtes vers l'hôte).
+- **WordPress** (`ancien.jbemeric.com`, identifiant `jbemeric`, mot de passe d'application « Claude Code ») : marche, vérifié par `/wp-json/wp/v2/users/me` (administrateur).
+- **Plesk** : clé enregistrée pour `serveur.jbemeric.com`, mais **inutilisable** : le relais réseau n'accepte que le port 443, l'API Plesk est sur 8443. Plesk reste à Claude Bureau.
+- **Brevo** : attend JB.
+- Déjà directs : Supabase et Netlify (connecteurs), Gmail de Yoan (connecteur).
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

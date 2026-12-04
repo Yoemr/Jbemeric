@@ -85,6 +85,19 @@ async function paypal(chemin, corps) {
   return j
 }
 
+// Lecture seule : l'historique du compte PayPal (encaissements, remboursements).
+// API « Transaction Search » : 31 jours au plus par appel, données avec
+// quelques heures de retard. Il faut que l'application PayPal ait la
+// permission « Transaction search » (developer.paypal.com, Apps, Features).
+async function paypalLire(chemin) {
+  const c = config()
+  const jeton = await paypalJeton()
+  const r = await fetch(c.ppBase + chemin, { headers: { Authorization: 'Bearer ' + jeton, 'Content-Type': 'application/json' } })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error('PayPal : ' + r.status + ' ' + (j.message || j.name || ''))
+  return j
+}
+
 // Un montant en euros, au centime, comme PayPal le veut : « 195.00 ».
 function euros(n) { return (Math.round(Number(n) * 100) / 100).toFixed(2) }
 
@@ -107,4 +120,4 @@ async function dateEtLieu(eventId) {
 function texte(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200) }
 function emailValide(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '')) }
 
-module.exports = { config, active, concorde, contexte, reponse, sb, paypal, euros, codeCadeau, texte, emailValide, dateEtLieu }
+module.exports = { config, active, concorde, contexte, reponse, sb, paypal, paypalLire, euros, codeCadeau, texte, emailValide, dateEtLieu }

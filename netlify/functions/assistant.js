@@ -530,6 +530,35 @@ async function repondreMessage(id, corps) {
   })
 }
 
+// ── PayPal, en lecture (pour Yoan et Claude, pas un outil de JB) ──────────────
+// GET /paypal/transactions?depuis=AAAA-MM-JJ&jusqu=AAAA-MM-JJ (31 jours au plus,
+// 30 derniers jours par défaut). Rien ne s'écrit, aucun remboursement ne part.
+async function paypalTransactions(q) {
+  const jour = /^\d{4}-\d{2}-\d{2}$/
+  const fin = jour.test(q.jusqu || '') ? new Date(q.jusqu + 'T23:59:59Z') : new Date()
+  const debut = jour.test(q.depuis || '') ? new Date(q.depuis + 'T00:00:00Z') : new Date(fin.getTime() - 30 * 864e5)
+  if (fin - debut > 31 * 864e5) return rep(400, { erreur: '31 jours au plus par lecture.' })
+  const iso = d => d.toISOString().replace(/\.\d{3}Z$/, '-0000')
+  const lignes = []
+  for (let page = 1, total = 1; page <= total && page <= 10; page++) {
+    const j = await B.paypalLire('/v1/reporting/transactions?start_date=' + encodeURIComponent(iso(debut)) + '&end_date=' + encodeURIComponent(iso(fin)) +
+      '&fields=transaction_info,payer_info,cart_info&page_size=100&page=' + page)
+    total = j.total_pages || 1
+    for (const t of j.transaction_details || []) {
+      const i = t.transaction_info || {}, p = t.payer_info || {}
+      lignes.push({
+        quand: i.transaction_initiation_date, id: i.transaction_id, code: i.transaction_event_code, statut: i.transaction_status,
+        montant: i.transaction_amount && i.transaction_amount.value, devise: i.transaction_amount && i.transaction_amount.currency_code,
+        frais: i.fee_amount && i.fee_amount.value, objet: i.transaction_subject || i.transaction_note || '',
+        client: [p.payer_name && (p.payer_name.alternate_full_name || [p.payer_name.given_name, p.payer_name.surname].filter(Boolean).join(' ')), p.email_address].filter(Boolean).join(', '),
+        articles: ((t.cart_info || {}).item_details || []).map(a => a.item_name).filter(Boolean),
+      })
+    }
+  }
+  return rep(200, { compte: B.config().ppEnv, depuis: debut.toISOString().slice(0, 10), jusqu: fin.toISOString().slice(0, 10), nombre: lignes.length, transactions: lignes,
+    codes: 'T0006/T0003 : paiement reçu ; T1107 : remboursement ; T1201 : litige ; T0400 : retrait vers la banque' })
+}
+
 exports.handler = async (event) => {
   if (!process.env.ASSISTANT_CLE) return rep(503, { erreur: 'Assistant pas encore branché (ASSISTANT_CLE absente).' })
   const auth = (event.headers.authorization || event.headers.Authorization || '').replace(/^Bearer\s+/i, '')
@@ -553,6 +582,7 @@ exports.handler = async (event) => {
     if (p[0] === 'journal' && !p[1] && m === 'GET') return journal(q)
     if (p[0] === 'journal' && p[1] && p[2] === 'annuler' && m === 'POST') return annuler(p[1])
     if (p[0] === 'demandes' && m === 'POST') return demande(corps)
+    if (p[0] === 'paypal' && p[1] === 'transactions' && m === 'GET') return paypalTransactions(q)
     if (p[0] === 'messages' && p[1] && !p[2] && m === 'GET') return lireConversation(p[1])
     if (p[0] === 'messages' && p[1] && p[2] === 'repondre' && m === 'POST') return repondreMessage(p[1], corps)
     return rep(404, { erreur: 'Action inconnue.' })

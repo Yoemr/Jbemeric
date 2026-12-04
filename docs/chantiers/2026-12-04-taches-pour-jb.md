@@ -23,3 +23,14 @@ ChatGPT ne prévient personne de lui-même : la tâche n'est proposée que quand
 
 1. Un onglet « Tâches » dans le tableau de bord pour les créer et suivre leur état (règle D-227 : ce que fait l'assistant se fait aussi à la main) ? Sinon, Yoan les dicte à Claude dans la conversation.
 2. Prévenir JB par mail quand une tâche l'attend (« Yoan a besoin de vous, ouvrez votre assistant »), et la rappeler dans le récapitulatif du soir sur son Gmail ?
+
+## Décision et construction, 4 décembre 2026
+
+Yoan : « on le construit, ça doit fonctionner », et une tâche technique doit être faite par ChatGPT « de A à Z sur son navigateur ». Donc deux modes : `conversation` (l'assistant guide JB) et `agent` (le mode agent de ChatGPT pilote le navigateur, JB ne fait que se connecter).
+
+- Table `taches_jb` (migration `outil-dev/migrations/2026-12-04-taches-jb.sql`).
+- `assistant.js` : `GET /taches` (en attente), `POST /taches` (création, par Yoan ou Claude : mail à JB sur son Gmail, à Yoan sur le site d'essai), `POST /taches/{id}` (état et compte rendu, mail à Yoan).
+- `mcp.js` : `taches_en_attente`, `mettre_a_jour_tache`, et les consignes (proposer la tâche en début de conversation, passer en mode agent, rendre la main pour toute connexion, ne jamais taper ni demander un secret).
+- Testé sur le site d'essai : 15 outils listés, tâche lue, statut inventé refusé, acceptation enregistrée et mail reçu par Yoan.
+- Pas d'onglet « Tâches » dans le tableau de bord tant que Yoan ne l'a pas demandé (question 1 ouverte) : les tâches se créent par Claude.
+- **Inconnue** : que l'outil du site reste disponible une fois ChatGPT passé en mode agent. Les consignes prévoient le cas contraire (retour en conversation normale pour le compte rendu).

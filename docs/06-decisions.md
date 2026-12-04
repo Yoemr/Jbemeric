@@ -8,6 +8,10 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 4 décembre 2026, l'assistant et le tableau de bord
 
+### D-229, Yoan confie des tâches à JB par son assistant
+
+Yoan, 4 décembre : « que ChatGPT propose des tâches à mon père », et pour une tâche technique, que ChatGPT la fasse « de A à Z sur son navigateur ». Table `taches_jb`, outils `taches_en_attente` et `mettre_a_jour_tache`, mode `agent` qui passe par le mode agent de ChatGPT. JB ne fait que se connecter ; l'assistant ne tape ni ne demande jamais un secret. Yoan est prévenu par mail à chaque changement d'état. Fiche `docs/chantiers/2026-12-04-taches-pour-jb.md`.
+
 ### D-228, JB répond aux clients depuis le site, et la réponse est mise en forme
 
 Yoan, 4 décembre : répondre depuis le site, voir l'historique, « que ça garde une formulation très pro […] il faut se protéger de mon père ». Une seule voie d'envoi (`netlify/functions/_messages.js`), utilisée par l'onglet Messages (fonction `message-repondre`, réservée à l'administrateur) et par l'assistant (`lire_conversation`, `repondre_message`). Le texte de JB passe par `texte-propre.js` ; « Bonjour <prénom> », « Bien cordialement » et la signature sont posés par le site ; « salut », « bises », les majuscules criées et les « !!! » sont retirés. **Rien ne part sans un aperçu du mail final** : un second clic dans l'onglet, un code de confirmation lié au texte exact pour l'assistant. Chaque envoi est rangé dans `messages_echanges` et le message passe en « Répondu ». Sur le site d'essai, la réponse va à `EMAIL_YOAN`, jamais au client, et rien n'est écrit.

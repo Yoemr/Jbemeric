@@ -55,6 +55,11 @@ function estDedans(chemin, ctx) {
   }
   if (chemin.endsWith('.js')) {
     if (chemin.startsWith('outil-dev/')) return false
+    // Le code serveur (paiement, contact, assistant de JB, relais) sert les
+    // pages du perimetre sans qu'aucune ne le charge par une balise. Le 4
+    // decembre 2026, une apostrophe non echappee dans mcp.js cassait
+    // l'assistant du site d'essai : l'audit l'avait vue, et la masquait.
+    if (chemin.startsWith('netlify/functions/')) return true
     const nom = chemin.replace(/^assets\/js\//, '')
     return ctx.pages.some(p => PAGES.includes(p.chemin) && p.html.includes(nom))
   }

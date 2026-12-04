@@ -569,9 +569,9 @@ const essaiFiltre = () => 'essai=eq.' + (B.config().essai ? 'true' : 'false')
 async function tachesEnAttente() {
   const l = await B.sb('taches_jb?' + essaiFiltre() + '&statut=in.(a_faire,reportee,acceptee)&order=cree_le.asc&select=id,cree_le,titre,pourquoi,duree,mode,consignes,statut')
   return rep(200, {
-    taches: (l || []).map(t => Object.assign(t, { lien_faire_maintenant: Tch.lienChatGPT(t) })),
+    taches: l || [],
     consigne: (l && l.length)
-      ? 'Proposez à JB une seule tâche, la plus ancienne : dites qui la demande (Yoan), pourquoi en une phrase et combien de temps elle prend, puis demandez s\'il veut la faire maintenant. S\'il dit oui, passez-la en acceptee et guidez-le. S\'il dit plus tard, passez-la en reportee sans insister. Pour une tâche en mode agent, voir les consignes générales.'
+      ? 'Montrez à JB la liste numérotée (titre et durée), et demandez-lui le numéro de celle qu\'il veut faire maintenant. Suivez ensuite les consignes générales sur les tâches.'
       : 'Aucune tâche en attente : ne parlez pas de tâches à JB.',
   })
 }

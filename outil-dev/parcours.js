@@ -1388,51 +1388,6 @@ const PARCOURS = [
     })()`,
   },
   {
-    nom: 'gestion, Taches : la liste et Faire maintenant',
-    page: 'admin/gestion.html',
-    largeur: 1400,
-    // Fiche docs/chantiers/2026-12-04-taches-pour-jb.md. L'onglet s'ouvre en
-    // premier ; une tache ouverte porte « Faire maintenant », une tache faite
-    // non ; le clic ouvre ChatGPT au lien rendu par la fonction, avec le jeton
-    // de l'administrateur, et passe la tache en « acceptee ».
-    prelude: PRELUDE_GESTION,
-    action: `(function () {
-      JBE.demarrer('jeton-d-essai')
-      window.__etapes = {}
-      return new Promise(function (fini) {
-        setTimeout(function () {
-          var actif = document.querySelector('.g-onglet.actif')
-          window.__etapes.premier = actif ? actif.dataset.onglet : ''
-          window.__etapes.lignesFiltre = document.querySelectorAll('.g-table tbody tr').length
-          var v = document.querySelector('[data-filtre-vider]'); if (v) v.click()
-          setTimeout(function () {
-            window.__etapes.lignesTout = document.querySelectorAll('.g-table tbody tr').length
-            window.__etapes.boutons = document.querySelectorAll('[data-agir="faire"]').length
-            var b = document.querySelector('[data-agir="faire"]'); if (b) b.click()
-            setTimeout(fini, 600)
-          }, 400)
-        }, 1200)
-      })
-    })()`,
-    attente: 300,
-    attendu: `(function () {
-      var t = window.__etapes || {}
-      if (t.premier !== 'taches') return 'l onglet Taches ne s ouvre pas en premier : ' + t.premier
-      if (t.lignesFiltre !== 1) return 'par defaut, seule la tache ouverte doit s afficher, trouve ' + t.lignesFiltre + ' ligne(s)'
-      if (t.lignesTout !== 2) return 'Tout afficher doit montrer les deux taches, trouve ' + t.lignesTout
-      if (t.boutons !== 1) return 'attendu un seul bouton Faire maintenant (la tache faite n en a pas), trouve ' + t.boutons
-      var f = (window.__envois || []).filter(function (e) { return e.url === 'tache' })[0]
-      if (!f) return 'la fonction tache n a pas ete appelee'
-      var c = JSON.parse(f.corps)
-      if (c.action !== 'lien' || String(c.id) !== '7') return 'mauvaise demande : ' + f.corps
-      if (f.auth !== 'Bearer jeton-d-essai') return 'la demande ne porte pas le jeton de l administrateur'
-      if (!window.__fenetre || window.__fenetre.location.href.indexOf('https://chatgpt.com/') !== 0) return 'ChatGPT ne s ouvre pas'
-      var p = (window.__envois || []).filter(function (e) { return e.methode === 'PATCH' && e.url.indexOf('taches_jb?id=eq.7') === 0 })[0]
-      if (!p || JSON.parse(p.corps).statut !== 'acceptee') return 'la tache n est pas passee en acceptee'
-      return true
-    })()`,
-  },
-  {
     nom: 'gestion, Messages : lire en entier, repondre apres apercu',
     page: 'admin/gestion.html',
     largeur: 1400,

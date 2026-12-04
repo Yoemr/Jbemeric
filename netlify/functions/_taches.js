@@ -72,9 +72,7 @@ async function creer(corps, base) {
   const p = x => '<p style="font-size:15px;line-height:1.6">' + x + '</p>'
   const corpsMail = p('Bonjour,') +
     p('Yoan a besoin de vous pour une petite chose' + (t.duree ? ' (' + E.ech(t.duree) + ')' : '') + ' : <b>' + E.ech(t.titre) + '</b>.' + (t.pourquoi ? ' ' + E.ech(t.pourquoi) : '')) +
-    p('Cliquez sur le bouton : ChatGPT s\'ouvre et fait tout pour vous. Il vous rendra la main seulement si un site vous demande votre mot de passe ou un code.') +
-    '<p style="margin:22px 0"><a href="' + E.ech(lienChatGPT(l, base)) + '" style="background:#FFCF00;color:#0d1530;padding:14px 26px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px">Faire maintenant</a></p>' +
-    p('Vous retrouvez aussi cette tâche dans votre tableau de bord, onglet « Tâches ».')
+    p('Ouvrez ChatGPT et écrivez simplement : <b>mes tâches</b>. Votre assistant vous montre la liste ; vous choisissez, et il fait le travail pour vous. Il vous rendra la main seulement si un site vous demande votre mot de passe ou un code.')
   const envoi = a ? await E.sansRisque(() => E.rappel(a, 'Yoan a besoin de vous : ' + t.titre, corpsMail)) : 'pas d\'adresse'
   return { ok: true, id: l.id, mail: envoi }
 }

@@ -237,6 +237,7 @@ La page de gestion charge `supabase-js` depuis cdn.jsdelivr.net pour vérifier l
 Demande de Yoan : que Claude accède aux services sans lui. Les clés sont des « network secrets » de l'environnement cloud (formulaire sécurisé, Yoan colle la valeur, Claude ne la voit jamais, le relais l'ajoute aux requêtes vers l'hôte).
 - **WordPress** (`ancien.jbemeric.com`, identifiant `jbemeric`, mot de passe d'application « Claude Code ») : marche, vérifié par `/wp-json/wp/v2/users/me` (administrateur).
 - **Plesk** (`serveur.jbemeric.com`, en-tête `X-API-Key`, clé « Claude Code » de `plesk bin secret_key`) : marche, vérifié par `/api/v2/server`. Le relais n'accepte pas le port 8443, mais **l'API répond aussi sur le port 443** de `serveur.jbemeric.com`. Piège payé : deux clés mal copiées d'abord ; le 401 portait l'en-tête `X-Proxy-Error: upstream auth failed`, preuve que le refus venait de Plesk et non du réseau. Cette clé donne les pleins pouvoirs sur le serveur.
+- **Assistant du site** (`jbemeric.com/api/assistant/…`, `Authorization: Bearer`, valeur de production de `ASSISTANT_CLE`) : marche, vérifié le 4 décembre par `/pages` et `/tableau/messages`. Première clé collée refusée (401) : ce n'était pas la valeur de production.
 - **Brevo** : attend JB.
 - Déjà directs : Supabase et Netlify (connecteurs), Gmail de Yoan (connecteur).
 

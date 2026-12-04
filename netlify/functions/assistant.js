@@ -523,6 +523,7 @@ async function repondreMessage(id, corps) {
   }
   const r = await Msg.repondre(id, corps.texte, 'assistant', false)
   if (r.erreur) return rep(400, r)
+  if (r.essai) return rep(200, { ok: true, compte_rendu: 'Site d\'essai : la réponse est partie à l\'adresse d\'essai, pas au client. Rien n\'a changé sur le message.' })
   return rep(200, {
     ok: true,
     compte_rendu: 'Votre réponse est partie à ' + r.a + ', objet « ' + r.objet + ' ». Le message est maintenant marqué « Répondu » dans le tableau de bord, et votre réponse est rangée dans l\'historique. Un mail envoyé ne peut pas être annulé.',

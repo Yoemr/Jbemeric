@@ -187,10 +187,23 @@ const PRELUDE_GESTION = `(function () {
       sitemap_url:'https://exemple.test/event-pages-sitemap.xml',
       actif:true, vue_le:'2026-08-09T23:00:00Z', dernier_statut:200, dernier_message:null }
   ]
+  var MESSAGES = [
+    { id:'m1', created_at:'2099-01-02T10:00:00Z', prenom:'Donna', nom:'Rivera', email:'donna@exemple.test', telephone:null,
+      sujet:'karting-adulte', statut:'nouveau', message:'Bonjour,\\nfaites-vous encore des stages ?\\nLigne trois du message, au-dela des 160 premiers caracteres qui etaient seuls visibles avant la refonte de cet onglet, pour verifier que tout se lit.' }
+  ]
   window.__envois = []
   var vrai = window.fetch
   window.fetch = function (url, opt) {
     var u = String(url); opt = opt || {}
+    // La fonction de reponse aux messages : capturee, jamais appelee.
+    if (u.indexOf('/.netlify/functions/message-repondre') !== -1) {
+      var d = JSON.parse(opt.body || '{}')
+      window.__envois.push({ methode: 'FONCTION', url: 'message-repondre', corps: opt.body, auth: (opt.headers || {}).Authorization })
+      var r = d.action === 'lire' ? { message: MESSAGES[0], echanges: [{ quand:'2099-01-03T09:00:00Z', sens:'envoye', source:'tableau', texte:'Reponse deja partie' }] }
+            : d.action === 'apercu' ? { apercu:true, a:'donna@exemple.test', objet:'Votre demande', texte:'Bonjour Donna,\\n\\n' + d.texte }
+            : { ok:true, a:'donna@exemple.test' }
+      return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve(r) } })
+    }
     if (u.indexOf('/rest/v1/') === -1) return vrai.apply(this, arguments)
     if (opt.method && opt.method !== 'GET') {
       window.__envois.push({ methode: opt.method, url: u.split('/rest/v1/')[1], corps: opt.body })
@@ -208,6 +221,7 @@ const PRELUDE_GESTION = `(function () {
             : u.indexOf('/veille_sources?') !== -1 ? SOURCES
             : u.indexOf('/veille_reglages?') !== -1 ? REGLAGES
             : u.indexOf('/formules?') !== -1 ? FORMULES
+            : u.indexOf('/messages?') !== -1 ? MESSAGES
             : CIRCUITS
     return Promise.resolve({ ok:true, status:200, text:function(){ return Promise.resolve(JSON.stringify(jeu)) }, json:function(){ return Promise.resolve(jeu) } })
   }
@@ -1357,6 +1371,58 @@ const PARCOURS = [
       if (onglets.length < 2) return 'attendu au moins deux onglets, trouve ' + onglets.length
       if (!document.querySelector('.g-onglet.actif')) return 'aucun onglet actif au demarrage'
       if (!document.querySelector('.g-table tbody tr')) return 'le tableau du premier onglet est vide'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Messages : lire en entier, repondre apres apercu',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Fiche docs/chantiers/2026-12-04-messages.md. Le message se lit en
+    // entier dans la liste ; « Lire et repondre » montre l'historique ; rien
+    // ne part avant l'apercu, et l'envoi porte le jeton de l'administrateur.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      // Un bouton absent ne doit pas suspendre le parcours : il conclut, et
+      // la verification dit ce qui manque.
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click() }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          document.querySelector('[data-onglet="messages"]').click()
+          setTimeout(function () {
+            window.__etapes.liste = document.getElementById('g-contenu').textContent
+            clic('[data-agir="lire"]')
+            setTimeout(function () {
+              window.__etapes.modale = document.getElementById('g-modale').textContent
+              var z = document.getElementById('ch-reponse'); if (z) z.value = 'oui, le 14 mars'
+              clic('[data-enregistrer]')
+              setTimeout(function () {
+                window.__etapes.apercu = document.getElementById('g-modale').textContent
+                window.__etapes.avantEnvoi = window.__envois.filter(function (e) { return e.corps && e.corps.indexOf('envoyer') !== -1 }).length
+                clic('[data-enregistrer]')
+                setTimeout(fini, 500)
+              }, 500)
+            }, 500)
+          }, 700)
+        }, 900)
+      })
+    })()`,
+    attente: 300,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if ((t.liste || '').indexOf('pour verifier que tout se lit') === -1) return 'le message n est pas visible en entier dans la liste'
+      if ((t.modale || '').indexOf('Reponse deja partie') === -1) return 'l historique n apparait pas dans la conversation'
+      if ((t.apercu || '').indexOf('tel qu') === -1 || (t.apercu || '').indexOf('Bonjour Donna') === -1) return 'pas d apercu du mail avant envoi'
+      if (t.avantEnvoi !== 0) return 'le mail est parti avant l apercu'
+      var f = (window.__envois || []).filter(function (e) { return e.methode === 'FONCTION' })
+      var envoi = f.filter(function (e) { return JSON.parse(e.corps).action === 'envoyer' })[0]
+      if (!envoi) return 'aucun envoi apres confirmation'
+      if (JSON.parse(envoi.corps).texte !== 'oui, le 14 mars') return 'le texte envoye n est pas celui saisi'
+      if (envoi.auth !== 'Bearer jeton-d-essai') return 'l envoi ne porte pas le jeton de l administrateur'
+      var lu = (window.__envois || []).filter(function (e) { return e.methode === 'PATCH' && e.url.indexOf('messages?id=eq.m1') === 0 })[0]
+      if (!lu || JSON.parse(lu.corps).statut !== 'lu') return 'le message ouvert n est pas passe en lu'
       return true
     })()`,
   },

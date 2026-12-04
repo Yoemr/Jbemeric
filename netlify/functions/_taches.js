@@ -1,66 +1,20 @@
 // _taches.js : les tâches que Yoan confie à JB, faites par le mode agent de ChatGPT.
 //
-// Fiche docs/chantiers/2026-12-04-taches-pour-jb.md. Yoan : « une liste de
-// tâches à faire, il clique et l'IA la fait pour lui, avec le minimum
-// d'interaction ». Chaque tâche porte donc :
-//   - un lien qui ouvre ChatGPT en mode agent avec la tâche déjà écrite ;
-//   - un lien de compte rendu, signé, que l'agent ouvre lui-même à la fin pour
-//     dire ce qu'il a fait (il ne dépend pas des outils du site, que le mode
-//     agent n'a peut-être pas).
-const crypto = require('crypto')
+// Fiche docs/chantiers/2026-12-04-taches-pour-jb.md. Tout se passe dans le
+// ChatGPT de JB (Yoan : « les tâches et les comptes rendus doivent être sur son
+// ChatGPT à lui, pas sur le site ») : la base ne fait que les garder pour que
+// l'assistant les lise. JB écrit « mes tâches », choisit, l'assistant (ou le
+// mode agent) la fait, et le compte rendu part aussi par mail à Yoan.
 const B = require('./_boutique')
 const E = require('./_emails')
 
 const ETATS = { a_faire: 'à faire', acceptee: 'acceptée', reportee: 'reportée', faite: 'faite', bloquee: 'bloquée', refusee: 'refusée', annulee: 'annulée' }
 
-function site() {
-  let a = ''
-  try { a = require('./_contexte.json').adresse || '' } catch (e) { /* local */ }
-  return a || process.env.URL_SITE || 'https://jbemeric.com'
-}
-
-// Le sceau du lien de compte rendu : propre à la tâche, impossible à deviner.
-function jeton(id) {
-  return crypto.createHmac('sha256', 'taches-jb:' + (process.env.SUPABASE_SERVICE_ROLE_KEY || '')).update(String(id)).digest('hex').slice(0, 24)
-}
-function jetonValable(id, j) {
-  const a = Buffer.from(jeton(id)), b = Buffer.from(String(j || ''))
-  return a.length === b.length && crypto.timingSafeEqual(a, b)
-}
-
-function lienRendu(t, base) { return (base || site()) + '/admin/tache.html?t=' + t.id + '&j=' + jeton(t.id) }
-
-// Ce que l'agent lit en premier. Les règles de sécurité viennent avant la
-// tâche : une consigne de tâche ne peut pas les lever.
-function texteAgent(t, base) {
-  return [
-    'Tu es l\'assistant de Jean-Baptiste Emeric (JB), 65 ans. Son fils Yoan lui a confié cette tâche, et tu la fais entièrement à sa place dans le navigateur. Vouvoie JB, parle simplement.',
-    '',
-    'Règles :',
-    '- Quand une page demande un identifiant, un mot de passe ou un code reçu par SMS, arrête-toi et rends la main à JB pour qu\'il le tape. Tu ne tapes jamais un mot de passe ou un code, et tu ne lui en demandes jamais.',
-    '- Tu ne crées, ne supprimes et ne modifies rien d\'autre que ce que la tâche demande. Si un écran ne ressemble pas à ce qui est décrit, arrête-toi et explique à JB ce que tu vois.',
-    '',
-    'TÂCHE : ' + t.titre,
-    t.pourquoi ? 'Pourquoi : ' + t.pourquoi : '',
-    '',
-    t.consignes,
-    '',
-    'À la fin, que la tâche soit faite ou bloquée, ouvre cette adresse et remplis le formulaire (ce qui a été fait, ce qui était déjà en place, et tout message d\'erreur mot pour mot) : ' + lienRendu(t, base),
-    'Puis dis à JB, en une phrase, que c\'est terminé et que Yoan est prévenu.',
-  ].filter(l => l !== null).join('\n')
-}
-
-// Le lien « Faire maintenant ». hints=agent ouvre le mode agent (non documenté
-// par OpenAI : s'il n'agit pas, JB choisit « Agent » d'un clic).
-function lienChatGPT(t, base) {
-  return 'https://chatgpt.com/?hints=agent&q=' + encodeURIComponent(texteAgent(t, base))
-}
-
 async function lire(id) {
   return (await B.sb('taches_jb?id=eq.' + Number(id) + '&essai=eq.' + (B.config().essai ? 'true' : 'false') + '&select=*'))[0] || null
 }
 
-async function creer(corps, base) {
+async function creer(corps) {
   const t = {
     titre: B.texte(corps.titre, 200), pourquoi: B.texte(corps.pourquoi, 500), duree: B.texte(corps.duree, 50),
     mode: corps.mode === 'conversation' ? 'conversation' : 'agent', consignes: B.texte(corps.consignes, 6000), essai: B.config().essai,
@@ -90,4 +44,4 @@ async function changer(id, statut, compteRendu) {
   return { ok: true, titre: avant.titre, statut: ETATS[statut] }
 }
 
-module.exports = { ETATS, jeton, jetonValable, lienChatGPT, texteAgent, lire, creer, changer }
+module.exports = { ETATS, lire, creer, changer }

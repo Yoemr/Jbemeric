@@ -28,7 +28,11 @@ exports.handler = async (event) => {
 
   let range = false, envoye = false
   if (B.config().sbCle) {
-    try { await B.sb('messages', { methode: 'POST', corps: m }); range = true } catch (e) { console.error('[contact]', e.message) }
+    try {
+      const l = await B.sb('messages', { methode: 'POST', corps: m })
+      if (l && l[0]) m.id = l[0].id   // pour l'adresse de suivi des réponses
+      range = true
+    } catch (e) { console.error('[contact]', e.message) }
   }
   const resultat = await E.sansRisque(() => E.message(m))
   envoye = resultat === 'envoye'

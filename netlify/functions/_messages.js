@@ -11,6 +11,7 @@
 //     remplacées ;
 //   - chaque envoi est rangé dans messages_echanges, et le message passe en
 //     « répondu ».
+const crypto = require('crypto')
 const B = require('./_boutique')
 const T = require('../../assets/js/texte-propre.js')
 
@@ -24,7 +25,7 @@ async function conversation(id) {
   const m = (await B.sb('messages?id=eq.' + encodeURIComponent(id) + '&select=id,created_at,prenom,nom,email,telephone,sujet,message,statut'))[0]
   if (!m) return null
   const echanges = await B.sb('messages_echanges?message_id=eq.' + encodeURIComponent(id) + '&order=quand.asc&select=quand,sens,source,texte') || []
-  return { message: m, echanges }
+  return { message: m, echanges, adresse_suivi: adresseSuivi(m.id) }
 }
 
 // Le texte de JB, rendu présentable. Rend { corps, texte } : le corps HTML du
@@ -109,4 +110,23 @@ async function repondre(id, brut, source, apercu) {
   return { ok: true, a: m.email, objet, texte: f.texte }
 }
 
-module.exports = { conversation, repondre, mettreEnForme }
+// ── Les réponses écrites depuis Outlook (voie A de la fiche) ────────────────
+// Le mail « nouveau message du site » met en « répondre à » une adresse de
+// suivi propre au message : r-<id>-<sceau>@reponses.jbemeric.com. Brevo reçoit
+// la réponse de JB à cette adresse et la transmet à reponse-recue.js, qui la
+// fait passer par repondre() comme une réponse du tableau de bord. Le sceau
+// rend l'adresse impossible à deviner pour un autre message.
+function domaineSuivi() { return process.env.REPONSES_DOMAINE || 'reponses.jbemeric.com' }
+function sceau(id) {
+  return crypto.createHmac('sha256', 'reponses:' + (process.env.SUPABASE_SERVICE_ROLE_KEY || '')).update(String(id)).digest('hex').slice(0, 10)
+}
+function adresseSuivi(id) { return 'r-' + id + '-' + sceau(id) + '@' + domaineSuivi() }
+// Le numéro du message, si l'adresse est une adresse de suivi valable.
+function messageDe(adresse) {
+  const m = /^r-([0-9a-f-]{36})-([0-9a-f]{10})@(.+)$/i.exec(String(adresse || '').trim())
+  if (!m || m[3].toLowerCase() !== domaineSuivi()) return null
+  const a = Buffer.from(sceau(m[1].toLowerCase())), b = Buffer.from(m[2].toLowerCase())
+  return a.length === b.length && crypto.timingSafeEqual(a, b) ? m[1].toLowerCase() : null
+}
+
+module.exports = { conversation, repondre, mettreEnForme, adresseSuivi, messageDe }

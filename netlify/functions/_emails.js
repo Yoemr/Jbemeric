@@ -123,6 +123,13 @@ async function cadeau(bon) {
 
 // Un message du formulaire de contact, pour JB. Répondre écrit au visiteur.
 // m : prenom, nom, email, telephone, sujet, message
+// L'adresse de suivi des réponses (voie A), seulement quand elle est branchée
+// de bout en bout (REPONSES_ACTIF) : sinon la réponse de JB irait nulle part.
+function suivi(m) {
+  if (!process.env.REPONSES_ACTIF || !m.id) return null
+  return require('./_messages').adresseSuivi(m.id)
+}
+
 async function message(m) {
   const r = reglages()
   if (!r.cle) return 'eteint'
@@ -132,12 +139,15 @@ async function message(m) {
     ['Téléphone', m.telephone ? '<a href="tel:' + ech(m.telephone) + '">' + ech(m.telephone) + '</a>' : ''],
     ['Sujet', ech(m.sujet)],
   ]) + '<p style="font-size:15px;line-height:1.6;white-space:pre-wrap;background:#f4f6fb;padding:14px;border-radius:6px">' + ech(m.message) + '</p>' +
-    p('Pour répondre, répondez simplement à cet email : la réponse part chez ' + ech(m.prenom) + '.') +
+    p(suivi(m)
+      ? 'Pour répondre, répondez simplement à cet email : votre réponse part chez ' + ech(m.prenom) + ', mise en forme avec votre signature, et elle est rangée dans le tableau de bord.'
+      : 'Pour répondre, répondez simplement à cet email : la réponse part chez ' + ech(m.prenom) + '.') +
     p('<a href="' + r.site + '/admin/gestion.html#messages" style="color:#0A3D91">Tous les messages dans le dashboard</a>'), r.site)
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': r.cle, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ sender: { name: 'Site JB EMERIC', email: r.de }, to: [{ email: r.jb }], replyTo: { email: m.email, name: m.prenom + ' ' + m.nom },
+    body: JSON.stringify({ sender: { name: 'Site JB EMERIC', email: r.de }, to: [{ email: r.jb }],
+      replyTo: { email: suivi(m) || m.email, name: m.prenom + ' ' + m.nom },
       subject: 'Message du site : ' + (m.sujet || 'demande') + ', ' + m.prenom + ' ' + m.nom, htmlContent: html }),
   })
   if (!res.ok) throw new Error('Brevo ' + res.status + ' ' + (await res.text()).slice(0, 200))

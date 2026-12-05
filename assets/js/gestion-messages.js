@@ -52,7 +52,7 @@
       var fil = bloc('Reçu le ' + JBE.ech(quand(m.created_at)) + ', de ' + JBE.ech(m.prenom + ' ' + m.nom), m.message, false) +
         (c.echanges || []).map(function (e) {
           return bloc((e.sens === 'envoye' ? 'Réponse envoyée le ' : 'Reçu le ') + JBE.ech(quand(e.quand)) +
-            (e.source === 'assistant' ? ' (par l\'assistant)' : ''), e.texte, e.sens === 'envoye')
+            (e.source === 'assistant' ? ' (par l\'assistant)' : e.source === 'outlook' ? ' (depuis Outlook)' : ''), e.texte, e.sens === 'envoye')
         }).join('')
       var contact = '<strong>' + JBE.ech(m.prenom + ' ' + m.nom) + '</strong> · ' + JBE.ech(SUJETS[m.sujet] || m.sujet || '') +
         '<br><a href="mailto:' + JBE.ech(m.email) + '">' + JBE.ech(m.email) + '</a>' +

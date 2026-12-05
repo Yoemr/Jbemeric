@@ -143,7 +143,7 @@ const PRELUDE_GESTION = `(function () {
   ]
   var EV = [
     { id:'e1', date_event:'2099-09-19', type:'Track-Day GT', mode:'box', slug:'essai-ledenon',
-      visible_site:true, status:'Open', prix:245, nb_places:10, circuit_id:8 },
+      visible_site:true, status:'Open', prix:245, nb_places:10, nb_inscrits:2, circuit_id:8 },
     { id:'e2', date_event:'2099-10-10', type:'Stage 206', mode:null, slug:null,
       visible_site:false, status:'Potential', prix:195, nb_places:8, circuit_id:7 }
   ]
@@ -1429,6 +1429,61 @@ const PARCOURS = [
       if (t.ongletsAujourdhui !== 0) return 'Aujourd hui ne devrait pas avoir de sous-onglets'
       if (t.ongletsReglages < 2) return 'Reglages devrait montrer ses onglets, trouve ' + t.ongletsReglages
       if (!t.ligne) return 'le premier onglet des Reglages est vide'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Calendrier : creer depuis un modele, retirer du site, annuler',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Maquette du 5 decembre 2026 (gestion-agenda.js). Un jour libre propose
+    // les modeles : un clic cree le stage avec la copie du modele. Un stage
+    // ouvert se retire du site d'un clic, et « Annuler » le remet.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('calendrier')
+          setTimeout(function () {
+            var libres = [].filter.call(document.querySelectorAll('.g-ag-jour[data-ag-jour]'), function (b) { return !b.classList.contains('g-ag-passe') && !b.querySelector('.g-ag-stage') })
+            var j = libres[libres.length - 1]; window.__etapes.jour = j && j.dataset.agJour; if (j) j.click()
+            setTimeout(function () {
+              window.__etapes.modeles = document.querySelectorAll('[data-ag-creer]').length
+              clic('[data-ag-creer]')
+              setTimeout(function () {
+                clic('.g-ag-ligne[data-ag-jour="2099-09-19"]')
+                setTimeout(function () {
+                  window.__etapes.fiche = (document.querySelector('.g-ag-panneau') || {}).textContent || ''
+                  clic('[data-ag-act="site"]')
+                  setTimeout(function () {
+                    window.__etapes.bandeau = (document.getElementById('g-ag-annuler') || {}).textContent || ''
+                    clic('#g-ag-annuler button')
+                    setTimeout(fini, 600)
+                  }, 500)
+                }, 600)
+              }, 600)
+            }, 600)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (!t.jour) return 'aucun jour libre a venir dans le mois'
+      if (t.modeles < 1) return 'un jour libre ne propose pas les modeles'
+      var env = window.__envois || []
+      var cree = env.filter(function (e) { return e.methode === 'POST' && e.url.indexOf('events') === 0 })[0]
+      if (!cree) return 'le stage n a pas ete cree'
+      var c = JSON.parse(cree.corps)
+      if (c.date_event !== t.jour || c.prix !== 180 || c.nb_places !== 5 || c.circuit_id !== 7) return 'le stage ne reprend pas le modele : ' + cree.corps
+      if (t.fiche.indexOf('Retirer du site') === -1 || t.fiche.indexOf('Changer le prix') === -1) return 'la fiche du stage n a pas ses boutons'
+      if (t.bandeau.indexOf('Annuler') === -1) return 'pas de bouton Annuler apres l action'
+      var p = env.filter(function (e) { return e.methode === 'PATCH' && e.url.indexOf('events?id=eq.e1') === 0 }).map(function (e) { return JSON.parse(e.corps).visible_site })
+      if (p.length !== 2 || p[0] !== false || p[1] !== true) return 'attendu retirer puis remettre, trouve ' + JSON.stringify(p)
       return true
     })()`,
   },

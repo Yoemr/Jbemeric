@@ -55,3 +55,17 @@ Le découpage en quatre espaces et l'ordre te vont-ils ? Le nom « Aujourd'hui �
 - **Assistant** : table `modeles` (lire, créer, modifier ; prix confirmé) ; une date créée avec `modele_id` reprend le modèle. Vérifié sur le site d'essai (lecture, demande de confirmation à 195 €, rien créé).
 - **Vérifié** : parcours « les onglets » (quatre espaces, ouverture sur Aujourd'hui), « une date créée depuis un modèle sur deux jours » (contrôle négatif fait : un prix non recopié est vu), « la fiche d'une date montre ses inscrits », « Clients regroupe » ; tous les parcours passent ; captures ordinateur et téléphone.
 - **Pas encore** : un calendrier visuel dans l'Agenda ; les tarifs dans la fiche d'une date (en attente de JB).
+
+## Deuxième passe : le calendrier, 5 décembre 2026
+
+Yoan : « Y a du mieux mais c'est toujours insuffisant », puis « tous les points, fais la maquette », puis « continue de t'autocritiquer et d'améliorer, pars du principe que mon père a 65 ans ». Maquette cliquable publiée (artifact « Agenda de JB », version 2 : Aujourd'hui, calendrier, écran d'un stage, prix, écriture aux familles, annulation de chaque action).
+
+Construit dans le vrai tableau de bord (`assets/js/gestion-agenda.js`, premier onglet de l'Agenda, « Calendrier ») :
+- le mois en grand, chaque stage écrit dans sa case (« 4 enfants, Brignoles »), vert quand il est complet, en pointillés quand il est retiré du site ; sur téléphone, le mois en petit puis la liste du mois en grosses lignes ;
+- toucher un stage : le jour en toutes lettres, trois grands chiffres (enfants, prix, déjà payé), la jauge, les enfants inscrits, et cinq gros boutons : « Le même, une semaine après », « Changer le prix » (gros − et +, et la phrase qui rassure sur les familles déjà inscrites), « Fermer les inscriptions » / « Rouvrir, une place de plus », « Retirer du site » / « Remettre », « Tout modifier » (le formulaire complet) ;
+- toucher un jour libre : les modèles, un geste et le stage existe ;
+- **toute action se défait** : un bandeau « Annuler » reste six secondes (une création s'annule seulement si personne ne s'est inscrit entre-temps) ;
+- texte de 18 pixels, boutons d'au moins 60 pixels, les mots du métier (« stage », « enfants », « retiré du site ») ;
+- l'ancienne liste devient l'onglet « Liste » (recherche, filtres, formulaire complet).
+- Vérifié : parcours « Calendrier : créer depuis un modèle, retirer du site, annuler » (contrôle négatif fait : une annulation qui remet la mauvaise valeur est vue) ; tous les parcours du tableau de bord passent ; captures ordinateur et téléphone.
+- Pas encore : « Écrire aux familles » (il lui faut son envoi réel, aucun bouton sans effet n'est posé) ; la même passe sur Aujourd'hui, Clients et Réglages.

@@ -52,7 +52,7 @@
               return '<strong>' + e(jour(d.date_event)) + '</strong>' + (c ? ', ' + e(c.nom.replace(/^Circuit (de |du |d')?/, '')) : '') +
                 ' : ' + e(plein) + (d.visible_site ? '' : ' <span class="g-fade">(masquée)</span>')
             }),
-            'dates-karting', dates.length ? 'Ouvrir l\'agenda' : 'Créer une date') +
+            'calendrier', dates.length ? 'Ouvrir l\'agenda' : 'Créer une date') +
           (taches.length ? carte('tâche' + (taches.length > 1 ? 's' : '') + ' de Yoan', taches.length,
             taches.map(function (t) { return e(t.titre) + (t.duree ? ' <span class="g-fade">' + e(t.duree) + '</span>' : '') }),
             null, '') +

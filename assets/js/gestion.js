@@ -538,7 +538,11 @@ window.JBE = (function () {
   }
 
   // ── Le formulaire ─────────────────────────────────────────────────────────
+  // La définition du formulaire ouvert : un écran libre (le Calendrier) peut
+  // ouvrir le formulaire d'un autre onglet (les dates) sans en changer.
+  var defEditee = null
   function editer(def, ligne) {
+    defEditee = def
     var neuf = !ligne
     document.getElementById('g-modale').innerHTML =
       '<div class="g-modale-boite">' +
@@ -615,6 +619,7 @@ window.JBE = (function () {
     m.classList.remove('ouverte')
     m.innerHTML = ''
     formulaireCourant = null
+    defEditee = null
   }
 
   // Le modèle de casse d'un champ : sa valeur avant modification. Les
@@ -653,7 +658,7 @@ window.JBE = (function () {
     p.then(function () {
       fermerModale()
       dire(id ? 'Modifié.' : 'Créé.')
-      lister(def)
+      lister(courant || def)   // l'écran ouvert, qui peut être un écran libre
     }).catch(function (e) {
       dire('Refusé par la base : ' + e.message, 'err')
     })
@@ -681,7 +686,7 @@ window.JBE = (function () {
     if (t.id === 'g-modale') return fermerModale()
     if (t.closest && t.closest('[data-enregistrer]')) {
       // Un formulaire libre l'emporte : c'est lui qui est ouvert.
-      return formulaireCourant ? validerFormulaire() : enregistrer(courant)
+      return formulaireCourant ? validerFormulaire() : enregistrer(defEditee || courant)
     }
     if (t.id === 'g-nouveau') return editer(courant, null)
 
@@ -792,6 +797,7 @@ window.JBE = (function () {
     rafraichir: rafraichir, formulaire: formulaire, fermer: fermerModale,
     editer: editer,   // pour un onglet qui garde « Modifier » sans « Supprimer » (Circuits)
     jeton: function () { return jeton },   // pour appeler une fonction du site au nom de l'administrateur (Messages)
-    espace: espace, ouvrir: ouvrir, supprimer: supprimer,       // les espaces (fiche 2026-12-05) ; ouvrir sert aussi aux cartes d'Aujourd'hui
+    espace: espace, ouvrir: ouvrir, supprimer: supprimer,
+    definition: function (cle) { return onglets.filter(function (o) { return o.cle === cle })[0] },       // les espaces (fiche 2026-12-05) ; ouvrir sert aussi aux cartes d'Aujourd'hui
   }
 })()

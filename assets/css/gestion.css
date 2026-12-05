@@ -112,6 +112,94 @@ body {
 .g-histoire-quand { color: var(--g-gris2); font-family: var(--g-mono); font-size: 11px; padding-top: 3px }
 .g-histoire-texte { color: var(--g-gris); white-space: pre-wrap; margin-top: 2px; max-height: 6.5em; overflow: hidden }
 
+/* ── L'Agenda en calendrier (gestion-agenda.js) ──────────────────────────
+   Maquette du 5 décembre 2026 : pour JB, 65 ans, qui voit mal. Texte de 18
+   pixels, boutons d'au moins 60 pixels, les mots de son métier. */
+.g-ag { font-size: 18px }
+.g-ag-haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px }
+.g-ag-titre { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 48px); line-height: 1; margin: 0; letter-spacing: .5px }
+.g-ag-mois { display: flex; align-items: center; gap: 8px }
+.g-ag-mois button { width: 52px; height: 52px; border-radius: 12px; border: 1px solid var(--g-bord2); background: var(--g-carte); color: var(--g-texte); font-size: 24px; cursor: pointer }
+.g-ag-mois span { font-size: 21px; font-weight: 600; min-width: 8.5em; text-align: center }
+.g-ag-corps { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start }
+.g-ag-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px }
+.g-ag-jsem { text-align: center; color: var(--g-gris); font-size: 16px; font-weight: 600 }
+.g-ag-jour {
+  min-height: 100px; border-radius: 12px; border: 1px solid var(--g-bord2); background: var(--g-carte); color: var(--g-texte);
+  padding: 6px; text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font-family: 'Outfit', sans-serif;
+}
+.g-ag-jour:hover { border-color: rgba(255,207,0,.5) }
+.g-ag-vide { visibility: hidden }
+.g-ag-passe { opacity: .45 }
+.g-ag-auj .g-ag-num { background: var(--g-texte); color: var(--g-fond); border-radius: 8px; padding: 0 7px }
+.g-ag-choisi { outline: 3px solid var(--g-or); outline-offset: -1px }
+.g-ag-num { font-weight: 700; font-size: 19px; align-self: flex-start }
+.g-ag-stage { border-radius: 8px; background: var(--g-or); color: #0a0e1a; font-size: 14px; font-weight: 700; padding: 3px 6px; line-height: 1.25 }
+.g-ag-plein { background: var(--g-vert) }
+.g-ag-cache { background: transparent; color: var(--g-gris); border: 1px dashed var(--g-gris) }
+.g-ag-liste { display: none }
+.g-ag-liste h3, .g-ag-panneau h3 { font-size: 21px; margin: 18px 0 6px }
+.g-ag-ligne {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+  border: 1px solid var(--g-bord2); background: var(--g-carte); color: var(--g-texte); border-radius: 12px; padding: 14px; margin-top: 8px; min-height: 64px; font-family: 'Outfit', sans-serif;
+}
+.g-ag-ligne b { display: block; font-size: 19px }
+.g-ag-ligne small { color: var(--g-gris); font-size: 16px }
+.g-ag-fleche { color: var(--g-or); font-size: 28px; line-height: 1 }
+.g-ag-calme { color: var(--g-gris); margin: 6px 0 }
+.g-ag-panneau { background: var(--g-carte); border: 1px solid var(--g-bord2); border-radius: 16px; padding: 20px; position: sticky; top: 12px }
+.g-ag-panneau h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.05; margin: 0 0 4px; letter-spacing: .4px }
+.g-ag-lieu { color: var(--g-gris); margin: 0 0 14px }
+.g-ag-rouge { color: #ff8a8a } .g-ag-vert { color: var(--g-vert) }
+.g-ag-retour { border: none; background: none; color: var(--g-or); font-size: 19px; font-weight: 600; padding: 8px 0; min-height: 48px; cursor: pointer; font-family: 'Outfit', sans-serif }
+.g-ag-chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px }
+.g-ag-chiffres div { background: var(--g-carte2); border-radius: 12px; padding: 10px 12px }
+.g-ag-chiffres b { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; line-height: 1; color: var(--g-or); white-space: nowrap }
+.g-ag-chiffres span { font-size: 15px; color: var(--g-gris) }
+.g-ag-jauge { height: 14px; border-radius: 7px; background: var(--g-carte2); overflow: hidden; margin-bottom: 16px }
+.g-ag-jauge i { display: block; height: 100%; background: var(--g-or) }
+.g-ag-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.g-ag-act {
+  min-height: 60px; border-radius: 12px; border: 1px solid var(--g-bord2); background: var(--g-carte2); color: var(--g-texte);
+  font-size: 17px; font-weight: 600; padding: 8px 10px; cursor: pointer; font-family: 'Outfit', sans-serif;
+}
+.g-ag-act:hover { border-color: rgba(255,207,0,.5) }
+.g-ag-or { background: var(--g-or); color: #0a0e1a; border-color: var(--g-or) }
+.g-ag-large { grid-column: 1 / -1; width: 100% }
+.g-ag-inscrit { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--g-bord) }
+.g-ag-inscrit b { display: block } .g-ag-inscrit small { color: var(--g-gris); font-size: 16px }
+.g-ag-etat { font-size: 16px; font-weight: 600; white-space: nowrap }
+.g-ag-ok { color: var(--g-vert) } .g-ag-att { color: var(--g-or) } .g-ag-non { color: var(--g-gris2) }
+.g-ag-modele {
+  width: 100%; min-height: 68px; border-radius: 12px; border: 2px solid var(--g-or); background: transparent; color: var(--g-texte);
+  text-align: left; padding: 10px 14px; margin-top: 10px; cursor: pointer; font-family: 'Outfit', sans-serif;
+}
+.g-ag-modele b { display: block; font-size: 19px } .g-ag-modele span { color: var(--g-gris); font-size: 16px }
+.g-ag-prix { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 10px 0 6px }
+.g-ag-prix button { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--g-or); background: transparent; font-size: 36px; color: var(--g-or); cursor: pointer }
+.g-ag-prix b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 72px; line-height: 1; min-width: 3.2em; text-align: center }
+.g-ag-rassure { background: var(--g-carte2); border-radius: 12px; padding: 12px 14px; color: var(--g-gris); font-size: 16px; margin: 10px 0 16px }
+.g-ag-bandeau {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 14px; width: min(560px, 92vw);
+  background: var(--g-texte); color: var(--g-fond); border-radius: 14px; padding: 12px 12px 12px 18px; font-size: 17px; font-weight: 600;
+}
+.g-ag-bandeau[hidden], .g-ag-bandeau button[hidden] { display: none }
+.g-ag-bandeau span { flex: 1 }
+.g-ag-bandeau button { border: none; background: var(--g-fond); color: var(--g-or); border-radius: 10px; padding: 10px 16px; font-weight: 700; min-height: 48px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 17px }
+@media (max-width: 900px) { .g-ag-corps { grid-template-columns: minmax(0, 1fr) } .g-ag-panneau { position: static } }
+@media (min-width: 721px) { .g-ag-panneau .g-ag-retour { display: none } }
+@media (max-width: 720px) {
+  .g-ag-jour { min-height: 52px; padding: 4px; align-items: center }
+  .g-ag-num { font-size: 17px; align-self: center }
+  .g-ag-stage { font-size: 0; padding: 0; width: 10px; height: 10px; border-radius: 50% }
+  .g-ag-liste { display: block }
+  .g-ag-ecran-jour .g-ag-gauche { display: none }
+  .g-ag-panneau { display: none }
+  .g-ag-ecran-jour .g-ag-panneau { display: block; border: none; background: none; padding: 0 }
+  .g-ag-bandeau { bottom: calc(96px + env(safe-area-inset-bottom)) }
+}
+
 /* ── Contenu ───────────────────────────────────────────────────────────── */
 .g-page { padding: clamp(20px,3vw,32px); max-width: 1400px; margin: 0 auto }
 .g-tete { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px }

@@ -146,7 +146,7 @@
 
   JBE.onglet({
     cle:   'dates-karting',
-    titre: 'Dates',
+    titre: 'Liste',
     espace: 'agenda',
     table: 'events',
     voir:  '/academie.html#dates',

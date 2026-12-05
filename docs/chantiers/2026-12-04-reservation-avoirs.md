@@ -1,5 +1,7 @@
 # Réservation karting enfant avec tarif dégressif et avoirs
 
+**En pause depuis le 5 décembre 2026, en attente de la réflexion de JB.** Voir la dernière section.
+
 4 décembre 2026. Demande n° 8 de JB, transmise par son assistant ChatGPT. Yoan : « on fait les deux » (la porte fixe de l'assistant, et ce chantier). À valider avant tout code.
 
 ## Ce que JB demande
@@ -51,3 +53,12 @@ Tâche n° 5 de l'assistant de JB (« Vos coûts pour une journée de karting en
 ## Ce que Yoan verra à la fin
 
 Sur le site : la réservation enfant affiche le prix et, selon le choix, l'avoir déduit. Dans le tableau de bord : un tableau par journée, un bouton « Valider la journée », les remboursements ou avoirs calculés seuls, les exports Excel.
+
+## Recadrage de Yoan, 5 décembre 2026 : en pause
+
+- « Le client devrait systématiquement payer le même prix et voir le même prix. Seul l'avoir change. Sinon les clients vont attendre que d'autres réservent pour payer moins cher. » Donc : un prix unique affiché et payé ; la seule variable est l'avoir, après la journée, quand elle est remplie.
+- La réservation de plusieurs enfants à prix dégressif, l'avoir rattaché au parent, la validation de la journée : jugés « usine à gaz pour pas grand chose », et peu clairs pour le client. À repenser avec JB.
+- Le barème de la demande n° 8 (290 € à 179 €) a été lu à tort comme des prix ; le prix affiché de la journée est 195 €. Ce que représentent ces chiffres, et le prix maximum, sont à confirmer par JB.
+- **Aucun prix de date n'est touché** : la date du 22 décembre reste à 195 € (vérifié le 5 décembre, journal de l'assistant : seules les deux opérations d'essai sur `tarifs_formules`, annulées).
+- Ce qui existe déjà et reste en place sans effet sur le site : `tarifs_formules`, `assets/js/tarifs-calcul.js`, l'onglet Tarifs, la table `tarifs` de l'assistant. Le barème validé n'est lu par rien.
+- Prochaine étape : la tâche n° 5 de l'assistant de JB (ses coûts), puis une discussion Yoan et JB sur la règle de l'avoir, avant tout code.

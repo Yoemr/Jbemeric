@@ -169,7 +169,11 @@ const EN_CLAIR = { journee: 'la journée', 'demi-journee': 'la demi-journée', s
   karting: 'karting à la personne', groupe: 'karting en groupe', Open: 'ouvert aux réservations', Full: 'complet', Potential: 'en préparation', Draft: 'brouillon' }
 function val(k, v) {
   if ((k === 'unite' || k === 'nature' || k === 'status') && EN_CLAIR[v]) return EN_CLAIR[v]
-  return enClair(v) + (/prix|montant/.test(k) && v != null && v !== '' ? ' €' : '')
+  // Un barème { "1": 290, "2": 232 } se lit « 1 enfant 290 €, 2 enfants 232 € ».
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    return Object.keys(v).map(n => n + (n === '1' ? ' enfant ' : ' enfants ') + v[n] + ' €').join(', ')
+  }
+  return enClair(v) + (/prix|montant|frais|marge|plafond/.test(k) && v != null && v !== '' ? ' €' : '')
 }
 function rep(statut, corps) { return B.reponse(statut, corps) }
 

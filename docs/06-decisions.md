@@ -8,6 +8,10 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 5 décembre 2026, tarifs et réponses
 
+### D-232, Le tableau de bord s'organise en quatre espaces
+
+Yoan : « On ne peut pas empiler les onglets comme ça ; cette partie devrait ressembler à une application. » Aujourd'hui, Agenda, Clients, Réglages remplacent les neuf onglets ; un nouvel onglet se range dans un espace au lieu d'allonger la barre. Les dates se créent depuis des modèles (table `modeles_dates`), une date s'ouvre avec ses inscrits, les clients sont regroupés par adresse. Fiche `docs/chantiers/2026-12-05-tableau-de-bord-application.md`.
+
 ### D-231, Le prix d'une place se calcule à partir des coûts de JB
 
 Yoan, 4 décembre : un barème fixe ne couvre pas tous les cas, il faut un calcul que JB règle et une proposition qu'il valide. `assets/js/tarifs-calcul.js` (un seul calcul pour le tableau de bord, l'assistant, et plus tard la réservation et les avoirs) : (frais fixes + marge par journée) ÷ nombre d'enfants + frais par enfant + marge par enfant, arrondi à l'euro, sous un plafond, jamais plus cher avec un enfant de plus. Table `tarifs_formules` ; départ tiré de son barème (127 € et 168 €), à remplacer par ses vrais coûts (tâche n° 5). Onglet « Tarifs » du tableau de bord et table `tarifs` de l'assistant ; valider un barème demande la confirmation de JB. Le barème validé ne sert encore à rien sur le site : il servira à la réservation et aux avoirs (fiche 2026-12-04-reservation-avoirs).

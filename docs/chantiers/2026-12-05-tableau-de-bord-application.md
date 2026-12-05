@@ -1,6 +1,6 @@
 # Le tableau de bord devient une application
 
-5 décembre 2026. Demande de Yoan : « On ne peut pas empiler les onglets comme ça. Il nous faut des systèmes intelligents, ergonomiques, et cette partie devrait ressembler à une application. » Exemple donné : les tarifs devaient s'intégrer à l'édition d'une date au lieu d'avoir leur onglet ; et des modèles déjà remplis (par circuit, avec d'autres options) pour faire gagner du temps à JB. À valider avant tout code.
+5 décembre 2026. Demande de Yoan : « On ne peut pas empiler les onglets comme ça. Il nous faut des systèmes intelligents, ergonomiques, et cette partie devrait ressembler à une application. » Exemple donné : les tarifs devaient s'intégrer à l'édition d'une date au lieu d'avoir leur onglet ; et des modèles déjà remplis (par circuit, avec d'autres options) pour faire gagner du temps à JB. Validée par Yoan (« fais tout »).
 
 ## Le constat
 
@@ -43,3 +43,15 @@ Chaque étape passe par le site d'essai, et ne part en ligne que validée.
 ## Question pour Yoan
 
 Le découpage en quatre espaces et l'ordre te vont-ils ? Le nom « Aujourd'hui » peut devenir « Accueil » ou autre.
+
+## Construit le 5 décembre 2026 (site d'essai)
+
+- **Le moteur** (`assets/js/gestion.js`) : `JBE.espace()` déclare un espace ; un onglet dit le sien (`espace`, Réglages par défaut) ; la barre des espaces (`#g-espaces`) est en haut sur ordinateur, fixe en bas sur téléphone ; les onglets d'un espace n'apparaissent que s'il en a plusieurs ; un onglet peut dessiner un écran libre (`rendre`) au lieu d'un tableau ; le tableau de bord s'ouvre toujours sur Aujourd'hui (sauf adresse précise). `JBE.ouvrir(cle)` ouvre un onglet où qu'il soit rangé. `formulaire()` accepte `apres` (un morceau libre sous les champs).
+- **Les espaces** (`gestion-vocabulaire.js`) : Aujourd'hui, Agenda, Clients, Réglages. Les listes de formules, de circuits et de statuts sont partagées (`JBE_VOCABULAIRE.FORMULES`, `CIRCUITS`, `STATUTS_DATE`).
+- **Aujourd'hui** (`gestion-aujourdhui.js`) : cartes des messages sans réponse, des réservations de la semaine, des prochaines dates avec leur remplissage, des tâches de Yoan, des bons cadeaux à utiliser ; chaque carte mène à son onglet.
+- **Agenda** (`gestion-dates-karting.js`) : « Nouvelle date » propose les modèles et un ou plusieurs jours (le jour suivant proposé une semaine plus tard) ; « Sans modèle » garde le formulaire complet ; « Ouvrir » montre la date et ses inscrits ; « En faire un modèle » ; « Supprimer » seulement sans inscrit.
+- **Modèles** (`gestion-modeles.js`, table `modeles_dates`, migration `2026-12-05-modeles-dates.sql`) : premier modèle « Brignoles, enfants, la journée » (195 €, 6 places, comme la date du 22 décembre). Une date reçoit une copie : changer un modèle ne touche à aucune date.
+- **Clients** (`gestion-clients.js`) : messages, réservations et bons regroupés par adresse mail (casse ignorée), recherche, fiche avec l'histoire ; Messages, Réservations et Bons cadeaux sont les autres onglets de l'espace.
+- **Assistant** : table `modeles` (lire, créer, modifier ; prix confirmé) ; une date créée avec `modele_id` reprend le modèle. Vérifié sur le site d'essai (lecture, demande de confirmation à 195 €, rien créé).
+- **Vérifié** : parcours « les onglets » (quatre espaces, ouverture sur Aujourd'hui), « une date créée depuis un modèle sur deux jours » (contrôle négatif fait : un prix non recopié est vu), « la fiche d'une date montre ses inscrits », « Clients regroupe » ; tous les parcours passent ; captures ordinateur et téléphone.
+- **Pas encore** : un calendrier visuel dans l'Agenda ; les tarifs dans la fiche d'une date (en attente de JB).

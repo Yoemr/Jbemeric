@@ -54,8 +54,8 @@
       JBE.formulaire({
         titre: 'Nouvelle date',
         sous: 'Choisissez un modèle, puis le ou les jours. Tout le reste (circuit, prix, places, photo, texte) vient du modèle ; ' +
-          'chaque date reste modifiable ensuite.' +
-          '<div class="g-groupe" style="margin-top:14px"><label class="g-label">Jour(s)</label>' +
+          'chaque date reste modifiable ensuite.',
+        apres: '<div class="g-groupe"><label class="g-label">Jour(s)</label>' +
           '<div id="g-jours">' + jourHtml('') + '</div>' +
           '<button type="button" class="g-btn g-btn-mini" data-jour-ajouter style="margin-top:8px">+ Un autre jour</button></div>',
         champs: [{ cle: 'modele', titre: 'Modèle', type: 'choix', options: choix, defaut: choix[0].valeur }],

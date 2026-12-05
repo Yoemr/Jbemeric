@@ -579,6 +579,9 @@ window.JBE = (function () {
           def.champs.map(function (c) {
             return champHtml(c, def.valeurs ? def.valeurs[c.cle] : null)
           }).join('') +
+          // apres : un morceau libre sous les champs (les jours d'une
+          // nouvelle date, qui se choisissent après le modèle).
+          (def.apres || '') +
         '</div>' +
         '<div class="g-modale-pied">' +
           '<button class="g-btn" data-fermer>Annuler</button>' +

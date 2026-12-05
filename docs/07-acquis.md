@@ -254,6 +254,14 @@ Dans `assistant.js`, chaque action était renvoyée par `return action()` à l'i
 
 `/v1/reporting/transactions` répond 403 « insufficient permissions » tant que l'application PayPal n'a pas la case « Transaction search » cochée (developer.paypal.com, Apps & Credentials, l'application, Features). Une case par application : sandbox et live séparément.
 
+### 2.33 La clé Brevo du site ne sait qu'envoyer
+
+`BREVO_API_KEY` (Netlify) répond `permission_denied` sur `account` et `webhooks` (5 décembre 2026, par `netlify/functions/brevo.js`) : c'est une clé restreinte. Lire le compte ou créer le webhook de réception demande une autre clé, créée depuis le compte Brevo de JB.
+
+### 2.34 Le code de confirmation ne doit pas sceller une heure
+
+L'assistant scelle la modification demandée dans le code de confirmation. Une heure ajoutée par le site (`valide_le`, `maj_le`) change entre la demande et le « oui » : le code ne correspondrait jamais. `modifier()` scelle la décision sans ces deux colonnes. Vérifié le 5 décembre : faux code et code détourné refusés, bon code appliqué, puis annulé.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

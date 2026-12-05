@@ -971,7 +971,8 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 
 - Boutique PayPal en Sandbox, active : essai de paiement réussi le 19 novembre. Variables Netlify posées sur le compte yoan.emeric@gmail.com (le site n'est pas sur l'autre compte Netlify).
 - Emails Brevo (réservation, bon cadeau, message de contact) : code prêt, éteint jusqu'à `BREVO_API_KEY`. JB a déjà un compte Brevo ; domaine jbemeric.com chez OVH, DNS à régler.
-- Formulaire de contact : envoi direct, messages rangés dans le dashboard. Réponse depuis l'onglet Messages ou l'assistant, mise en forme et aperçu avant envoi, historique par conversation (D-228).
+- Formulaire de contact : envoi direct, messages rangés dans le dashboard. Réponse depuis l'onglet Messages ou l'assistant, mise en forme et aperçu avant envoi, historique par conversation (D-228). Réponses depuis Outlook : construites, éteintes (D-230).
+- Tarifs : onglet « Tarifs » du tableau de bord, calcul réglable du prix selon le nombre d'enfants, barème à valider (D-231).
 - Restent : avis Google (clé), Trustpilot et TripAdvisor, passage PayPal en réel, réunir les deux comptes Netlify.
 
 ## Mise à jour du 29 novembre 2026, les avis (D-222)

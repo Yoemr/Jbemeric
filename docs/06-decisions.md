@@ -6,6 +6,16 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 5 décembre 2026, tarifs et réponses
+
+### D-231, Le prix d'une place se calcule à partir des coûts de JB
+
+Yoan, 4 décembre : un barème fixe ne couvre pas tous les cas, il faut un calcul que JB règle et une proposition qu'il valide. `assets/js/tarifs-calcul.js` (un seul calcul pour le tableau de bord, l'assistant, et plus tard la réservation et les avoirs) : (frais fixes + marge par journée) ÷ nombre d'enfants + frais par enfant + marge par enfant, arrondi à l'euro, sous un plafond, jamais plus cher avec un enfant de plus. Table `tarifs_formules` ; départ tiré de son barème (127 € et 168 €), à remplacer par ses vrais coûts (tâche n° 5). Onglet « Tarifs » du tableau de bord et table `tarifs` de l'assistant ; valider un barème demande la confirmation de JB. Le barème validé ne sert encore à rien sur le site : il servira à la réservation et aux avoirs (fiche 2026-12-04-reservation-avoirs).
+
+### D-230, Les réponses de JB depuis Outlook passeront par le site
+
+Voie A de la fiche des messages, choisie le 4 décembre. Construite et éteinte : il manque une clé Brevo autorisée à créer le webhook de réception (acquis 2.33).
+
 ## 4 décembre 2026, l'assistant et le tableau de bord
 
 ### D-229, Yoan confie des tâches à JB par son assistant

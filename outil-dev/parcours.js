@@ -197,6 +197,11 @@ const PRELUDE_GESTION = `(function () {
     { id:8, cree_le:'2098-12-01T10:00:00Z', titre:'Tache deja faite', pourquoi:null, duree:null,
       mode:'agent', consignes:'1. ...', statut:'faite', compte_rendu:'Case deja cochee.' }
   ]
+  var TARIFS = [
+    { id:1, formule_id:6, frais_fixes:127, frais_par_place:168, marge_journee:0, marge_par_place:0, plafond:290, places_max:6,
+      bareme_actuel:{ '1':290, '2':240, '3':224, '4':204, '5':186, '6':179 }, bareme_valide:null, valide_le:null,
+      formules:{ libelle:'Karting enfant, la journée' } }
+  ]
   window.__envois = []
   window.open = function () { var f = { location: { href: '' }, close: function () {} }; window.__fenetre = f; return f }
   var vrai = window.fetch
@@ -234,6 +239,7 @@ const PRELUDE_GESTION = `(function () {
             : u.indexOf('/veille_reglages?') !== -1 ? REGLAGES
             : u.indexOf('/formules?') !== -1 ? FORMULES
             : u.indexOf('/messages?') !== -1 ? MESSAGES
+            : u.indexOf('/tarifs_formules?') !== -1 ? TARIFS
             : u.indexOf('/taches_jb?') !== -1 ? TACHES
             : CIRCUITS
     return Promise.resolve({ ok:true, status:200, text:function(){ return Promise.resolve(JSON.stringify(jeu)) }, json:function(){ return Promise.resolve(jeu) } })
@@ -1384,6 +1390,46 @@ const PARCOURS = [
       if (onglets.length < 2) return 'attendu au moins deux onglets, trouve ' + onglets.length
       if (!document.querySelector('.g-onglet.actif')) return 'aucun onglet actif au demarrage'
       if (!document.querySelector('.g-table tbody tr')) return 'le tableau du premier onglet est vide'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Tarifs : bareme calcule et validation',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Fiche docs/chantiers/2026-12-04-reservation-avoirs.md. L'onglet montre le
+    // bareme que tarifs-calcul.js propose (127 € de frais fixes, 168 € par
+    // enfant, plafond 290 € : 290, 232, 210, 200, 193, 189) a cote de l'ancien ;
+    // « Valider ce bareme » envoie exactement ce bareme.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click() }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          clic('[data-onglet="tarifs"]')
+          setTimeout(function () {
+            window.__etapes.texte = document.getElementById('g-contenu').textContent
+            clic('[data-agir="valider"]')
+            setTimeout(function () {
+              clic('[data-enregistrer]')
+              setTimeout(fini, 500)
+            }, 400)
+          }, 700)
+        }, 900)
+      })
+    })()`,
+    attente: 300,
+    attendu: `(function () {
+      var t = (window.__etapes || {}).texte || ''
+      var attendus = ['290 €', '232 €', '210 €', '200 €', '193 €', '189 €', '240 €', '179 €']
+      for (var i = 0; i < attendus.length; i++) if (t.indexOf(attendus[i]) === -1) return 'le bareme ne montre pas ' + attendus[i]
+      if (t.indexOf('Jamais validé') === -1) return 'l etat « Jamais validé » manque'
+      var p = (window.__envois || []).filter(function (e) { return e.methode === 'PATCH' && e.url.indexOf('tarifs_formules?id=eq.1') === 0 })[0]
+      if (!p) return 'la validation n a rien envoye'
+      var b = JSON.parse(p.corps).bareme_valide
+      if (JSON.stringify(b) !== JSON.stringify({ '1':290, '2':232, '3':210, '4':200, '5':193, '6':189 })) return 'bareme valide inattendu : ' + JSON.stringify(b)
       return true
     })()`,
   },

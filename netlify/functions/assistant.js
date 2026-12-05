@@ -26,6 +26,7 @@ const B = require('./_boutique')
 const E = require('./_emails')
 const Msg = require('./_messages')
 const Tch = require('./_taches')
+const Tarifs = require('../../assets/js/tarifs-calcul.js')
 const PLAN = require('./_plan-textes.json')
 
 const SITE = 'https://jbemeric.com'
@@ -105,11 +106,38 @@ const TABLES = {
     lire: 'id,nom,region,type,pays', ecrire: ['nom', 'region', 'type', 'pays'], creer: true, argent: [], tri: 'nom.asc',
     nommer: l => 'le circuit ' + l.nom,
   },
+  // Le calcul du prix selon le nombre d'enfants (fiche 2026-12-04-reservation-
+  // avoirs). Le même calcul que l'onglet Tarifs (assets/js/tarifs-calcul.js).
+  // « valider » range le barème calculé dans bareme_valide : c'est de l'argent,
+  // donc confirmé par JB comme un prix.
+  tarifs: {
+    table: 'tarifs_formules', titre: 'les tarifs calculés', une: 'le calcul de tarif',
+    lire: 'id,formule_id,frais_fixes,frais_par_place,marge_journee,marge_par_place,plafond,places_max,bareme_actuel,bareme_valide,valide_le,formules(libelle)',
+    ecrire: ['frais_fixes', 'frais_par_place', 'marge_journee', 'marge_par_place', 'plafond', 'places_max', 'valider'],
+    creer: false, argent: ['frais_fixes', 'frais_par_place', 'marge_journee', 'marge_par_place', 'plafond', 'places_max', 'bareme_valide'],
+    tri: 'formule_id.asc', page: SITE + '/admin/gestion.html#tarifs',
+    nommer: l => 'les tarifs de « ' + (l.formules ? l.formules.libelle : l.formule_id) + ' »',
+    enrichir: l => Object.assign(l, { bareme_propose: Tarifs.bareme(l) }),
+    completer: (v, avant) => {
+      const valider = v.valider === true || v.valider === 'true'
+      delete v.valider
+      if (valider) {
+        const r = Object.assign({}, avant, v)
+        v.bareme_valide = Tarifs.baremeObjet(r)
+        v.valide_le = new Date().toISOString()
+      }
+      if (Object.keys(v).length) v.maj_le = new Date().toISOString()
+      return v
+    },
+  },
 }
 
 // Le nom en clair d'une colonne, pour le compte rendu de JB.
 const CHAMP = {
   nom: 'le nom', region: 'la région', pays: 'le pays',
+  frais_fixes: 'les frais fixes de la journée', frais_par_place: 'les frais par enfant', marge_journee: 'la marge par journée',
+  marge_par_place: 'la marge par enfant', plafond: 'le prix maximum pour un enfant seul', places_max: 'le nombre maximum d\'enfants',
+  bareme_valide: 'le barème validé', valide_le: 'la date de validation', maj_le: 'la dernière modification',
   date_event: 'la date', type: 'le nom affiché', status: 'le statut', prix: 'le prix par personne',
   nb_places: 'le nombre de places', circuit_id: 'le circuit', formule_id: 'la formule',
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
@@ -314,7 +342,9 @@ async function lister(nom, q) {
   if (d.filtre) chemin += '&' + d.filtre
   if (q.a_venir && d.table === 'events') chemin += '&date_event=gte.' + new Date().toISOString().slice(0, 10)
   if (q.statut) chemin += '&' + (d.table === 'events' ? 'status' : 'statut') + '=eq.' + encodeURIComponent(q.statut)
-  return rep(200, { table: nom, titre: d.titre, lignes: await B.sb(chemin) })
+  let lignes = await B.sb(chemin)
+  if (d.enrichir) lignes = (lignes || []).map(d.enrichir)
+  return rep(200, { table: nom, titre: d.titre, lignes })
 }
 
 async function lireLigne(d, id) {
@@ -385,8 +415,9 @@ async function modifier(nom, id, corps) {
   if (!d || !d.ecrire.length) return rep(403, { erreur: 'L\'assistant ne peut rien modifier dans ' + (d ? d.titre : 'cette table') + '.' })
   const avant = await lireLigne(d, id)
   if (!avant) return rep(404, { erreur: 'Ligne introuvable.' })
-  const v = nettoyer(d, corps.valeurs)
-  const changes = Object.keys(v).filter(k => JSON.stringify(v[k]) !== JSON.stringify(avant[k]))
+  let v = nettoyer(d, corps.valeurs)
+  if (d.completer) v = d.completer(v, avant)
+  const changes = Object.keys(v).filter(k => k !== 'maj_le' && JSON.stringify(v[k]) !== JSON.stringify(avant[k]))
   if (!changes.length) return rep(200, { ok: true, compte_rendu: 'Rien à changer : ' + d.nommer(avant) + ' a déjà ces valeurs.' })
   // Une réservation : seul le changement de statut d'une réservation payée
   // touche à l'argent (l'annuler veut dire rembourser).
@@ -394,10 +425,15 @@ async function modifier(nom, id, corps) {
   if (nom === 'reservations' && !/payee|confirmee/.test(avant.statut || '')) touche = []
   const finale = {}
   for (const k of changes) finale[k] = v[k]
-  if (touche.length && !codeValable(corps.code_confirmation, { op: 'modifier', nom, id: String(id), v: finale })) {
+  if (v.maj_le) finale.maj_le = v.maj_le
+  // Le code de confirmation porte sur ce que JB décide, pas sur les heures
+  // que le site ajoute : sinon il changerait entre la demande et le oui.
+  const scelle = {}
+  for (const k of Object.keys(finale)) if (k !== 'maj_le' && k !== 'valide_le') scelle[k] = finale[k]
+  if (touche.length && !codeValable(corps.code_confirmation, { op: 'modifier', nom, id: String(id), v: scelle })) {
     const lignes = touche.map(k => CHAMP[k] + ' passerait de « ' + val(k, avant[k]) + ' » à « ' + val(k, finale[k]) + ' »')
     const plus = nom === 'reservations' ? ' Attention : cette personne a déjà payé. Annuler ici ne la rembourse pas : le remboursement se fait dans PayPal.' : ''
-    return demandeArgent('modifier', nom, String(id), finale, 'Pour ' + d.nommer(avant) + ', ' + lignes.join(' ; ') + '.' + plus)
+    return demandeArgent('modifier', nom, String(id), scelle, 'Pour ' + d.nommer(avant) + ', ' + lignes.join(' ; ') + '.' + plus)
   }
   await B.sb(d.table + '?id=eq.' + encodeURIComponent(id) + (d.filtre ? '&' + d.filtre : ''), { methode: 'PATCH', corps: finale })
   const cr = 'J\'ai modifié ' + d.nommer(avant) + ' (' + d.titre + ').\n' +

@@ -173,6 +173,9 @@ function val(k, v) {
   if (v && typeof v === 'object' && !Array.isArray(v)) {
     return Object.keys(v).map(n => n + (n === '1' ? ' enfant ' : ' enfants ') + v[n] + ' €').join(', ')
   }
+  if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:/.test(v)) {
+    return new Date(v).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
+  }
   return enClair(v) + (/prix|montant|frais|marge|plafond/.test(k) && v != null && v !== '' ? ' €' : '')
 }
 function rep(statut, corps) { return B.reponse(statut, corps) }

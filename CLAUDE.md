@@ -29,20 +29,20 @@ Le reste de l'écriture est libre.
 ## 3. Gouvernance
 
 - Travail **en local**. Modifications de fichiers et commits sur branche de travail : autorisés.
-- **Publier coûte.** Une mise en ligne sur `main` coûte 15 crédits Netlify sur 300 par cycle. Pousser la branche est gratuit. Une mise en ligne par jour au plus. Détail et porte en section 3 bis.
+- **Publier coûte.** Une mise en ligne sur `main` coûte 15 crédits Netlify sur 1000 par cycle (équipe payante de Yoan depuis le 3 décembre, D-226). Pousser la branche est gratuit. Une mise en ligne par jour au plus. Détail et porte en section 3 bis.
 - **Aucune page, aucune entrée de menu, aucune section n'est créée sans accord explicite de Yoan.** Des pages ont été créées sans autorisation par le passé, c'est une cause directe du désordre actuel.
 - **Aucune suppression de fichier sans validation individuelle.**
 - `docs/00` à `04` : modification sur validation. `docs/05` et `06` : écriture libre, avec résumé en fin de chantier.
 
 ---
 
-## 3 bis. Mises en ligne Netlify : 300 crédits par cycle
+## 3 bis. Mises en ligne Netlify : 1000 crédits par cycle
 
-**Ce que Netlify fait payer** (mail du 3 décembre 2026, docs « How credits work ») : 300 **crédits** par cycle, du 18 au 17. **Une mise en ligne sur `main` coûte 15 crédits**, soit 20 par cycle au plus. Les visites et les fonctions prennent aussi sur ce budget. La règle d'août (« 300 publications par mois ») était une erreur de lecture.
+**Ce que Netlify fait payer** (mail du 3 décembre 2026, docs « How credits work ») : **une mise en ligne sur `main` coûte 15 crédits**. Depuis le 3 décembre 2026 (D-226), le site est dans l'équipe payante de Yoan : 1000 **crédits** par cycle, du 18 au 17, partagés avec ses autres projets (avant : 300 dans l'équipe gratuite). Les visites et les fonctions prennent aussi sur ce budget. La règle d'août (« 300 publications par mois ») était une erreur de lecture.
 
 **Pousser la branche de travail est gratuit.** Seul un push vers `main` met le site en ligne et coûte. Donc : commits et pushes sur la branche librement, et une seule mise en ligne sur `main` par jour au plus, quand il y a quelque chose à montrer en ligne.
 
-**Une réserve de 30 crédits** reste intacte pour la bascule de jbemeric.com.
+**Une réserve de 30 crédits** reste intacte pour une urgence (la bascule de jbemeric.com est faite).
 
 Ce n'est pas une consigne, c'est une porte. Le crochet `outil-dev/hooks/pre-push` refuse un push vers `main` au-delà d'un par jour (heure de Gemenos) ou s'il entame la réserve. Le compteur (`outil-dev/deploiements.js`) s'affiche à chaque ouverture de session. Il ne voit que les mises en ligne : le vrai solde est dans Netlify, page Billing.
 

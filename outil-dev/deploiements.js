@@ -42,12 +42,16 @@ const { execFileSync } = require('child_process')
 const RACINE   = path.resolve(__dirname, '..')
 const REGISTRE = path.join(__dirname, 'deploiements.json')
 
-// Le contrat Netlify. À changer ici seulement si l'offre change (par exemple
-// si le site passe dans l'équipe payante de Yoan, 1 000 crédits par cycle).
-const CREDITS_CYCLE = 300   // offre gratuite, équipe JBemeric
+// Le contrat Netlify. À changer ici seulement si l'offre change. Depuis le
+// 3 décembre 2026 (D-226), le site est dans l'équipe payante de Yoan
+// (« Yoemr's team », offre Personal, créée un 18 avril : cycle du 18 au 17),
+// 1 000 crédits par cycle, partagés avec ses autres projets (GymBro). Les
+// mises en ligne d'avant le 3 décembre, comptées ici, étaient sur l'ancien
+// budget : le compteur se trompe donc du côté prudent jusqu'au 18 décembre.
+const CREDITS_CYCLE = 1000  // offre Personal, équipe de Yoan
 const PAR_MISE      = 15    // une mise en ligne en production
 const JOUR_CYCLE    = 18    // le cycle va du 18 au 17
-const RESERVE       = 30    // deux mises en ligne gardées pour la bascule
+const RESERVE       = 30    // deux mises en ligne gardées pour une urgence
 const PAR_JOUR      = 1     // mises en ligne sur main par jour
 const PROD          = 'origin/main'
 const FUSEAU        = 'Europe/Paris'
@@ -126,7 +130,7 @@ function main() {
     if (cible !== 'refs/heads/main') return          // branche de travail : gratuit
     if (e.possibles <= 0) {
       console.error(`\n  MISE EN LIGNE REFUSEE   ${e.depense} credits sur ${CREDITS_CYCLE} deja pris (cycle ${e.debut} au ${e.fin}).`)
-      console.error(`                          La reserve de ${RESERVE} credits est gardee pour la bascule.`)
+      console.error(`                          La reserve de ${RESERVE} credits est gardee pour une urgence.`)
       console.error(`  Pousser sur la branche reste libre. Passer outre : git push --no-verify (Yoan)\n`)
       process.exit(1)
     }
@@ -140,7 +144,7 @@ function main() {
   }
 
   const ligne = `  NETLIFY   ${e.duCycle} mise(s) en ligne sur main depuis le ${e.debut}, ${e.depense} / ${CREDITS_CYCLE} credits au minimum`
-              + `\n            encore ${e.possibles} possible(s) avant la reserve de bascule, ${e.duJour} / ${PAR_JOUR} aujourd'hui. Branche : gratuit.`
+              + `\n            encore ${e.possibles} possible(s) avant la reserve d'urgence, ${e.duJour} / ${PAR_JOUR} aujourd'hui. Branche : gratuit.`
   console.log(ligne)
   if (!args.includes('--court')) {
     console.log(`\n  Les visites et les fonctions prennent aussi des credits : le vrai solde`)

@@ -22,6 +22,7 @@
 
   JBE.onglet({
     cle:   'reservations',
+    espace: 'clients',
     titre: 'Réservations',
     table: 'inscriptions',
     select: '*,events(date_event,type)',

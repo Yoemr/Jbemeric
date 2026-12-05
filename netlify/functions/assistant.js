@@ -106,6 +106,16 @@ const TABLES = {
     lire: 'id,nom,region,type,pays', ecrire: ['nom', 'region', 'type', 'pays'], creer: true, argent: [], tri: 'nom.asc',
     nommer: l => 'le circuit ' + l.nom,
   },
+  // Les modèles de dates (fiche 2026-12-05-tableau-de-bord-application) : une
+  // date créée avec modele_id en reçoit une copie (voir creer).
+  modeles: {
+    table: 'modeles_dates', titre: 'les modèles de dates', une: 'le modèle',
+    lire: 'id,nom,formule_id,circuit_id,prix,nb_places,status,visible_site,photo,resume,description,actif,ordre',
+    ecrire: ['nom', 'formule_id', 'circuit_id', 'prix', 'nb_places', 'status', 'visible_site', 'photo', 'resume', 'description', 'actif', 'ordre'],
+    creer: true, argent: ['prix'], masquer: 'actif', tri: 'ordre.asc',
+    page: SITE + '/admin/gestion.html#modeles',
+    nommer: l => 'le modèle « ' + (l.nom || l.id) + ' »',
+  },
   // Le calcul du prix selon le nombre d'enfants (fiche 2026-12-04-reservation-
   // avoirs). Le même calcul que l'onglet Tarifs (assets/js/tarifs-calcul.js).
   // « valider » range le barème calculé dans bareme_valide : c'est de l'argent,
@@ -388,6 +398,16 @@ async function creer(nom, corps) {
   let v = nettoyer(d, corps.valeurs)
   if (d.table === 'events') {
     if (!v.date_event) return rep(400, { erreur: 'Il faut une date (date_event, au format AAAA-MM-JJ).' })
+    // Une date peut partir d'un modèle (modele_id), comme « Nouvelle date »
+    // dans le tableau de bord : ce que JB ne précise pas vient du modèle.
+    const mid = corps.valeurs && corps.valeurs.modele_id
+    if (mid) {
+      const m = (await B.sb('modeles_dates?id=eq.' + encodeURIComponent(mid) + '&select=*'))[0]
+      if (!m) return rep(404, { erreur: 'Modèle introuvable. Les modèles se lisent avec la table modeles.' })
+      for (const k of ['formule_id', 'circuit_id', 'prix', 'nb_places', 'status', 'visible_site', 'photo', 'resume', 'description']) {
+        if (v[k] == null && m[k] != null) v[k] = m[k]
+      }
+    }
     v = await completerDate(v)
   }
   // Une formule : comme dans le tableau de bord, karting par défaut, à la

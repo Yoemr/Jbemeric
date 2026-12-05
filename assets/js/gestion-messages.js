@@ -102,6 +102,7 @@
 
   JBE.onglet({
     cle:   'messages',
+    espace: 'clients',
     titre: 'Messages',
     table: 'messages',
     tri:   'created_at.desc',

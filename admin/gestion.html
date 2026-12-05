@@ -33,6 +33,9 @@
   </div>
 </div>
 
+<!-- Les quatre espaces (fiche 2026-12-05-tableau-de-bord-application), puis
+     les onglets de l'espace ouvert quand il en a plusieurs. -->
+<nav class="g-espaces" id="g-espaces"></nav>
 <nav class="g-onglets" id="g-onglets"></nav>
 
 <main class="g-page">
@@ -49,21 +52,29 @@
 <!-- Les listes du metier, partagees par plusieurs onglets. Avant eux. -->
 <script src="assets/js/gestion-vocabulaire.js"></script>
 
-<!-- Un onglet par fonction. L'ordre ici est l'ordre à l'écran. -->
-<script src="assets/js/gestion-formules.js"></script>
-<script src="assets/js/gestion-tarifs.js"></script>
+<!-- Un onglet par fonction, rangé dans son espace. L'ordre ici est l'ordre à
+     l'écran à l'intérieur de chaque espace. -->
+<!-- Aujourd'hui -->
+<script src="assets/js/gestion-aujourdhui.js"></script>
+<!-- Agenda -->
 <script src="assets/js/gestion-dates-karting.js"></script>
-<script src="assets/js/gestion-circuits.js"></script>
+<!-- Clients -->
+<script src="assets/js/gestion-clients.js"></script>
+<script src="assets/js/gestion-messages.js"></script>
 <script src="assets/js/gestion-reservations.js"></script>
 <script src="assets/js/gestion-bons.js"></script>
-<script src="assets/js/gestion-messages.js"></script>
+<!-- Réglages -->
+<script src="assets/js/gestion-modeles.js"></script>
+<script src="assets/js/gestion-formules.js"></script>
+<script src="assets/js/gestion-tarifs.js"></script>
+<script src="assets/js/gestion-circuits.js"></script>
+<script src="assets/js/gestion-faq.js"></script>
+<script src="assets/js/gestion-avis.js"></script>
 <!-- Veille et Track-days : hors du site karting (9 octobre 2026). Fichiers
      conservés, à remettre le jour où les track-days reviennent.
 <script src="assets/js/gestion-veille.js"></script>
 <script src="assets/js/gestion-evenements.js"></script>
 -->
-<script src="assets/js/gestion-faq.js"></script>
-<script src="assets/js/gestion-avis.js"></script>
 
 <script type="module">
   // ── Le garde ────────────────────────────────────────────────────────────

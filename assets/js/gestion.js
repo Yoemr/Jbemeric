@@ -176,6 +176,18 @@ window.JBE = (function () {
   // ── Un onglet ─────────────────────────────────────────────────────────────
   function onglet(def) { onglets.push(def) }
 
+  // ── Les espaces (5 décembre 2026) ─────────────────────────────────────────
+  // Yoan : « On ne peut pas empiler les onglets comme ça. Cette partie devrait
+  // ressembler à une application. » Fiche 2026-12-05-tableau-de-bord-
+  // application. Quatre espaces (Aujourd'hui, Agenda, Clients, Réglages)
+  // regroupent les onglets ; un onglet dit le sien (`espace`), sinon il va
+  // dans Réglages. La barre des espaces est en haut sur ordinateur, en bas sur
+  // téléphone ; les onglets d'un espace n'apparaissent que s'il en a plusieurs.
+  var espaces = []
+  var dernierDansEspace = {}   // l'onglet laissé ouvert dans chaque espace
+  function espace(def) { espaces.push(def) }
+  function espaceDe(o) { return o.espace || 'reglages' }
+
   // Les actions d'une ligne se déclarent. Elles étaient écrites en dur, ce qui
   // allait tant que tous les onglets géraient une table de la même façon. Un
   // onglet qui trie plutôt qu'il ne modifie, comme la Veille, a besoin de ses
@@ -385,10 +397,29 @@ window.JBE = (function () {
   }
 
   function dessinerBarre(actif) {
-    document.getElementById('g-onglets').innerHTML = onglets.map(function (o) {
+    var def = onglets.filter(function (o) { return o.cle === actif })[0]
+    var esp = def ? espaceDe(def) : null
+    var barreEsp = document.getElementById('g-espaces')
+    if (barreEsp) barreEsp.innerHTML = espaces.map(function (e) {
+      return '<button class="g-espace' + (e.cle === esp ? ' actif' : '') + '" data-espace="' + ech(e.cle) + '">'
+           + '<span class="g-espace-icone" aria-hidden="true">' + ech(e.icone || '') + '</span>'
+           + '<span class="g-espace-nom">' + ech(e.titre) + '</span></button>'
+    }).join('')
+    var dans = onglets.filter(function (o) { return !espaces.length || espaceDe(o) === esp })
+    var barre = document.getElementById('g-onglets')
+    barre.innerHTML = dans.length > 1 ? dans.map(function (o) {
       return '<button class="g-onglet' + (o.cle === actif ? ' actif' : '') + '" data-onglet="' + ech(o.cle) + '">'
            + ech(o.titre) + '</button>'
-    }).join('')
+    }).join('') : ''
+    barre.hidden = dans.length < 2
+  }
+
+  // Ouvrir un espace : l'onglet qu'on y avait laissé, sinon le premier.
+  function ouvrirEspace(cle) {
+    var dans = onglets.filter(function (o) { return espaceDe(o) === cle })
+    if (!dans.length) return
+    var voulu = dernierDansEspace[cle]
+    ouvrir(dans.some(function (o) { return o.cle === voulu }) ? voulu : dans[0].cle)
   }
 
   function ouvrir(cle) {
@@ -402,6 +433,7 @@ window.JBE = (function () {
       filtrePanneau = {}
     }
     ouvert = null
+    dernierDansEspace[espaceDe(def)] = def.cle
     poserDefauts(def)
     dessinerBarre(def.cle)
     try { localStorage.setItem('jbe-onglet', def.cle) } catch (e) { /* navigation privee */ }
@@ -415,6 +447,14 @@ window.JBE = (function () {
     courant = def
     var zone = document.getElementById('g-contenu')
     zone.innerHTML = '<div class="g-attente">Chargement…</div>'
+    // Un écran qui n'est pas une table (Aujourd'hui, Clients) se dessine
+    // lui-même. Il garde tout le reste : barre, modale, messages.
+    if (def.rendre) {
+      zone.__toutes = []; zone.__lignes = []
+      return Promise.resolve(def.rendre(zone)).catch(function (e) {
+        zone.innerHTML = '<div class="g-erreur"><strong>La base n\'a pas répondu.</strong><br>' + ech(e.message) + '</div>'
+      })
+    }
 
     // restreindre : un filtre fixe, au format de Supabase, que l'onglet ne
     // montre jamais à JB. Par exemple « formule_id=not.is.null » pour ne
@@ -631,6 +671,8 @@ window.JBE = (function () {
     var t = ev.target
     var ong = t.closest && t.closest('[data-onglet]')
     if (ong) return ouvrir(ong.dataset.onglet)
+    var esp = t.closest && t.closest('[data-espace]')
+    if (esp) return ouvrirEspace(esp.dataset.espace)
 
     if (t.closest && t.closest('[data-fermer]')) return fermerModale()
     if (t.id === 'g-modale') return fermerModale()
@@ -727,6 +769,12 @@ window.JBE = (function () {
   function demarrer(jetonSession) {
     jeton = jetonSession
     var voulu = (location.hash || '').replace('#', '')
+    // Sans adresse précise, on ouvre toujours sur le premier espace
+    // (Aujourd'hui) : c'est l'écran qui dit à JB ce qui l'attend.
+    if (!voulu && espaces.length) {
+      var premier = onglets.filter(function (o) { return espaceDe(o) === espaces[0].cle })[0]
+      voulu = premier && premier.cle
+    }
     if (!voulu) { try { voulu = localStorage.getItem('jbe-onglet') || '' } catch (e) { voulu = '' } }
     ouvrir(voulu || (onglets[0] && onglets[0].cle))
   }
@@ -741,5 +789,6 @@ window.JBE = (function () {
     rafraichir: rafraichir, formulaire: formulaire, fermer: fermerModale,
     editer: editer,   // pour un onglet qui garde « Modifier » sans « Supprimer » (Circuits)
     jeton: function () { return jeton },   // pour appeler une fonction du site au nom de l'administrateur (Messages)
+    espace: espace, ouvrir: ouvrir, supprimer: supprimer,       // les espaces (fiche 2026-12-05) ; ouvrir sert aussi aux cartes d'Aujourd'hui
   }
 })()

@@ -57,6 +57,61 @@ body {
 .g-onglet:hover { color: var(--g-texte) }
 .g-onglet.actif { color: var(--g-or); border-bottom-color: var(--g-or) }
 
+/* ── Les espaces (5 décembre 2026) ────────────────────────────────────────
+   Fiche 2026-12-05-tableau-de-bord-application : quatre grands boutons, comme
+   une application. En haut sur ordinateur ; en bas, fixes, sur téléphone. */
+.g-espaces {
+  display: flex; gap: 6px;
+  padding: 10px clamp(16px,3vw,32px) 0;
+  background: var(--g-carte);
+}
+.g-espace {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid transparent; border-bottom: none; border-radius: 10px 10px 0 0;
+  background: none; cursor: pointer; color: var(--g-gris);
+  padding: 12px 22px; font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 500;
+  transition: color .15s, background .15s;
+}
+.g-espace:hover { color: var(--g-texte); background: rgba(255,255,255,.03) }
+.g-espace.actif { color: var(--g-or); background: var(--g-fond); border-color: var(--g-bord) }
+.g-espace-icone { font-size: 18px; line-height: 1 }
+.g-onglets[hidden] { display: none }
+.g-espaces + .g-onglets { background: var(--g-fond); border-top: 1px solid var(--g-bord) }
+
+/* ── Aujourd'hui : les cartes ─────────────────────────────────────────── */
+.g-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px }
+.g-carte {
+  background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 12px;
+  padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.g-carte-active { border-color: rgba(255,207,0,.35) }
+.g-carte-tete { display: flex; align-items: baseline; gap: 10px }
+.g-carte-nombre { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; color: var(--g-gris2) }
+.g-carte-active .g-carte-nombre { color: var(--g-or) }
+.g-carte-titre { font-size: 16px; font-weight: 500 }
+.g-carte-liste { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.7 }
+.g-carte-aller { align-self: flex-start; margin-top: auto }
+
+/* ── Les fiches (une date, un client) ─────────────────────────────────── */
+.g-fiche-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; font-size: 15px }
+.g-fiche-table td, .g-fiche-table th { padding: 9px 10px }
+.g-jour { display: flex; gap: 8px; align-items: center; margin-top: 6px }
+.g-jour .g-champ { flex: 1 }
+.g-clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px }
+.g-client {
+  text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+  background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 10px; padding: 14px 16px; color: var(--g-texte);
+  font-family: 'Outfit', sans-serif;
+}
+.g-client:hover { border-color: rgba(255,207,0,.4) }
+.g-client-nom { font-size: 16px; font-weight: 600 }
+.g-client-detail { font-size: 13px; color: var(--g-gris) }
+.g-pastille { font-size: 11px; font-weight: 600; color: #0a0e1a; background: var(--g-or); border-radius: 8px; padding: 1px 7px; margin-left: 4px }
+.g-histoire { display: flex; flex-direction: column; gap: 12px }
+.g-histoire-ligne { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 14px }
+.g-histoire-quand { color: var(--g-gris2); font-family: var(--g-mono); font-size: 11px; padding-top: 3px }
+.g-histoire-texte { color: var(--g-gris); white-space: pre-wrap; margin-top: 2px; max-height: 6.5em; overflow: hidden }
+
 /* ── Contenu ───────────────────────────────────────────────────────────── */
 .g-page { padding: clamp(20px,3vw,32px); max-width: 1400px; margin: 0 auto }
 .g-tete { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px }
@@ -198,6 +253,18 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 @media (max-width: 720px) {
   .g-table th:nth-child(3), .g-table td:nth-child(3) { display: none }
   .g-actions { flex-direction: column; gap: 6px }
+  /* Sur téléphone, les espaces passent en bas, comme une application. */
+  .g-espaces {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 0;
+    border-top: 1px solid var(--g-bord); background: var(--g-carte);
+  }
+  .g-espace { flex: 1; flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 12px; border: none; border-radius: 8px }
+  .g-espace.actif { background: rgba(255,207,0,.08) }
+  .g-espace-icone { font-size: 20px }
+  .g-espaces + .g-onglets { border-top: none; overflow-x: auto; flex-wrap: nowrap }
+  .g-page { padding-bottom: 90px }
+  .g-histoire-ligne { grid-template-columns: 1fr; gap: 2px }
 }
 
 /* ── La veille ─────────────────────────────────────────────────────────────

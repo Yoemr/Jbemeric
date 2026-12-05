@@ -14,6 +14,7 @@
 
   JBE.onglet({
     cle:   'bons',
+    espace: 'clients',
     titre: 'Bons cadeaux',
     table: 'bons_cadeaux',
     tri:   'cree_le.desc',

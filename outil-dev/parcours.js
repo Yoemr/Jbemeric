@@ -191,6 +191,20 @@ const PRELUDE_GESTION = `(function () {
     { id:'m1', created_at:'2099-01-02T10:00:00Z', prenom:'Donna', nom:'Rivera', email:'donna@exemple.test', telephone:null,
       sujet:'karting-adulte', statut:'nouveau', message:'Bonjour,\\nfaites-vous encore des stages ?\\nLigne trois du message, au-dela des 160 premiers caracteres qui etaient seuls visibles avant la refonte de cet onglet, pour verifier que tout se lit.' }
   ]
+  var MODELES = [
+    { id:3, nom:'Brignoles, enfants, la journee', formule_id:101, circuit_id:7, prix:180, nb_places:5, status:'Open',
+      visible_site:true, photo:null, resume:'Une journee de pilotage', description:null, actif:true, ordre:10 }
+  ]
+  var INSCRITS = [
+    { id:'i1', prenom:'Lucas', nom:'Martin', age:10, email:'parent@exemple.test', telephone:'0600000000', statut:'payee', montant:195,
+      created_at:'2099-01-05T10:00:00Z', paye_le:'2099-01-05T10:01:00Z', bon_code:null, events:{ date_event:'2099-09-19', type:'Karting enfant' } },
+    { id:'i2', prenom:'Emma', nom:'Martin', age:12, email:'Parent@Exemple.test', telephone:null, statut:'confirmee', montant:195,
+      created_at:'2099-01-06T10:00:00Z', paye_le:null, bon_code:'JB-AAAA-BBBB', events:{ date_event:'2099-09-19', type:'Karting enfant' } }
+  ]
+  var BONS = [
+    { code:'JB-AAAA-BBBB', libelle:'Karting enfant', montant:195, acheteur_nom:'Paul Durand', acheteur_email:'paul@exemple.test',
+      beneficiaire:'Leo', statut:'paye', cree_le:'2099-01-02T10:00:00Z', valable_jusqu:'2099-12-31' }
+  ]
   var TACHES = [
     { id:7, cree_le:'2099-01-01T10:00:00Z', titre:'Cocher Transaction search', pourquoi:'Pour retrouver les paiements.', duree:'5 minutes',
       mode:'agent', consignes:'1. ...', statut:'a_faire', compte_rendu:null },
@@ -241,6 +255,9 @@ const PRELUDE_GESTION = `(function () {
             : u.indexOf('/messages?') !== -1 ? MESSAGES
             : u.indexOf('/tarifs_formules?') !== -1 ? TARIFS
             : u.indexOf('/taches_jb?') !== -1 ? TACHES
+            : u.indexOf('/modeles_dates?') !== -1 ? MODELES
+            : u.indexOf('/inscriptions?') !== -1 ? INSCRITS
+            : u.indexOf('/bons_cadeaux?') !== -1 ? BONS
             : CIRCUITS
     return Promise.resolve({ ok:true, status:200, text:function(){ return Promise.resolve(JSON.stringify(jeu)) }, json:function(){ return Promise.resolve(jeu) } })
   }
@@ -1381,15 +1398,145 @@ const PARCOURS = [
     // Ce parcours verifie la chaine entiere sans jamais ecrire en base : la
     // requete d'enregistrement est capturee au lieu de partir.
     prelude: PRELUDE_GESTION,
+    // 5 decembre 2026 : quatre espaces (fiche 2026-12-05-tableau-de-bord-
+    // application). Le tableau de bord s'ouvre sur Aujourd'hui, ses cartes ;
+    // un clic sur Reglages montre ses onglets, et un onglet a table s'affiche.
     action: `(function () {
       JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          window.__etapes.espaces = document.querySelectorAll('.g-espace').length
+          var a = document.querySelector('.g-espace.actif')
+          window.__etapes.actif = a ? a.dataset.espace : ''
+          window.__etapes.cartes = document.querySelectorAll('.g-carte').length
+          window.__etapes.ongletsAujourdhui = document.querySelectorAll('.g-onglet').length
+          var r = document.querySelector('[data-espace="reglages"]'); if (r) r.click()
+          setTimeout(function () {
+            window.__etapes.ongletsReglages = document.querySelectorAll('.g-onglet').length
+            window.__etapes.ligne = !!document.querySelector('.g-table tbody tr')
+            fini()
+          }, 900)
+        }, 1200)
+      })
     })()`,
-    attente: 1400,
+    attente: 200,
     attendu: `(function () {
-      var onglets = document.querySelectorAll('.g-onglet')
-      if (onglets.length < 2) return 'attendu au moins deux onglets, trouve ' + onglets.length
-      if (!document.querySelector('.g-onglet.actif')) return 'aucun onglet actif au demarrage'
-      if (!document.querySelector('.g-table tbody tr')) return 'le tableau du premier onglet est vide'
+      var t = window.__etapes || {}
+      if (t.espaces !== 4) return 'attendu quatre espaces, trouve ' + t.espaces
+      if (t.actif !== 'aujourdhui') return 'le tableau de bord ne s ouvre pas sur Aujourd hui : ' + t.actif
+      if (t.cartes < 3) return 'Aujourd hui montre ' + t.cartes + ' carte(s)'
+      if (t.ongletsAujourdhui !== 0) return 'Aujourd hui ne devrait pas avoir de sous-onglets'
+      if (t.ongletsReglages < 2) return 'Reglages devrait montrer ses onglets, trouve ' + t.ongletsReglages
+      if (!t.ligne) return 'le premier onglet des Reglages est vide'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Agenda : une date creee depuis un modele, sur deux jours',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Fiche docs/chantiers/2026-12-05-tableau-de-bord-application.md. « Nouvelle
+    // date » : JB choisit le modele et deux jours ; deux dates partent, avec la
+    // copie du modele (formule, circuit, prix, places, resume).
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click() }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('dates-karting')
+          setTimeout(function () {
+            clic('[data-tete="nouvelle"]')
+            setTimeout(function () {
+              var j = document.querySelector('#g-modale [data-jour]'); if (j) j.value = '2099-10-03'
+              clic('[data-jour-ajouter]')
+              setTimeout(function () {
+                window.__jourPropose = (document.querySelectorAll('#g-modale [data-jour]')[1] || {}).value
+                clic('[data-enregistrer]')
+                setTimeout(fini, 500)
+              }, 200)
+            }, 600)
+          }, 700)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      if (window.__jourPropose !== '2099-10-10') return 'le second jour propose devrait etre une semaine apres : ' + window.__jourPropose
+      var p = (window.__envois || []).filter(function (e) { return e.methode === 'POST' && e.url.indexOf('events') === 0 })[0]
+      if (!p) return 'aucune date creee'
+      var d = JSON.parse(p.corps)
+      if (!Array.isArray(d) || d.length !== 2) return 'attendu deux dates, trouve ' + p.corps.slice(0, 120)
+      var a = d[0]
+      if (a.date_event !== '2099-10-03' || d[1].date_event !== '2099-10-10') return 'mauvais jours : ' + a.date_event + ', ' + d[1].date_event
+      // 180 € et 5 places : ceux du modele, differents de la formule (195 €, 6).
+      if (a.prix !== 180 || a.nb_places !== 5 || a.circuit_id !== 7 || a.formule_id !== 101) return 'le modele n est pas recopie : ' + JSON.stringify(a)
+      if (a.resume !== 'Une journee de pilotage' || a.status !== 'Open' || a.visible_site !== true) return 'resume, statut ou visibilite non recopies'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Agenda : la fiche d une date montre ses inscrits',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('dates-karting')
+          setTimeout(function () {
+            var b = document.querySelector('[data-agir="ouvrir"]'); if (b) b.click()
+            setTimeout(function () { window.__fiche = document.getElementById('g-modale').textContent; fini() }, 600)
+          }, 700)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__fiche || ''
+      if (t.indexOf('Lucas Martin') === -1 || t.indexOf('Emma Martin') === -1) return 'les inscrits n apparaissent pas'
+      if (t.indexOf('parent@exemple.test') === -1) return 'le contact manque'
+      if (t.indexOf('Modifier cette date') === -1) return 'le bouton Modifier manque'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Clients : une personne regroupe messages, reservations et bons',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Deux reservations sous la meme adresse ecrite differemment (casse) font
+    // un seul client ; la recherche filtre ; la fiche montre son histoire.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          var c = document.querySelector('[data-espace="clients"]'); if (c) c.click()
+          setTimeout(function () {
+            window.__etapes.nb = document.querySelectorAll('[data-client]').length
+            var i = document.getElementById('g-clients-cherche')
+            if (i) { i.value = 'durand'; i.dispatchEvent(new Event('input', { bubbles: true })) }
+            setTimeout(function () {
+              window.__etapes.filtre = document.querySelectorAll('[data-client]').length
+              i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true }))
+              var m = document.querySelector('[data-client="parent@exemple.test"]'); if (m) m.click()
+              setTimeout(function () { window.__etapes.fiche = document.getElementById('g-modale').textContent; fini() }, 400)
+            }, 300)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      // Les messages de test (Donna), les deux enfants Martin sous une adresse, l acheteur du bon.
+      if (t.nb !== 3) return 'attendu trois clients, trouve ' + t.nb
+      if (t.filtre !== 1) return 'la recherche « durand » devrait laisser un client, trouve ' + t.filtre
+      var f = t.fiche || ''
+      if (f.indexOf('Réservation') === -1 || f.indexOf('Lucas Martin') === -1 || f.indexOf('Emma Martin') === -1) return 'la fiche ne montre pas les deux reservations'
       return true
     })()`,
   },
@@ -1408,7 +1555,7 @@ const PARCOURS = [
       function clic(sel) { var b = document.querySelector(sel); if (b) b.click() }
       return new Promise(function (fini) {
         setTimeout(function () {
-          clic('[data-onglet="tarifs"]')
+          JBE.ouvrir('tarifs')
           setTimeout(function () {
             window.__etapes.texte = document.getElementById('g-contenu').textContent
             clic('[data-agir="valider"]')
@@ -1449,7 +1596,7 @@ const PARCOURS = [
       function clic(sel) { var b = document.querySelector(sel); if (b) b.click() }
       return new Promise(function (fini) {
         setTimeout(function () {
-          document.querySelector('[data-onglet="messages"]').click()
+          JBE.ouvrir('messages')
           setTimeout(function () {
             window.__etapes.liste = document.getElementById('g-contenu').textContent
             clic('[data-agir="lire"]')
@@ -1494,7 +1641,7 @@ const PARCOURS = [
       JBE.demarrer('jeton-d-essai')
       return new Promise(function (fini) {
         setTimeout(function () {
-          document.querySelector('[data-onglet="faq"]').click()
+          JBE.ouvrir('faq')
           setTimeout(function () {
             document.querySelector('[data-agir="modifier"]').click()
             setTimeout(function () {
@@ -1538,14 +1685,22 @@ const PARCOURS = [
       JBE.demarrer('jeton-d-essai')
       return new Promise(function (fini) {
         setTimeout(function () {
-          document.querySelector('[data-onglet="dates-karting"]').click()
+          JBE.ouvrir('dates-karting')
+          // Depuis le 5 decembre, « Nouvelle date » propose les modeles ; le
+          // choix « Sans modele » ouvre le formulaire complet d'avant.
+          function clic(sel) { var b = document.querySelector(sel); if (b) b.click() }
           setTimeout(function () {
-            document.getElementById('g-nouveau').click()
+            clic('[data-tete="nouvelle"]')
             setTimeout(function () {
-              document.getElementById('ch-formule_id').value = '101'
-              document.getElementById('ch-date_event').value = '2099-12-12'
-              document.querySelector('[data-enregistrer]').click()
-              setTimeout(fini, 600)
+              var m = document.getElementById('ch-modele'); if (m) m.value = ''
+              clic('[data-enregistrer]')
+              setTimeout(function () {
+                var f = document.getElementById('ch-formule_id'), d = document.getElementById('ch-date_event')
+                if (f) f.value = '101'
+                if (d) d.value = '2099-12-12'
+                clic('[data-enregistrer]')
+                setTimeout(fini, 600)
+              }, 500)
             }, 500)
           }, 700)
         }, 900)
@@ -1576,7 +1731,7 @@ const PARCOURS = [
       JBE.demarrer('jeton-d-essai')
       return new Promise(function (fini) {
         setTimeout(function () {
-          document.querySelector('[data-onglet="formules"]').click()
+          JBE.ouvrir('formules')
           setTimeout(function () {
             document.getElementById('g-nouveau').click()
             setTimeout(function () {
@@ -1613,7 +1768,7 @@ const PARCOURS = [
       JBE.demarrer('jeton-d-essai')
       return new Promise(function (fini) {
         setTimeout(function () {
-          document.querySelector('[data-onglet="faq"]').click()
+          JBE.ouvrir('faq')
           setTimeout(function () {
             document.getElementById('g-nouveau').click()
             setTimeout(function () {

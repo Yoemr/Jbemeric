@@ -13,7 +13,7 @@
 
 ## Ce que Yoan verra (premier jet)
 
-Même habillage que la nouvelle Académie : écrans pleine largeur, cartes bleu marine, bouton jaune.
+**Habillage propre à la page** (Yoan, 6 décembre : « tu as le droit de casser les codes du site », « la page est destinée à des personnes plus haut niveau et plus prestigieuses »). Direction retenue : le chronométrage, fond noir, lignes fines, chiffres en police de chronométreur, jaune du site en touche, violet (le meilleur tour) réservé au programme élite. Maquette : https://claude.ai/artifact/Kaes5jynK3Xfu9B9w3ytpp, planche A2. La première version, habillée comme l'Académie, est écartée (« c'est moche »). Les menus et le pied de page du site restent les communs.
 
 1. **Haut de page.** « Compétition karting, enfants et adultes », la vidéo de JB déjà en base, bouton « Demander un devis ».
 2. **Trois offres**, dans l'ordre de la progression (Yoan, 6 décembre) :

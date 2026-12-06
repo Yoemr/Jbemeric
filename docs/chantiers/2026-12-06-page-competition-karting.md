@@ -38,6 +38,8 @@ Le formateur et ses photos, la grille des cinq niveaux, les chiffres (tous sur l
 4. Accompagnement d'un pilote qui a son kart : que fait JB le jour de course, et à quel prix (journée, week-end, saison) ?
 5. Un budget de saison type, enfant et adulte ?
 6. Des élèves qui courent aujourd'hui, citables avec l'accord des parents ?
+7. Sur quels circuits se font les coachings de compétition, en plus de Brignoles ?
+8. Des photos de course récentes, en bonne définition (ses élèves en 2 temps, une grille, un podium) : celles du site font 300 à 768 pixels de large. JB propose son OneDrive. Le WordPress a fourni le podium de Magny-Cours 1991 et un kart 2 temps à Brignoles en 2024 (un enfant casqué : accord des parents à vérifier).
 
 ## Hors de cette fiche
 

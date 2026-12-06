@@ -7,7 +7,8 @@
 ## Sources
 
 - **Ancien WordPress**, audit du 6 décembre : bon de commande karting du 19 décembre 2025 (club, coaching 4 temps et 2 temps, licence), page et produit Karting enfant (matériel Sodi), résultats du Challenge 2022 à 2024 (Hugo Makinadjian, podiums), article de P A Sport de 2024.
-- **Page Compétition automobile** (`academie/competition.html`, masquée, inchangée) : la structure en offres (votre équipe, machine fournie, votre propre machine), la mention « Kart 125cc à boîte, location confirmée », la section « Pilotes formés » laissée en attente. Ses chiffres de palmarès ne sont pas repris : « 1988 Champion de France » est faux (9e au Championnat de France de Formule Ford, `site-data.js`).
+- **Page Courses de karting** (`courses-karting.html`, masquée le 5 novembre) : la seule page karting de compétition faite jusqu'ici. Presque vide de faits (tout « sur devis », « à convenir avec JB »). Rien à en reprendre sauf la liste des cinq circuits.
+- **Page Compétition automobile** (`academie/competition.html`, masquée, inchangée). Yoan, 6 décembre : « c'est autre chose, bien qu'il y aura sûrement des similitudes ». Seule l'idée de présenter l'offre selon la situation du pilote est reprise. Ses chiffres de palmarès sont faux (« 1988 Champion de France » : 9e en réalité, `site-data.js`).
 - **Réponses de JB du 20 octobre** : Brignoles circuit principal, BPJEPS karting 2024, « Challenge karting : je ne le fais plus ».
 
 ## Ce que Yoan verra (premier jet)
@@ -17,7 +18,7 @@ Même habillage que la nouvelle Académie : écrans pleine largeur, cartes bleu 
 1. **Haut de page.** « Compétition karting, enfants et adultes », la vidéo de JB déjà en base, bouton « Demander un devis ».
 2. **Trois façons de courir avec JB**, trois cartes de même taille :
    - *Votre kart, votre équipe* : JB vient en coach le jour de course (lecture de course, réglages, débriefing).
-   - *Le kart est fourni* : location chez un partenaire, kart 125 à boîte (JB : toujours vrai ?).
+   - *Le kart est fourni* : location chez un partenaire (la page automobile parle d'un kart 125 à boîte, JB : toujours vrai ?).
    - *Le club à l'année* : 12 stages, 1 500 € soit 125 € par mois (bon de commande 2025 ; JB : toujours vrai ?).
 3. **Le coaching à Brignoles**, ce qui se passe pendant une séance : briefing, JB posté dans les virages, corrections entre 5 sessions chronométrées. Deux lignes : 4 temps, 2 temps avec licence FFSA (prix du bon de 2025, JB à confirmer).
 4. **Du 4 temps au 2 temps** : la marche entre l'Académie et la course. Sodi Funkid 120 cc (7 à 12 ans), Sodi RX8 270 cc (dès 14 ans et 1,55 m), puis le 2 temps. Un lien vers les niveaux de l'Académie, qui ne sont pas répétés ici.

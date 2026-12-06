@@ -11,6 +11,15 @@
 - **Page Compétition automobile** (`academie/competition.html`, masquée, inchangée). Yoan, 6 décembre : « c'est autre chose, bien qu'il y aura sûrement des similitudes ». Seule l'idée de présenter l'offre selon la situation du pilote est reprise. Ses chiffres de palmarès sont faux (« 1988 Champion de France » : 9e en réalité, `site-data.js`).
 - **Réponses de JB du 20 octobre** : Brignoles circuit principal, BPJEPS karting 2024, « Challenge karting : je ne le fais plus ».
 
+## Décision du 6 décembre au soir : deux écrans
+
+Yoan : « trop d'artefacts », « ça fait trop IA », « deux slides suffisent pour cette page ». Les planches d'essai sont supprimées du canevas, il n'en reste qu'une (https://claude.ai/artifact/Kaes5jynK3Xfu9B9w3ytpp) :
+
+1. **Écran 1** : titre « Compétition karting » sur une ligne, une phrase, les trois offres en lignes de chronométrage (préparation 1 500 €, accompagnement sur devis, team et kart fournis sur dossier), bouton devis, photo du kart 2 temps à droite.
+2. **Écran 2** : photo du podium de Magny-Cours 1991, JB en trois lignes, une séance en deux phrases, les deux prix (290 € et 540 €), bandeau jaune « Parlez de votre projet à JB ».
+
+Fond noir, jaune JB, style chronométrage (la planche que Yoan préférait). Ce qui suit dans cette fiche décrit les étapes d'avant et sert d'historique.
+
 ## Ce que Yoan verra (premier jet)
 
 **Habillage propre à la page** (Yoan, 6 décembre : « tu as le droit de casser les codes du site », « la page est destinée à des personnes plus haut niveau et plus prestigieuses »). Direction retenue : le chronométrage, fond noir, lignes fines, chiffres en police de chronométreur, jaune du site en touche, violet (le meilleur tour) réservé au programme élite. Maquette : https://claude.ai/artifact/Kaes5jynK3Xfu9B9w3ytpp. Après cinq planches (A, A2 prestige, A3 luxe, A4 claire et course, A5 noire et course), Yoan garde la première, A (« pour l'instant la mieux est la première »), textes à revoir. La première version, habillée comme l'Académie, est écartée (« c'est moche »). Les menus et le pied de page du site restent les communs.

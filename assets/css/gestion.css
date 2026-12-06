@@ -3,7 +3,8 @@
      fond sont ceux du site public (bleu nuit, beige de theme.css), les cartes
      blanches, le jaune réservé aux boutons. Toutes les couleurs du tableau de
      bord passent par ces variables. */
-  --g-fond:    #F3F2EF;                /* --BG du site */
+  --g-fond:    #E8E5DD;                /* le beige du site (--BG), un ton plus soutenu pour détacher les cartes */
+  --g-ombre:   0 1px 2px rgba(13,21,48,.06), 0 3px 10px rgba(13,21,48,.07);
   --g-nav:     #040a1e;                /* le menu du site (nav.css) */
   --g-nav-texte: rgba(255,255,255,.72);
   --g-nav-actif: #0A3D91;              /* onglet actif du menu du site */
@@ -11,7 +12,7 @@
   --g-carte:   #ffffff;
   --g-carte2:  #eef0f5;
   --g-encre:   13,21,48;               /* voiles et traits : rgba(var(--g-encre), a) */
-  --g-bord:    rgba(13,21,48,.12);
+  --g-bord:    rgba(13,21,48,.14);
   --g-bord2:   rgba(13,21,48,.22);
   --g-texte:   #0d1530;
   --g-fort:    #000814;
@@ -596,3 +597,10 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-liste-effacer:hover { color: var(--g-fort) }
 
 .g-barre-vider { margin-left: auto }
+
+/* Les blocs blancs posés sur le fond beige : une ombre légère les détache
+   (Yoan, 6 décembre : « on ne voit pas bien la différence entre le blanc et
+   le beige »). */
+.g-carte, .g-client, .g-ag-panneau, .g-ag-jour, .g-ag-ligne, .g-ag-mois button, .g-table-cadre { box-shadow: var(--g-ombre) }
+.g-table-cadre { background: var(--g-carte) }
+.g-ag-passe { box-shadow: none }

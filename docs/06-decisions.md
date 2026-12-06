@@ -10,7 +10,7 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ### D-234, Le tableau de bord passe en clair
 
-Yoan, 6 décembre : « Essaie de rendre le dashboard plus lumineux. Mon père préfère. » Fond gris très clair, cartes blanches, texte bleu nuit ; le jaune reste pour les boutons et les remplissages, un jaune foncé (`--g-or-texte`) pour le texte et les chiffres, car le jaune vif est illisible sur blanc. Toutes les couleurs de `gestion.css` passent désormais par les variables de `:root` (les blancs translucides sont devenus `rgba(var(--g-encre), a)`) : changer de thème se fait à un seul endroit. Le site public ne change pas.
+Yoan, 6 décembre : « Essaie de rendre le dashboard plus lumineux. Mon père préfère. » Puis, le même jour, Yoan : « Évite du blanc sur blanc : laisse les onglets en blanc et mets le fond en jaune. » Fond de page jaune JB EMERIC, barre du haut, onglets et cartes blancs, texte bleu nuit ; l'espace ouvert est un onglet jaune qui se prolonge dans la page ; le jaune reste pour les boutons et les remplissages, un jaune foncé (`--g-or-texte`) pour le texte et les chiffres, car le jaune vif est illisible sur blanc. Toutes les couleurs de `gestion.css` passent désormais par les variables de `:root` (les blancs translucides sont devenus `rgba(var(--g-encre), a)`) : changer de thème se fait à un seul endroit. La barre du haut et la barre de filtres des listes portaient la même classe `g-barre` : la seconde déformait la première (logo coupé à gauche, marge). Elles sont séparées (`body > .g-barre`, `.g-page .g-barre`). Le site public ne change pas.
 
 ### D-233, Écrire aux familles d'un stage
 

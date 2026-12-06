@@ -1,7 +1,9 @@
 :root {
-  /* Clair, depuis le 6 décembre 2026 : JB le préfère (Yoan). Toutes les
-     couleurs du tableau de bord passent par ces variables. */
-  --g-fond:    #f4f5f8;
+  /* Clair, depuis le 6 décembre 2026 : JB le préfère (Yoan). Le fond de page
+     est jaune, les barres d'onglets et les cartes blanches (pas de blanc sur
+     blanc). Toutes les couleurs du tableau de bord passent par ces variables. */
+  --g-fond:    #FFCF00;
+  --g-champ:   #f4f5f8;                /* fond d'un champ de saisie */
   --g-carte:   #ffffff;
   --g-carte2:  #eef0f5;
   --g-encre:   13,21,48;               /* voiles et traits : rgba(var(--g-encre), a) */
@@ -29,7 +31,7 @@ body {
 }
 
 /* ── Barre du haut ─────────────────────────────────────────────────────── */
-.g-barre {
+body > .g-barre {
   display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
   padding: 16px clamp(16px,3vw,32px);
   background: var(--g-carte); border-bottom: 1px solid var(--g-bord);
@@ -54,7 +56,7 @@ body {
   transition: color .15s, border-color .15s;
 }
 .g-onglet:hover { color: var(--g-texte) }
-.g-onglet.actif { color: var(--g-or-texte); border-bottom-color: var(--g-or-texte) }
+.g-onglet.actif { color: var(--g-texte); font-weight: 600; border-bottom: 3px solid var(--g-or) }
 
 /* ── Les espaces (5 décembre 2026) ────────────────────────────────────────
    Fiche 2026-12-05-tableau-de-bord-application : quatre grands boutons, comme
@@ -72,10 +74,10 @@ body {
   transition: color .15s, background .15s;
 }
 .g-espace:hover { color: var(--g-texte); background: rgba(var(--g-encre),.03) }
-.g-espace.actif { color: var(--g-or-texte); background: var(--g-fond); border-color: var(--g-bord) }
+.g-espace.actif { color: var(--g-sur-or); font-weight: 700; background: var(--g-fond); border-color: var(--g-fond) }
 .g-espace-icone { font-size: 18px; line-height: 1 }
 .g-onglets[hidden] { display: none }
-.g-espaces + .g-onglets { background: var(--g-fond); border-top: 1px solid var(--g-bord) }
+.g-espaces + .g-onglets { background: var(--g-carte); border-top: none }
 
 /* ── Aujourd'hui : les cartes ─────────────────────────────────────────── */
 .g-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px }
@@ -83,7 +85,7 @@ body {
   background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 12px;
   padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
 }
-.g-carte-active { border-color: var(--g-or); box-shadow: 0 2px 10px rgba(var(--g-encre),.06) }
+.g-carte-active { box-shadow: 0 3px 14px rgba(var(--g-encre),.12) }
 .g-carte-tete { display: flex; align-items: baseline; gap: 10px }
 .g-carte-nombre { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; color: var(--g-gris2) }
 .g-carte-active .g-carte-nombre { color: var(--g-or-texte) }
@@ -130,8 +132,8 @@ body {
 .g-ag-jour:hover { border-color: rgba(255,207,0,.5) }
 .g-ag-vide { visibility: hidden }
 .g-ag-passe { opacity: .45 }
-.g-ag-auj .g-ag-num { background: var(--g-texte); color: var(--g-fond); border-radius: 8px; padding: 0 7px }
-.g-ag-choisi { outline: 3px solid var(--g-or); outline-offset: -1px }
+.g-ag-auj .g-ag-num { background: var(--g-texte); color: var(--g-carte); border-radius: 8px; padding: 0 7px }
+.g-ag-choisi { outline: 3px solid var(--g-texte); outline-offset: -1px }
 .g-ag-num { font-weight: 700; font-size: 19px; align-self: flex-start }
 .g-ag-stage { border-radius: 8px; background: var(--g-or); color: var(--g-sur-or); font-size: 14px; font-weight: 700; padding: 3px 6px; line-height: 1.25 }
 .g-ag-plein { background: var(--g-vert) }
@@ -188,11 +190,11 @@ body {
 .g-ag-bandeau {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60;
   display: flex; align-items: center; gap: 14px; width: min(560px, 92vw);
-  background: var(--g-texte); color: var(--g-fond); border-radius: 14px; padding: 12px 12px 12px 18px; font-size: 17px; font-weight: 600;
+  background: var(--g-texte); color: var(--g-carte); border-radius: 14px; padding: 12px 12px 12px 18px; font-size: 17px; font-weight: 600;
 }
 .g-ag-bandeau[hidden], .g-ag-bandeau button[hidden] { display: none }
 .g-ag-bandeau span { flex: 1 }
-.g-ag-bandeau button { border: none; background: var(--g-fond); color: var(--g-or-texte); border-radius: 10px; padding: 10px 16px; font-weight: 700; min-height: 48px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 17px }
+.g-ag-bandeau button { border: none; background: var(--g-or); color: var(--g-sur-or); border-radius: 10px; padding: 10px 16px; font-weight: 700; min-height: 48px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 17px }
 @media (max-width: 900px) { .g-ag-corps { grid-template-columns: minmax(0, 1fr) } .g-ag-panneau { position: static } }
 @media (min-width: 721px) { .g-ag-panneau .g-ag-retour { display: none } }
 @media (max-width: 720px) {
@@ -202,7 +204,7 @@ body {
   .g-ag-liste { display: block }
   .g-ag-ecran-jour .g-ag-gauche { display: none }
   .g-ag-panneau { display: none }
-  .g-ag-ecran-jour .g-ag-panneau { display: block; border: none; background: none; padding: 0 }
+  .g-ag-ecran-jour .g-ag-panneau { display: block; padding: 16px }
   .g-ag-bandeau { bottom: calc(96px + env(safe-area-inset-bottom)) }
 }
 
@@ -210,7 +212,7 @@ body {
 .g-page { padding: clamp(20px,3vw,32px); max-width: 1400px; margin: 0 auto }
 .g-tete { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px }
 .g-tete h2 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; margin: 0; letter-spacing: .5px }
-.g-compte { margin: 2px 0 0; font-family: var(--g-mono); font-size: 11px; color: var(--g-gris2) }
+.g-compte { margin: 2px 0 0; font-family: var(--g-mono); font-size: 11px; color: var(--g-gris) }
 .g-tete .g-btn { margin-left: auto }
 
 .g-attente, .g-vide, .g-erreur {
@@ -299,7 +301,7 @@ body {
 
 .g-champ {
   width: 100%; padding: 12px 14px;
-  background: var(--g-fond); color: var(--g-texte);
+  background: var(--g-champ); color: var(--g-texte);
   border: 1px solid var(--g-bord); border-radius: 6px;
   font-family: inherit; font-size: 14.5px; line-height: 1.6;
 }
@@ -354,7 +356,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
     border-top: 1px solid var(--g-bord); background: var(--g-carte);
   }
   .g-espace { flex: 1; flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 12px; border: none; border-radius: 8px }
-  .g-espace.actif { background: rgba(255,207,0,.08) }
+  .g-espace.actif { background: var(--g-or) }
   .g-espace-icone { font-size: 20px }
   .g-espaces + .g-onglets { border-top: none; overflow-x: auto; flex-wrap: nowrap }
   .g-page { padding-bottom: 90px }
@@ -450,37 +452,38 @@ textarea.g-champ { resize: vertical; min-height: 90px }
    Une seule ligne au large, et un retour a la ligne en dessous : mieux vaut
    deux rangees qu'une barre coupee. */
 
-.g-barre {
+/* Dans la page seulement : la barre du haut porte la même classe. */
+.g-page .g-barre {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 12px 0 14px;
   margin-bottom: 6px;
-  border-bottom: 1px solid rgba(var(--g-encre),.07);
+  border-bottom: 1px solid rgba(var(--g-encre),.12);
 }
 
 /* Le champ de recherche */
-.g-cherche { position: relative; flex: 0 1 260px; min-width: 170px }
+.g-cherche { position: relative; flex: 0 1 320px; min-width: 200px }
 .g-cherche-loupe {
   position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
   font-size: 15px; color: rgba(var(--g-encre),.3); pointer-events: none;
 }
 .g-cherche input {
   width: 100%;
-  padding: 8px 12px 8px 30px;
-  background: rgba(var(--g-encre),.04);
-  border: 1px solid rgba(var(--g-encre),.14);
-  border-radius: 7px;
+  padding: 11px 12px 11px 32px;
+  background: var(--g-carte);
+  border: 1px solid rgba(var(--g-encre),.18);
+  border-radius: 8px;
   color: var(--g-fort);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 16px;
 }
 .g-cherche input::placeholder { color: rgba(var(--g-encre),.3) }
 .g-cherche input:focus {
   outline: none;
-  border-color: var(--g-or-texte);
-  background: rgba(var(--g-encre),.06);
+  border-color: var(--g-texte);
+  background: var(--g-carte);
 }
 
 /* Une categorie */

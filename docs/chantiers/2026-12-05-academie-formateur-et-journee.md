@@ -40,6 +40,14 @@ Principe : un attribut sur l'élément donne une clé commune (par exemple `form
 3. Contrôles : audit, `visiteur.js`, `plan-textes.js`, `parcours.js`, capture à 1440 × 900 et à 390 de large.
 4. Poussée de la branche. Mise en ligne sur `main` seulement sur accord de Yoan (le compteur Netlify est au-delà de la réserve).
 
+## Ajout du 6 décembre : dates, vidéos, avis, et l'ordre de la page
+
+Yoan ajoute au chantier « Prochaines journées », « Voir avant de s'inscrire » (YouTube) et « Avis pilotes », avec avis pilotes en dernier. Maquettes dans le canevas (planches `Dates`, `Videos`, `Avis`), à valider.
+
+Ordre visé : haut de page, formateur et forfaits, niveaux et journée, prochaines journées, vidéos, FAQ, avis pilotes.
+
+**Section future, sans page pour l'instant** : « Ils ont été formés par JB et sont devenus pilotes ». Rien n'est créé tant que Yoan n'a pas donné son accord explicite (CLAUDE.md section 3).
+
 ## Hors de cette fiche
 
-Le haut de page (sauf le prix), les dates, les avis, les vidéos, la FAQ. Les autres pages.
+Le haut de page (sauf le prix), la FAQ. Les autres pages.

@@ -132,7 +132,8 @@
         '<label class="g-ag-etiquette" for="g-ag-texte">Votre message</label>' +
         '<textarea id="g-ag-texte" class="g-ag-texte" rows="7" placeholder="Par exemple : rendez-vous à 9 heures à l\'accueil du circuit. Prévoyez des vêtements chauds.">' + e(etat.texte) + '</textarea>' +
         '<p class="g-ag-calme">Inutile d\'écrire « Bonjour » ou de signer : le site le fait.</p>' +
-        '<button class="g-ag-act g-ag-or g-ag-large" data-ag-voir-mail>Voir le mail avant de l\'envoyer</button>'
+        '<button class="g-ag-act g-ag-or g-ag-large" data-ag-voir-mail>Voir le mail avant de l\'envoyer</button>' +
+        '<a class="g-ag-act g-ag-large g-ag-pont" target="_blank" rel="noopener" href="' + e(JBE.assistant('Écrivez un mail aux familles du stage du ' + lettres(etat.choisi) + ' (stage n° ' + ev.id + '). Proposez-moi un texte.')) + '">Le faire écrire par mon assistant ↗</a>'
     }
     if (etat.sous === 'mail' && etat.mail) {
       var ml = etat.mail
@@ -254,9 +255,13 @@
 
   JBE.onglet({
     cle: 'calendrier', titre: 'Calendrier', espace: 'agenda',
-    rendre: function (z) {
+    rendre: function (z, detail) {
       zone = z
       if (etat.a == null) { var t = new Date(); etat.a = t.getFullYear(); etat.m = t.getMonth() }
+      // Une adresse précise (#calendrier/2026-12-19) ouvre ce jour-là.
+      if (/^\d{4}-\d{2}-\d{2}$/.test(detail || '')) {
+        etat.a = Number(detail.slice(0, 4)); etat.m = Number(detail.slice(5, 7)) - 1; etat.choisi = detail; etat.sous = null
+      }
       return charger()
     },
   })

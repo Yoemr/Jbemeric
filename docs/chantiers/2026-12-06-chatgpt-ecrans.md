@@ -54,6 +54,16 @@ Avec la maquette : une fausse conversation ChatGPT. JB écrit « Bonjour », l'A
 3. Messages.
 4. L'actualisation dans le ChatGPT de JB, le jour où Yoan a accès à son ordinateur.
 
-## Question pour Yoan
+## Décision de Yoan
 
-L'Accueil doit-il s'ouvrir tout seul à chaque premier message de JB, ou seulement quand il le demande (« mon accueil », « où en est-on ») ?
+« Tout seul, c'est validé, construis » (6 décembre) : l'Accueil s'ouvre au premier message de chaque conversation.
+
+## Construit le 6 décembre 2026 (site d'essai)
+
+- **L'écran** : `netlify/functions/_ecran-html.js`, servi par `mcp.js` sous `ui://widget/jbemeric.html`. Il dessine accueil, agenda (création d'un stage depuis un modèle sur un jour libre), stage (les cinq gros boutons, le prix au pas de 5 €), messages, et l'aperçu d'un mail. Boutons « Agrandir » (plein écran) et « Tableau de bord ↗ ». Il lit `window.openai` à chaque fois (il peut arriver après le script).
+- **Les outils** : `ouvrir_ecran` (écran, mois, stage) ; `repondre_message` et `ecrire_aux_familles` affichent leur aperçu dans l'écran, et le bouton Envoyer refait l'appel avec le code de confirmation ; `geste_ecran` (dupliquer, prix, complet, site, créer, annuler) est réservé à l'écran : invisible du modèle (`_meta.ui.visibility: ["app"]`), absent de `actions_disponibles` et de `faire_action`, et il exige le jeton d'écran (12 heures) que `mcp.js` met dans le `_meta` du résultat, que seul l'écran lit.
+- **Le serveur** (`assistant.js`) : `GET ecran/{accueil|agenda|stage|messages}`, `POST ecran/geste`. Un geste passe par `creer` et `modifier`, avec l'argument `interne` (le clic de JB vaut confirmation) : il est inscrit au journal et s'annule. Annuler un stage créé l'efface s'il n'a aucun inscrit, comme dans le tableau de bord.
+- **Les consignes** : `ouvrir_ecran` (accueil) au premier message, ne pas recopier l'écran ; les demandes envoyées par l'écran (répondre, écrire aux familles) mènent à l'aperçu dans l'écran.
+- **Les ponts** : adresses précises dans le tableau de bord (`#calendrier/AAAA-MM-JJ`, `#messages/<id>` ; `JBE.ouvrir(cle, detail)`, `rendre(zone, detail)`, `cible(def, detail)`) ; boutons « Le faire écrire par mon assistant ↗ » (Écrire aux familles) et « Préparer la réponse avec mon assistant ↗ » (un message), qui ouvrent `chatgpt.com/?q=` avec la demande (`JBE.assistant`).
+- **Vérifié** : la chaîne MCP jouée sur une fausse base (liste des outils, ressources, les quatre écrans, aperçu d'un mail) ; contrôles négatifs : un geste sans jeton est refusé sans rien écrire, et `faire_action` ne connaît pas `geste_ecran` ; l'écran joué dans Chromium avec un faux ChatGPT branché sur ce serveur (accueil, stage, « Le même, une semaine après », Annuler, agenda, demande à l'assistant), ordinateur et téléphone sans débordement ; parcours « ponts » (contrôle négatif fait : une adresse précise ignorée est vue) ; tous les parcours du tableau de bord passent.
+- **Reste** : l'actualisation de l'application jbemeric dans le ChatGPT de JB, sur son ordinateur (la même que pour les tâches) ; vérifier chez lui qu'un lien `chatgpt.com/?q=` ouvre bien son application ChatGPT.

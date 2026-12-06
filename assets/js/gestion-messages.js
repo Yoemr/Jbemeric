@@ -51,7 +51,7 @@
         (m.telephone ? ' · <a href="tel:' + JBE.ech(m.telephone) + '">' + JBE.ech(m.telephone) + '</a>' : '')
       JBE.formulaire({
         titre: 'Message de ' + m.prenom + ' ' + m.nom,
-        sous: contact + fil,
+        sous: contact + fil + '<p><a class="g-btn" target="_blank" rel="noopener" href="' + JBE.ech(JBE.assistant('Aidez-moi à répondre au message de ' + m.prenom + ' ' + m.nom + ' (message n° ' + m.id + ').')) + '">Préparer la réponse avec mon assistant ↗</a></p>',
         champs: [{ cle: 'reponse', titre: 'Votre réponse', type: 'texte-long', lignes: 7, obligatoire: true,
           aide: 'Écrivez simplement. « Bonjour », la formule de politesse et votre signature sont ajoutés tout seuls. Vous verrez le mail avant qu\'il parte.' }],
         valeurs: { reponse: brouillon || '' },
@@ -102,6 +102,8 @@
     boutonNouveau: false,
 
     nommer: function (l) { return 'le message de ' + l.prenom + ' ' + l.nom },
+    // #messages/<id> (lien de l'assistant ChatGPT) : le message s'ouvre.
+    cible: function (def, id) { ouvrir(def, id) },
     vide: 'Aucun message pour l\'instant. Ils arrivent ici dès qu\'un visiteur écrit par le formulaire de contact.',
 
     filtres: [

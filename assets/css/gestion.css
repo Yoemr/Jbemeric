@@ -604,3 +604,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-carte, .g-client, .g-ag-panneau, .g-ag-jour, .g-ag-ligne, .g-ag-mois button, .g-table-cadre { box-shadow: var(--g-ombre) }
 .g-table-cadre { background: var(--g-carte) }
 .g-ag-passe { box-shadow: none }
+
+/* Le pont vers l'assistant ChatGPT (fiche 2026-12-06-chatgpt-ecrans) : un
+   lien qui a l'air d'un bouton, au bleu du site. */
+.g-ag-pont { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 10px; border-color: var(--g-accent); color: var(--g-accent); background: var(--g-carte) }

@@ -422,7 +422,9 @@ window.JBE = (function () {
     ouvrir(dans.some(function (o) { return o.cle === voulu }) ? voulu : dans[0].cle)
   }
 
-  function ouvrir(cle) {
+  // detail : ce qu'une adresse précise désigne dans l'onglet (#calendrier/2026-12-19,
+  // #messages/<id>). Les liens de l'assistant ChatGPT et des mails y mènent.
+  function ouvrir(cle, detail) {
     var def = onglets.filter(function (o) { return o.cle === cle })[0] || onglets[0]
     if (!def) return
     // Les filtres appartiennent a l'onglet qu'on quitte. Les garder ferait
@@ -438,12 +440,12 @@ window.JBE = (function () {
     dessinerBarre(def.cle)
     try { localStorage.setItem('jbe-onglet', def.cle) } catch (e) { /* navigation privee */ }
     location.hash = def.cle
-    lister(def)
+    lister(def, detail)
   }
 
   // ── La liste d'une table ──────────────────────────────────────────────────
   var courant = null
-  function lister(def) {
+  function lister(def, detail) {
     courant = def
     var zone = document.getElementById('g-contenu')
     zone.innerHTML = '<div class="g-attente">Chargement…</div>'
@@ -451,7 +453,7 @@ window.JBE = (function () {
     // lui-même. Il garde tout le reste : barre, modale, messages.
     if (def.rendre) {
       zone.__toutes = []; zone.__lignes = []
-      return Promise.resolve(def.rendre(zone)).catch(function (e) {
+      return Promise.resolve(def.rendre(zone, detail)).catch(function (e) {
         zone.innerHTML = '<div class="g-erreur"><strong>La base n\'a pas répondu.</strong><br>' + ech(e.message) + '</div>'
       })
     }
@@ -464,6 +466,7 @@ window.JBE = (function () {
       .then(function (toutes) {
         zone.__toutes = toutes
         dessiner(def, toutes)
+        if (detail && def.cible) def.cible(def, detail)
       })
       .catch(function (e) {
         zone.innerHTML = '<div class="g-erreur"><strong>La base n\'a pas répondu.</strong><br>' + ech(e.message) + '</div>'
@@ -776,7 +779,8 @@ window.JBE = (function () {
   // administrateur, et la clé publique seule ne suffit pas.
   function demarrer(jetonSession) {
     jeton = jetonSession
-    var voulu = (location.hash || '').replace('#', '')
+    var adresse = decodeURIComponent((location.hash || '').replace('#', '')).split('/')
+    var voulu = adresse[0], detail = adresse.slice(1).join('/') || null
     // Sans adresse précise, on ouvre toujours sur le premier espace
     // (Aujourd'hui) : c'est l'écran qui dit à JB ce qui l'attend.
     if (!voulu && espaces.length) {
@@ -784,7 +788,7 @@ window.JBE = (function () {
       voulu = premier && premier.cle
     }
     if (!voulu) { try { voulu = localStorage.getItem('jbe-onglet') || '' } catch (e) { voulu = '' } }
-    ouvrir(voulu || (onglets[0] && onglets[0].cle))
+    ouvrir(voulu || (onglets[0] && onglets[0].cle), detail)
   }
 
   // rafraichir : après une action, la liste doit refléter la base et non ce
@@ -810,6 +814,9 @@ window.JBE = (function () {
     editer: editer,   // pour un onglet qui garde « Modifier » sans « Supprimer » (Circuits)
     jeton: function () { return jeton },
     fonction: fonction,   // appeler une fonction du site au nom de l'administrateur
+    // Le pont vers l'assistant ChatGPT de JB : une nouvelle conversation, la
+    // demande déjà écrite (fiche 2026-12-06-chatgpt-ecrans).
+    assistant: function (demande) { return 'https://chatgpt.com/?q=' + encodeURIComponent(demande) },
     espace: espace, ouvrir: ouvrir, supprimer: supprimer,
     definition: function (cle) { return onglets.filter(function (o) { return o.cle === cle })[0] },       // les espaces (fiche 2026-12-05) ; ouvrir sert aussi aux cartes d'Aujourd'hui
   }

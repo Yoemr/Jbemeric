@@ -1542,6 +1542,38 @@ const PARCOURS = [
     })()`,
   },
   {
+    nom: 'gestion, ponts : une adresse precise ouvre le stage, le lien vers l assistant porte la demande',
+    page: 'admin/gestion.html#calendrier/2099-09-19',
+    largeur: 1400,
+    // Fiche 2026-12-06-chatgpt-ecrans. Le lien « Tableau de bord » de l'ecran
+    // ChatGPT mene a #calendrier/<jour> : le stage doit s'ouvrir. Dans l'autre
+    // sens, « Le faire ecrire par mon assistant » ouvre ChatGPT, demande ecrite.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          window.__etapes.panneau = (document.querySelector('.g-ag-panneau') || {}).textContent || ''
+          var b = document.querySelector('[data-ag-act="ecrire"]'); if (b) b.click()
+          setTimeout(function () {
+            var a = document.querySelector('a.g-ag-pont'); window.__etapes.pont = a ? a.getAttribute('href') : ''
+            fini()
+          }, 400)
+        }, 1500)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (t.panneau.indexOf('19 septembre') === -1) return 'l adresse precise n ouvre pas le stage du 19 septembre : ' + t.panneau.slice(0, 80)
+      if (t.pont.indexOf('https://chatgpt.com/?q=') !== 0) return 'pas de lien vers l assistant : ' + t.pont
+      var q = decodeURIComponent(t.pont.split('q=')[1] || '')
+      if (q.indexOf('stage n° e1') === -1 || q.indexOf('19 septembre') === -1) return 'la demande ne designe pas le stage : ' + q
+      return true
+    })()`,
+  },
+  {
     nom: 'gestion, Agenda : une date creee depuis un modele, sur deux jours',
     page: 'admin/gestion.html',
     largeur: 1400,

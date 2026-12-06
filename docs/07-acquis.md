@@ -262,6 +262,14 @@ Dans `assistant.js`, chaque action était renvoyée par `return action()` à l'i
 
 L'assistant scelle la modification demandée dans le code de confirmation. Une heure ajoutée par le site (`valide_le`, `maj_le`) change entre la demande et le « oui » : le code ne correspondrait jamais. `modifier()` scelle la décision sans ces deux colonnes. Vérifié le 5 décembre : faux code et code détourné refusés, bon code appliqué, puis annulé.
 
+### 2.35 L'écran dans ChatGPT : `window.openai` peut arriver après le script
+
+Un écran qui lit `window.openai` une seule fois, au démarrage, reste sur « Chargement… » si ChatGPT pose l'objet après coup (vu le 6 décembre 2026 en le simulant). `_ecran-html.js` le relit à chaque événement `openai:set_globals` et à chaque clic. Pour le tester hors de ChatGPT : servir la page par une adresse (`page.route` puis `goto`) ; avec `setContent`, les scripts d'initialisation de Playwright ne s'appliquent pas et le faux ChatGPT n'existe pas.
+
+### 2.36 Ce que le modèle ne doit pas pouvoir faire passe par `_meta`
+
+Le texte et `structuredContent` d'un résultat d'outil sont lus par le modèle ; le `_meta` du résultat ne l'est pas, seul l'écran le reçoit (`toolResponseMetadata`). Le jeton des gestes de l'écran y est rangé. Un outil réservé à l'écran se déclare avec `_meta.ui.visibility: ["app"]`, et ne doit figurer ni dans `actions_disponibles` ni dans `faire_action`, qui ouvriraient une porte de côté au modèle.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

@@ -392,7 +392,7 @@ function demandeArgent(op, nom, id, v, explication) {
   })
 }
 
-async function creer(nom, corps) {
+async function creer(nom, corps, interne) {
   const d = def(nom)
   if (!d || !d.creer) return rep(403, { erreur: 'L\'assistant ne peut pas créer de ligne dans ' + (d ? d.titre : 'cette table') + '. Utilisez /demandes pour le signaler à Yoan.' })
   let v = nettoyer(d, corps.valeurs)
@@ -421,7 +421,7 @@ async function creer(nom, corps) {
     if (v.ordre == null) v.ordre = 200
   }
   const touche = d.argent.filter(k => v[k] != null)
-  if (touche.length && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
+  if (touche.length && !interne && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
     return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + val(k, v[k])).join(', ') +
       '. Ce prix sera celui que paieront les clients en ligne.')
   }
@@ -437,7 +437,7 @@ async function creer(nom, corps) {
   return rep(200, { ok: true, numero, id: l.id, compte_rendu: cr + finRapport(numero, d.page) })
 }
 
-async function modifier(nom, id, corps) {
+async function modifier(nom, id, corps, interne) {
   const d = def(nom)
   if (!d || !d.ecrire.length) return rep(403, { erreur: 'L\'assistant ne peut rien modifier dans ' + (d ? d.titre : 'cette table') + '.' })
   const avant = await lireLigne(d, id)
@@ -457,7 +457,7 @@ async function modifier(nom, id, corps) {
   // que le site ajoute : sinon il changerait entre la demande et le oui.
   const scelle = {}
   for (const k of Object.keys(finale)) if (k !== 'maj_le' && k !== 'valide_le') scelle[k] = finale[k]
-  if (touche.length && !codeValable(corps.code_confirmation, { op: 'modifier', nom, id: String(id), v: scelle })) {
+  if (touche.length && !interne && !codeValable(corps.code_confirmation, { op: 'modifier', nom, id: String(id), v: scelle })) {
     const lignes = touche.map(k => CHAMP[k] + ' passerait de « ' + val(k, avant[k]) + ' » à « ' + val(k, finale[k]) + ' »')
     const plus = nom === 'reservations' ? ' Attention : cette personne a déjà payé. Annuler ici ne la rembourse pas : le remboursement se fait dans PayPal.' : ''
     return demandeArgent('modifier', nom, String(id), scelle, 'Pour ' + d.nommer(avant) + ', ' + lignes.join(' ; ') + '.' + plus)
@@ -508,6 +508,145 @@ async function annuler(numero) {
   const n = await noter({ action: 'annulation', table_cible: e.table_cible, cle: e.cle, avant: e.apres, apres: e.avant, page: e.page, compte_rendu: cr })
   await B.sb('journal_assistant?numero=eq.' + e.numero, { methode: 'PATCH', corps: { annule_par: n } })
   return rep(200, { ok: true, numero: n, compte_rendu: cr + (e.page ? '\nOù le voir : ' + e.page : '') })
+}
+
+// ── Les écrans dans ChatGPT (fiche 2026-12-06-chatgpt-ecrans) ───────────────
+// Les écrans du tableau de bord, dessinés dans la conversation de JB par la
+// ressource ui://widget/jbemeric.html (mcp.js). Ici : les données de chaque
+// écran, et les gestes de ses boutons.
+//
+// Un geste fait sur l'écran est un clic de JB, après avoir vu ce qui change :
+// il vaut confirmation, comme un clic dans le tableau de bord. Pour que le
+// modèle ne puisse pas s'en servir à sa place, un geste exige le jeton d'écran,
+// que mcp.js glisse dans la partie de la réponse que seul l'écran lit
+// (_meta). Chaque geste est inscrit au journal : il s'annule.
+function jetonEcran() {
+  const expire = Math.floor(Date.now() / 1000) + 12 * 3600
+  return expire.toString(36).toUpperCase() + '-' + sceau({ op: 'ecran' }, expire)
+}
+function jetonValable(j) { return codeValable(j, { op: 'ecran' }) }
+function adresseSite() {
+  try { return require('./_contexte.json').adresse || SITE } catch (e) { return SITE }
+}
+function isoJour(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
+function aujourdhui() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }) }
+async function circuits() {
+  const l = await B.sb('circuits?select=id,nom') || []
+  const c = {}
+  l.forEach(x => { c[x.id] = String(x.nom || '').replace(/^Circuit (de |du |d')?/, '') })
+  return c
+}
+const filtreDates = () => 'formule_id=not.is.null&' + essaiFiltre()
+function stageCourt(e, c) {
+  return { id: e.id, jour: e.date_event, lieu: c[e.circuit_id] || '', type: e.type || '', prix: e.prix == null ? null : Number(e.prix),
+    places: e.nb_places, inscrits: e.nb_inscrits || 0, complet: e.status === 'Full' || (e.nb_places > 0 && (e.nb_inscrits || 0) >= e.nb_places),
+    sur_site: e.visible_site !== false, status: e.status }
+}
+
+async function ecranDonnees(ecran, q) {
+  const lien = adresseSite() + '/admin/gestion.html#'
+  const c = await circuits()
+  const auj = aujourdhui()
+  if (ecran === 'accueil') {
+    const semaine = new Date(Date.now() - 7 * 864e5).toISOString()
+    const [msgs, resas, stages, taches] = await Promise.all([
+      B.sb('messages?statut=eq.nouveau&select=id,prenom,nom,created_at&order=created_at.desc&limit=5'),
+      B.sb('inscriptions?' + essaiFiltre() + '&statut=in.(payee,confirmee)&created_at=gte.' + semaine + '&select=prenom,nom,event_id,events(date_event)&order=created_at.desc&limit=5'),
+      B.sb('events?' + filtreDates() + '&date_event=gte.' + auj + '&select=id,date_event,type,prix,nb_places,nb_inscrits,circuit_id,visible_site,status&order=date_event.asc&limit=4'),
+      B.sb('taches_jb?' + essaiFiltre() + '&statut=in.(a_faire,reportee,acceptee)&select=id,titre,duree&order=cree_le.asc'),
+    ])
+    return { ecran, lien: lien + 'aujourdhui',
+      messages: (msgs || []).map(m => ({ id: m.id, nom: (m.prenom + ' ' + m.nom).trim(), quand: m.created_at })),
+      reservations: (resas || []).map(r => ({ nom: (r.prenom + ' ' + r.nom).trim(), stage: r.event_id, jour: r.events ? r.events.date_event : null })),
+      stages: (stages || []).map(e => stageCourt(e, c)),
+      taches: (taches || []).map(t => ({ id: t.id, titre: t.titre, duree: t.duree })) }
+  }
+  if (ecran === 'agenda') {
+    const mois = /^\d{4}-\d{2}$/.test(q.mois || '') ? q.mois : auj.slice(0, 7)
+    const [a, m] = mois.split('-').map(Number)
+    const fin = isoJour(new Date(a, m, 0))
+    const [stages, modeles] = await Promise.all([
+      B.sb('events?' + filtreDates() + '&date_event=gte.' + mois + '-01&date_event=lte.' + fin + '&select=id,date_event,type,prix,nb_places,nb_inscrits,circuit_id,visible_site,status&order=date_event.asc'),
+      B.sb('modeles_dates?actif=eq.true&select=id,nom,prix,nb_places&order=ordre.asc'),
+    ])
+    return { ecran, mois, aujourdhui: auj, lien: lien + 'calendrier', stages: (stages || []).map(e => stageCourt(e, c)),
+      modeles: (modeles || []).map(x => ({ id: x.id, nom: x.nom, prix: x.prix == null ? null : Number(x.prix), places: x.nb_places })) }
+  }
+  if (ecran === 'stage') {
+    const e = (await B.sb('events?id=eq.' + encodeURIComponent(q.stage || '') + '&' + filtreDates() + '&select=id,date_event,type,prix,nb_places,nb_inscrits,circuit_id,visible_site,status'))[0]
+    if (!e) return null
+    const ins = await B.sb('inscriptions?event_id=eq.' + encodeURIComponent(e.id) + '&statut=neq.annulee&select=prenom,nom,age,statut,montant&order=created_at.asc') || []
+    const payes = ins.filter(i => i.statut === 'payee' || i.statut === 'confirmee')
+    return Object.assign({ ecran, lien: lien + 'calendrier/' + e.date_event }, stageCourt(e, c), {
+      encaisse: payes.reduce((t, i) => t + Number(i.montant || 0), 0),
+      familles: payes.length,
+      enfants: ins.map(i => ({ nom: (i.prenom + ' ' + i.nom).trim(), age: i.age, statut: i.statut })) })
+  }
+  if (ecran === 'messages') {
+    const l = await B.sb('messages?statut=in.(nouveau,lu)&select=id,prenom,nom,created_at,message,statut&order=created_at.desc&limit=10') || []
+    return { ecran, lien: lien + 'messages', messages: l.map(m => ({ id: m.id, nom: (m.prenom + ' ' + m.nom).trim(), quand: m.created_at, extrait: court(m.message, 180), nouveau: m.statut === 'nouveau' })) }
+  }
+  return undefined
+}
+
+async function ecranLire(ecran, q) {
+  const d = await ecranDonnees(ecran, q)
+  if (d === undefined) return rep(404, { erreur: 'Écran inconnu. Écrans : accueil, agenda, stage, messages.' })
+  if (d === null) return rep(404, { erreur: 'Stage introuvable.' })
+  return rep(200, d)
+}
+
+async function ecranGeste(corps) {
+  if (!jetonValable(corps.jeton)) return rep(403, { erreur: 'Ce geste se fait avec les boutons de l\'écran.' })
+  const g = corps.geste
+  if (g === 'annuler') return await annulerGeste(corps.numero)
+  if (g === 'creer') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(corps.jour || '') || !corps.modele) return rep(400, { erreur: 'Il faut un jour et un modèle.' })
+    const deja = await B.sb('events?' + filtreDates() + '&date_event=eq.' + corps.jour + '&select=id')
+    if (deja && deja.length) return rep(409, { erreur: 'Il y a déjà un stage le ' + jour(corps.jour) + '.' })
+    return await creer('dates', { valeurs: { date_event: corps.jour, modele_id: corps.modele } }, true)
+  }
+  const d = def('dates')
+  const e = await lireLigne(d, corps.stage)
+  if (!e) return rep(404, { erreur: 'Stage introuvable.' })
+  if (g === 'dupliquer') {
+    const x = new Date(e.date_event + 'T12:00:00'); x.setDate(x.getDate() + 7)
+    const j = isoJour(x)
+    const deja = await B.sb('events?' + filtreDates() + '&date_event=eq.' + j + '&select=id')
+    if (deja && deja.length) return rep(409, { erreur: 'Il y a déjà un stage le ' + jour(j) + '.' })
+    const v = { date_event: j, status: 'Open' }
+    for (const k of ['formule_id', 'circuit_id', 'type', 'prix', 'nb_places', 'visible_site', 'photo', 'resume', 'description']) if (e[k] != null) v[k] = e[k]
+    return await creer('dates', { valeurs: v }, true)
+  }
+  if (g === 'prix') {
+    const prix = Number(corps.prix)
+    if (!(prix >= 0 && prix < 10000)) return rep(400, { erreur: 'Prix impossible.' })
+    return await modifier('dates', e.id, { valeurs: { prix } }, true)
+  }
+  if (g === 'complet') {
+    const plein = e.status === 'Full' || (e.nb_places > 0 && (e.nb_inscrits || 0) >= e.nb_places)
+    return await modifier('dates', e.id, { valeurs: plein ? { status: 'Open', nb_places: (e.nb_places || 0) + 1 } : { status: 'Full' } }, true)
+  }
+  if (g === 'site') return await modifier('dates', e.id, { valeurs: { visible_site: e.visible_site === false } }, true)
+  return rep(400, { erreur: 'Geste inconnu.' })
+}
+
+// Annuler un geste de l'écran : comme dans le tableau de bord, un stage
+// qu'on vient de créer s'efface s'il n'a encore aucun inscrit ; sinon, le
+// journal remet les valeurs d'avant.
+async function annulerGeste(numero) {
+  const e = (await B.sb('journal_assistant?numero=eq.' + Number(numero) + '&select=*'))[0]
+  if (!e) return rep(404, { erreur: 'Rien à annuler.' })
+  if (e.action === 'creer' && e.table_cible === 'events' && !e.annule_par) {
+    const parti = await B.sb('events?id=eq.' + encodeURIComponent(e.cle) + '&nb_inscrits=eq.0', { methode: 'DELETE' })
+    if (parti && parti.length) {
+      const cr = 'J\'ai annulé la modification n° ' + e.numero + ' : le stage créé est effacé, personne ne s\'y était inscrit.'
+      const n = await noter({ action: 'annulation', table_cible: e.table_cible, cle: e.cle, avant: e.apres, apres: null, page: e.page, compte_rendu: cr })
+      await B.sb('journal_assistant?numero=eq.' + e.numero, { methode: 'PATCH', corps: { annule_par: n } })
+      return rep(200, { ok: true, numero: n, compte_rendu: cr })
+    }
+  }
+  return await annuler(numero)
 }
 
 // ── Les demandes pour Yoan ──────────────────────────────────────────────────
@@ -700,6 +839,8 @@ exports.handler = async (event) => {
     if (p[0] === 'messages' && p[1] && !p[2] && m === 'GET') return await lireConversation(p[1])
     if (p[0] === 'messages' && p[1] && p[2] === 'repondre' && m === 'POST') return await repondreMessage(p[1], corps)
     if (p[0] === 'stages' && p[1] && p[2] === 'familles' && m === 'POST') return await ecrireFamilles(p[1], corps)
+    if (p[0] === 'ecran' && p[1] === 'geste' && m === 'POST') return await ecranGeste(corps)
+    if (p[0] === 'ecran' && p[1] && m === 'GET') return await ecranLire(p[1], q)
     return rep(404, { erreur: 'Action inconnue.' })
   } catch (e) {
     console.error('[assistant]', e.message)
@@ -709,3 +850,4 @@ exports.handler = async (event) => {
 
 // Pour les essais en local.
 exports._interne = { TABLES, codeConfirmation, codeValable, elementDe }
+exports.jetonEcran = jetonEcran

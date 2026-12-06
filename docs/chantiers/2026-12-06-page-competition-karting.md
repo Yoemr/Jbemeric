@@ -16,10 +16,11 @@
 Même habillage que la nouvelle Académie : écrans pleine largeur, cartes bleu marine, bouton jaune.
 
 1. **Haut de page.** « Compétition karting, enfants et adultes », la vidéo de JB déjà en base, bouton « Demander un devis ».
-2. **Trois offres**, trois cartes de même taille, dans l'ordre de la progression (Yoan, 6 décembre) :
-   - *Préparation à la compétition* : pour qui sort de l'Académie et veut courir. Le club à l'année, 12 stages, 1 500 € soit 125 € par mois (bon de commande 2025 ; JB : existe-t-il encore ?).
-   - *Accompagnement en compétition* : le pilote a son kart, JB l'accompagne en course.
+2. **Trois offres**, dans l'ordre de la progression (Yoan, 6 décembre) :
+   - *Préparation à la compétition* (carte bleu marine, comme les forfaits de l'Académie) : pour qui sort de l'Académie et veut courir. Le club à l'année, 12 stages, 1 500 € soit 125 € par mois (bon de commande 2025 ; JB : existe-t-il encore ?).
+   - *Accompagnement en compétition* (carte bleu marine) : le pilote a son kart, JB l'accompagne en course.
    - *Team et kart fournis* : le pilote n'a rien mais a le budget. JB lui trouve une équipe et un kart. Très haut niveau, sur devis.
+     Mise à part des deux autres, sur fond sombre (Yoan, 6 décembre : « très haut de gamme, on peut le différencier »).
 3. **Le coaching à Brignoles**, ce qui se passe pendant une séance : briefing, JB posté dans les virages, corrections entre 5 sessions chronométrées. Deux lignes : 4 temps, 2 temps avec licence FFSA (prix du bon de 2025, JB à confirmer). Rattaché à la préparation.
 4. **Du 4 temps au 2 temps** : la marche entre l'Académie et la course. Sodi Funkid 120 cc (7 à 12 ans), Sodi RX8 270 cc (dès 14 ans et 1,55 m), puis le 2 temps. Un lien vers les niveaux de l'Académie, qui ne sont pas répétés ici.
 5. **FAQ** : licence, équipement, âge, budget d'une saison. Réponses à confirmer par JB.

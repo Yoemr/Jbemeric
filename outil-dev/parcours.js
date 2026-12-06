@@ -1738,6 +1738,44 @@ const PARCOURS = [
     })()`,
   },
   {
+    nom: 'gestion, telephone : une ligne de liste montre toutes ses colonnes et ses boutons',
+    page: 'admin/gestion.html',
+    largeur: 390,
+    // Sur telephone, une liste devient des cartes (6 decembre 2026) : aucune
+    // colonne cachee, chaque valeur sous son titre, boutons visibles.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('reservations')
+          setTimeout(function () {
+            var tr = document.querySelector('.g-table tbody tr')
+            var tds = tr ? [].slice.call(tr.children) : []
+            window.__carte = {
+              colonnes: document.querySelectorAll('.g-table thead th').length,
+              visibles: tds.filter(function (td) { return getComputedStyle(td).display !== 'none' && td.getBoundingClientRect().right <= innerWidth + 1 }).length,
+              titre: tds[0] ? getComputedStyle(tds[0], '::before').content : '',
+              bouton: (function () { var b = tr && tr.querySelector('.g-actions .g-btn'); return b ? b.getBoundingClientRect().height : 0 })(),
+              deborde: document.documentElement.scrollWidth - innerWidth,
+            }
+            fini()
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var c = window.__carte || {}
+      if (!c.colonnes) return 'pas de liste'
+      if (c.visibles !== c.colonnes) return 'colonnes visibles ' + c.visibles + ' sur ' + c.colonnes
+      if (!/Date/.test(c.titre)) return 'la valeur n a pas son titre devant : ' + c.titre
+      if (c.bouton < 44) return 'bouton trop petit : ' + c.bouton
+      if (c.deborde > 0) return 'la page deborde de ' + c.deborde + ' px'
+      return true
+    })()`,
+  },
+  {
     nom: 'gestion, Tarifs : bareme calcule et validation',
     page: 'admin/gestion.html',
     largeur: 1400,

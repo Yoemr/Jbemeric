@@ -511,7 +511,8 @@ window.JBE = (function () {
                 lignes.map(function (l) {
                   return '<tr data-id="' + ech(l.id) + '">' +
                     def.colonnes.map(function (c) {
-                      return '<td>' + (c.rendu ? c.rendu(l) : ech(l[c.cle])) + '</td>'
+                      // data-l : le titre de la colonne, que le téléphone écrit devant la valeur.
+                      return '<td data-l="' + ech(c.titre) + '">' + (c.rendu ? c.rendu(l) : ech(l[c.cle])) + '</td>'
                     }).join('') +
                     '<td class="g-actions">' +
                       actions.filter(function (a) { return !a.quand || a.quand(l) })

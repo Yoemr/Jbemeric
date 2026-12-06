@@ -270,6 +270,10 @@ Un écran qui lit `window.openai` une seule fois, au démarrage, reste sur « Ch
 
 Le texte et `structuredContent` d'un résultat d'outil sont lus par le modèle ; le `_meta` du résultat ne l'est pas, seul l'écran le reçoit (`toolResponseMetadata`). Le jeton des gestes de l'écran y est rangé. Un outil réservé à l'écran se déclare avec `_meta.ui.visibility: ["app"]`, et ne doit figurer ni dans `actions_disponibles` ni dans `faire_action`, qui ouvriraient une porte de côté au modèle.
 
+### 2.37 Un écran MCP Apps doit se présenter à ChatGPT
+
+Le 6 décembre 2026, dans le vrai ChatGPT de JB, l'écran du site affichait « Cette application n'a pas répondu à temps », alors qu'il marchait avec un faux ChatGPT qui fournissait `window.openai`. Pour une ressource `text/html;profile=mcp-app`, la norme MCP Apps (SEP-1865) veut que l'écran envoie `ui/initialize` par `window.parent.postMessage`, puis `ui/notifications/initialized` ; ChatGPT ne lui envoie rien avant. `_pont-ecran.js` le fait pour les deux écrans, et passe par la norme (`tools/call`, `ui/message`, `ui/open-link`, `ui/request-display-mode`) quand `window.openai` manque. Test : un faux ChatGPT qui ne parle que la norme ; sans la présentation, l'écran reste vide (contrôle négatif fait).
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

@@ -126,6 +126,7 @@ const OUTILS = [
 const LISTE_URI = 'ui://widget/taches.html'
 const LISTE_TYPE = 'text/html;profile=mcp-app'
 const DOMAINES_CARTE = ['https://jbemeric.com', 'https://fonts.googleapis.com', 'https://fonts.gstatic.com']
+const PONT = require('./_pont-ecran')
 const LISTE_HTML = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600&display=swap">
 <style>
@@ -142,22 +143,24 @@ const LISTE_HTML = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 </style></head><body><div class="c">
 <div class="h"><img src="https://jbemeric.com/assets/images/LOGO/logo-jb-emeric-web.png" alt="JB EMERIC"><span>Vos tâches</span></div>
 <div id="l"></div></div>
+<script>${PONT}</script>
 <script>
 (function(){
-  var l=document.getElementById('l'), parti=false
+  var P=window.JBE_PONT, l=document.getElementById('l'), parti=false
   function ech(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function donnees(){var o=window.openai&&window.openai.toolOutput;return o&&Array.isArray(o.taches)?o.taches:null}
+  function donnees(){var o=P.donnees();return o&&Array.isArray(o.taches)?o.taches:null}
   function dessiner(){
     var t=donnees(); if(!t){l.innerHTML='<div class="v">Chargement…</div>';return}
     if(!t.length){l.innerHTML='<div class="v">Aucune tâche en attente.</div>';return}
     l.innerHTML=t.map(function(x){return '<div class="t"><div class="x"><div class="n">'+ech(x.titre)+'</div><div class="d">'+ech([x.duree,x.pourquoi].filter(Boolean).join(' · '))+'</div></div><button data-id="'+ech(x.id)+'" data-titre="'+ech(x.titre)+'">Faire</button></div>'}).join('')
   }
   l.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b||parti||!window.openai||!window.openai.sendFollowUpMessage)return
+    var b=e.target.closest('button'); if(!b||parti)return
     parti=true; [].forEach.call(l.querySelectorAll('button'),function(x){x.disabled=true}); b.textContent='C’est parti'
-    window.openai.sendFollowUpMessage({prompt:'Je choisis la tâche n° '+b.dataset.id+' : « '+b.dataset.titre+' ». Faites-la pour moi.'})
+    P.message('Je choisis la tâche n° '+b.dataset.id+' : « '+b.dataset.titre+' ». Faites-la pour moi.')
   })
   window.addEventListener('openai:set_globals',dessiner)
+  P.surResultat=dessiner
   dessiner()
 })()
 </script></body></html>`

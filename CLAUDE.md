@@ -3,7 +3,7 @@
 Point d'entrée. Chargé automatiquement à chaque session. Court par construction.
 
 **Interlocuteur** : Yoan, fils de Jean-Baptiste Emeric. Il décide de tout.
-**Langue de travail** : français.
+**Langue de travail** : français. **Interdiction absolue d'écrire à Yoan en anglais**, même une phrase (demande du 6 décembre 2026, répétée plusieurs fois).
 
 ---
 

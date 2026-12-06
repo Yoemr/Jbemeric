@@ -16,15 +16,15 @@
   function tableau(l) {
     var b = T.bareme(l)
     var cellule = 'padding:4px 10px;text-align:right;border-bottom:1px solid var(--g-bord)'
-    var tete = 'padding:4px 10px;text-align:right;font-size:11px;opacity:.65;font-weight:500'
-    return '<table style="border-collapse:collapse;font-size:14px">' +
+    var tete = 'padding:4px 10px;text-align:right;font-size:13px;opacity:.65;font-weight:500'
+    return '<table style="border-collapse:collapse;font-size:16px">' +
       '<tr><th style="' + tete + ';text-align:left">Enfants</th><th style="' + tete + '">Proposé</th><th style="' + tete + '">Avant</th><th style="' + tete + '">Validé</th><th style="' + tete + '">Recette</th><th style="' + tete + '">Reste à JB</th></tr>' +
       b.map(function (x) {
         var avant = l.bareme_actuel ? T.prixDans(l.bareme_actuel, x.places) : null
         var valide = l.bareme_valide ? T.prixDans(l.bareme_valide, x.places) : null
         var change = valide != null && valide !== x.prix
         return '<tr><td style="' + cellule + ';text-align:left">' + x.places + '</td>' +
-          '<td style="' + cellule + ';font-weight:600;color:#FFCF00">' + euros(x.prix) + '</td>' +
+          '<td style="' + cellule + ';font-weight:600;color:var(--g-accent)">' + euros(x.prix) + '</td>' +
           '<td style="' + cellule + ';opacity:.7">' + euros(avant) + '</td>' +
           '<td style="' + cellule + (change ? ';color:var(--g-rouge-texte)' : '') + '">' + euros(valide) + '</td>' +
           '<td style="' + cellule + '">' + euros(x.recette) + '</td>' +
@@ -67,7 +67,7 @@
     colonnes: [
       { titre: 'Formule', rendu: function (l) {
           return '<strong>' + JBE.ech(l.formules ? l.formules.libelle : '') + '</strong>' +
-            '<div style="margin-top:8px;line-height:1.7;font-size:13px;opacity:.85">' +
+            '<div style="margin-top:8px;line-height:1.7;font-size:15px;opacity:.85">' +
             'Frais fixes de la journée : ' + euros(l.frais_fixes) + '<br>' +
             'Frais par enfant : ' + euros(l.frais_par_place) + '<br>' +
             'Marge par journée : ' + euros(l.marge_journee) + '<br>' +

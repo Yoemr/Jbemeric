@@ -62,7 +62,7 @@
           (taches.length ? carte('tâche' + (taches.length > 1 ? 's' : '') + ' de Yoan', taches.length,
             taches.map(function (t) { return e(t.titre) + (t.duree ? ' <span class="g-fade">' + e(t.duree) + '</span>' : '') }),
             null, '') +
-            '<p class="g-fade" style="margin:-6px 0 0;grid-column:1/-1;font-size:13px">Les tâches se font avec votre assistant ChatGPT : écrivez-lui « mes tâches ».</p>' : '') +
+            '<p class="g-fade" style="margin:-6px 0 0;grid-column:1/-1;font-size:16px">Les tâches se font avec votre assistant ChatGPT : écrivez-lui « mes tâches ».</p>' : '') +
           (bons.length ? carte('bon' + (bons.length > 1 ? 's' : '') + ' cadeau' + (bons.length > 1 ? 'x' : '') + ' à utiliser', bons.length,
             bons.map(function (b) { return ligne('<strong>' + e(b.beneficiaire || b.code) + '</strong>' + (b.valable_jusqu ? ' <span class="g-fade">jusqu\'au ' + e(jour(b.valable_jusqu)) + '</span>' : ''), 'bons') }),
             'bons', 'Voir les bons') : '') +

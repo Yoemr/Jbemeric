@@ -26,12 +26,12 @@
     return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
   }
   function pastille(s) {
-    return '<span style="display:inline-block;padding:3px 9px;border-radius:10px;font-size:12px;font-weight:600;color:#0d1530;background:' +
+    return '<span style="display:inline-block;padding:3px 9px;border-radius:10px;font-size:14px;font-weight:600;color:#0d1530;background:' +
       (COULEUR[s] || '#9aa3bf') + '">' + JBE.ech(NOM[s] || s) + '</span>'
   }
   function bloc(entete, texte, envoye) {
     return '<div style="margin:10px 0;padding:10px 12px;border-radius:8px;border-left:3px solid ' + (envoye ? '#3ecf8e' : '#ffcf00') +
-      ';background:var(--g-carte2)"><div style="font-size:12px;opacity:.7;margin-bottom:4px">' + entete + '</div>' +
+      ';background:var(--g-carte2)"><div style="font-size:15px;opacity:.7;margin-bottom:4px">' + entete + '</div>' +
       '<div style="white-space:pre-wrap;line-height:1.5">' + JBE.ech(texte) + '</div></div>'
   }
 

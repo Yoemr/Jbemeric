@@ -12,6 +12,8 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 Une ligne d'Aujourd'hui ou de la fiche d'un client est un bouton qui ouvre la chose précise (le message, le jour du stage), par les adresses de D-235. La fiche d'un client met ses moyens de le joindre en grand. Toutes les tailles de texte du tableau de bord montent d'un cran (base 17 pixels), pour JB.
 
+Sur téléphone, chaque ligne d'une liste devient une carte avec toutes ses colonnes. Dans un formulaire, seul le milieu défile : les boutons restent visibles et rien n'apparaît sous eux.
+
 ### D-235, Les écrans du tableau de bord dans le ChatGPT de JB, et les ponts
 
 Yoan : « transformer l'interface de son GPT pour que ça ressemble presque à un logiciel », puis « ce serait bien qu'il y ait des ponts », puis « tout seul, c'est validé, construis ». Une seule ressource d'écran (`ui://widget/jbemeric.html`) dessine accueil, agenda, stage, messages et l'aperçu d'un mail ; l'accueil s'ouvre au premier message de chaque conversation. Les boutons passent par `geste_ecran`, invisible du modèle et protégé par un jeton que seul l'écran reçoit : un clic de JB sur l'écran vaut confirmation, comme dans le tableau de bord, et chaque geste s'annule par le journal. Un mail garde la règle de l'aperçu, le bouton Envoyer étant le oui de JB. Ponts : adresses précises dans le tableau de bord, et liens `chatgpt.com/?q=` qui ouvrent l'assistant avec la demande écrite. Fiche `docs/chantiers/2026-12-06-chatgpt-ecrans.md`.

@@ -554,9 +554,11 @@ window.JBE = (function () {
           '<h3>' + (neuf ? 'Nouvelle entrée' : 'Modifier') + ' · ' + ech(def.titre) + '</h3>' +
           '<button class="g-fermer" data-fermer>×</button>' +
         '</div>' +
-        '<div class="g-modale-corps">' +
+        // g-modale-defile : seul le milieu défile ; la barre des boutons reste
+        // dessous, sans champ visible sous elle.
+        '<div class="g-modale-defile"><div class="g-modale-corps">' +
           def.champs.map(function (c) { return champHtml(c, ligne ? ligne[c.cle] : null) }).join('') +
-        '</div>' +
+        '</div></div>' +
         '<div class="g-modale-pied">' +
           '<button class="g-btn" data-fermer>Annuler</button>' +
           '<button class="g-btn g-btn-or" data-enregistrer>Enregistrer</button>' +
@@ -582,6 +584,7 @@ window.JBE = (function () {
           '<h3>' + ech(def.titre) + '</h3>' +
           '<button class="g-fermer" data-fermer>×</button>' +
         '</div>' +
+        '<div class="g-modale-defile">' +
         (def.sous ? '<div class="g-modale-sous">' + def.sous + '</div>' : '') +
         '<div class="g-modale-corps">' +
           def.champs.map(function (c) {
@@ -590,7 +593,7 @@ window.JBE = (function () {
           // apres : un morceau libre sous les champs (les jours d'une
           // nouvelle date, qui se choisissent après le modèle).
           (def.apres || '') +
-        '</div>' +
+        '</div></div>' +
         '<div class="g-modale-pied">' +
           '<button class="g-btn" data-fermer>Annuler</button>' +
           '<button class="g-btn g-btn-or" data-enregistrer>' + ech(def.valider || 'Enregistrer') + '</button>' +

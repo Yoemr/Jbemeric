@@ -291,7 +291,12 @@ body > .g-barre {
 .g-modale-boite {
   width: 100%; max-width: 720px;
   background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 10px;
+  /* La boîte tient dans l'écran : la tête et les boutons restent visibles,
+     seul le milieu défile (6 décembre 2026). */
+  display: flex; flex-direction: column; max-height: calc(100dvh - 2 * clamp(12px,4vh,48px));
 }
+.g-modale-tete, .g-modale-pied { flex: none }
+.g-modale-defile { flex: 1 1 auto; min-height: 0; overflow: auto; padding-top: 8px }
 .g-modale-tete {
   display: flex; align-items: center; gap: 16px;
   padding: 18px 22px; border-bottom: 1px solid var(--g-bord);
@@ -306,17 +311,14 @@ body > .g-barre {
 .g-modale-pied {
   display: flex; gap: 10px; justify-content: flex-end;
   padding: 16px 22px; border-top: 1px solid var(--g-bord);
-  position: sticky; bottom: 0; background: var(--g-carte);
+  background: var(--g-carte); border-radius: 0 0 10px 10px;
 }
 
 /* ── Les champs ────────────────────────────────────────────────────────── */
 .g-groupe { display: flex; flex-direction: column; gap: 7px }
-.g-label {
-  font-family: var(--g-mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--g-gris);
-}
-.g-requis { color: var(--g-accent); letter-spacing: 1px }
-.g-aide { font-size: 15px; color: var(--g-gris2); line-height: 1.55; margin-top: -2px }
+.g-label { font-size: 17px; font-weight: 600; color: var(--g-texte) }
+.g-requis { color: var(--g-accent); font-size: 14px; font-weight: 500; margin-left: 4px }
+.g-aide { font-size: 15px; color: var(--g-gris); line-height: 1.55; margin-top: -2px }
 
 .g-champ {
   width: 100%; padding: 12px 14px;
@@ -368,13 +370,17 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 @media (max-width: 720px) {
   /* Sur téléphone, chaque ligne d'une liste devient une carte : toutes ses
      colonnes, chacune précédée de son titre, et des boutons pleine largeur. */
+  /* Seule la liste elle-même devient des cartes : un tableau rangé dans une
+     cellule (le barème des Tarifs) reste un tableau, qui défile de côté. */
   .g-table-cadre { overflow: visible; border: none; background: none; box-shadow: none }
-  .g-table, .g-table tbody, .g-table tr, .g-table td { display: block; width: 100% }
-  .g-table thead { display: none }
-  .g-table tr { background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 12px; box-shadow: var(--g-ombre); margin-bottom: 12px; padding: 6px 14px }
-  .g-table td { border-bottom: 1px solid var(--g-bord); padding: 10px 0 }
-  .g-table tr td:last-child { border-bottom: none }
-  .g-table td[data-l]::before { content: attr(data-l); display: block; color: var(--g-gris); font-size: 14px; margin-bottom: 2px }
+  .g-table-cadre > .g-table, .g-table-cadre > .g-table > tbody, .g-table-cadre > .g-table > tbody > tr, .g-table-cadre > .g-table > tbody > tr > td { display: block; width: 100% }
+  .g-table-cadre > .g-table > thead { display: none }
+  .g-table-cadre > .g-table > tbody > tr { background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 12px; box-shadow: var(--g-ombre); margin-bottom: 12px; padding: 6px 14px }
+  .g-table-cadre > .g-table > tbody > tr > td { border-bottom: 1px solid var(--g-bord); padding: 10px 0 }
+  .g-table-cadre > .g-table > tbody > tr > td:last-child { border-bottom: none }
+  .g-table-cadre > .g-table > tbody > tr > td[data-l]::before { content: attr(data-l); display: block; color: var(--g-gris); font-size: 14px; margin-bottom: 2px }
+  .g-table-cadre > .g-table > tbody > tr > td[data-l]:empty { display: none }
+  .g-table td table { display: block; max-width: 100%; overflow-x: auto }
   .g-actions { flex-direction: row; flex-wrap: wrap; gap: 8px; white-space: normal }
   .g-actions .g-btn { flex: 1 1 140px }
   .g-onglet { white-space: nowrap }

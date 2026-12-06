@@ -232,6 +232,8 @@ const PRELUDE_GESTION = `(function () {
       window.__envois.push({ methode: 'FONCTION', url: 'message-repondre', corps: opt.body, auth: (opt.headers || {}).Authorization })
       var r = d.action === 'lire' ? { message: MESSAGES[0], echanges: [{ quand:'2099-01-03T09:00:00Z', sens:'envoye', source:'tableau', texte:'Reponse deja partie' }] }
             : d.action === 'apercu' ? { apercu:true, a:'donna@exemple.test', objet:'Votre demande', texte:'Bonjour Donna,\\n\\n' + d.texte }
+            : d.action === 'familles-apercu' ? { apercu:true, nombre:1, a:'1 famille', objet:'Votre stage du samedi 19 septembre, JB EMERIC', texte:'Bonjour,\\n\\n' + d.texte }
+            : d.action === 'familles-envoyer' ? { ok:true, nombre:1, envoyes:1, rates:[], a:'1 famille' }
             : { ok:true, a:'donna@exemple.test' }
       return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve(r) } })
     }
@@ -1484,6 +1486,58 @@ const PARCOURS = [
       if (t.bandeau.indexOf('Annuler') === -1) return 'pas de bouton Annuler apres l action'
       var p = env.filter(function (e) { return e.methode === 'PATCH' && e.url.indexOf('events?id=eq.e1') === 0 }).map(function (e) { return JSON.parse(e.corps).visible_site })
       if (p.length !== 2 || p[0] !== false || p[1] !== true) return 'attendu retirer puis remettre, trouve ' + JSON.stringify(p)
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Calendrier : ecrire aux familles, apercu puis envoi',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Un stage avec des inscrits propose « Ecrire aux familles » : JB tape son
+    // texte, voit le mail final (destinataires, objet, texte), puis l'envoie.
+    // Rien ne part avant l'apercu.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      function familles() { return (window.__envois || []).filter(function (e) { return e.url === 'message-repondre' }).map(function (e) { return JSON.parse(e.corps) }) }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('calendrier')
+          setTimeout(function () {
+            clic('.g-ag-ligne[data-ag-jour="2099-09-19"]')
+            setTimeout(function () {
+              window.__etapes.bouton = clic('[data-ag-act="ecrire"]')
+              setTimeout(function () {
+                var z = document.getElementById('g-ag-texte'); if (z) z.value = 'Rendez-vous a 9 heures a l accueil du circuit.'
+                clic('[data-ag-voir-mail]')
+                setTimeout(function () {
+                  window.__etapes.avant = familles().filter(function (d) { return d.action === 'familles-envoyer' }).length
+                  window.__etapes.apercu = (document.querySelector('.g-ag-mail') || {}).textContent || ''
+                  clic('[data-ag-envoyer-mail]')
+                  setTimeout(function () {
+                    window.__etapes.bandeau = (document.getElementById('g-ag-annuler') || {}).textContent || ''
+                    window.__etapes.envois = familles()
+                    fini()
+                  }, 500)
+                }, 500)
+              }, 400)
+            }, 600)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (!t.bouton) return 'le bouton Ecrire aux familles manque sur un stage avec inscrits'
+      if (t.avant !== 0) return 'un envoi est parti avant l apercu'
+      if (t.apercu.indexOf('1 famille') === -1 || t.apercu.indexOf('Votre stage du') === -1 || t.apercu.indexOf('Rendez-vous a 9 heures') === -1) return 'l apercu ne montre pas destinataires, objet et texte : ' + t.apercu
+      var e = (t.envois || []).filter(function (d) { return d.action === 'familles-envoyer' })
+      if (e.length !== 1) return 'attendu un envoi, trouve ' + e.length
+      if (e[0].stage !== 'e1' || e[0].texte !== 'Rendez-vous a 9 heures a l accueil du circuit.') return 'envoi mal forme : ' + JSON.stringify(e[0])
+      if (t.bandeau.indexOf('Mail parti a 1 famille') === -1 && t.bandeau.indexOf('Mail parti à 1 famille') === -1) return 'pas de compte rendu apres l envoi : ' + t.bandeau
       return true
     })()`,
   },

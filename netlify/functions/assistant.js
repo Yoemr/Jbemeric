@@ -594,6 +594,26 @@ async function repondreMessage(id, corps) {
   })
 }
 
+// Écrire aux familles d'un stage : même voie que le bouton du calendrier, même
+// règle qu'une réponse (le mail final montré à JB, puis son oui).
+async function ecrireFamilles(id, corps) {
+  const a = await Msg.ecrireAuxFamilles(id, corps.texte, true)
+  if (a.erreur) return rep(400, a)
+  const demande = { op: 'familles', id: String(id), v: a.texte }
+  if (!codeValable(corps.code_confirmation, demande)) {
+    return rep(200, {
+      a_confirmer: true,
+      apercu: { a: a.a, objet: a.objet, texte: a.texte },
+      code_confirmation: codeConfirmation(demande),
+      consigne: 'Rien n\'est parti. Montrez à JB le mail ci-dessus en entier et à combien de familles il part, et demandez-lui : « Voulez-vous que je l\'envoie ? Répondez oui ou non. » S\'il dit oui, refaites le même appel avec exactement le même texte et code_confirmation.',
+    })
+  }
+  const r = await Msg.ecrireAuxFamilles(id, corps.texte, false)
+  if (r.erreur) return rep(400, r)
+  if (r.essai) return rep(200, { ok: true, compte_rendu: 'Site d\'essai : un seul mail est parti, à l\'adresse d\'essai, avec la liste des ' + r.a + ' qui l\'auraient reçu.' })
+  return rep(200, { ok: true, compte_rendu: 'Votre mail est parti à ' + r.envoyes + ' famille' + (r.envoyes > 1 ? 's' : '') + ', objet « ' + r.objet + ' ». Chaque famille l\'a reçu seule, sans voir les autres adresses.' + (r.rates.length ? ' Il n\'est pas parti à : ' + r.rates.join(', ') + '.' : '') + ' Un mail envoyé ne peut pas être annulé.' })
+}
+
 // ── PayPal, en lecture (pour Yoan et Claude, pas un outil de JB) ──────────────
 // GET /paypal/transactions?depuis=AAAA-MM-JJ&jusqu=AAAA-MM-JJ (31 jours au plus,
 // 30 derniers jours par défaut). Rien ne s'écrit, aucun remboursement ne part.
@@ -679,6 +699,7 @@ exports.handler = async (event) => {
     if (p[0] === 'paypal' && p[1] === 'transactions' && m === 'GET') return await paypalTransactions(q)
     if (p[0] === 'messages' && p[1] && !p[2] && m === 'GET') return await lireConversation(p[1])
     if (p[0] === 'messages' && p[1] && p[2] === 'repondre' && m === 'POST') return await repondreMessage(p[1], corps)
+    if (p[0] === 'stages' && p[1] && p[2] === 'familles' && m === 'POST') return await ecrireFamilles(p[1], corps)
     return rep(404, { erreur: 'Action inconnue.' })
   } catch (e) {
     console.error('[assistant]', e.message)

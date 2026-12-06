@@ -6,6 +6,16 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 6 décembre 2026, tableau de bord
+
+### D-234, Le tableau de bord passe en clair
+
+Yoan, 6 décembre : « Essaie de rendre le dashboard plus lumineux. Mon père préfère. » Fond gris très clair, cartes blanches, texte bleu nuit ; le jaune reste pour les boutons et les remplissages, un jaune foncé (`--g-or-texte`) pour le texte et les chiffres, car le jaune vif est illisible sur blanc. Toutes les couleurs de `gestion.css` passent désormais par les variables de `:root` (les blancs translucides sont devenus `rgba(var(--g-encre), a)`) : changer de thème se fait à un seul endroit. Le site public ne change pas.
+
+### D-233, Écrire aux familles d'un stage
+
+Dans l'écran d'un stage (Calendrier), « Écrire aux familles » : JB tape son texte, voit le mail final (combien de familles, objet, texte mis en forme), puis l'envoie. Un mail par famille (adresse des inscriptions payées ou confirmées, une fois même pour deux enfants) : personne ne voit l'adresse des autres. Même mise en forme que les réponses aux messages (« Bonjour, », politesse, signature, familiarités retirées). Site d'essai : un seul mail, à `EMAIL_YOAN`, avec la liste des familles qui l'auraient reçu. Parité assistant : outil `ecrire_aux_familles` (et `faire_action`), avec le même code de confirmation qu'une réponse. Aucune trace des mails de groupe n'est rangée en base pour l'instant.
+
 ## 5 décembre 2026, tarifs et réponses
 
 ### D-232, Le tableau de bord s'organise en quatre espaces

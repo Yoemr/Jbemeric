@@ -792,11 +792,24 @@ window.JBE = (function () {
   // afficherait le résultat qu'il espère, pas celui qui a eu lieu.
   function rafraichir() { if (courant) lister(courant) }
 
+  // Appelle une fonction du site au nom de l'administrateur (Messages,
+  // Écrire aux familles). Rend sa réponse, ou une erreur avec son message.
+  function fonction(nom, corps) {
+    return fetch('/.netlify/functions/' + nom, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (jeton || '') },
+      body: JSON.stringify(corps),
+    }).then(function (r) {
+      return r.json().catch(function () { return {} }).then(function (j) { if (!r.ok) throw new Error(j.erreur || ('HTTP ' + r.status)); return j })
+    })
+  }
+
   return {
     onglet: onglet, demarrer: demarrer, requete: requete, ech: ech, dire: dire,
     rafraichir: rafraichir, formulaire: formulaire, fermer: fermerModale,
     editer: editer,   // pour un onglet qui garde « Modifier » sans « Supprimer » (Circuits)
-    jeton: function () { return jeton },   // pour appeler une fonction du site au nom de l'administrateur (Messages)
+    jeton: function () { return jeton },
+    fonction: fonction,   // appeler une fonction du site au nom de l'administrateur
     espace: espace, ouvrir: ouvrir, supprimer: supprimer,
     definition: function (cle) { return onglets.filter(function (o) { return o.cle === cle })[0] },       // les espaces (fiche 2026-12-05) ; ouvrir sert aussi aux cartes d'Aujourd'hui
   }

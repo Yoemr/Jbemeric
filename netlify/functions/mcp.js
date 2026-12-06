@@ -90,6 +90,12 @@ const OUTILS = [
       texte: { type: 'string', description: 'Le corps de la réponse, sans « Bonjour » ni signature' },
       code_confirmation: { type: 'string' } } },
     appel: a => ['POST', 'messages/' + encodeURIComponent(a.id) + '/repondre', {}, { texte: a.texte, code_confirmation: a.code_confirmation }] },
+  { name: 'ecrire_aux_familles', description: 'Écrit un mail à toutes les familles inscrites à un stage (une date karting), au nom de JB : un mail par famille, sans que personne ne voie les autres adresses. Sans code_confirmation, rien ne part : le site renvoie le mail final à montrer à JB.',
+    inputSchema: { type: 'object', required: ['id', 'texte'], properties: {
+      id: { type: 'string', description: 'Identifiant du stage (colonne id de lister_tableau dates)' },
+      texte: { type: 'string', description: 'Le corps du mail, sans « Bonjour » ni signature' },
+      code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'stages/' + encodeURIComponent(a.id) + '/familles', {}, { texte: a.texte, code_confirmation: a.code_confirmation }] },
   { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Pour que Yoan comprenne, la demande comporte le problème de fond, le système que JB a en tête, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne. S\'il en manque, le site renvoie les questions à poser à JB.',
     inputSchema: { type: 'object', required: ['demande'], properties: {
       demande: { type: 'string', description: 'Ce que JB a demandé, avec ses mots' },

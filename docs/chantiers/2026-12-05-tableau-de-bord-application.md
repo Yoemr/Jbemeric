@@ -68,4 +68,10 @@ Construit dans le vrai tableau de bord (`assets/js/gestion-agenda.js`, premier o
 - texte de 18 pixels, boutons d'au moins 60 pixels, les mots du métier (« stage », « enfants », « retiré du site ») ;
 - l'ancienne liste devient l'onglet « Liste » (recherche, filtres, formulaire complet).
 - Vérifié : parcours « Calendrier : créer depuis un modèle, retirer du site, annuler » (contrôle négatif fait : une annulation qui remet la mauvaise valeur est vue) ; tous les parcours du tableau de bord passent ; captures ordinateur et téléphone.
-- Pas encore : « Écrire aux familles » (il lui faut son envoi réel, aucun bouton sans effet n'est posé) ; la même passe sur Aujourd'hui, Clients et Réglages.
+- Pas encore : la même passe sur Aujourd'hui, Clients et Réglages.
+
+## Troisième passe, 6 décembre 2026
+
+- **Écrire aux familles** (D-233) : bouton dans l'écran d'un stage qui a des inscrits ; texte libre, aperçu du mail final, envoi un par famille. Serveur : `ecrireAuxFamilles` dans `_messages.js`, actions `familles-apercu` et `familles-envoyer` de `message-repondre`, route assistant `POST stages/{id}/familles`, outil `ecrire_aux_familles`. Appel commun des fonctions du site depuis le tableau de bord : `JBE.fonction(nom, corps)`.
+- **Thème clair** (D-234), à la demande de JB.
+- Vérifié : parcours « Calendrier : écrire aux familles, aperçu puis envoi » (contrôle négatif fait : un envoi qui part avant l'aperçu est vu) ; fonction serveur seule, Brevo simulé (deux enfants d'une famille : un mail ; site d'essai : un seul mail vers Yoan) ; tous les parcours du tableau de bord passent ; captures ordinateur et téléphone.

@@ -15,7 +15,7 @@
 
   function tableau(l) {
     var b = T.bareme(l)
-    var cellule = 'padding:4px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.08)'
+    var cellule = 'padding:4px 10px;text-align:right;border-bottom:1px solid var(--g-bord)'
     var tete = 'padding:4px 10px;text-align:right;font-size:11px;opacity:.65;font-weight:500'
     return '<table style="border-collapse:collapse;font-size:14px">' +
       '<tr><th style="' + tete + ';text-align:left">Enfants</th><th style="' + tete + '">Proposé</th><th style="' + tete + '">Avant</th><th style="' + tete + '">Validé</th><th style="' + tete + '">Recette</th><th style="' + tete + '">Reste à JB</th></tr>' +
@@ -26,7 +26,7 @@
         return '<tr><td style="' + cellule + ';text-align:left">' + x.places + '</td>' +
           '<td style="' + cellule + ';font-weight:600;color:#FFCF00">' + euros(x.prix) + '</td>' +
           '<td style="' + cellule + ';opacity:.7">' + euros(avant) + '</td>' +
-          '<td style="' + cellule + (change ? ';color:#ff6b7a' : '') + '">' + euros(valide) + '</td>' +
+          '<td style="' + cellule + (change ? ';color:var(--g-rouge-texte)' : '') + '">' + euros(valide) + '</td>' +
           '<td style="' + cellule + '">' + euros(x.recette) + '</td>' +
           '<td style="' + cellule + '">' + euros(x.reste) + '</td></tr>'
       }).join('') + '</table>'

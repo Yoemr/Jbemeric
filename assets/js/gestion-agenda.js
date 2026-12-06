@@ -28,7 +28,7 @@
   function lieu(ev) { var c = V.PAR_CIRCUIT[ev.circuit_id]; return c ? c.nom.replace(/^Circuit (de |du |d')?/, '') : 'circuit non précisé' }
   function plein(ev) { return ev.status === 'Full' || (ev.nb_places && (ev.nb_inscrits || 0) >= ev.nb_places) }
 
-  var etat = { a: null, m: null, choisi: null, sous: null, prix: 0 }
+  var etat = { a: null, m: null, choisi: null, sous: null, prix: 0, texte: '', mail: null }
   var dates = {}, modeles = [], inscrits = [], zone = null
 
   // ── Annuler ─────────────────────────────────────────────────────────────
@@ -126,6 +126,21 @@
         '<button class="g-ag-act g-ag-or g-ag-large" data-ag-garder-prix>Garder ' + e(etat.prix) + ' €</button>'
     }
     var payes = inscrits.filter(function (i) { return i.statut === 'payee' || i.statut === 'confirmee' })
+    var retourStage = '<button class="g-ag-retour" data-ag-sous="">‹ Retour au stage</button>'
+    if (etat.sous === 'ecrire') {
+      return retourStage + '<h2>Écrire aux familles</h2><p class="g-ag-lieu">' + e(lettres(etat.choisi)) + ', ' + e(lieu(ev)) + '</p>' +
+        '<label class="g-ag-etiquette" for="g-ag-texte">Votre message</label>' +
+        '<textarea id="g-ag-texte" class="g-ag-texte" rows="7" placeholder="Par exemple : rendez-vous à 9 heures à l\'accueil du circuit. Prévoyez des vêtements chauds.">' + e(etat.texte) + '</textarea>' +
+        '<p class="g-ag-calme">Inutile d\'écrire « Bonjour » ou de signer : le site le fait.</p>' +
+        '<button class="g-ag-act g-ag-or g-ag-large" data-ag-voir-mail>Voir le mail avant de l\'envoyer</button>'
+    }
+    if (etat.sous === 'mail' && etat.mail) {
+      var ml = etat.mail
+      return '<button class="g-ag-retour" data-ag-sous="ecrire">‹ Changer le texte</button><h2>Le mail, tel qu\'il partira</h2>' +
+        '<div class="g-ag-mail"><p><small>À</small>' + e(ml.a) + '</p><p><small>Objet</small>' + e(ml.objet) + '</p><div class="g-ag-mail-texte">' + e(ml.texte).replace(/\n/g, '<br>') + '</div></div>' +
+        '<div class="g-ag-rassure">Chaque famille le reçoit seule : personne ne voit l\'adresse des autres. Un mail envoyé ne se rattrape pas.</div>' +
+        '<button class="g-ag-act g-ag-or g-ag-large" data-ag-envoyer-mail>Envoyer à ' + e(ml.a) + '</button>'
+    }
     var encaisse = payes.reduce(function (s, i) { return s + Number(i.montant || 0) }, 0)
     return retour + '<h2>' + e(lettres(etat.choisi)) + '</h2>' +
       '<p class="g-ag-lieu">' + e(ev.type || '') + ', ' + e(lieu(ev)) + (ev.visible_site ? '' : ' · <b class="g-ag-rouge">retiré du site</b>') + (plein(ev) ? ' · <b class="g-ag-vert">complet</b>' : '') + '</p>' +
@@ -138,6 +153,7 @@
         '<button class="g-ag-act" data-ag-act="prix">Changer le prix</button>' +
         '<button class="g-ag-act" data-ag-act="complet">' + (plein(ev) ? 'Rouvrir, une place de plus' : 'Fermer les inscriptions') + '</button>' +
         '<button class="g-ag-act" data-ag-act="site">' + (ev.visible_site ? 'Retirer du site' : 'Remettre sur le site') + '</button>' +
+        (payes.length ? '<button class="g-ag-act g-ag-large" data-ag-act="ecrire">Écrire aux familles</button>' : '') +
         '<button class="g-ag-act g-ag-large" data-ag-act="tout">Tout modifier (photo, texte, circuit…)</button>' +
       '</div><h3>Les enfants</h3>' +
       (inscrits.length ? inscrits.map(function (i) {
@@ -174,9 +190,12 @@
     if (!t || !t.closest('#g-ag')) return
     var d = t.dataset
     if (d.agMois) { etat.m += Number(d.agMois); if (etat.m < 0) { etat.m = 11; etat.a-- } if (etat.m > 11) { etat.m = 0; etat.a++ } etat.choisi = null; etat.sous = null; return charger() }
-    if (d.agJour) { etat.choisi = d.agJour; etat.sous = null; window.scrollTo(0, 0); return charger() }
+    if (d.agJour) { if (d.agJour !== etat.choisi) etat.texte = ''; etat.choisi = d.agJour; etat.sous = null; window.scrollTo(0, 0); return charger() }
     if ('agRetour' in d) { etat.choisi = null; etat.sous = null; return dessiner() }
-    if ('agSous' in d) { etat.sous = d.agSous || null; return dessiner() }
+    if ('agSous' in d) {
+      var zt = document.getElementById('g-ag-texte'); if (zt) etat.texte = zt.value
+      etat.sous = d.agSous || null; return dessiner()
+    }
     if (d.agCreer) {
       var m = modeles.filter(function (x) { return String(x.id) === d.agCreer })[0]
       return creer(nouvelleDepuis(m, etat.choisi), 'Stage créé : ' + lettres(etat.choisi) + '.')
@@ -190,6 +209,25 @@
     var a = d.agAct
     if (a === 'prix') { etat.prix = Math.round(evt.prix || 0); etat.sous = 'prix'; return dessiner() }
     if (a === 'tout') return JBE.editer(JBE.definition('dates-karting'), evt)
+    if (a === 'ecrire') { etat.sous = 'ecrire'; return dessiner() }
+    if ('agVoirMail' in d) {
+      etat.texte = (document.getElementById('g-ag-texte') || {}).value || ''
+      t.disabled = true
+      return JBE.fonction('message-repondre', { stage: evt.id, action: 'familles-apercu', texte: etat.texte })
+        .then(function (r) { etat.mail = r; etat.sous = 'mail'; dessiner() })
+        .catch(function (x) { t.disabled = false; JBE.dire(x.message, 'err') })
+    }
+    if ('agEnvoyerMail' in d) {
+      t.disabled = true; t.textContent = 'Envoi en cours…'
+      return JBE.fonction('message-repondre', { stage: evt.id, action: 'familles-envoyer', texte: etat.texte })
+        .then(function (r) {
+          etat.sous = null; etat.mail = null; etat.texte = ''
+          bandeau(r.essai ? 'Site d\'essai : le mail est parti à l\'adresse d\'essai seulement.' :
+            'Mail parti à ' + r.envoyes + ' famille' + (r.envoyes > 1 ? 's' : '') + '.' + (r.rates && r.rates.length ? ' Pas parti à : ' + r.rates.join(', ') + '.' : ''))
+          dessiner()
+        })
+        .catch(function (x) { t.disabled = false; t.textContent = 'Réessayer l\'envoi'; JBE.dire(x.message, 'err') })
+    }
     if (a === 'site') {
       var v = evt.visible_site
       return agir(v ? 'Le stage n\'apparaît plus sur le site.' : 'Le stage est de nouveau sur le site.',

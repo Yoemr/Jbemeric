@@ -7,6 +7,8 @@
 //   POST { id, action: 'lire' }                    -> { message, echanges }
 //   POST { id, action: 'apercu', texte }           -> { a, objet, texte }
 //   POST { id, action: 'envoyer', texte }          -> { ok, a, objet, texte }
+//   POST { stage, action: 'familles-apercu', texte }  -> { nombre, a, objet, texte }
+//   POST { stage, action: 'familles-envoyer', texte } -> { ok, envoyes, rates, ... }
 const B = require('./_boutique')
 const M = require('./_messages')
 
@@ -16,8 +18,13 @@ exports.handler = async function (event) {
   if (!(await B.estAdmin(h.authorization || h.Authorization))) return B.reponse(401, { erreur: 'Réservé à l\'administrateur.' })
   let d
   try { d = JSON.parse(event.body || '{}') } catch (e) { return B.reponse(400, { erreur: 'Demande illisible.' }) }
-  if (!d.id) return B.reponse(400, { erreur: 'Quel message ?' })
   try {
+    if (d.action === 'familles-apercu' || d.action === 'familles-envoyer') {
+      if (!d.stage) return B.reponse(400, { erreur: 'Quel stage ?' })
+      const r = await M.ecrireAuxFamilles(d.stage, d.texte, d.action === 'familles-apercu')
+      return B.reponse(r.erreur ? 400 : 200, r)
+    }
+    if (!d.id) return B.reponse(400, { erreur: 'Quel message ?' })
     if (d.action === 'lire') {
       const c = await M.conversation(d.id)
       return c ? B.reponse(200, c) : B.reponse(404, { erreur: 'Message introuvable.' })

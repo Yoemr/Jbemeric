@@ -31,19 +31,11 @@
   }
   function bloc(entete, texte, envoye) {
     return '<div style="margin:10px 0;padding:10px 12px;border-radius:8px;border-left:3px solid ' + (envoye ? '#3ecf8e' : '#ffcf00') +
-      ';background:rgba(255,255,255,.05)"><div style="font-size:12px;opacity:.7;margin-bottom:4px">' + entete + '</div>' +
+      ';background:var(--g-carte2)"><div style="font-size:12px;opacity:.7;margin-bottom:4px">' + entete + '</div>' +
       '<div style="white-space:pre-wrap;line-height:1.5">' + JBE.ech(texte) + '</div></div>'
   }
 
-  function appeler(corps) {
-    return fetch('/.netlify/functions/message-repondre', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (JBE.jeton() || '') },
-      body: JSON.stringify(corps),
-    }).then(function (r) {
-      return r.json().then(function (j) { if (!r.ok) throw new Error(j.erreur || ('HTTP ' + r.status)); return j })
-    })
-  }
+  function appeler(corps) { return JBE.fonction('message-repondre', corps) }
 
   // La conversation, puis la zone de réponse.
   function ouvrir(def, id, brouillon) {

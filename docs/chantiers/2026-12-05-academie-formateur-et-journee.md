@@ -1,13 +1,17 @@
 # Académie : formateur et forfaits, niveaux et journée
 
-5 décembre 2026. Maquettes choisies par Yoan dans le canevas Design (https://claude.ai/artifact/8wfbYs9fzyVpFPHkn9U79A), page « Académie : formateur et journée », planches `FormateurB` et `JourneeC`. À valider par Yoan avant tout code.
+5 et 6 décembre 2026. Maquettes choisies par Yoan dans le canevas Design (https://claude.ai/artifact/8wfbYs9fzyVpFPHkn9U79A), page « Académie : formateur et journée », planches `FormateurB` et `JourneeM` (les seules restantes sur cette page). À valider par Yoan avant tout code.
 
 ## Ce que Yoan verra à la fin
 
 Sur ordinateur, page Académie, sous le haut de page :
 
 1. **Un écran « formateur et forfaits ».** À gauche, sur fond blanc : « Enfant ou adulte, choisissez votre journée » et les deux forfaits côte à côte, en cartes bleu marine de même taille, sans prix, boutons alignés en pied de carte. À droite, sur fond sombre bord à bord : photo du podium 1991, médaillon de JB au micro, nom, citation, paragraphe « Depuis 1989, l'Académie a formé… », palmarès en deux colonnes, bouton jaune aligné sur ceux des cartes.
-2. **Un écran « niveaux et journée ».** À gauche, sur fond sombre : les cinq niveaux avec leur jauge. À droite, sur fond blanc : la journée sur un fil jaune, photos alternées.
+2. **Un écran « niveaux et journée ».** À gauche, sur fond sombre : les cinq niveaux en escalier, marches bleu marine de plus en plus larges, le 5 Compétiteur en haut et en jaune avec « Porte de la compétition ». À droite, sur fond blanc : la journée en grille de photos, deux pour le matin (10 h, Matin), une bande jaune pour midi, deux pour l'après-midi (Après-midi, 18 h), l'heure en grand sur chaque photo.
+
+Photos de la journée : plan de piste (`jb-emeric-briefing-enfants.jpg`), briefing (`briefing-karting-enfant.jpg`), kart en piste (`karting-challenge-auto.jpg`), et pour 18 h une image tirée de la vidéo « Les bases du pilotage » (JB devant le plan du circuit de Brignoles avec les enfants). Cette dernière devient un fichier neuf dans `assets/images/`, avec un id pour le live-editor (D-212). Les deux premières sont petites et un peu floues : à remplacer quand JB aura mieux.
+
+Questions à poser à JB pour développer la journée (heure d'arrivée, nombre et durée des sessions, théorie, retours, repas, diplôme, nombre de pilotes, pluie) : liste du 5 décembre dans la conversation, à ranger dans le document « Questions pour JB » si Yoan le souhaite.
 
 Les deux blocs de la page actuelle qu'ils remplacent disparaissent : les trois voies avec la progression, le déroulé seul, et le grand bloc formateur et palmarès plus bas.
 
@@ -15,7 +19,7 @@ Les deux blocs de la page actuelle qu'ils remplacent disparaissent : les trois v
 
 ## Sur téléphone
 
-Pas de maquette. Les deux moitiés de chaque écran s'empilent : forfaits puis formateur, niveaux puis journée. Les cartes passent l'une sous l'autre, la journée garde son fil avec la photo au-dessus du texte. Le « un seul écran » ne vaut que sur ordinateur.
+Pas de maquette. Les deux moitiés de chaque écran s'empilent : forfaits puis formateur, niveaux puis journée. Les cartes passent l'une sous l'autre, l'escalier garde ses marches, la grille de photos passe sur une colonne. Le « un seul écran » ne vaut que sur ordinateur.
 
 ## Les textes
 

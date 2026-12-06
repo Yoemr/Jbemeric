@@ -1682,6 +1682,62 @@ const PARCOURS = [
     })()`,
   },
   {
+    nom: 'gestion, une ligne ouvre la chose : Aujourd hui vers le message, la fiche client vers son message et son stage',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Troisieme passe (6 decembre 2026). Sur Aujourd'hui, la ligne d'un message
+    // ouvre ce message ; dans la fiche d'un client, « Repondre » ouvre son
+    // message, et la ligne d'une reservation ouvre le jour du stage.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          window.__etapes.ligne = clic('.g-carte-ligne[data-aller="messages"]')
+          setTimeout(function () {
+            window.__etapes.message = (document.getElementById('g-modale') || {}).textContent || ''
+            JBE.fermer(); JBE.ouvrir('clients')
+            setTimeout(function () {
+              clic('[data-client="donna@exemple.test"]')
+              setTimeout(function () {
+                window.__etapes.fiche = (document.getElementById('g-modale') || {}).textContent || ''
+                window.__etapes.repondre = clic('#g-modale [data-aller="messages"][data-detail="m1"]')
+                setTimeout(function () {
+                  window.__etapes.message2 = (document.getElementById('g-modale') || {}).textContent || ''
+                  JBE.fermer(); JBE.ouvrir('clients')
+                  setTimeout(function () {
+                    clic('[data-client="parent@exemple.test"]')
+                    setTimeout(function () {
+                      window.__etapes.stage = clic('#g-modale .g-histoire-ligne[data-aller="calendrier"][data-detail="2099-09-19"]')
+                      setTimeout(function () {
+                        window.__etapes.panneau = (document.querySelector('.g-ag-panneau') || {}).textContent || ''
+                        fini()
+                      }, 900)
+                    }, 400)
+                  }, 900)
+                }, 900)
+              }, 400)
+            }, 900)
+          }, 900)
+        }, 1200)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (!t.ligne) return 'la ligne du message manque sur Aujourd hui'
+      if (t.message.indexOf('Message de Donna Rivera') === -1) return 'la ligne n ouvre pas le message : ' + t.message.slice(0, 80)
+      if (t.fiche.indexOf('Écrire un mail') === -1 || t.fiche.indexOf('donna@exemple.test') === -1) return 'la fiche du client n a pas ses moyens de le joindre'
+      if (!t.repondre) return 'pas de bouton Repondre vers le message m1 dans la fiche'
+      if (t.message2.indexOf('Message de Donna Rivera') === -1) return 'Repondre n ouvre pas le message'
+      if (!t.stage) return 'la reservation de la fiche ne mene pas au jour du stage'
+      if (t.panneau.indexOf('19 septembre') === -1) return 'la reservation n ouvre pas le stage du 19 septembre : ' + t.panneau.slice(0, 60)
+      return true
+    })()`,
+  },
+  {
     nom: 'gestion, Tarifs : bareme calcule et validation',
     page: 'admin/gestion.html',
     largeur: 1400,

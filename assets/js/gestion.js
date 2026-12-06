@@ -693,6 +693,12 @@ window.JBE = (function () {
     }
     if (t.id === 'g-nouveau') return editer(courant, null)
 
+    // Un bouton qui mène à une chose précise (data-aller, data-detail) : une
+    // ligne d'Aujourd'hui, une ligne de la fiche d'un client. La fiche ouverte
+    // se ferme d'abord.
+    var aller = t.closest && t.closest('[data-aller]')
+    if (aller) { fermerModale(); return ouvrir(aller.dataset.aller, aller.dataset.detail || null) }
+
     if (t.closest && t.closest('[data-filtre-vider]')) {
       choix = {}
       recherche = ''

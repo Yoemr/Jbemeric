@@ -30,12 +30,13 @@
     }
     msgs.forEach(function (m) {
       var c = client(m.email, m.prenom + ' ' + m.nom, m.telephone, m.created_at)
-      if (c) c.histoire.push({ quand: m.created_at, quoi: 'Message', etat: MSG[m.statut] || m.statut, texte: m.message, aller: 'messages', alerte: m.statut === 'nouveau' })
+      if (c) c.histoire.push({ quand: m.created_at, quoi: 'Message', etat: MSG[m.statut] || m.statut, texte: m.message, aller: 'messages', detail: m.id, message: m.id, alerte: m.statut === 'nouveau' })
     })
     resas.forEach(function (r) {
       var c = client(r.email, r.prenom + ' ' + r.nom, r.telephone, r.created_at)
       if (c) c.histoire.push({ quand: r.created_at, quoi: 'Réservation' + (r.events ? ' du ' + jour(r.events.date_event) : ''), etat: RESA[r.statut] || r.statut,
-        texte: (r.events ? r.events.type + ', ' : '') + (r.prenom + ' ' + r.nom) + (r.montant ? ', ' + r.montant + ' €' : ''), aller: 'reservations' })
+        texte: (r.events ? r.events.type + ', ' : '') + (r.prenom + ' ' + r.nom) + (r.montant ? ', ' + r.montant + ' €' : ''),
+        aller: r.events ? 'calendrier' : 'reservations', detail: r.events ? String(r.events.date_event).slice(0, 10) : null })
     })
     bons.forEach(function (b) {
       var c = client(b.acheteur_email, b.acheteur_nom, null, b.cree_le)
@@ -67,7 +68,7 @@
   function rendre(zone) {
     var lire = function (chemin) { return JBE.requete(chemin).catch(function () { return [] }) }
     return Promise.all([
-      lire('messages?select=prenom,nom,email,telephone,message,statut,created_at&order=created_at.desc'),
+      lire('messages?select=id,prenom,nom,email,telephone,message,statut,created_at&order=created_at.desc'),
       lire('inscriptions?select=prenom,nom,email,telephone,statut,montant,created_at,events(date_event,type)&order=created_at.desc'),
       lire('bons_cadeaux?select=code,libelle,montant,acheteur_nom,acheteur_email,beneficiaire,statut,cree_le&order=cree_le.desc'),
     ]).then(function (r) {
@@ -81,25 +82,33 @@
     })
   }
 
+  // La fiche d'une personne : de quoi la joindre, en grand, et toute son
+  // histoire. Chaque ligne ouvre la chose (le message, le jour du stage).
   function fiche(email) {
     var c = clients.filter(function (x) { return x.email === email })[0]
     if (!c) return
+    var dernier = c.histoire.filter(function (h) { return h.message })[0]
+    var attend = c.histoire.filter(function (h) { return h.alerte })[0]
+    var msg = attend || dernier
     JBE.formulaire({
       titre: c.noms[0] || c.email,
-      sous: '<div class="g-fiche-infos"><div><span class="g-fade">Adresse</span><br><a class="g-lien" href="mailto:' + e(c.email) + '">' + e(c.email) + '</a></div>' +
-        (c.tel ? '<div><span class="g-fade">Téléphone</span><br><a class="g-lien" href="tel:' + e(c.tel) + '">' + e(c.tel) + '</a></div>' : '') +
-        (c.noms.length > 1 ? '<div><span class="g-fade">Noms</span><br>' + e(c.noms.join(', ')) + '</div>' : '') + '</div>' +
-        '<div class="g-histoire">' + c.histoire.map(function (h) {
-          return '<div class="g-histoire-ligne"><div class="g-histoire-quand">' + e(jour(h.quand)) + '</div><div>' +
+      sous: '<div class="g-joindre">' +
+          (c.tel ? '<div class="g-joindre-ligne"><span class="g-joindre-quoi">Téléphone</span><b class="g-joindre-valeur">' + e(c.tel) + '</b>' +
+            '<a class="g-btn g-joindre-btn" href="tel:' + e(c.tel.replace(/[^\d+]/g, '')) + '">Appeler</a></div>' : '') +
+          '<div class="g-joindre-ligne"><span class="g-joindre-quoi">Adresse mail</span><b class="g-joindre-valeur">' + e(c.email) + '</b>' +
+            '<a class="g-btn g-joindre-btn" href="mailto:' + e(c.email) + '">Écrire un mail</a></div>' +
+          (msg ? '<button class="g-btn g-btn-or g-joindre-repondre" data-aller="messages" data-detail="' + e(msg.message) + '">' + (attend ? 'Répondre à son message' : 'Revoir son dernier message') + '</button>' : '') +
+        '</div>' +
+        (c.noms.length > 1 ? '<p class="g-fade">Aussi inscrit sous : ' + e(c.noms.slice(1).join(', ')) + '</p>' : '') +
+        '<h3 class="g-histoire-titre">Son histoire</h3><div class="g-histoire">' + c.histoire.map(function (h) {
+          return '<button class="g-histoire-ligne" data-aller="' + e(h.aller) + '"' + (h.detail ? ' data-detail="' + e(h.detail) + '"' : '') + '>' +
+            '<span class="g-histoire-quand">' + e(jour(h.quand)) + '</span><span>' +
             '<strong>' + e(h.quoi) + '</strong> <span class="g-fade">' + e(h.etat || '') + '</span>' +
-            (h.texte ? '<div class="g-histoire-texte">' + e(h.texte) + '</div>' : '') + '</div></div>'
+            (h.texte ? '<span class="g-histoire-texte">' + e(h.texte) + '</span>' : '') + '</span><span class="g-carte-fleche" aria-hidden="true">›</span></button>'
         }).join('') + '</div>',
       champs: [],
-      valider: c.histoire.some(function (h) { return h.alerte }) ? 'Répondre à son message' : 'Fermer',
-      surValider: function () {
-        JBE.fermer()
-        if (c.histoire.some(function (h) { return h.alerte })) JBE.ouvrir('messages')
-      },
+      valider: 'Fermer',
+      surValider: function () { JBE.fermer() },
     })
   }
 

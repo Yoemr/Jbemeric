@@ -17,10 +17,12 @@ Détail complet dans `docs/00-vision.md`. À lire avant toute décision éditori
 
 ---
 
-## 2. Écriture, deux interdits absolus
+## 2. Écriture, trois règles
 
 1. **Jamais de tiret cadratin.** Le caractère `—` est proscrit partout, dans le site comme dans les réponses en conversation. Utiliser une virgule, deux points, une parenthèse ou un point.
 2. **Jamais de ton IA.** La faute la plus fréquente est l'antithèse : une affirmation, une virgule, puis la négation d'un contre-exemple que personne n'avait proposé. « JB forme des pilotes qui courent en championnat, pas des clients qui se promènent. » Le contre-exemple est un homme de paille, la seconde moitié n'apporte rien. Dire la chose et s'arrêter. Détail et variantes dans `docs/04` section 1.1, comptage à chaque audit par la règle `ton-ia`.
+
+3. **Messages courts.** Demande de Yoan du 6 décembre 2026 : « tu écris beaucoup de choses qui appartiennent à ta réflexion, ça me fait perdre du temps ». Pendant le travail, une ligne au plus quand c'est utile. À la fin, seulement ce qui a été fait, ce qu'il verra, et ce qui attend sa décision.
 
 Le reste de l'écriture est libre.
 

@@ -8,9 +8,9 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 6 décembre 2026, tableau de bord
 
-### D-234, Le tableau de bord passe en clair
+### D-234, Le tableau de bord passe en clair, avec le menu et le fond du site
 
-Yoan, 6 décembre : « Essaie de rendre le dashboard plus lumineux. Mon père préfère. » Puis, le même jour, Yoan : « Évite du blanc sur blanc : laisse les onglets en blanc et mets le fond en jaune. » Fond de page jaune JB EMERIC, barre du haut, onglets et cartes blancs, texte bleu nuit ; l'espace ouvert est un onglet jaune qui se prolonge dans la page ; le jaune reste pour les boutons et les remplissages, un jaune foncé (`--g-or-texte`) pour le texte et les chiffres, car le jaune vif est illisible sur blanc. Toutes les couleurs de `gestion.css` passent désormais par les variables de `:root` (les blancs translucides sont devenus `rgba(var(--g-encre), a)`) : changer de thème se fait à un seul endroit. La barre du haut et la barre de filtres des listes portaient la même classe `g-barre` : la seconde déformait la première (logo coupé à gauche, marge). Elles sont séparées (`body > .g-barre`, `.g-page .g-barre`). Le site public ne change pas.
+Yoan, 6 décembre : « Essaie de rendre le dashboard plus lumineux. Mon père préfère. » Un premier essai tout blanc a donné du blanc sur blanc ; un second, fond jaune, était « beaucoup trop agressif ». Retenu : « le menu et le body, tu peux garder ceux du site ». Le menu du tableau de bord reprend celui du site (bleu nuit `#040a1e`, onglet actif bleu `#0A3D91`, nav.css), le fond de page le beige du site (`--BG`, `#F3F2EF`), les cartes sont blanches, le texte bleu nuit. Le jaune est réservé aux boutons et aux remplissages ; chiffres, liens et onglet choisi prennent le bleu du site (`--g-accent`). Toutes les couleurs de `gestion.css` passent par les variables de `:root` (les blancs translucides sont devenus `rgba(var(--g-encre), a)`) : changer de thème se fait à un seul endroit. La barre du haut et la barre de filtres des listes portaient la même classe `g-barre` : la seconde déformait la première (logo coupé à gauche, marge). Elles sont séparées (`body > .g-barre`, `.g-page .g-barre`). Le site public ne change pas.
 
 ### D-233, Écrire aux familles d'un stage
 

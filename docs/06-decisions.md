@@ -6,6 +6,14 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 8 décembre 2026, publications
+
+### D-237, Moins de publications : rien d'inutile, consignes de l'assistant dans la base
+
+Yoan : « Pourquoi faut-il toujours pousser pour lui envoyer des instructions ? On peut éviter de gaspiller des push ? » (le 7 décembre, une publication n'emportait que des notes). Deux changements :
+1. Le crochet `pre-push` refuse une mise en ligne dont tous les fichiers sont sans effet pour un visiteur (`docs/`, `old/`, `.claude/`, `CLAUDE.md`, `outil-dev/` sauf `build-cache.js` et `contexte.js`). Contrôle négatif fait : avec un fichier du site dans l'envoi, ce refus ne joue pas.
+2. Les consignes générales de l'assistant de JB sont dans la base, table `reglages_assistant`, clé `consignes` (migration `2026-12-08-reglages-assistant.sql`) : les changer ne demande plus de mise en ligne. `mcp.js` les relit au plus une fois par minute ; le code garde une copie de secours (`CONSIGNES_SECOURS`), servie si la base ne répond pas. Les tâches de JB étaient déjà dans la base (`taches_jb`).
+
 ## 6 décembre 2026, tableau de bord
 
 ### D-236, Dans le tableau de bord, une ligne ouvre la chose

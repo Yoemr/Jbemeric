@@ -8,6 +8,6 @@
 # Pour passer outre, quand Yoan le demande : git push --no-verify
 
 while read local_ref local_sha remote_ref remote_sha; do
-  node "$(dirname "$0")/../deploiements.js" --peut-on "$remote_ref" || exit 1
+  node "$(dirname "$0")/../deploiements.js" --peut-on "$remote_ref" "$remote_sha" "$local_sha" || exit 1
 done
 exit 0

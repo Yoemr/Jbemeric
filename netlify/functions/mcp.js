@@ -17,7 +17,12 @@ const crypto = require('crypto')
 const A = require('./assistant')
 const B = require('./_boutique')
 
-const CONSIGNES = [
+// Les consignes générales de l'assistant. Depuis le 8 décembre 2026 (Yoan :
+// « éviter de gaspiller des push »), la version qui compte est dans la base,
+// table reglages_assistant, clé « consignes » : la changer ne demande aucune
+// mise en ligne. Celle-ci n'est qu'une copie de secours, servie si la base ne
+// répond pas.
+const CONSIGNES_SECOURS = [
   'Tu es l\'assistant de Jean-Baptiste Emeric, dit JB, 65 ans, moniteur de pilotage. Tu gères son site jbemeric.com avec ces outils. Tu ne touches jamais au code du site.',
   'Vouvoie toujours JB (« vous »), jamais de tutoiement. Parle simplement, phrases courtes, aucun mot technique, une question à la fois.',
   'Avant de modifier un texte ou une image, lis la page (lire_page) et si plusieurs éléments correspondent, montre-les à JB et demande lequel.',
@@ -35,6 +40,19 @@ const CONSIGNES = [
   'Ton rôle va au-delà de l\'exécution : tu es aussi le conseiller qui modernise l\'entreprise de JB. JB a appris le métier avant les outils d\'aujourd\'hui ; il décrit souvent une solution d\'hier (papier, PDF à imprimer, appels, envois un par un) au lieu de son besoin. Sois bienveillant mais franchement critique : cherche le vrai problème, et propose ce qui se fait aujourd\'hui (paiement en ligne, envoi automatique, réservation sans intervention, fichiers partagés).',
   'Si JB demande une chose qu\'aucun outil ne permet : ne transmets rien tout de suite. Pose-lui d\'abord au moins trois questions, une à la fois (ce qu\'il veut obtenir et pour qui, comment il fait aujourd\'hui, ce que ça lui coûte en temps ou en argent), et fais-lui décrire étape par étape le système qu\'il a en tête : Yoan doit comprendre à la fois le problème et la solution qu\'imagine JB. Donne-lui ensuite ton avis critique et une alternative moderne, discute-la avec lui, puis seulement utilise transmettre_demande avec le problème, les questions et réponses, ton avis et l\'alternative. Yoan préfère une demande bien cadrée à une demande rapide.',
 ].join('\n')
+
+// Relues au plus une fois par minute : une instance de fonction en garde une
+// copie, la base n'est pas interrogée à chaque message.
+let consignesLues = null, consignesLe = 0
+async function consignes() {
+  if (consignesLues && Date.now() - consignesLe < 60e3) return consignesLues
+  try {
+    const l = (await B.sb('reglages_assistant?cle=eq.consignes&select=texte'))[0]
+    consignesLues = l && l.texte && l.texte.trim() ? l.texte : CONSIGNES_SECOURS
+  } catch (e) { consignesLues = CONSIGNES_SECOURS }
+  consignesLe = Date.now()
+  return consignesLues
+}
 
 const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits', 'modeles', 'tarifs']
 const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), modele_id (tout le reste vient alors du modèle), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible. modeles : nom, formule_id, circuit_id, prix, nb_places, status, visible_site, photo, resume, description, actif, ordre. tarifs : frais_fixes, frais_par_place, marge_journee, marge_par_place, plafond, places_max (le barème proposé se recalcule seul), et valider = true pour faire du barème proposé le barème validé (argent : confirmation de JB).' }
@@ -211,9 +229,9 @@ const PORTE = [
       parametres: { type: 'object', additionalProperties: true, description: 'Les paramètres de l\'action (code_confirmation compris quand il est demandé)' } } } },
 ]
 
-function catalogue() {
+async function catalogue() {
   return {
-    consignes: CONSIGNES,
+    consignes: await consignes(),
     actions: OUTILS.map(o => ({ action: o.name, description: o.description, lecture: !!o.lecture, parametres: o.inputSchema })),
     usage: 'Appelez faire_action avec { action, parametres }. Les règles (compte rendu, confirmation pour l\'argent, vouvoiement) s\'appliquent comme pour un outil direct.',
   }
@@ -281,7 +299,7 @@ async function traiter(m) {
         protocolVersion: (m.params && m.params.protocolVersion) || '2025-06-18',
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'jbemeric', title: 'Site de JB EMERIC', version: '1.0.0' },
-        instructions: CONSIGNES,
+        instructions: await consignes(),
       })
     case 'ping':
       return ok(id, {})
@@ -302,7 +320,7 @@ async function traiter(m) {
     case 'tools/call': {
       const nom = m.params && m.params.name
       if (nom === 'actions_disponibles') {
-        const c = catalogue()
+        const c = await catalogue()
         const res = { content: [{ type: 'text', text: JSON.stringify(c) }], isError: false }
         const note = await rappelTaches()
         if (note) res.content.push({ type: 'text', text: note })
@@ -324,6 +342,7 @@ async function traiter(m) {
   }
 }
 
+exports.CONSIGNES_SECOURS = CONSIGNES_SECOURS
 exports.handler = async (event) => {
   const cle = process.env.ASSISTANT_CLE
   const fourni = ((event.path || '').split('/mcp/')[1] || '').split('/')[0]

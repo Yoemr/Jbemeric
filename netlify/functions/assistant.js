@@ -63,7 +63,11 @@ const TABLES = {
       if (v.prenom != null || v.nom != null) v.user_name = [v.prenom != null ? v.prenom : avant.prenom, v.nom != null ? v.nom : avant.nom].filter(Boolean).join(' ')
       return v
     },
-    creer: false, argent: ['statut'], tri: 'created_at.desc',
+    // Une réservation prise hors du site (téléphone, sur place) se saisit par
+    // l'assistant (8 décembre 2026, Brignoles le 22 décembre). Le montant payé
+    // demande la confirmation de JB.
+    creer: true, creerChamps: ['event_id', 'prenom', 'nom', 'age', 'email', 'telephone', 'montant', 'notes'],
+    argent: ['statut', 'montant'], tri: 'created_at.desc',
     page: SITE + '/admin/gestion.html',
     nommer: l => 'la réservation de ' + [l.prenom, l.nom].filter(Boolean).join(' '),
   },
@@ -159,7 +163,7 @@ const CHAMP = {
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
   libelle: 'le nom', nature: 'pour qui', unite: 'le prix est pour', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
   actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
-  notes: 'les notes', telephone: 'le téléphone', prenom: 'le prénom', age: 'l\'âge', email: 'l\'adresse mail', user_name: 'le nom complet', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
+  notes: 'les notes', montant: 'le montant payé', event_id: 'le stage', telephone: 'le téléphone', prenom: 'le prénom', age: 'l\'âge', email: 'l\'adresse mail', user_name: 'le nom complet', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
   message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
   visible: 'l\'affichage sur le site', auteur: 'l\'auteur', contexte: 'le contexte', texte: 'le texte', note: 'la note',
 }
@@ -182,9 +186,9 @@ function enClair(v) {
 }
 // Une valeur dans le compte rendu : les prix avec leur €.
 const EN_CLAIR = { journee: 'la journée', 'demi-journee': 'la demi-journée', session: 'la session', forfait: 'le forfait', place: 'la place',
-  karting: 'karting à la personne', groupe: 'karting en groupe', Open: 'ouvert aux réservations', Full: 'complet', Potential: 'en préparation', Draft: 'brouillon' }
+  karting: 'karting à la personne', groupe: 'karting en groupe', Open: 'ouvert aux réservations', confirmee: 'confirmée', payee: 'payée', annulee: 'annulée', Full: 'complet', Potential: 'en préparation', Draft: 'brouillon' }
 function val(k, v) {
-  if ((k === 'unite' || k === 'nature' || k === 'status') && EN_CLAIR[v]) return EN_CLAIR[v]
+  if ((k === 'unite' || k === 'nature' || k === 'status' || k === 'statut') && EN_CLAIR[v]) return EN_CLAIR[v]
   // Un barème { "1": 290, "2": 232 } se lit « 1 enfant 290 €, 2 enfants 232 € ».
   if (v && typeof v === 'object' && !Array.isArray(v)) {
     return Object.keys(v).map(n => n + (n === '1' ? ' enfant ' : ' enfants ') + v[n] + ' €').join(', ')
@@ -401,7 +405,18 @@ function demandeArgent(op, nom, id, v, explication) {
 async function creer(nom, corps, interne) {
   const d = def(nom)
   if (!d || !d.creer) return rep(403, { erreur: 'L\'assistant ne peut pas créer de ligne dans ' + (d ? d.titre : 'cette table') + '. Utilisez /demandes pour le signaler à Yoan.' })
-  let v = nettoyer(d, corps.valeurs)
+  let v = nettoyer(d.creerChamps ? Object.assign({}, d, { ecrire: d.creerChamps }) : d, corps.valeurs)
+  if (d.table === 'inscriptions') {
+    if (!v.event_id) return rep(400, { erreur: 'Il faut le stage (event_id, l\'identifiant de la date).' })
+    const ev = (await B.sb('events?id=eq.' + encodeURIComponent(v.event_id) + '&' + essaiFiltre() + '&select=id'))[0]
+    if (!ev) return rep(404, { erreur: 'Stage introuvable.' })
+    if (!v.prenom && !v.nom) return rep(400, { erreur: 'Il faut au moins le prénom ou le nom du pilote.' })
+    if (!(Number(v.montant) >= 0)) return rep(400, { erreur: 'Il faut le montant payé (0 si rien encore).' })
+    v.montant = Number(v.montant)
+    v.statut = 'confirmee'
+    v.user_name = [v.prenom, v.nom].filter(Boolean).join(' ')
+    if (!v.email) v.email = 'jbemeric@jbemeric.com'   // adresse provisoire, à compléter
+  }
   if (d.table === 'events') {
     if (!v.date_event) return rep(400, { erreur: 'Il faut une date (date_event, au format AAAA-MM-JJ).' })
     // Une date peut partir d'un modèle (modele_id), comme « Nouvelle date »
@@ -429,7 +444,7 @@ async function creer(nom, corps, interne) {
   const touche = d.argent.filter(k => v[k] != null)
   if (touche.length && !interne && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
     return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + val(k, v[k])).join(', ') +
-      '. Ce prix sera celui que paieront les clients en ligne.')
+      (d.table === 'inscriptions' ? '. C\'est ce que la famille a payé, noté sur sa réservation.' : '. Ce prix sera celui que paieront les clients en ligne.'))
   }
   let ecrit = d.essai ? Object.assign({ essai: B.config().essai }, v) : v
   if (d.table === 'formules') {

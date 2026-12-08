@@ -56,7 +56,13 @@ const TABLES = {
   reservations: {
     table: 'inscriptions', titre: 'les réservations', une: 'la réservation', essai: true,
     lire: 'id,created_at,prenom,nom,age,email,telephone,statut,montant,paye_le,bon_code,notes,events(date_event,type)',
-    ecrire: ['statut', 'notes', 'telephone'],
+    // prenom, nom, age, email : une réservation prise au téléphone se complète
+    // ensuite (8 décembre 2026, les deux pilotes du 9 décembre à Trets).
+    ecrire: ['statut', 'notes', 'telephone', 'prenom', 'nom', 'age', 'email'],
+    completer: (v, avant) => {
+      if (v.prenom != null || v.nom != null) v.user_name = [v.prenom != null ? v.prenom : avant.prenom, v.nom != null ? v.nom : avant.nom].filter(Boolean).join(' ')
+      return v
+    },
     creer: false, argent: ['statut'], tri: 'created_at.desc',
     page: SITE + '/admin/gestion.html',
     nommer: l => 'la réservation de ' + [l.prenom, l.nom].filter(Boolean).join(' '),
@@ -153,7 +159,7 @@ const CHAMP = {
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
   libelle: 'le nom', nature: 'pour qui', unite: 'le prix est pour', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
   actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
-  notes: 'les notes', telephone: 'le téléphone', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
+  notes: 'les notes', telephone: 'le téléphone', prenom: 'le prénom', age: 'l\'âge', email: 'l\'adresse mail', user_name: 'le nom complet', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
   message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
   visible: 'l\'affichage sur le site', auteur: 'l\'auteur', contexte: 'le contexte', texte: 'le texte', note: 'la note',
 }

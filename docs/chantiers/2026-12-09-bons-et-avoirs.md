@@ -2,7 +2,7 @@
 
 9 décembre 2026. Fiche de construction, à valider par Yoan. Suite de `2026-12-04-reservation-avoirs.md` (section « Reprise, 8 décembre » : les trois règles expliquées à JB).
 
-**Statut** : proposée.
+**Statut** : proposée, en attente. Yoan, 9 décembre : « concernant les avoirs attends ». Rien ne se construit avant son feu vert.
 
 ## Les trois règles (rappel, déjà validées)
 

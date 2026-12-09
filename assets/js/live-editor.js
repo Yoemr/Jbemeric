@@ -363,6 +363,18 @@ document.addEventListener('DOMContentLoaded', function () {
     .catch(function (err) { showPage(); console.warn('[JBE]', err) })
 })
 
+// ─── TEXTE PARTAGÉ ENTRE PAGES ───────────────
+// Demande de Yoan, 5 décembre 2026 : un texte repris sur deux pages (le
+// paragraphe de JB, sur l'Académie et la page Compétition karting) ne doit
+// exister qu'une fois. L'élément porte data-jbe-cle="<nom>" : son contenu se
+// range sous « commun__<nom> » au lieu de « <page>__<id> », et toute page qui
+// porte la même clé l'affiche. JB le corrige sur une page, l'autre suit.
+// Sans l'attribut, rien ne change.
+function cle(el) {
+  var c = el && el.getAttribute && el.getAttribute('data-jbe-cle')
+  return c ? 'commun__' + c : PAGE + '__' + el.id
+}
+
 // ─── SCAN TEXTES ─────────────────────────────
 // IDs assignés : stables (basés sur DOM path + anchor explicite).
 // Le legacy ID positionnel ('txt-N' / 'jbe-u-N') est conservé en data-legacy-id
@@ -586,7 +598,7 @@ function autoCapitalizeSentences(text) {
 function applyTexts() {
   for (var i = 0; i < _els.length; i++) {
     var el        = _els[i]
-    var stableKey = PAGE + '__' + el.id
+    var stableKey = cle(el)
     var legacyId  = el.getAttribute('data-legacy-id') || el.id
     var legacyKey = PAGE + '__' + legacyId
 
@@ -824,7 +836,7 @@ function _videoFond() {
 function applyImages() {
   for (var i = 0; i < _imgs.length; i++) {
     var img       = _imgs[i]
-    var stableKey = PAGE + '__' + img.id
+    var stableKey = cle(img)
     var legacyId  = img.getAttribute('data-legacy-id') || img.id
     var legacyKey = PAGE + '__' + legacyId
 
@@ -1089,7 +1101,7 @@ function startEditOverlay(el) {
   // Valeur courante : utiliser _db si disponible, sinon textContent
   // Convertir les <br> en \n pour l'affichage dans l'input
   var rawHtml  = el.innerHTML
-  var current  = _db[PAGE + '__' + el.id] || rawHtml.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim()
+  var current  = _db[cle(el)] || rawHtml.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim()
 
   var overlay = document.createElement('div')
   overlay.id  = 'jbe-overlay'
@@ -1174,7 +1186,7 @@ function startEditOverlay(el) {
 }
 
 function saveElWithText(el, content) {
-  var key = PAGE + '__' + el.id
+  var key = cle(el)
   content = autoCapitalizeSentences(proprifier(content, el))
   // Remplacer les sauts de ligne par un marqueur temporaire avant rebuildHTML
   // puis les restituer en <br> après reconstruction
@@ -1221,7 +1233,7 @@ function stopEdit(el, doSave) {
   el.removeEventListener('paste',   el._p)
   el.removeEventListener('keydown', el._k)
   el.removeEventListener('input',   el._i)
-  var key = PAGE + '__' + el.id
+  var key = cle(el)
   if (doSave && _dirty[key]) {
     saveEl(el)
   } else if (!doSave) {
@@ -1259,7 +1271,7 @@ function onKey(e, el) {
   }
   if (e.key === 'Enter') { e.preventDefault(); stopEdit(el, true); return }
   if (e.key === 'Escape') {
-    var key = PAGE + '__' + el.id
+    var key = cle(el)
     var restoreHtml = _db[key] ? rebuildHTML(el, _db[key]) : (el.getAttribute('data-orig-html') || '')
     if (restoreHtml) el.innerHTML = restoreHtml
     var os = el.getAttribute('data-orig-style') || ''
@@ -1295,7 +1307,7 @@ function onInput(el) {
       }
     }
   }
-  _dirty[PAGE + '__' + el.id] = true
+  _dirty[cle(el)] = true
   var dirtyCount = Object.keys(_dirty).filter(function(k) { return _dirty[k] }).length
   setStatus('\u270e ' + dirtyCount + ' modification' + (dirtyCount > 1 ? 's' : '') + ' \u00b7 Entr\u00e9e pour sauvegarder')
   var saveBtn = document.getElementById('jbe-save-btn')
@@ -1816,7 +1828,7 @@ function saveImage(img, url) {
 }
 
 function saveMedia(el, url, mediaType, altText, fileName) {
-  var key = PAGE + '__' + el.id
+  var key = cle(el)
   var payload = { id: key, content: url }
   if (altText)  payload.alt_text  = altText
   if (fileName) payload.file_name = fileName
@@ -1995,7 +2007,7 @@ function rebuildHTML(el, newText) {
 
 // ─── SAUVEGARDE TEXTE ────────────────────────
 function saveEl(el) {
-  var key     = PAGE + '__' + el.id
+  var key     = cle(el)
   var content = autoCapitalizeSentences(proprifier(getPlainText(el), el))
   if (!key || !content) return
   var rebuilt = rebuildHTML(el, content)
@@ -2027,7 +2039,7 @@ function saveEl(el) {
 function saveAll() {
   var promises = []
   for (var i = 0; i < _els.length; i++) {
-    var key = PAGE + '__' + _els[i].id
+    var key = cle(_els[i])
     if (_dirty[key]) { var p = saveEl(_els[i]); if (p) promises.push(p) }
   }
   if (!promises.length) { setStatus('\u2705 Tout est \u00e0 jour'); return }
@@ -2112,7 +2124,7 @@ function buildBar(user) {
     if (prevNode && prevNode.nodeName === 'BR') {
       // Supprimer le <br> existant
       prevNode.parentNode.removeChild(prevNode)
-      _dirty[PAGE + '__' + _active.id] = true
+      _dirty[cle(_active)] = true
       setStatus('✓ Saut de ligne supprimé')
       return
     }
@@ -2125,7 +2137,7 @@ function buildBar(user) {
     range.setEndAfter(br)
     sel.removeAllRanges()
     sel.addRange(range)
-    _dirty[PAGE + '__' + _active.id] = true
+    _dirty[cle(_active)] = true
     setStatus('↵ Saut de ligne inséré · Cliquez ↵ encore pour supprimer')
   }
   var cntEl = document.getElementById('jbe-cnt')

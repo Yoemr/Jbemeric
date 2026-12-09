@@ -42,39 +42,86 @@
     return 'autre'
   }
 
+  // La photo par défaut, quand ni la date ni son circuit n'en ont.
+  var PHOTO_DEFAUT = '/assets/images/karting-adulte-depart.jpg'
+
+  // Le public visé, lu dans le type : sert aux filtres Enfant / Adulte.
+  function genre(type) {
+    var t = (type || '').toLowerCase()
+    if (t.indexOf('enfant') !== -1) return 'enfant'
+    if (t.indexOf('adulte') !== -1) return 'adulte'
+    return ''
+  }
+
+  // Une date (refonte de l'Académie, 9 décembre 2026) : la photo en haut, la
+  // case du jour posée dessus, puis la formule, les places, le prix et le
+  // bouton. La photo est celle de la date si JB en a mis une, sinon celle de
+  // son circuit (photo libre de droits, crédit affiché), sinon celle du site.
   function carte(e, circuits) {
     var d = new Date(e.date_event + 'T12:00:00')
-    var lieu = circuits[e.circuit_id] || ''
+    var c = circuits[e.circuit_id] || {}
+    var lieu = c.nom || ''
     var places = (e.nb_places > 0) ? Math.max(0, e.nb_places - (e.nb_inscrits || 0)) : null
     var complet = places === 0
     var contact = (window.ROUTES && window.ROUTES.contact) || '/admin/legal/contact.html'
     var jauge = (e.nb_places > 0) ? Math.round(100 * Math.min(e.nb_places, e.nb_inscrits || 0) / e.nb_places) : null
-    // La photo de la date, si JB en a mis une (onglet Dates karting).
-    var photo = e.photo ? '<img class="date-photo" src="' + ech(e.photo) + '" alt="' + ech(e.type) + '" loading="lazy">' : ''
-    return '<article class="date-carte' + (complet ? ' date-carte--complet' : '') + (photo ? ' date-carte--photo' : '') + '">' +
-      '<div class="date-jour">' +
-        '<span class="date-semaine">' + JOURS[d.getDay()] + '</span>' +
-        '<span class="date-num">' + d.getDate() + '</span>' +
-        '<span class="date-mois">' + MOIS[d.getMonth()] + ' ' + d.getFullYear() + '</span>' +
-      '</div>' + photo +
+    var photo = e.photo || c.photo || PHOTO_DEFAUT
+    var credit = (!e.photo && c.photo && c.photo_credit) ? c.photo_credit : ''
+    var peu = places !== null && places > 0 && places <= 2
+    return '<article class="date-carte' + (complet ? ' date-carte--complet' : '') + '" data-genre="' + genre(e.type) + '">' +
+      '<div class="date-visuel">' +
+        '<img class="date-photo" src="' + ech(photo) + '" alt="' + ech(lieu || e.type) + '" loading="lazy">' +
+        (credit ? '<span class="date-credit" title="' + ech(credit) + '">' + ech(credit) + '</span>' : '') +
+        '<div class="date-jour">' +
+          '<span class="date-semaine">' + JOURS[d.getDay()] + '</span>' +
+          '<span class="date-num">' + d.getDate() + '</span>' +
+          '<span class="date-mois">' + MOIS[d.getMonth()] + ' ' + d.getFullYear() + '</span>' +
+        '</div>' +
+      '</div>' +
       '<div class="date-info">' +
         '<span class="date-type">' + ech(e.type) + '</span>' +
         (lieu ? '<span class="date-lieu">' + ech(lieu) + '</span>' : '') +
+      '</div>' +
+      '<div class="date-pied">' +
         (places !== null
-          ? '<span class="date-places"><span class="date-jauge"><span style="width:' + jauge + '%"></span></span>' +
+          ? '<span class="date-places' + (peu ? ' date-places--peu' : '') + '"><span class="date-jauge"><span style="width:' + jauge + '%"></span></span>' +
             '<span class="date-reste">' + (complet ? 'Complet' : places + (places > 1 ? ' places restantes' : ' place restante')) + '</span></span>'
           : '') +
-      '</div>' +
-      '<div class="date-action">' +
-        (e.prix ? '<span class="date-prix">' + Math.round(e.prix) + ' €</span>' : '') +
-        // data-reserver : boutique.js ouvre la fenêtre de paiement quand la
-        // boutique est ouverte ; sinon le lien mène au formulaire de contact.
-        (complet ? '' : '<a class="date-cta" href="' + contact + '?sujet=' + sujet(e.type) + '"' +
-          ' data-reserver="' + ech(e.id) + '" data-libelle="' + ech(e.type) + '" data-prix="' + Math.round(e.prix || 0) + '"' +
-          ' data-quand="' + ech(JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear()) + '"' +
-          ' data-lieu="' + ech(lieu) + '">Réserver</a>') +
+        '<div class="date-action">' +
+          (e.prix ? '<span class="date-prix">' + Math.round(e.prix) + ' €</span>' : '') +
+          // data-reserver : boutique.js ouvre la fenêtre de paiement quand la
+          // boutique est ouverte ; sinon le lien mène au formulaire de contact.
+          (complet ? '' : '<a class="date-cta" href="' + contact + '?sujet=' + sujet(e.type) + '"' +
+            ' data-reserver="' + ech(e.id) + '" data-libelle="' + ech(e.type) + '" data-prix="' + Math.round(e.prix || 0) + '"' +
+            ' data-quand="' + ech(JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear()) + '"' +
+            ' data-lieu="' + ech(lieu) + '">Réserver</a>') +
+        '</div>' +
       '</div>' +
     '</article>'
+  }
+
+  // Les filtres Toutes / Enfant / Adulte : un bloc qui porte
+  // [data-dates-filtres] les reçoit, seulement si ses dates mêlent les deux.
+  function poserFiltres(bloc, liste) {
+    var zone = bloc && bloc.querySelector('[data-dates-filtres]')
+    if (!zone) return
+    var cartes = liste.querySelectorAll('.date-carte')
+    var vus = {}
+    for (var i = 0; i < cartes.length; i++) vus[cartes[i].getAttribute('data-genre') || ''] = 1
+    if (!(vus.enfant && vus.adulte)) { zone.hidden = true; return }
+    var choix = [['', 'Toutes'], ['enfant', 'Enfant'], ['adulte', 'Adulte']]
+    zone.innerHTML = choix.map(function (c, k) {
+      return '<button type="button" class="dates-filtre' + (k ? '' : ' actif') + '" data-g="' + c[0] + '" aria-pressed="' + (k ? 'false' : 'true') + '">' + c[1] + '</button>'
+    }).join('')
+    zone.hidden = false
+    zone.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.dates-filtre')
+      if (!b) return
+      var g = b.getAttribute('data-g')
+      var bs = zone.querySelectorAll('.dates-filtre')
+      for (var j = 0; j < bs.length; j++) { var a = bs[j] === b; bs[j].classList.toggle('actif', a); bs[j].setAttribute('aria-pressed', a ? 'true' : 'false') }
+      for (var k = 0; k < cartes.length; k++) cartes[k].hidden = !!g && cartes[k].getAttribute('data-genre') !== g
+    })
   }
 
   var listes = document.querySelectorAll('[data-dates]')
@@ -92,7 +139,7 @@
           '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo', essai ? {} : H)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() }),
     // Les circuits à part : une jointure renvoyait une erreur 400 (index-sb.js).
-    fetch(SB + 'circuits?select=id,nom', H)
+    fetch(SB + 'circuits?select=id,nom,photo,photo_credit', H)
       .then(function (r) { return r.ok ? r.json() : [] })
       .catch(function () { return [] })
   ]).then(function (res) {
@@ -100,7 +147,7 @@
       return !/annul|cancel|clos/i.test(e.status || '')
     })
     var circuits = {}
-    ;(res[1] || []).forEach(function (c) { circuits[c.id] = c.nom })
+    ;(res[1] || []).forEach(function (c) { circuits[c.id] = c })
     var total = 0
     for (var i = 0; i < listes.length; i++) {
       var el = listes[i]
@@ -117,6 +164,7 @@
       el.innerHTML = pour.map(function (e) { return carte(e, circuits) }).join('')
       var bloc = el.closest('[data-dates-bloc]')
       if (bloc) bloc.hidden = false
+      poserFiltres(bloc, el)
       total += pour.length
       document.dispatchEvent(new CustomEvent('jbe-dates-chargees'))
     }

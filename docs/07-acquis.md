@@ -289,6 +289,8 @@ Le 6 décembre 2026, dans le vrai ChatGPT de JB, l'écran du site affichait « C
 
 ---
 
+- **Un nettoyage de CSS se prouve par les styles calculés, pas par une capture.** Une capture pleine page n'est jamais identique deux fois (vidéos tirées au sort, images paresseuses), et les variables CSS sortent dans un ordre variable. Ce qui tient : tirage figé (`Math.random` remplacé), puis comparaison de `getComputedStyle` de chaque élément, propriétés triées par nom. Contrôle négatif fait le 9 décembre (une hauteur changée d'un pixel est vue). Attention, une altération qu'une règle de téléphone écrase n'est pas vue en 390 px : choisir le défaut selon la largeur.
+
 - **Une image ajoutée à une page se pose avec un id.** Le live-editor numérote les images sans id dans l'ordre de la page (`img-1`, `img-2`), et la base range encore des photos de JB sous ces numéros. Une image sans id insérée avant les autres décale tout, et le contrôle des images est large : la photo de JB tombe sur la nouvelle. Avec un id, l'image ne compte pas dans la numérotation (`scanImages`, live-editor.js). Les textes sans id décalent aussi les `txt-N`, mais leur contrôle de ressemblance refuse le mauvais texte. Constaté le 6 novembre 2026 (D-212).
 
 - **Un commit non poussé meurt avec le conteneur.** Le 7 novembre, cinq commits (dashboard karting, retouches de l'Académie) attendaient l'accord de publication ; le conteneur a redémarré, le dépôt a été recloné depuis GitHub, et ils ont disparu. La base Supabase, elle, avait gardé la migration. Tout a été refait le 9 novembre. Parade : ne pas laisser un travail important des heures en local, demander la publication en fin de bloc.

@@ -8,6 +8,15 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 8 décembre 2026, publications
 
+### D-238, Académie refaite, textes partagés entre pages, avis et vidéos automatiques
+
+9 décembre 2026, fiche `docs/chantiers/2026-12-05-academie-formateur-et-journee.md`, maquettes validées par Yoan dans le canevas. Ordre de la page : haut de page, formateur et forfaits, niveaux et journée, dates, vidéos, avis, FAQ. Prix retiré du haut de page et de la barre de réservation (le prix reste sur chaque date). Footer compacté sur tout le site.
+
+- **Texte partagé** : un élément qui porte `data-jbe-cle="nom"` est rangé en base sous `commun__nom`, quelle que soit la page. Premier usage : `formateur-recit`, sur l'Académie et Compétition karting.
+- **Avis** : `data-avis-regle="karting"`, avis Google 4 et 5 étoiles sauf ceux qui parlent d'une voiture ou d'un circuit auto (15 sur 32 au 9 décembre, contre 5 avec l'ancien filtre « kart »). `data-avis-defile="6"` : six à l'écran, flèches pour la suite.
+- **Vidéos** : fonction `videos-youtube`, flux public de la chaîne, titres contenant « kart », vidéos longues en premier. `site-data.js` reste en secours.
+- **Photos des circuits** : colonnes `photo` et `photo_credit`, remplies depuis Wikimedia Commons (licences libres) chaque nuit et à la création d'un circuit par l'assistant. JB peut remplacer. Une date sans photo prend celle de son circuit.
+
 ### D-237, Moins de publications : rien d'inutile, consignes de l'assistant dans la base
 
 Yoan : « Pourquoi faut-il toujours pousser pour lui envoyer des instructions ? On peut éviter de gaspiller des push ? » (le 7 décembre, une publication n'emportait que des notes). Deux changements :

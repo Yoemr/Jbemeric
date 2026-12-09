@@ -989,3 +989,12 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - `PAGE_ALIASES` : `competition-karting` lit `karting`, `karting-groupes` lit `karting-entreprise`.
 
 **3 décembre 2026, menu agrandi** (demande de JB, mesure raisonnable selon Yoan) : onglets en 12 px et 80 % d'opacité (10 px et 55 % avant), 11 px entre 700 et 1199 px de large ; bouton de connexion en 11 px. Défaut antérieur relevé, non corrigé : entre 700 et 1000 px environ (tablette), le bouton « Se connecter » sort de l'écran à droite (mesuré avant et après le changement : 947 px pour un écran de 768).
+
+## Mise à jour du 9 décembre 2026, refonte de l'Académie (D-238)
+
+- `academie.html` : `#parcours` (formateur et forfaits, un écran sur ordinateur), `#deroule` avec `#niveaux` (escalier et journée en photos), `#dates` (cartes avec photo, filtres Enfant et Adulte), `#videos`, `#avis`, `#faq` (trois colonnes). Plus de prix en haut de page.
+- Les textes que JB avait saisis (Aubagne, parents, diplôme de 18 h, citation) sont écrits dans le HTML avec un id. Les anciennes clés positionnelles de la base ne servent plus pour ces blocs.
+- Nouvelle image : `assets/images/jb-emeric-bilan-plan-circuit.jpg` (extrait de la vidéo « Les bases du pilotage »).
+- Fonctions nouvelles : `videos-youtube` (à la demande), `photo-circuits` (chaque nuit à 3 h). Elles ne tournent que chez Netlify : en local, 404 attendue.
+- Circuits sans photo au 9 décembre : Hyères, Barcelone, Magny-Cours, Trets, Grand Sambuc, Rove, Cuges-les-Pins, KIP La Penne (rien de libre et sûr trouvé). Les dates de ces circuits prennent la photo par défaut.
+

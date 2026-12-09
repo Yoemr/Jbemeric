@@ -11,6 +11,16 @@
 - **Page Compétition automobile** (`academie/competition.html`, masquée, inchangée). Yoan, 6 décembre : « c'est autre chose, bien qu'il y aura sûrement des similitudes ». Seule l'idée de présenter l'offre selon la situation du pilote est reprise. Ses chiffres de palmarès sont faux (« 1988 Champion de France » : 9e en réalité, `site-data.js`).
 - **Réponses de JB du 20 octobre** : Brignoles circuit principal, BPJEPS karting 2024, « Challenge karting : je ne le fais plus ».
 
+## Élargissement du 9 décembre : JB et ses anciens élèves
+
+Yoan : l'écran 2 doit être **toute une section sur JB**, son palmarès de **karting** en avant, et le passage du karting à sa carrière en sport automobile. Plus une **section nouvelle, « Ils ont été formés par JB »**, demandée explicitement par Yoan :
+
+1. **Page Palmarès** (`paddock/palmares.html`) : la section complète et détaillée des pilotes formés par JB.
+2. **Page Compétition karting** : un extrait de cette section, plus la section JB.
+3. **Page Académie** : seulement un petit bouton « Ils ont été formés par JB » près du palmarès, vers la section du Palmarès, sans rien développer (la page est déjà pleine, et refaite dans une autre conversation : à coordonner).
+
+Les données sont dans un courriel de JB à l'adresse Hotmail de Yoan, que Claude ne peut pas lire (seule la boîte Gmail est connectée) : Yoan doit le transférer sur sa boîte Gmail. Déjà connus dans le dépôt et l'ancien site, à recouper : Franck Martinez, Guy Landini, Pierre Setti (élèves de l'école, coéquipiers de JB), Frédéric Dedours (victoire sous les couleurs du Team JB EMERIC), Hugo Makinadjian (vainqueur du Challenge karting 2022, mineur : accord des parents).
+
 ## Design retenu (9 décembre)
 
 Yoan, sur la maquette « deux écrans » refaite le 6 décembre au soir : « celle-là je l'aime bien », sauf la plaque jaune « 89 » (retirée). Maquette : https://claude.ai/artifact/Kaes5jynK3Xfu9B9w3ytpp

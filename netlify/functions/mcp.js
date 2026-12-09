@@ -55,7 +55,7 @@ async function consignes() {
 }
 
 const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits', 'modeles', 'tarifs']
-const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), modele_id (tout le reste vient alors du modèle), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible. modeles : nom, formule_id, circuit_id, prix, nb_places, status, visible_site, photo, resume, description, actif, ordre. tarifs : frais_fixes, frais_par_place, marge_journee, marge_par_place, plafond, places_max (le barème proposé se recalcule seul), et valider = true pour faire du barème proposé le barème validé (argent : confirmation de JB).' }
+const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), modele_id (tout le reste vient alors du modèle), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons (bons et avoirs) : statut, valable_jusqu, beneficiaire, message ; pour créer un code, utiliser creer_code. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible. modeles : nom, formule_id, circuit_id, prix, nb_places, status, visible_site, photo, resume, description, actif, ordre. tarifs : frais_fixes, frais_par_place, marge_journee, marge_par_place, plafond, places_max (le barème proposé se recalcule seul), et valider = true pour faire du barème proposé le barème validé (argent : confirmation de JB).' }
 
 // outil → appel de la fonction assistant
 const OUTILS = [
@@ -122,6 +122,20 @@ const OUTILS = [
       texte: { type: 'string', description: 'Le corps du mail, sans « Bonjour » ni signature' },
       code_confirmation: { type: 'string' } } },
     appel: a => ['POST', 'stages/' + encodeURIComponent(a.id) + '/familles', {}, { texte: a.texte, code_confirmation: a.code_confirmation }] },
+  { name: 'cloturer_stage', description: 'Clôture un stage passé et fait les avoirs : le site compte les enfants confirmés, lit le barème (290 € pour 1 enfant, 240 pour 2, 224, 204, 186, 179 pour 6) et rend à chaque famille, en avoir valable un an, ce qu\'elle a payé en plus du prix du barème. Chaque famille reçoit son code par mail. Sans code_confirmation, rien n\'est fait : le site renvoie le bilan à montrer à JB. Une clôture ne se défait pas.',
+    inputSchema: { type: 'object', required: ['id'], properties: {
+      id: { type: 'string', description: 'Identifiant du stage (colonne id de lister_tableau dates)' },
+      code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'stages/' + encodeURIComponent(a.id) + '/cloture', {}, { code_confirmation: a.code_confirmation }] },
+  { name: 'creer_code', description: 'Crée un bon en euros à la main : offert par JB, ou payé par la personne (espèces, chèque). Le site donne un code que JB recopie sur un bon papier, et l\'envoie par mail si l\'adresse est donnée. Ce code se déduit du prix d\'une réservation sur le site. Sans code_confirmation, rien n\'est fait.',
+    inputSchema: { type: 'object', required: ['montant', 'nature', 'pour'], properties: {
+      montant: { type: 'number', description: 'Montant en euros' },
+      nature: { type: 'string', enum: ['offert', 'achete'], description: 'offert : cadeau de JB (ne donnera jamais d\'avoir) ; achete : payé par la personne' },
+      pour: { type: 'string', description: 'Prénom et nom de la personne' },
+      email: { type: 'string', description: 'Son adresse mail, facultative' },
+      message: { type: 'string', description: 'Un mot sur le mail, facultatif' },
+      code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'codes', {}, { montant: a.montant, nature: a.nature, pour: a.pour, email: a.email, message: a.message, code_confirmation: a.code_confirmation }] },
   { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Pour que Yoan comprenne, la demande comporte le problème de fond, le système que JB a en tête, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne. S\'il en manque, le site renvoie les questions à poser à JB.',
     inputSchema: { type: 'object', required: ['demande'], properties: {
       demande: { type: 'string', description: 'Ce que JB a demandé, avec ses mots' },

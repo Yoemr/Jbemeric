@@ -27,6 +27,9 @@
 .btq-message:empty { display: none }
 .btq-message { margin: 0; font-size: 14px; padding: 10px 12px; border-radius: 6px }
 .btq-message--err { background: #fdecec; color: #8a1c1c }
+.btq-message--ok { background: #eaf6ec; color: #1d5c2a }
+.btq-code-effet { margin: 0; font-size: 14px; padding: 10px 12px; border-radius: 6px }
+.btq-code-effet[hidden] { display: none }
 .btq-code { font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; padding: 14px; border: 0; border-radius: 6px; background: #FFCF00; color: #040a1e; cursor: pointer }
 .btq-code[hidden], .btq-paypal[hidden] { display: none }
 .btq-attente, .btq-note { margin: 0; font-size: 13px; color: rgba(13,13,13,.6) }

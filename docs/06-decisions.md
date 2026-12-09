@@ -6,6 +6,19 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 9 décembre 2026, bons et avoirs
+
+### D-238, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs
+
+Fiche `docs/chantiers/2026-12-09-bons-et-avoirs.md`, feu vert de Yoan le 9 décembre (« ça nous empêche pas de coder »). Règles tirées des deux tableaux Excel de JB (V4, V7) :
+- Barème validé pour la formule « Karting enfant, la journée » : 290, 240, 224, 204, 186, 179 € de 1 à 6 enfants, rangé dans `tarifs_formules.bareme_valide` tel que JB l'a envoyé.
+- Avoir = ce que la famille a vraiment payé moins le prix du barème pour le nombre final d'enfants confirmés, jamais négatif. Un code offert ne compte pas comme payé ; un avoir employé, si.
+- JB clôture le stage lui-même, après coup : Agenda, « Clôturer le stage et faire les avoirs », ou son assistant (`cloturer_stage`). Il voit le bilan avant. Une clôture ne se défait pas.
+- Un avoir vaut un an (réponse de JB du 9 décembre) ; un bon n'expire pas.
+- Un code a une nature (acheté, offert, avoir) et un solde ; il se déduit du prix à la réservation, PayPal encaisse le reste, et ce qui n'est pas employé reste sur le code.
+- JB crée un code à la main (Clients, Bons et avoirs, « + Créer un code », ou `creer_code`) et le recopie sur un bon papier.
+- Les journées à 195 € (Rove, Brignoles) sont rangées dans la même formule que le coaching de Trets à 290 € ; ce sont d'autres offres. Tâche n° 8 de JB pour les nommer. D'ici là, la règle « jamais plus que payé » leur donne un avoir nul ou petit, jamais une perte.
+
 ## 8 décembre 2026, publications
 
 ### D-238, Académie refaite, textes partagés entre pages, avis et vidéos automatiques

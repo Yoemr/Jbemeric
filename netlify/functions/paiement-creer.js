@@ -7,9 +7,11 @@
 //
 // Corps attendu (JSON) :
 //   { quoi: 'journee', event_id, prenom, nom, age?, email, telephone?, bon_code? }
+//   { quoi: 'code', event_id, bon_code }   (ce que le code règle, sans rien écrire)
 //   { quoi: 'cadeau', formule_id, acheteur_nom, acheteur_email, beneficiaire?, message? }
 const B = require('./_boutique')
 const E = require('./_emails')
+const A = require('./_avoirs')
 
 async function journee(d) {
   const ev = (await B.sb('events?id=eq.' + encodeURIComponent(d.event_id) +
@@ -31,15 +33,24 @@ async function journee(d) {
     essai,
   }
 
-  // Un bon cadeau payé, valable et non utilisé règle la journée sans PayPal.
+  // Un code (bon ou avoir, fiche 2026-12-09-bons-et-avoirs) se déduit du prix :
+  // s'il couvre tout, pas de PayPal ; sinon PayPal encaisse le reste, et le code
+  // n'est débité qu'une fois le paiement encaissé (paiement-valider).
+  let bon = null, deduit = 0
   if (d.bon_code) {
-    const code = B.texte(d.bon_code, 20).toUpperCase()
-    const bon = (await B.sb('bons_cadeaux?code=eq.' + encodeURIComponent(code) + '&essai=eq.' + essai + '&select=id,statut,valable_jusqu,montant'))[0]
-    if (!bon || bon.statut !== 'paye') return B.reponse(409, { erreur: 'Ce code cadeau n\'est pas valable ou a déjà servi.' })
-    if (bon.valable_jusqu && bon.valable_jusqu < aujourdhui) return B.reponse(409, { erreur: 'Ce code cadeau a expiré.' })
-    const ins = (await B.sb('inscriptions', { methode: 'POST', corps: Object.assign(fiche, { statut: 'confirmee', bon_code: code, paye_le: new Date().toISOString() }) }))[0]
-    await B.sb('bons_cadeaux?id=eq.' + bon.id + '&statut=eq.paye', { methode: 'PATCH', corps: { statut: 'utilise', utilise_le: new Date().toISOString(), inscription_id: ins.id } })
-    await E.sansRisque(async () => { const d = await B.dateEtLieu(ev.id); return E.reservation(Object.assign({}, fiche, { bon_code: code }), d.ev, d.lieu) })
+    const c = await A.lireCode(d.bon_code, essai)
+    if (c.erreur) return B.reponse(409, { erreur: c.erreur })
+    bon = c.bon
+    deduit = A.partage(ev.prix, bon.solde).deduit
+    Object.assign(fiche, { bon_code: bon.code, code_montant: deduit, code_nature: bon.nature })
+  }
+  const reste = Math.round((Number(ev.prix) - deduit) * 100) / 100
+
+  if (bon && reste <= 0) {
+    if (await A.debiter(bon.id, deduit, null) === null) return B.reponse(409, { erreur: 'Ce code n\'est pas valable ou a déjà servi.' })
+    const ins = (await B.sb('inscriptions', { methode: 'POST', corps: Object.assign(fiche, { statut: 'confirmee', paye_le: new Date().toISOString() }) }))[0]
+    await B.sb('bons_cadeaux?id=eq.' + bon.id, { methode: 'PATCH', corps: { inscription_id: ins.id } })
+    await E.sansRisque(async () => { const d = await B.dateEtLieu(ev.id); return E.reservation(ins, d.ev, d.lieu) })
     return B.reponse(200, { confirme: true, date: ev.date_event, type: ev.type })
   }
 
@@ -48,12 +59,23 @@ async function journee(d) {
     intent: 'CAPTURE',
     purchase_units: [{
       reference_id: 'journee', custom_id: 'I:' + ins.id,
-      description: (ev.type || 'Journée karting') + ' du ' + ev.date_event,
-      amount: { currency_code: 'EUR', value: B.euros(ev.prix) },
+      description: (ev.type || 'Journée karting') + ' du ' + ev.date_event + (deduit ? ' (code ' + bon.code + ' déduit)' : ''),
+      amount: { currency_code: 'EUR', value: B.euros(reste) },
     }],
   })
   await B.sb('inscriptions?id=eq.' + ins.id, { methode: 'PATCH', corps: { paiement_ref: commande.id } })
   return B.reponse(200, { orderID: commande.id })
+}
+
+// Ce qu'un code règle sur une date, sans rien écrire : la fenêtre de
+// réservation l'affiche dès que le code est saisi.
+async function verifierCode(d) {
+  const ev = (await B.sb('events?id=eq.' + encodeURIComponent(d.event_id) + '&select=prix,essai'))[0]
+  if (!ev || ev.essai !== B.config().essai || !(ev.prix > 0)) return B.reponse(409, { erreur: 'Cette date n\'est plus ouverte aux réservations.' })
+  const c = await A.lireCode(d.bon_code, B.config().essai)
+  if (c.erreur) return B.reponse(409, { erreur: c.erreur })
+  const p = A.partage(ev.prix, c.bon.solde)
+  return B.reponse(200, { deduit: p.deduit, reste: p.reste, solde_apres: Math.round((c.bon.solde - p.deduit) * 100) / 100 })
 }
 
 async function cadeau(d) {
@@ -84,6 +106,7 @@ exports.handler = async (event) => {
   let d
   try { d = JSON.parse(event.body || '{}') } catch (e) { return B.reponse(400, { erreur: 'Demande illisible.' }) }
   try {
+    if (d.quoi === 'code') return await verifierCode(d)
     if (d.quoi === 'journee') return await journee(d)
     if (d.quoi === 'cadeau') return await cadeau(d)
     return B.reponse(400, { erreur: 'Demande inconnue.' })

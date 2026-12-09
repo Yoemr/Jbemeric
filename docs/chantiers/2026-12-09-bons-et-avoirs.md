@@ -2,7 +2,7 @@
 
 9 décembre 2026. Fiche de construction, à valider par Yoan. Suite de `2026-12-04-reservation-avoirs.md` (section « Reprise, 8 décembre » : les trois règles expliquées à JB).
 
-**Statut** : proposée, en attente. Yoan, 9 décembre : « concernant les avoirs attends ». Rien ne se construit avant son feu vert.
+**Statut** : construit le 9 décembre 2026 (feu vert de Yoan), en attente de mise en ligne. Avoir valable un an (JB). D-238.
 
 ## Les deux tableaux de JB (mail du 9 décembre, « Tableau avoir »)
 

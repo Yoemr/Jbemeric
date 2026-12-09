@@ -129,25 +129,49 @@
         (enfant ? champ('age', 'Âge du pilote', 'number', true, ' min="4" max="17"') : '') +
         champ('email', enfant ? 'Email d\'un parent' : 'Email', 'email', true, ' autocomplete="email"') +
         champ('telephone', 'Téléphone', 'tel', false, ' autocomplete="tel"') +
-        champ('bon_code', 'Code d\'un bon cadeau', 'text', false, ' placeholder="JB-XXXX-XXXX"') +
+        champ('bon_code', 'Code d\'un bon ou d\'un avoir', 'text', false, ' placeholder="JB-XXXX-XXXX"') +
       '</div>' +
+      '<p class="btq-code-effet" hidden></p>' +
       '<label class="btq-case"><input type="checkbox" name="conditions" required> <span>J\'ai lu les conditions : ' + ech(CONDITIONS) + '</span></label>' +
       '<p class="btq-message" role="alert"></p>' +
-      '<button type="button" class="btq-code">Réserver avec mon bon cadeau</button>' +
+      '<button type="button" class="btq-code" hidden>Réserver avec mon code</button>' +
       '<div class="btq-paypal"></div>')
     function demande() { return Object.assign({ quoi: 'journee', event_id: d.reserver }, lire(boite)) }
+    // Un code (bon cadeau ou avoir) se déduit du prix : s'il couvre tout, un
+    // bouton remplace PayPal ; sinon PayPal encaisse le reste.
     var codeBtn = boite.querySelector('.btq-code')
     var codeChamp = boite.querySelector('[name=bon_code]')
+    var effet = boite.querySelector('.btq-code-effet')
+    var paypalZone = boite.querySelector('.btq-paypal')
+    var minuteur = null
     function bascule() {
-      var avecCode = !!codeChamp.value.trim()
-      codeBtn.hidden = !avecCode
-      boite.querySelector('.btq-paypal').hidden = avecCode
+      var code = codeChamp.value.trim()
+      clearTimeout(minuteur)
+      effet.hidden = true; codeBtn.hidden = true; paypalZone.hidden = false
+      if (code.length < 8) return
+      minuteur = setTimeout(function () {
+        poster('paiement-creer', { quoi: 'code', event_id: d.reserver, bon_code: code }).then(function (r) {
+          if (codeChamp.value.trim() !== code) return
+          effet.hidden = false
+          effet.className = 'btq-code-effet btq-message--ok'
+          effet.textContent = r.reste > 0
+            ? 'Votre code règle ' + r.deduit + ' €. Reste à payer : ' + r.reste + ' €.'
+            : 'Votre code règle toute la journée.' + (r.solde_apres > 0 ? ' Il vous restera ' + r.solde_apres + ' € sur ce code.' : '')
+          codeBtn.hidden = r.reste > 0
+          paypalZone.hidden = !(r.reste > 0)
+        }).catch(function (e) {
+          if (codeChamp.value.trim() !== code) return
+          effet.hidden = false
+          effet.className = 'btq-code-effet btq-message--err'
+          effet.textContent = e.message
+        })
+      }, 400)
     }
     codeChamp.addEventListener('input', bascule); bascule()
     codeBtn.addEventListener('click', function () {
       if (!valide(boite)) return
       poster('paiement-creer', demande()).then(function () {
-        confirmation(boite, 'Réservation confirmée', 'Votre bon cadeau règle la journée du ' + ech(d.quand || '') + '. À bientôt sur la piste.')
+        confirmation(boite, 'Réservation confirmée', 'Votre code règle la journée du ' + ech(d.quand || '') + '. À bientôt sur la piste.')
       }).catch(function (e) { message(boite, e.message) })
     })
     boutons(boite, demande, function () {

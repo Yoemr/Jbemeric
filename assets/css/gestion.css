@@ -642,3 +642,6 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 /* Le pont vers l'assistant ChatGPT (fiche 2026-12-06-chatgpt-ecrans) : un
    lien qui a l'air d'un bouton, au bleu du site. */
 .g-ag-pont { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 10px; border-color: var(--g-accent); color: var(--g-accent); background: var(--g-carte) }
+
+/* Le code d'un bon ou d'un avoir, à recopier sur le bon papier (gestion-bons.js). */
+.g-code-grand { display: inline-block; margin: 8px 0; font-family: 'DM Mono', Menlo, monospace; font-size: 30px; letter-spacing: 3px; background: #FFCF00; color: #040a1e; padding: 10px 16px; border-radius: 6px }

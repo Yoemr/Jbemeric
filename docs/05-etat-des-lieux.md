@@ -998,3 +998,11 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Fonctions nouvelles : `videos-youtube` (à la demande), `photo-circuits` (chaque nuit à 3 h). Elles ne tournent que chez Netlify : en local, 404 attendue.
 - Circuits sans photo au 9 décembre : Hyères, Barcelone, Magny-Cours, Trets, Grand Sambuc, Rove, Cuges-les-Pins, KIP La Penne (rien de libre et sûr trouvé). Les dates de ces circuits prennent la photo par défaut.
 
+## Mise à jour du 9 décembre 2026, bons et avoirs (D-238)
+
+- Base : `bons_cadeaux` gagne `nature`, `solde`, `source_inscription_id` ; `inscriptions` gagne `code_montant`, `code_nature` ; `events` gagne `cloture_le`, `cloture_nb` ; fonction `code_debiter` (clé de service seulement). Migration `outil-dev/migrations/2026-12-09-avoirs.sql`, appliquée.
+- Fonctions : `_avoirs.js` (calcul, clôture, codes), `avoirs.js` (tableau de bord), routes de l'assistant `stages/{id}/cloture` et `codes`, outils `cloturer_stage` et `creer_code`. `paiement-creer` déduit un code en partie, `paiement-valider` le débite après l'encaissement.
+- Site : la fenêtre de réservation dit ce que le code règle et ce qui reste à payer.
+- Tableau de bord : Agenda, clôture d'un stage passé ; Clients, onglet « Bons et avoirs » avec « + Créer un code ».
+- Parcours : deux nouveaux, tous passent ; contrôle négatif fait sur les deux.
+- Pas encore en ligne au 9 décembre (une publication déjà faite ce jour-là).

@@ -274,6 +274,14 @@ Le texte et `structuredContent` d'un résultat d'outil sont lus par le modèle ;
 
 Le 6 décembre 2026, dans le vrai ChatGPT de JB, l'écran du site affichait « Cette application n'a pas répondu à temps », alors qu'il marchait avec un faux ChatGPT qui fournissait `window.openai`. Pour une ressource `text/html;profile=mcp-app`, la norme MCP Apps (SEP-1865) veut que l'écran envoie `ui/initialize` par `window.parent.postMessage`, puis `ui/notifications/initialized` ; ChatGPT ne lui envoie rien avant. `_pont-ecran.js` le fait pour les deux écrans, et passe par la norme (`tools/call`, `ui/message`, `ui/open-link`, `ui/request-display-mode`) quand `window.openai` manque. Test : un faux ChatGPT qui ne parle que la norme ; sans la présentation, l'écran reste vide (contrôle négatif fait).
 
+### 2.38 Un filtre PostgREST ne compare pas deux colonnes
+
+`solde=eq.montant` compare la colonne à la chaîne « montant », pas à l'autre colonne. Pour une condition entre colonnes : lire la ligne, puis filtrer sur la valeur lue, ou passer par une fonction SQL (`code_debiter`, qui débite un code d'un seul geste et refuse si le solde ne suffit pas ; essayée en base le 9 décembre dans un bloc annulé : 60 accepté, 60 refusé, 40 accepté, code « utilise »).
+
+### 2.39 Tester un geste qui dépend du jour
+
+Le bouton de clôture n'apparaît que pour un stage passé ; les stages du banc d'essai sont en 2099. Le parcours remplace `Date` le temps du test (« aujourd'hui » au 1er décembre 2099) puis la remet. Contrôle négatif fait : bouton retiré, le parcours échoue.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

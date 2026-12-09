@@ -226,6 +226,17 @@ const PRELUDE_GESTION = `(function () {
       window.__envois.push({ methode: 'FONCTION', url: 'tache', corps: opt.body, auth: (opt.headers || {}).Authorization })
       return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve({ url:'https://chatgpt.com/?hints=agent&q=essai' }) } })
     }
+    // La fonction des avoirs (cloture, codes) : capturee, jamais appelee.
+    if (u.indexOf('/.netlify/functions/avoirs') !== -1) {
+      var da = JSON.parse(opt.body || '{}')
+      window.__envois.push({ methode: 'FONCTION', url: 'avoirs', corps: opt.body, auth: (opt.headers || {}).Authorization })
+      var lignesA = [{ inscription_id:'i1', nom:'Lucas Martin', email:'parent@exemple.test', paye:290, avoir:66, code:null, sans_adresse:false },
+                     { inscription_id:'i2', nom:'Emma Martin', email:'jbemeric@jbemeric.com', paye:190, avoir:0, code:null, sans_adresse:true }]
+      var ra = da.action === 'bilan' ? { n:3, prix_final:224, total:66, lignes:lignesA, raison:null, alerte:null }
+             : da.action === 'cloturer' ? { ok:true, crees:[{ code:'JB-CCCC-DDDD', montant:66, acheteur_nom:'Lucas Martin' }], sans_mail:[] }
+             : { ok:true, mail:false, bon:{ code:'JB-EEEE-FFFF', montant:Number(da.montant), nature:da.nature, acheteur_nom:da.pour } }
+      return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve(ra) } })
+    }
     // La fonction de reponse aux messages : capturee, jamais appelee.
     if (u.indexOf('/.netlify/functions/message-repondre') !== -1) {
       var d = JSON.parse(opt.body || '{}')
@@ -1540,6 +1551,96 @@ const PARCOURS = [
       if (e.length !== 1) return 'attendu un envoi, trouve ' + e.length
       if (e[0].stage !== 'e1' || e[0].texte !== 'Rendez-vous a 9 heures a l accueil du circuit.') return 'envoi mal forme : ' + JSON.stringify(e[0])
       if (t.bandeau.indexOf('Mail parti a 1 famille') === -1 && t.bandeau.indexOf('Mail parti à 1 famille') === -1) return 'pas de compte rendu apres l envoi : ' + t.bandeau
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Calendrier : cloturer un stage passe, bilan puis cloture',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Fiche 2026-12-09-bons-et-avoirs. Un stage passe avec des inscrits propose
+    // « Cloturer » : JB voit chaque enfant, ce qu'il a paye et son avoir, puis
+    // confirme. Rien ne part avant son geste. « Aujourd'hui » est mis apres le
+    // stage du 19 septembre 2099 pour ce parcours.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      var V = Date
+      function D(a, b, c, d, e, f, g) { return arguments.length ? (arguments.length === 1 ? new V(a) : new V(a, b, c || 1, d || 0, e || 0, f || 0, g || 0)) : new V('2099-12-01T12:00:00') }
+      D.prototype = V.prototype; D.now = function () { return new V('2099-12-01T12:00:00').getTime() }; D.UTC = V.UTC; D.parse = V.parse
+      window.Date = D
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      function appels() { return (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) }) }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('calendrier', '2099-09-19')
+          setTimeout(function () {
+            window.__etapes.bouton = clic('[data-ag-act="cloture"]')
+            setTimeout(function () {
+              window.__etapes.avant = appels().filter(function (d) { return d.action === 'cloturer' }).length
+              window.__etapes.bilan = (document.querySelector('.g-ag-panneau') || {}).textContent || ''
+              clic('[data-ag-cloturer]')
+              setTimeout(function () {
+                window.__etapes.bandeau = (document.getElementById('g-ag-annuler') || {}).textContent || ''
+                window.__etapes.appels = appels()
+                window.Date = V
+                fini()
+              }, 500)
+            }, 500)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (!t.bouton) return 'le bouton Cloturer manque sur un stage passe avec inscrits'
+      if (t.avant !== 0) return 'la cloture est partie avant que JB voie le bilan'
+      if (t.bilan.indexOf('Lucas Martin') === -1 || t.bilan.indexOf('avoir 66') === -1 || t.bilan.indexOf('224') === -1) return 'le bilan ne montre pas enfants, avoirs et prix du bareme : ' + t.bilan.slice(0, 200)
+      if (t.bilan.indexOf('pas d\\'adresse mail') === -1 && t.bilan.indexOf('pas d') === -1) return 'le bilan ne signale pas l enfant sans adresse'
+      var c = (t.appels || []).filter(function (d) { return d.action === 'cloturer' })
+      if (c.length !== 1 || c[0].stage !== 'e1') return 'attendu une cloture du stage e1, trouve ' + JSON.stringify(c)
+      if (t.bandeau.indexOf('1 avoir') === -1) return 'pas de compte rendu apres la cloture : ' + t.bandeau
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Bons et avoirs : creer un code, il s affiche en grand',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // JB tape un montant et un nom : la demande part avec la nature choisie
+    // (offert par defaut), et le code revient en grand, a recopier.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('bons')
+          setTimeout(function () {
+            window.__bouton = clic('[data-tete="creer-code"]')
+            setTimeout(function () {
+              var m = document.getElementById('ch-montant'); if (m) m.value = '100'
+              var p = document.getElementById('ch-pour'); if (p) p.value = 'Paul Durand'
+              clic('[data-enregistrer]')
+              setTimeout(function () {
+                window.__code = (document.querySelector('.g-code-grand') || {}).textContent || ''
+                fini()
+              }, 500)
+            }, 500)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      if (!window.__bouton) return 'pas de bouton Creer un code'
+      var a = (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) })
+      if (a.length !== 1) return 'attendu une demande, trouve ' + a.length
+      var d = a[0]
+      if (d.action !== 'creer-code' || Number(d.montant) !== 100 || d.pour !== 'Paul Durand' || d.nature !== 'offert') return 'demande mal formee : ' + JSON.stringify(d)
+      if (window.__code !== 'JB-EEEE-FFFF') return 'le code n est pas affiche en grand : ' + window.__code
       return true
     })()`,
   },

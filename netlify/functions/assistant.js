@@ -28,6 +28,7 @@ const E = require('./_emails')
 const Msg = require('./_messages')
 const Tch = require('./_taches')
 const Tarifs = require('../../assets/js/tarifs-calcul.js')
+const Av = require('./_avoirs')
 const PLAN = require('./_plan-textes.json')
 
 const SITE = 'https://jbemeric.com'
@@ -56,7 +57,7 @@ const TABLES = {
   },
   reservations: {
     table: 'inscriptions', titre: 'les réservations', une: 'la réservation', essai: true,
-    lire: 'id,created_at,prenom,nom,age,email,telephone,statut,montant,paye_le,bon_code,notes,events(date_event,type)',
+    lire: 'id,created_at,prenom,nom,age,email,telephone,statut,montant,code_montant,paye_le,bon_code,notes,events(date_event,type)',
     // prenom, nom, age, email : une réservation prise au téléphone se complète
     // ensuite (8 décembre 2026, les deux pilotes du 9 décembre à Trets).
     ecrire: ['statut', 'notes', 'telephone', 'prenom', 'nom', 'age', 'email'],
@@ -73,8 +74,8 @@ const TABLES = {
     nommer: l => 'la réservation de ' + [l.prenom, l.nom].filter(Boolean).join(' '),
   },
   bons: {
-    table: 'bons_cadeaux', titre: 'les bons cadeaux', une: 'le bon cadeau', essai: true,
-    lire: 'id,code,libelle,montant,acheteur_nom,acheteur_email,beneficiaire,message,statut,cree_le,paye_le,valable_jusqu,utilise_le',
+    table: 'bons_cadeaux', titre: 'les bons et avoirs', une: 'le code', essai: true,
+    lire: 'id,code,nature,libelle,montant,solde,acheteur_nom,acheteur_email,beneficiaire,message,statut,cree_le,paye_le,valable_jusqu,utilise_le',
     ecrire: ['statut', 'valable_jusqu', 'beneficiaire', 'message'],
     creer: false, argent: ['statut', 'valable_jusqu', 'beneficiaire', 'message'], tri: 'cree_le.desc',
     page: SITE + '/admin/gestion.html',
@@ -508,7 +509,19 @@ async function annuler(numero) {
   if (!e) return rep(404, { erreur: 'Aucune modification n° ' + numero + '.' })
   if (e.annule_par) return rep(409, { erreur: 'La modification n° ' + numero + ' a déjà été annulée (n° ' + e.annule_par + ').' })
   if (e.action === 'annulation') return rep(409, { erreur: 'On n\'annule pas une annulation : refaites la modification.' })
+  // Une clôture a envoyé des mails : elle ne se défait pas. Un code créé à la
+  // main s'annule s'il n'a pas encore servi.
+  if (e.action === 'cloture') return rep(409, { erreur: 'Une clôture de stage ne se défait pas : les avoirs sont partis par mail. Demandez à Yoan.' })
   let cr
+  if (e.action === 'code') {
+    const bon = (await B.sb('bons_cadeaux?id=eq.' + encodeURIComponent(e.cle) + '&select=montant,solde,statut'))[0]
+    const intact = bon && bon.statut === 'paye' && Number(bon.solde) === Number(bon.montant)
+    const fait = intact ? await B.sb('bons_cadeaux?id=eq.' + encodeURIComponent(e.cle) + '&statut=eq.paye&solde=eq.' + bon.solde, { methode: 'PATCH', corps: { statut: 'annule' } }) : null
+    if (!fait || !fait.length) return rep(409, { erreur: 'Ce code a déjà servi : il ne peut plus être annulé. Demandez à Yoan.' })
+    const n = await noter({ action: 'annulation', table_cible: e.table_cible, cle: e.cle, avant: e.apres, apres: { statut: 'annule' }, page: null, compte_rendu: 'Code ' + (e.apres || {}).code + ' annulé.' })
+    await B.sb('journal_assistant?numero=eq.' + e.numero, { methode: 'PATCH', corps: { annule_par: n } })
+    return rep(200, { ok: true, numero: n, compte_rendu: 'J\'ai annulé le code ' + (e.apres || {}).code + ' : il ne peut plus servir.' })
+  }
   if (e.table_cible === 'site_content') {
     if (e.avant) {
       await B.sb('site_content?id=eq.' + encodeURIComponent(e.cle), { methode: 'PATCH', corps: Object.assign({ updated_at: new Date().toISOString() }, e.avant) })
@@ -778,6 +791,47 @@ async function ecrireFamilles(id, corps) {
   return rep(200, { ok: true, compte_rendu: 'Votre mail est parti à ' + r.envoyes + ' famille' + (r.envoyes > 1 ? 's' : '') + ', objet « ' + r.objet + ' ». Chaque famille l\'a reçu seule, sans voir les autres adresses.' + (r.rates.length ? ' Il n\'est pas parti à : ' + r.rates.join(', ') + '.' : '') + ' Un mail envoyé ne peut pas être annulé.' })
 }
 
+// ── Clôturer un stage et faire les avoirs (fiche 2026-12-09-bons-et-avoirs) ──
+// Même calcul que le bouton de l'Agenda. C'est de l'argent : le bilan est
+// montré à JB, rien n'est créé avant son oui (code de confirmation).
+async function cloturerStage(id, corps) {
+  const b = await Av.bilan(id)
+  if (b.erreur) return rep(404, b)
+  if (b.raison) return rep(400, { erreur: b.raison, bilan: Av.bilanEnClair(b) })
+  const demande = { op: 'cloture', id: String(id), v: b.lignes.map(l => l.inscription_id + ':' + l.avoir).join(',') }
+  if (!codeValable(corps.code_confirmation, demande)) {
+    return rep(200, {
+      a_confirmer: true, bilan: Av.bilanEnClair(b),
+      code_confirmation: codeConfirmation(demande),
+      consigne: 'Rien n\'est fait. Montrez à JB ce bilan en entier (chaque enfant, ce qu\'il a payé, son avoir). Rappelez-lui que chaque famille recevra son avoir par mail, valable un an, et qu\'une clôture ne se défait pas. Demandez-lui de vérifier que tous les enfants sont venus et ont réglé, puis : « Voulez-vous clôturer le stage ? Répondez oui ou non. » S\'il dit oui, refaites le même appel avec code_confirmation.',
+    })
+  }
+  const r = await Av.cloturer(id)
+  if (r.erreur) return rep(409, r)
+  const numero = await noter({ action: 'cloture', table_cible: 'events', cle: String(id), avant: null, apres: { avoirs: r.crees.map(c => ({ code: c.code, montant: c.montant, pour: c.acheteur_nom })) }, compte_rendu: 'Clôture du stage du ' + E.quand(r.bilan.ev.date_event) + ', ' + r.crees.length + ' avoir(s).' })
+  return rep(200, { ok: true, compte_rendu: 'Le stage est clôturé. ' + (r.crees.length ? r.crees.length + ' avoir' + (r.crees.length > 1 ? 's' : '') + ' créé' + (r.crees.length > 1 ? 's' : '') + ' : ' + r.crees.map(c => c.acheteur_nom + ' ' + c.montant + ' € (code ' + c.code + ')').join(', ') + '. Chaque famille a reçu le sien par mail, valable un an.' : 'Aucun avoir à faire.') +
+    (r.sans_mail.length ? ' Pas d\'adresse mail pour : ' + r.sans_mail.join(', ') + ' : donnez-leur le code vous-même.' : '') + ' Une clôture ne se défait pas (n° ' + numero + ' au journal).' })
+}
+
+// ── Créer un code à la main (bon offert ou payé à JB) ──────────────────────
+async function creerCodeMain(corps) {
+  const v = { montant: Number(corps.montant), nature: corps.nature, pour: String(corps.pour || ''), email: String(corps.email || '') }
+  if (!(v.montant > 0)) return rep(400, { erreur: 'Quel montant ?' })
+  const demande = { op: 'code', v }
+  if (!codeValable(corps.code_confirmation, demande)) {
+    return rep(200, {
+      a_confirmer: true,
+      code_confirmation: codeConfirmation(demande),
+      explication: 'Un bon de ' + v.montant + ' € pour ' + v.pour + ', ' + (v.nature === 'achete' ? 'payé par la personne' : 'offert par JB (il ne donnera pas d\'avoir)') + (v.email ? ', envoyé par mail à ' + v.email : ', sans mail : JB recopiera le code sur un bon papier') + '.',
+      consigne: 'Rien n\'est fait. Relisez à JB l\'explication et demandez-lui de répondre oui. S\'il dit oui, refaites exactement le même appel avec code_confirmation.',
+    })
+  }
+  const r = await Av.creerCode(Object.assign({ message: corps.message }, v), B.config().essai)
+  if (r.erreur) return rep(400, r)
+  const numero = await noter({ action: 'code', table_cible: 'bons_cadeaux', cle: r.bon.id, avant: null, apres: { code: r.bon.code, montant: r.bon.montant, nature: r.bon.nature, pour: r.bon.acheteur_nom }, compte_rendu: 'Code ' + r.bon.code + ' créé : ' + r.bon.montant + ' € pour ' + r.bon.acheteur_nom + '.' })
+  return rep(200, { ok: true, code: r.bon.code, compte_rendu: 'Le code est créé : ' + r.bon.code + ', ' + r.bon.montant + ' € pour ' + r.bon.acheteur_nom + '. Recopiez-le sur le bon papier.' + (r.mail ? ' Il est aussi parti par mail.' : '') + ' Pour l\'annuler, dites-le moi : il passera « annulé » (n° ' + numero + ' au journal).' })
+}
+
 // ── PayPal, en lecture (pour Yoan et Claude, pas un outil de JB) ──────────────
 // GET /paypal/transactions?depuis=AAAA-MM-JJ&jusqu=AAAA-MM-JJ (31 jours au plus,
 // 30 derniers jours par défaut). Rien ne s'écrit, aucun remboursement ne part.
@@ -864,6 +918,8 @@ exports.handler = async (event) => {
     if (p[0] === 'messages' && p[1] && !p[2] && m === 'GET') return await lireConversation(p[1])
     if (p[0] === 'messages' && p[1] && p[2] === 'repondre' && m === 'POST') return await repondreMessage(p[1], corps)
     if (p[0] === 'stages' && p[1] && p[2] === 'familles' && m === 'POST') return await ecrireFamilles(p[1], corps)
+    if (p[0] === 'stages' && p[1] && p[2] === 'cloture' && m === 'POST') return await cloturerStage(p[1], corps)
+    if (p[0] === 'codes' && !p[1] && m === 'POST') return await creerCodeMain(corps)
     if (p[0] === 'ecran' && p[1] === 'geste' && m === 'POST') return await ecranGeste(corps)
     if (p[0] === 'ecran' && p[1] && m === 'GET') return await ecranLire(p[1], q)
     return rep(404, { erreur: 'Action inconnue.' })

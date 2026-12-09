@@ -1355,8 +1355,10 @@ const PARCOURS = [
       if (!bloc) return 'la page ne declare aucun bloc d avis'
       var n = bloc.querySelectorAll('.av').length
       if (n) return n + ' carte(s) d avis sans aucune source : un avis ecrit dans la page'
-      if (!bloc.querySelector('.avis-lien a[href*="writereview"]')) return 'le lien pour laisser un avis Google a disparu'
-      if (!bloc.querySelector('#TA_selfserveprop146')) return 'le widget TripAdvisor a disparu'
+      if (!bloc.querySelector('a[href*="writereview"]')) return 'le lien pour laisser un avis Google a disparu'
+      // Le widget, ou depuis le 9 decembre 2026 un lien vers la fiche
+      // (maquette de l'Academie validee par Yoan).
+      if (!bloc.querySelector('#TA_selfserveprop146, a[href*="tripadvisor"]')) return 'TripAdvisor a disparu'
       // La feuille est-elle vraiment branchee ? Sans le <link>, le bloc
       // resterait la, sans fond ni cartes, et le reste du parcours passerait.
       // C'est la variable qui le dit : elle n'existe que dans avis.css.
@@ -2048,7 +2050,8 @@ const PARCOURS = [
     attente: 1500,
     attendu: `(function () {
       var cartes = document.querySelectorAll('#avis .av--direct')
-      var resume = (document.querySelector('#avis .avis-resume') || {}).textContent || ''
+      // La note : la ligne de resume, ou le bloc en grand (data-avis-score).
+      var resume = (document.querySelector('#avis [data-avis-score]:not([hidden]), #avis .avis-resume') || {}).textContent || ''
       if (cartes.length !== 1) return 'attendu un avis karting, trouve ' + cartes.length
       if (!/4,9/.test(resume) || !/37 avis Google/.test(resume)) return 'resume : ' + resume
       return !!document.querySelector('#avis .av--direct a[href*="maps.google"]') || 'pas de lien vers l avis d origine'

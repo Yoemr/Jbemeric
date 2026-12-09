@@ -591,21 +591,9 @@ body { background: var(--bg-base) }
 .ad-appeler { border: 1px solid rgba(255,255,255,.5); color: #fff }
 .ad-bande [hidden] { display: none }
 
-/* ─── Avis : la note à gauche, six avis et des flèches à droite ─── */
-.jbe-avis .jbe-avis-in { display: grid; grid-template-columns: 1fr; gap: 28px }
-.av-cote { display: flex; flex-direction: column; gap: 14px }
-.av-cote .sh { margin: 0 }
-.avis-resume[hidden], .av-nav[hidden], .av[hidden] { display: none }
-.av-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px }
-.av-compte { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .6 }
-.av-fleches { display: flex; gap: 8px }
-.av-fleches button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer }
-.av-fleches button:disabled { opacity: .3; cursor: default }
-
 @media(min-width:1100px) {
   .fp { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); min-height: min(900px, 100vh) }
   .nj { grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); min-height: min(900px, 100vh) }
-  .jbe-avis .jbe-avis-in { grid-template-columns: minmax(240px, 1fr) 3fr; gap: 48px }
 }
 @media(max-width:760px) {
   .nj .niv { width: 100%; min-height: 0 }
@@ -619,12 +607,60 @@ body { background: var(--bg-base) }
 .fp .pc-kicker::before { content: none }
 .fp-formateur .jb-kicker { border: 0; padding: 0; background: none }
 .nj-niveaux.progression, .nj-journee { padding-top: clamp(40px,5vw,48px); padding-bottom: clamp(40px,5vw,48px) }
-.jbe-avis[data-avis-defile] .jbe-avis-in { max-width: none }
-.jbe-avis[data-avis-defile] .avis-list { margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) }
-.jbe-avis[data-avis-defile] .avis-resume { margin: 0 }
-.jbe-avis[data-avis-defile] .av-cote { align-items: flex-start }
-.jbe-avis[data-avis-defile] .avis-ta, .jbe-avis[data-avis-defile] .avis-lien { margin: 0; text-align: left }
-.jbe-avis[data-avis-defile] .av-texte { display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden }
-.jbe-avis[data-avis-defile] .av-nav { color: #fff }
-.jbe-avis[data-avis-defile] .av-fleches button { border-color: #FFCF00; color: #FFCF00 }
 .nj .niv { min-height: 72px }
+
+/* ─── Avis (maquette validée le 6 décembre 2026) : fond blanc, la note en
+   grand à gauche, six cartes bleu marine et des flèches à droite ─── */
+.jbe-avis[data-avis-defile] { font-family: 'Outfit', sans-serif }
+.jbe-avis[data-avis-defile] .jbe-avis-in { max-width: none; display: grid; grid-template-columns: 1fr; gap: 32px }
+.av-cote { display: flex; flex-direction: column; gap: 26px }
+.av-tete { display: flex; flex-direction: column; gap: 10px }
+.jbe-avis[data-avis-defile] .rubrik { margin: 0; color: #0A3D91; font-size: 12px; letter-spacing: 3px; opacity: 1 }
+.jbe-avis[data-avis-defile] .rubrik::after { content: none }
+.jbe-avis[data-avis-defile] .sh { margin: 0; font-size: clamp(44px,4.2vw,60px); line-height: .92; color: #0a1a4a }
+.jbe-avis[data-avis-defile] .sh em { color: #1252C0 }
+.av-score { display: flex; flex-direction: column; gap: 6px; padding: 26px 0; border-top: 1px solid #e4e6ee; border-bottom: 1px solid #e4e6ee }
+.av-score[hidden] { display: none }
+.av-score-note { font-family: 'Bebas Neue', sans-serif; font-size: clamp(96px,9vw,132px); line-height: .8; color: #0a1a4a }
+.av-score-etoiles { color: #FFCF00; font-size: 26px; letter-spacing: 4px; -webkit-text-stroke: .5px #c8a000 }
+.av-score-nb { font-size: 15px; color: #3a3f55 }
+.av-ta { display: flex; flex-direction: column; gap: 6px; text-decoration: none }
+.av-ta-k { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #0A3D91 }
+.av-ta-v { font-size: 17px; font-weight: 600; line-height: 1.35; color: #0a1a4a }
+.av-ta:hover .av-ta-v { color: #1252C0 }
+.av-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px }
+.av-actions .voie-btn { border-radius: 999px; font-size: 11.5px; letter-spacing: 1.5px; padding: 14px 20px }
+.av-tous { font-size: 14px; color: #0a1a4a; text-decoration: underline; text-underline-offset: 3px }
+.av-defile { display: flex; flex-direction: column; gap: 18px; min-width: 0 }
+.jbe-avis[data-avis-defile] .avis-list { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px }
+.av.av--carte {
+  display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 16px; border: 0; border-radius: 16px;
+  background: linear-gradient(165deg, #0D2F6E 0%, #0a1a4a 60%); color: #fff; box-shadow: 0 12px 28px rgba(10,26,74,.18);
+}
+.av.av--carte[hidden] { display: none }
+.av--carte .av-haut { display: flex; align-items: center; justify-content: space-between }
+.av--carte .av-note { margin: 0; color: #FFCF00; letter-spacing: 2px; font-size: 14px }
+.av--carte .av-guill { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: .55; color: rgba(255,207,0,.4) }
+.av--carte .av-texte { margin: 0; font-size: 15px; line-height: 1.6; font-weight: 300; font-style: oblique 8deg; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden }
+.av--carte .av-pied { margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.14); display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+.av--carte .av-qui { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.av--carte .av-nom { font-size: 13.5px; font-weight: 600 }
+.av--carte .av-quand { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.6) }
+.av--carte .av-pied a { font-size: 12.5px; color: #FFCF00; white-space: nowrap }
+.av-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.av-nav[hidden] { display: none }
+.av-pages { display: flex; align-items: center; gap: 8px }
+.av-points { display: flex; gap: 8px }
+.av-points span { width: 8px; height: 8px; border-radius: 999px; background: #c9cfe0 }
+.av-points span.actif { width: 22px; background: #0a1a4a }
+.av-compte { margin-left: 10px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #4a5068 }
+.av-fleches { display: flex; gap: 10px }
+.av-fleches button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #0a1a4a; background: #0a1a4a; color: #fff; font-size: 22px; line-height: 1; cursor: pointer }
+.av-fleches button:disabled { background: #fff; border-color: #c9cfe0; color: #9aa3bd; cursor: default }
+@media(min-width:1100px) {
+  .jbe-avis[data-avis-defile] .jbe-avis-in { grid-template-columns: 300px minmax(0,1fr); gap: 44px }
+  .jbe-avis[data-avis-defile] .avis-list { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .av-actions { margin-top: auto }
+}
+

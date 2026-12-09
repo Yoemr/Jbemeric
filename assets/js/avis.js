@@ -103,7 +103,10 @@
     function montrer() {
       for (var i = 0; i < cartes.length; i++) cartes[i].hidden = Math.floor(i / par) !== page
       if (!nav) return
-      nav.querySelector('.av-compte').textContent = (page * par + 1) + ' à ' + Math.min(cartes.length, (page + 1) * par) + ' sur ' + cartes.length + ' avis'
+      nav.querySelector('.av-compte').textContent = Math.min(cartes.length, (page + 1) * par) + ' sur ' + cartes.length
+      var pts = nav.querySelector('.av-points')
+      if (pts) pts.innerHTML = new Array(pages + 1).join('<span></span>')
+      if (pts && pts.children[page]) pts.children[page].className = 'actif'
       nav.querySelector('.av-prec').disabled = page === 0
       nav.querySelector('.av-suiv').disabled = page >= pages - 1
     }
@@ -113,6 +116,11 @@
       nav.querySelector('.av-suiv').addEventListener('click', function () { if (page < pages - 1) { page++; montrer() } })
     }
     montrer()
+  }
+  // « barraco benoit » devient « Barraco Benoit » : Google rend le nom tel
+  // que l'auteur l'a tapé.
+  function nomPropre(n) {
+    return String(n || '').replace(/(^|[\s-])(\S)/g, function (m, a, b) { return a + b.toUpperCase() })
   }
   function etoilesNote(n) { var k = Math.round(n || 0); return new Array(k + 1).join('★') + new Array(6 - k).join('☆') }
   Array.prototype.forEach.call(blocs, function (bloc) {
@@ -136,7 +144,18 @@
         // l'accueil gardent le filtre karting (Yoan, 3 décembre).
         var defile = parseInt(bloc.getAttribute('data-avis-defile'), 10)
         var max = defile ? Infinity : (parseInt(bloc.getAttribute('data-avis-max'), 10) || 6)
-        liste.innerHTML = lot.map(function (a, i) {
+        // En défilement, les avis les plus détaillés d'abord (maquette validée
+        // le 6 décembre 2026) : une carte de trois mots ne dit rien du stage.
+        if (defile) lot = lot.slice().sort(function (x, y) { return (y.texte || '').length - (x.texte || '').length })
+        if (defile) liste.innerHTML = lot.map(function (a) {
+          return '<article class="av av--direct av--carte">' +
+            '<div class="av-haut"><span class="av-note" aria-label="' + ech(a.note) + ' sur 5">' + etoiles(a.note) + '</span><span class="av-guill" aria-hidden="true">«</span></div>' +
+            '<p class="av-texte">"' + ech(a.texte) + '"</p>' +
+            '<div class="av-pied"><span class="av-qui"><span class="av-nom">' + ech(nomPropre(a.auteur)) + '</span><span class="av-quand">' + ech(a.quand) + '</span></span>' +
+              (a.lien ? '<a href="' + ech(a.lien) + '" target="_blank" rel="noopener">Voir sur ' + src.nom + ' →</a>' : '') +
+            '</div></article>'
+        }).join('')
+        else liste.innerHTML = lot.map(function (a, i) {
           return '<div class="av av--direct' + (i >= max ? ' av--plus' : '') + '">' +
             '<div class="av-note" aria-label="' + ech(a.note) + ' sur 5">' + etoiles(a.note) + '</div>' +
             '<p class="av-texte">"' + ech(a.texte) + '"</p>' +
@@ -161,6 +180,15 @@
             bouton.remove()
           })
           liste.parentNode.insertBefore(bouton, liste.nextSibling)
+        }
+        var score = bloc.querySelector('[data-avis-score]')
+        if (score) {
+          score.querySelector('.av-score-note').textContent = (Math.round(d.note * 10) / 10).toFixed(1).replace('.', ',')
+          score.querySelector('.av-score-nb').textContent = d.nombre + ' avis ' + src.nom
+          score.hidden = false
+          var tous = bloc.querySelector('[data-avis-tous]')
+          if (tous && d.lien) tous.href = d.lien
+          return
         }
         var resume = bloc.querySelector('.avis-resume')
         if (!resume) { resume = document.createElement('p'); resume.className = 'avis-resume'; liste.parentNode.insertBefore(resume, liste) }

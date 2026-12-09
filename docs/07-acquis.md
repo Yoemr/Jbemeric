@@ -289,6 +289,8 @@ Le 6 décembre 2026, dans le vrai ChatGPT de JB, l'écran du site affichait « C
 
 ---
 
+- **Le crochet de mise en ligne n'existe pas dans un conteneur neuf.** `core.hooksPath` est une réglage local : un conteneur recloné ne l'a pas, et un push vers `main` passe alors sans contrôle. Le 9 décembre, une deuxième mise en ligne du jour est partie ainsi (2 / 1). Parade : lancer `git config core.hooksPath outil-dev/hooks` avant tout push vers `main`, et lire le compteur de début de session.
+
 - **Un nettoyage de CSS se prouve par les styles calculés, pas par une capture.** Une capture pleine page n'est jamais identique deux fois (vidéos tirées au sort, images paresseuses), et les variables CSS sortent dans un ordre variable. Ce qui tient : tirage figé (`Math.random` remplacé), puis comparaison de `getComputedStyle` de chaque élément, propriétés triées par nom. Contrôle négatif fait le 9 décembre (une hauteur changée d'un pixel est vue). Attention, une altération qu'une règle de téléphone écrase n'est pas vue en 390 px : choisir le défaut selon la largeur.
 
 - **Une image ajoutée à une page se pose avec un id.** Le live-editor numérote les images sans id dans l'ordre de la page (`img-1`, `img-2`), et la base range encore des photos de JB sous ces numéros. Une image sans id insérée avant les autres décale tout, et le contrôle des images est large : la photo de JB tombe sur la nouvelle. Avec un id, l'image ne compte pas dans la numérotation (`scanImages`, live-editor.js). Les textes sans id décalent aussi les `txt-N`, mais leur contrôle de ressemblance refuse le mauvais texte. Constaté le 6 novembre 2026 (D-212).

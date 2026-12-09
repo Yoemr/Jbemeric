@@ -245,6 +245,33 @@
 .ft-contact-val { font-family: 'DM Mono'; font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,.7); text-decoration: none; word-break: break-word; transition: color .18s; display: inline-block; padding: 8px 0 }
 .ft-contact-val:hover { color: #FFCF00 }
 
+/* Pied de page compact (demande de Yoan du 9 décembre 2026 : « trop grand en hauteur »).
+   Sur ordinateur, une seule rangée basse : marges réduites, liens serrés, navigation sur
+   deux colonnes. Sur téléphone, les liens gardent leur hauteur de doigt (44 px). */
+@media(min-width:960px) {
+  .footer-top { padding: 40px clamp(20px,5vw,72px) 28px; gap: 40px; align-items: start }
+  .footer::before { font-size: 150px; bottom: -24px }
+  .ft-tagline { max-width: 300px }
+  .ft-col-title { margin-bottom: 6px; padding-bottom: 6px }
+  .ft-col a { padding: 5px 0 }
+  .ft-col--2 { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 36px; align-content: start }
+  .ft-col--2 .ft-col-title { grid-column: 1 / -1 }
+  .ft-contact { gap: 6px }
+  .ft-contact-item { flex-direction: row; align-items: baseline; gap: 10px }
+  .ft-contact-val { padding: 3px 0 }
+}
+
+/* Téléphone : navigation et karting sur deux colonnes, coordonnées sur une ligne chacune,
+   sans réduire la zone de toucher des liens. */
+@media(max-width:959px) {
+  .footer-top { gap: 28px; padding-top: 36px; padding-bottom: 24px }
+  .ft-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px }
+  .ft-col .ft-col-title { grid-column: 1 / -1 }
+  .ft-col a { padding: 9px 0 }
+  .ft-contact { gap: 2px }
+  .ft-contact-item { flex-direction: row; align-items: baseline; gap: 10px }
+}
+
 /* Bottom bar */
 .footer-bottom {
   padding: 14px clamp(20px,5vw,72px);

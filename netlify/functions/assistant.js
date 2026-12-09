@@ -23,6 +23,7 @@
 
 const crypto = require('crypto')
 const B = require('./_boutique')
+const PhotoCircuit = require('./_photo-circuit')
 const E = require('./_emails')
 const Msg = require('./_messages')
 const Tch = require('./_taches')
@@ -113,7 +114,8 @@ const TABLES = {
     table: 'circuits', titre: 'les circuits', une: 'le circuit',
     // Création permise depuis le 3 décembre 2026 : JB attendait le circuit du
     // Rove pour publier six dates (demande n° 2).
-    lire: 'id,nom,region,type,pays', ecrire: ['nom', 'region', 'type', 'pays'], creer: true, argent: [], tri: 'nom.asc',
+    // photo, photo_credit : la photo du circuit, posée d'office (photo-circuits.js), que JB peut remplacer.
+    lire: 'id,nom,region,type,pays,photo,photo_credit', ecrire: ['nom', 'region', 'type', 'pays', 'photo', 'photo_credit'], creer: true, argent: [], tri: 'nom.asc',
     nommer: l => 'le circuit ' + l.nom,
   },
   // Les modèles de dates (fiche 2026-12-05-tableau-de-bord-application) : une
@@ -452,6 +454,8 @@ async function creer(nom, corps, interne) {
     ecrit = Object.assign({ cle: cle + '-' + Date.now().toString(36) }, v)
   }
   const l = (await B.sb(d.table, { methode: 'POST', corps: ecrit }))[0]
+  // Un nouveau circuit reçoit tout de suite une photo libre de droits, si JB n'en a pas donné.
+  if (d.table === 'circuits' && !l.photo) { try { await PhotoCircuit.completer(B.sb, l.id) } catch (e) { /* le passage de la nuit réessaiera */ } }
   const cr = 'J\'ai créé ' + d.nommer(l) + ' dans ' + d.titre + '.\n' +
     Object.keys(v).map(k => '• ' + (CHAMP[k] || k) + ' : ' + val(k, v[k])).join('\n')
   const numero = await noter({ action: 'creer', table_cible: d.table, cle: String(l.id), avant: null, apres: v, page: d.page || null, compte_rendu: cr })

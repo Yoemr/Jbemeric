@@ -29,6 +29,8 @@
       { cle: 'region', titre: 'Région', aide: 'Par exemple « Bouches-du-Rhône » ou « Var (83) ».' },
       { cle: 'type', titre: 'Type', aide: 'Par exemple « karting », « karting intérieur », « circuit ».' },
       { cle: 'pays', titre: 'Pays', defaut: 'France' },
+      { cle: 'photo', titre: 'Photo', type: 'image',
+        aide: 'Facultatif. Elle s\'affiche sur les dates de ce circuit qui n\'ont pas leur propre photo. Vide : le site en cherche une libre de droits chaque nuit.' },
     ],
 
     actions: [

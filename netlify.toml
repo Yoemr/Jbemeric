@@ -142,3 +142,8 @@
 # production.
 [functions."resume-quotidien"]
   schedule = "0 17 * * *"
+
+# Une photo libre de droits pour les circuits qui n'en ont pas (photo-circuits.js),
+# chaque nuit à 3 h UTC.
+[functions."photo-circuits"]
+  schedule = "0 3 * * *"

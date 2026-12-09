@@ -4,6 +4,17 @@
 
 **Statut** : proposée, en attente. Yoan, 9 décembre : « concernant les avoirs attends ». Rien ne se construit avant son feu vert.
 
+## Les deux tableaux de JB (mail du 9 décembre, « Tableau avoir »)
+
+`Trets_V4_registre_avoirs.xlsx` et `Trets_V7_corrige.xlsx`, pour le coaching karting de Trets. Ce qu'ils apprennent :
+
+- **Le barème est connu** : 290 € pour 1 enfant, 240 pour 2, 224 pour 3, 204 pour 4, 186 pour 5, 179 pour 6. Avoir par enfant : 0, 50, 66, 86, 104, 111 €. Au-delà de 6 : « à vérifier ». Le calcul des avoirs n'attend donc plus la tâche n° 5 (ses coûts).
+- **Tout le monde paie 290 €**, et l'avoir est toujours 290 € moins le prix du barème, même si la famille a payé une partie avec un ancien avoir (« le nouvel avoir est calculé sur 290 € »). Conforme aux règles 1 et 2 : un avoir employé compte comme payé.
+- **JB clôture le stage lui-même** : « Oui uniquement après stage terminé et règlement complet ; clôturer ensemble les participants ». Avant la clôture, l'avoir est une prévision, inutilisable. Cela répond à la question 1 : JB confirme d'un geste.
+- **Seuls les inscrits confirmés comptent** dans le nombre d'enfants.
+- **L'avoir appartient au participant** (nom, prénom, téléphone dans le tableau ; JB note que le site devra avoir « un compte parent vérifié, un identifiant stable »). Il se déduit de son inscription suivante. Cela répond en partie à la question 3.
+- La durée de validité n'est pas dans les tableaux (question 2 ouverte).
+
 ## Les trois règles (rappel, déjà validées)
 
 1. Tout le monde paie le même prix, celui d'un enfant seul. Le lendemain du stage, le site compte les enfants, lit le barème et rend la différence en avoir.
@@ -48,7 +59,7 @@ avoir = ce que la famille a vraiment payé, moins le prix du barème pour le nom
 3. Créer un code à la main : tableau de bord et assistant.
 4. Les avoirs du lendemain : calcul, présentation à JB, envoi des mails.
 
-Les étapes 1 à 3 ne dépendent pas des chiffres de JB. L'étape 4 attend le barème (tâche n° 5, ses coûts) : tant qu'il n'est pas validé dans l'onglet Tarifs, aucun avoir n'est préparé.
+Le barème vient des tableaux de JB du 9 décembre ; il se saisit dans l'onglet Tarifs et JB le valide avant qu'il serve.
 
 ## Hors de cette fiche
 

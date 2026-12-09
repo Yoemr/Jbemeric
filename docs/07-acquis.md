@@ -297,6 +297,8 @@ Le bouton de clôture n'apparaît que pour un stage passé ; les stages du banc 
 
 ---
 
+- **Un défaut vu chez JB juste après une mise en ligne est d'abord un cache.** Si la page est neuve mais mise en forme comme avant (ex. le 9 décembre : bloc d'avis neuf, styles anciens), le navigateur a gardé les anciens CSS et JS. Corrigé dans `netlify.toml` (revérification à chaque visite). Pour JB sur l'instant : Ctrl + F5.
+
 - **Le crochet de mise en ligne n'existe pas dans un conteneur neuf.** `core.hooksPath` est une réglage local : un conteneur recloné ne l'a pas, et un push vers `main` passe alors sans contrôle. Le 9 décembre, une deuxième mise en ligne du jour est partie ainsi (2 / 1). Parade : lancer `git config core.hooksPath outil-dev/hooks` avant tout push vers `main`, et lire le compteur de début de session.
 
 - **Un nettoyage de CSS se prouve par les styles calculés, pas par une capture.** Une capture pleine page n'est jamais identique deux fois (vidéos tirées au sort, images paresseuses), et les variables CSS sortent dans un ordre variable. Ce qui tient : tirage figé (`Math.random` remplacé), puis comparaison de `getComputedStyle` de chaque élément, propriétés triées par nom. Contrôle négatif fait le 9 décembre (une hauteur changée d'un pixel est vue). Attention, une altération qu'une règle de téléphone écrase n'est pas vue en 390 px : choisir le défaut selon la largeur.

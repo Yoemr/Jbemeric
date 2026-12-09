@@ -11,6 +11,17 @@
 - **Page Compétition automobile** (`academie/competition.html`, masquée, inchangée). Yoan, 6 décembre : « c'est autre chose, bien qu'il y aura sûrement des similitudes ». Seule l'idée de présenter l'offre selon la situation du pilote est reprise. Ses chiffres de palmarès sont faux (« 1988 Champion de France » : 9e en réalité, `site-data.js`).
 - **Réponses de JB du 20 octobre** : Brignoles circuit principal, BPJEPS karting 2024, « Challenge karting : je ne le fais plus ».
 
+## Design retenu (9 décembre)
+
+Yoan, sur la maquette « deux écrans » refaite le 6 décembre au soir : « celle-là je l'aime bien », sauf la plaque jaune « 89 » (retirée). Maquette : https://claude.ai/artifact/Kaes5jynK3Xfu9B9w3ytpp
+
+1. **Écran 1, noir** : cinq feux rouges, « Compétition » en police large (Unbounded) et « Karting » sur un bandeau jaune incliné ; photo du kart 2 temps coupée en biais, livrée jaune et bleu nuit ; tour de classement cliquable (P1 team et kart fournis, P2 accompagnement, P3 préparation), le détail de la ligne choisie s'ouvre dessous (texte, prix, bouton).
+2. **Écran 2, bleu nuit** : podium de Magny-Cours 1991 en noir et blanc coupé par une bande jaune ; feuille de résultats de JB ; la séance en cinq barres et quatre points rouges ; prix en badges d'accréditation ; bouton devis ; damier.
+
+**Les formules restent à confirmer par JB** (Yoan : « je ne suis pas sûr de ce que mon père veut ») : leur nombre, leur contenu, leurs prix. La tour accepte n'importe quel nombre de lignes.
+
+Points à régler avant la mise en ligne : accord des parents pour le pilote de la photo du kart ; logos Marlboro sur le podium de 1991 (loi Évin) ; version téléphone.
+
 ## Décision du 6 décembre au soir : deux écrans
 
 Yoan : « trop d'artefacts », « ça fait trop IA », « deux slides suffisent pour cette page ». Les planches d'essai sont supprimées du canevas, il n'en reste qu'une (https://claude.ai/artifact/Kaes5jynK3Xfu9B9w3ytpp) :

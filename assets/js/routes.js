@@ -135,10 +135,13 @@
   // descendait sous 600 et perdait la vidéo, comme JB. Un téléphone à
   // l'horizontale reste sous 450 (430 au plus).
   ROUTES.GRAND_ECRAN = '(min-width: 700px) and (min-height: 450px)'
-  // Vidéos de fond : le grand écran, sauf pour un visiteur qui a demandé à
-  // son système de réduire les animations. Il garde l'image d'attente, comme
-  // un téléphone. Lu par hero-video.js et live-editor.js.
-  ROUTES.VIDEO_FOND = ROUTES.GRAND_ECRAN + ' and (prefers-reduced-motion: no-preference)'
+  // Vidéos de fond : le grand écran. Lu par hero-video.js et live-editor.js.
+  // Jusqu'au 9 décembre 2026, un visiteur qui avait réduit les animations dans
+  // son système gardait la photo. C'était le cas de l'ordinateur de JB :
+  // Windows coupe les « effets d'animation » sur bien des postes sans que
+  // personne l'ait demandé, et la vidéo ne se lançait nulle part chez lui.
+  // Demande de Yoan ce jour-là : la vidéo se lance pour tout le monde.
+  ROUTES.VIDEO_FOND = ROUTES.GRAND_ECRAN
   ROUTES.MOUVEMENT_REDUIT = '(prefers-reduced-motion: reduce)'
 
   window.ROUTES = ROUTES

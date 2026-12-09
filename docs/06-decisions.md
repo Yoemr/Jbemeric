@@ -21,6 +21,10 @@ Fiche `docs/chantiers/2026-12-09-bons-et-avoirs.md`, feu vert de Yoan le 9 déce
 
 ## 8 décembre 2026, publications
 
+### D-239, Les vidéos de fond se lancent même quand les animations sont réduites
+
+9 décembre 2026. Mail de JB : la vidéo du bandeau de l'Académie ne se lance pas dans Chrome. Reproduit : avec « effets d'animation » coupés dans Windows, le site gardait la photo (règle `prefers-reduced-motion` de `ROUTES.VIDEO_FOND`). Yoan : la vidéo se lance pour tout le monde. Restent sans vidéo : le téléphone (décision du 6 août) et une fenêtre de moins de 450 px de haut. La vidéo de l'accueil (45 Mo) avait son index en fin de fichier et ne pouvait démarrer qu'une fois téléchargée en entier : réenregistrée sans perte (`-movflags +faststart`), à reposer par le mode édition.
+
 ### D-238, Académie refaite, textes partagés entre pages, avis et vidéos automatiques
 
 9 décembre 2026, fiche `docs/chantiers/2026-12-05-academie-formateur-et-journee.md`, maquettes validées par Yoan dans le canevas. Ordre de la page : haut de page, formateur et forfaits, niveaux et journée, dates, vidéos, avis, FAQ. Prix retiré du haut de page et de la barre de réservation (le prix reste sur chaque date). Footer compacté sur tout le site.

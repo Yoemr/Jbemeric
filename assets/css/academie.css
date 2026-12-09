@@ -104,87 +104,19 @@ body { background: var(--bg-base) }
 /* ═══════════════════════════════════════════════════════
    ACCROCHE : Intro post-hero fond blanc
    ═══════════════════════════════════════════════════════ */
-
-
 /* ═══════════════════════════════════════════════════════
    JB-PAL WRAP : Formateur + Palmarès côte à côte, full screen
    ═══════════════════════════════════════════════════════ */
-.jb-pal-wrap {
-  display: flex; flex-direction: column;
-  min-height: 100svh;
-}
-@media(min-width:1100px) {
-  .jb-pal-wrap { flex-direction: row }
-  .jb-pal-wrap .jb-split { flex: 0 0 65%; min-height: unset }
-  .jb-pal-wrap .ac-pal {
-    flex: 1;
-    padding: clamp(28px,3vw,44px) clamp(20px,3vw,40px);
-    display: flex; flex-direction: column;
-    overflow: hidden;
-  }
-  .jb-pal-wrap .ac-pal-head { margin-bottom: clamp(16px,2vw,24px) }
-  .jb-pal-wrap .ac-pal-list { flex: 1; min-height: 0; justify-content: space-between }
-  .jb-pal-wrap .ac-pal-item { padding: clamp(8px,1.2vw,12px) 0; gap: clamp(14px,2vw,24px) }
-  .jb-pal-wrap .ac-pal-yr { font-size: clamp(22px,2.4vw,30px); min-width: 56px }
-  .jb-pal-wrap .ac-pal-titre { font-size: clamp(14px,1.3vw,17px) }
-  .jb-pal-wrap .ac-pal-detail { font-size: 11px; line-height: 1.5; margin-top: 2px }
-  .jb-pal-wrap .ac-pal-cat { font-size: 7px; margin-bottom: 1px }
-  .jb-pal-wrap .ac-pal-cta { margin-top: clamp(14px,2vw,22px); padding: 10px 22px; font-size: 9px; align-self: flex-start }
-  .jb-pal-wrap .ac-pal .sh { font-size: clamp(28px,3.2vw,42px) }
-  .jb-pal-wrap .ac-pal .sb { font-size: 12px; line-height: 1.55 }
-}
 
 /* ═══════════════════════════════════════════════════════
    JB SPLIT : Portrait formateur plein écran
    ═══════════════════════════════════════════════════════ */
-.jb-split {
-  position: relative;
-  overflow: hidden;
-  min-height: 60svh;
-  border-top: 4px solid;
-  border-image: linear-gradient(90deg,#F5D061,#C8860A) 1;
-}
 
 /* Image plein cadre */
-.jb-img {
-  position: absolute; inset: 0; z-index: 0;
-  background: #040a1e;
-}
-.jb-img img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center top;
-  transition: transform .8s; z-index: 1;
-}
-.jb-split:hover .jb-img img { transform: scale(1.03) }
 
 /* Vignette bas-gauche pour lisibilité du bloc texte */
-.jb-img::after {
-  content: ''; position: absolute; inset: 0; z-index: 2;
-  background: linear-gradient(135deg, rgba(4,10,30,.72) 0%, rgba(4,10,30,.28) 45%, transparent 75%);
-}
 
 /* Bloc texte : nuage bas-gauche collé aux bords */
-.jb-body {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  z-index: 10;
-  max-width: 560px;
-  background: rgba(255,255,255,.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding: 120px 140px 44px 44px;
-  display: flex; flex-direction: column; gap: 0;
-  /* Fondu uniquement dans la zone de padding haut/droit */
-  -webkit-mask:
-    linear-gradient(to top,  black 62%, transparent 100%),
-    linear-gradient(to right, black 65%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask:
-    linear-gradient(to top,  black 62%, transparent 100%),
-    linear-gradient(to right, black 65%, transparent 100%);
-  mask-composite: intersect;
-}
 
 .jb-kicker {
   font-family: 'DM Mono'; font-size: 9px; letter-spacing: 3px;
@@ -209,31 +141,11 @@ body { background: var(--bg-base) }
 }
 
 /* Mobile : bloc texte en statique sous l'image */
-@media(max-width:699px) {
-  .jb-split { min-height: 320px; display: flex; flex-direction: column; overflow: visible; height: auto }
-  .jb-img { position: relative; flex: 0 0 320px }
-  .jb-img::after { display: none }
-  .jb-body {
-    position: static;
-    max-width: 100%;
-    background: #f0f4ff;
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    -webkit-mask: none; mask: none;
-    padding: 28px 20px;
-    border-left: 3px solid;
-    border-image: linear-gradient(180deg,#F5D061,#C8860A) 1;
-  }
-}
 
 /* ═══════════════════════════════════════════════════════
    PARCOURS : Timeline 5 étapes
    ═══════════════════════════════════════════════════════ */
-.parcours {
-  background: #fff;
-  padding: clamp(72px,9vw,112px) clamp(20px,5vw,72px);
-  border-top: 4px solid;
-  border-image: linear-gradient(90deg,#F5D061,#C8860A) 1;
-}
+
 .parcours-head { max-width: 680px; margin-bottom: clamp(48px,6vw,80px) }
 
 .pc-kicker {
@@ -249,7 +161,7 @@ body { background: var(--bg-base) }
 .pc-lead { font-size: 13px; color: rgba(4,10,30,.6); line-height: 1.70; max-width: 100% }
 
 /* ─── Grille des 5 étapes ─── */
-.timeline { display: grid; grid-template-columns: 1fr; gap: 2px; counter-reset: step }
+
 @media(min-width:700px) { .timeline { grid-template-columns: repeat(5,1fr) } }
 
 .tl-step {
@@ -280,18 +192,6 @@ body { background: var(--bg-base) }
 }
 
 /* Dot numéroté */
-.tl-dot {
-  width: 52px; height: 52px; border-radius: 50%;
-  background: linear-gradient(135deg,#FFCF00,#E6BB00);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  box-shadow: 0 0 0 3px rgba(255,207,0,.20), 0 4px 16px rgba(255,207,0,.30);
-  transition: box-shadow .22s, transform .22s;
-}
-.tl-step:hover .tl-dot {
-  box-shadow: 0 0 0 4px rgba(255,207,0,.50), 0 6px 24px rgba(255,207,0,.50);
-  transform: scale(1.1);
-}
-.tl-num { font-family: 'Bebas Neue'; font-size: 24px; color: #040a1e; line-height: 1 }
 
 /* Badge catégorie : ligne basse */
 .tl-badge {
@@ -313,155 +213,36 @@ body { background: var(--bg-base) }
 .tl-link::after { content: '→'; font-size: 12px }
 
 /* ─── Step 5 : BMW HTCC, inversée or/nuit ─── */
-.tl-step--finale {
-  background: linear-gradient(160deg, #FFCF00 0%, #E6BB00 100%);
-  border-top: 4px solid #040a1e;
-}
-.tl-step--finale::before { color: rgba(4,10,30,.08) }
-.tl-step--finale .tl-dot {
-  background: linear-gradient(135deg, #040a1e, #0A3D91);
-  box-shadow: 0 0 0 3px rgba(4,10,30,.15), 0 4px 16px rgba(4,10,30,.25);
-}
-.tl-step--finale:hover .tl-dot {
-  box-shadow: 0 0 0 4px rgba(4,10,30,.35), 0 6px 24px rgba(4,10,30,.40);
-}
-.tl-step--finale .tl-num { color: #FFCF00 }
-.tl-step--finale .tl-badge { color: rgba(4,10,30,.60); border-color: rgba(4,10,30,.15) }
-.tl-step--finale .tl-name { color: #040a1e }
-.tl-step--finale .tl-desc { color: rgba(4,10,30,.65) }
-.tl-step--finale .tl-link { color: #040a1e }
-.tl-step--finale .tl-link:hover { color: #0A3D91; gap: 14px }
-.tl-step--finale:hover {
-  background: linear-gradient(160deg, #FFD700 0%, #FFCF00 100%);
-  border-top-color: #040a1e;
-  transform: translateY(-5px);
-  box-shadow: 0 20px 48px rgba(255,207,0,.30), 0 4px 16px rgba(255,207,0,.20);
-}
 
 @media(max-width:699px) {
   .tl-step { min-height: auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 10px }
-  .tl-dot { flex-shrink: 0; margin-top: 2px }
+
   .tl-badge, .tl-name, .tl-desc, .tl-link { width: 100% }
 }
-
 /* ═══════════════════════════════════════════════════════
    PORTES : 2 entrées (cartes photo plein format)
    ═══════════════════════════════════════════════════════ */
 /* Trois portes depuis le 6 aout 2026 : enfant, adulte, competition. En deux
    colonnes la troisieme restait seule avec un vide a cote, d'ou le passage a
    trois colonnes des que la largeur le permet. */
-.portes { display: grid; grid-template-columns: 1fr }
+
 @media(min-width:700px)  { .portes { grid-template-columns: repeat(2,1fr) } }
 @media(min-width:1000px) { .portes { grid-template-columns: repeat(3,1fr) } }
-
-.porte {
-  position: relative; overflow: hidden;
-  min-height: clamp(400px,50vw,580px);
-  display: flex; flex-direction: column; justify-content: flex-end;
-  cursor: pointer;
-}
 @media(max-width:699px) { .porte { min-height: 340px } }
 
-.porte-bg { position: absolute; inset: 0; z-index: 0 }
-.porte-bg img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center;
-  transition: transform .65s;
-}
-.porte:hover .porte-bg img { transform: scale(1.07) }
-
-.porte-overlay {
-  position: absolute; inset: 0; z-index: 1;
-  transition: background .35s;
-}
-
 /* Enfant : navy profond (couleur karting.css) */
-.porte.enfant .porte-overlay        { background: linear-gradient(to top, rgba(10,26,74,.92) 30%, rgba(10,26,74,.06) 100%) }
-.porte.enfant:hover .porte-overlay  { background: linear-gradient(to top, rgba(10,26,74,.97) 30%, rgba(10,26,74,.22) 100%) }
 
 /* Adulte : bleu royal (couleur adulte.css) */
-.porte.adulte .porte-overlay        { background: linear-gradient(to top, rgba(7,31,92,.92) 30%, rgba(7,31,92,.06) 100%) }
-.porte.adulte:hover .porte-overlay  { background: linear-gradient(to top, rgba(7,31,92,.97) 30%, rgba(7,31,92,.22) 100%) }
 
 /* Challenge : nuit avec touche dorée (couleur challenge.css) */
-.porte.competition .porte-overlay       { background: linear-gradient(to top, rgba(4,10,30,.94) 30%, rgba(200,160,0,.14) 100%) }
-.porte.competition:hover .porte-overlay { background: linear-gradient(to top, rgba(4,10,30,.98) 30%, rgba(200,160,0,.32) 100%) }
-.porte-content {
-  position: relative; z-index: 2;
-  padding: clamp(36px,5vw,72px) clamp(32px,5vw,72px);
-  display: flex; flex-direction: column; gap: 16px;
-  max-width: 640px;
-}
-.porte-tag {
-  font-family: 'DM Mono'; font-size: 10px; letter-spacing: 2.5px;
-  text-transform: uppercase; color: #FFCF00; opacity: .9;
-}
-.porte-title { font-family: 'Bebas Neue'; font-size: clamp(52px,7vw,96px); color: #fff; line-height: .86; letter-spacing: .5px }
-.porte-body { font-size: clamp(14px,1.2vw,16px); color: rgba(255,255,255,.7); line-height: 1.7; max-width: 480px }
-.porte-cta {
-  font-family: 'DM Mono'; font-size: 11px; letter-spacing: 2px;
-  text-transform: uppercase; color: #fff;
-  display: inline-flex; align-items: center; gap: 10px;
-  margin-top: 18px; padding: 14px 26px; border-radius: 6px;
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28);
-  transition: background .22s, border-color .22s, gap .22s;
-  align-self: flex-start;
-}
-.porte:hover .porte-cta {
-  background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); gap: 12px;
-}
-.porte.competition .porte-cta { background: rgba(200,160,0,.18); border-color: rgba(200,160,0,.5); color: #FFCF00 }
-.porte.competition:hover .porte-cta { background: rgba(200,160,0,.32); border-color: rgba(200,160,0,.8) }
 
 /* ═══════════════════════════════════════════════════════
    PORTES + CITATION : wrapper full screen
    ═══════════════════════════════════════════════════════ */
-.portes-citation-wrap {
-  display: flex; flex-direction: column;
-  height: 100svh;
-}
-.portes-citation-wrap .portes {
-  flex: 1; min-height: 0;
-  /* Le nombre de colonnes n'est plus fixe ici. Cette regle, plus specifique
-     que les media queries de .portes, les ecrasait toutes : la troisieme porte
-     restait seule sur une deuxieme ligne, a cote d'un vide. */
-  grid-auto-rows: 1fr;
-}
-.portes-citation-wrap .porte { min-height: 0 }
-.portes-citation-wrap .citation-finale {
-  flex-shrink: 0;
-  padding: clamp(16px,2.5vw,28px) clamp(20px,5vw,72px);
-}
-.portes-citation-wrap .cf-mark { font-size: clamp(36px,4vw,52px); margin-bottom: -4px }
 
 /* ═══════════════════════════════════════════════════════
    CITATION FINALE
    ═══════════════════════════════════════════════════════ */
-.citation-finale {
-  background: #040a1e;
-  padding: clamp(72px,10vw,128px) clamp(20px,5vw,72px);
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center; position: relative; overflow: hidden;
-}
-.citation-finale::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg,transparent,rgba(255,207,0,.25),transparent);
-}
-.cf-mark {
-  font-family: 'Bebas Neue'; font-size: clamp(80px,14vw,160px);
-  color: #FFCF00; opacity: .12; line-height: .7; margin-bottom: -16px;
-  align-self: flex-start; user-select: none;
-}
-.cf-text {
-  font-family: 'Outfit'; font-size: clamp(22px,3.2vw,42px); font-weight: 300;
-  font-style: oblique 16deg; color: #fff; line-height: 1.35; max-width: 780px; margin-bottom: 32px;
-}
-.cf-text::before { content: '\201C' }
-.cf-text::after  { content: '\201D' }
-.cf-text em { font-style: oblique 16deg; color: #fff; display: inline }
-.cf-source {
-  font-family: 'DM Mono'; font-size: 9px; letter-spacing: 2.5px;
-  text-transform: uppercase; color: rgba(255,255,255,.28);
-}
 
 /* ═══════════════════════════════════════════════════════
    PALMARÈS HIGHLIGHTS
@@ -555,9 +336,7 @@ body { background: var(--bg-base) }
 .hero-btn[hidden] { display: none }
 
 /* Les deux journées */
-.parcours { background: #f0f4ff }
-.parcours .pc-title { font-size: clamp(44px,5.5vw,72px) }
-.parcours .pc-lead { font-size: clamp(16px,1.4vw,18px) }
+
 .voies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; position: relative }
 /* Ancres #enfant et #adulte (30 novembre 2026) : posées à côté des cartes, pas
    sur elles, pour ne pas changer les clés des textes saisis par JB. Hors de la
@@ -577,16 +356,14 @@ body { background: var(--bg-base) }
 .voie-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px }
 .voie-points li { display: flex; gap: 10px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.9) }
 .voie-points li::before { content: '✓'; color: #FFCF00; flex-shrink: 0 }
-.voie-prix { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12) }
-.voie-montant { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; color: #FFCF00 }
-.voie-note { font-size: 15px; color: rgba(255,255,255,.7) }
+
 .voie-btns { display: flex; flex-wrap: wrap; gap: 12px }
 .voie-btn {
   font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
   text-decoration: none; padding: 15px 20px; border-radius: 4px; font-weight: 500;
 }
 .voie-btn--y { background: #FFCF00; color: #040a1e }
-.voie-btn--contour { border: 1px solid rgba(255,255,255,.5); color: #fff }
+
 .voie-btn.tl-link::after { content: none }
 .voie-btn.tl-link:hover { gap: 0 }
 
@@ -602,11 +379,7 @@ body { background: var(--bg-base) }
 .prog-titre em { font-style: normal; color: #FFCF00 }
 .niveaux { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px }
 .niv { display: flex; flex-direction: column; gap: 14px }
-.niv-barre {
-  height: calc(10px + var(--n) * 26px); margin-top: calc(140px - (10px + var(--n) * 26px));
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(180deg, rgba(18,82,192,.95), rgba(10,61,145,.6));
-}
+
 .niv-ligne { display: flex; align-items: center; gap: 10px }
 .niv-ligne::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.18) }
 .niv-num {
@@ -616,7 +389,8 @@ body { background: var(--bg-base) }
 }
 .niv-nom { font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1 }
 .niv-txt { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.72) }
-.niv--final .niv-barre, .niv--final .niv-num { background: #FFCF00 }
+
+.niv--final .niv-num { background: #FFCF00 }
 .niv--final .niv-nom { color: #FFCF00 }
 .niv-porte {
   align-self: flex-start; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px;
@@ -626,15 +400,13 @@ body { background: var(--bg-base) }
 @media(max-width:760px) {
   .niveaux { grid-template-columns: 1fr; gap: 20px }
   .niv { display: grid; grid-template-columns: 34px 1fr; gap: 6px 14px; align-items: center }
-  .niv-barre { grid-column: 1 / -1; margin-top: 0; height: 8px; width: calc(var(--n) * 20%); border-radius: 0 4px 4px 0;
-               background: linear-gradient(90deg, rgba(10,61,145,.6), rgba(18,82,192,.95)) }
+
   .niv-ligne::after { content: none }
   .niv-txt, .niv-porte { grid-column: 2 }
 }
-
 /* Le déroulé et les dates : même en-tête */
-.deroule, .ac-dates { padding: clamp(64px,8vw,96px) clamp(20px,5vw,72px); display: flex; flex-direction: column; gap: 36px }
-.deroule { background: #040a1e; color: #fff }
+.ac-dates { padding: clamp(64px,8vw,96px) clamp(20px,5vw,72px); display: flex; flex-direction: column; gap: 36px }
+
 .ac-dates { background: #fff }
 .dr-tete { display: flex; flex-direction: column; gap: 12px }
 .dr-kicker { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #FFCF00 }
@@ -651,7 +423,7 @@ body { background: var(--bg-base) }
 .dr-inclus { margin: 0; font-size: 15px; color: rgba(255,255,255,.6) }
 
 /* Le formateur et les vidéos : hauteur libre */
-.jb-pal-wrap { height: auto }
+
 .ac-videos { height: auto }
 
 /* Barre de réservation, collée en bas de l'écran */
@@ -683,8 +455,7 @@ body { background: var(--bg-base) }
 .ac-videos .sh em { color: #FFCF00 }
 .ac-videos .sb { color: rgba(255,255,255,.7) }
 .ac-videos .ac-vid-chan { color: #FFCF00; border-color: #FFCF00 }
-.ac-videos .yt-pl { background: #FFCF00; color: #040a1e }
-.ac-videos .yt-pl--exemple { background: transparent; color: #FFCF00; border-color: rgba(255,207,0,.6) }
+
 .ac-videos .yt-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1) }
 .ac-videos .yt-card:hover { border-color: #FFCF00; box-shadow: 0 16px 40px rgba(0,0,0,.45) }
 .ac-videos .yt-title { color: #fff }
@@ -703,3 +474,157 @@ body { background: var(--bg-base) }
 .hero-btn[hidden] { display: none }
 .voie-4x:empty { display: none }
 .voie-4x { margin-top: -8px; background: #fff; border-radius: 4px; padding: 6px 10px; align-self: flex-start }
+
+/* ════ REFONTE DU 9 DÉCEMBRE 2026 (fiche 2026-12-05-academie-formateur-et-journee) ═══
+   Ordinateur : chaque bloc tient dans un écran, deux colonnes.
+   Téléphone et tablette : les colonnes s'empilent, hauteur libre. */
+
+/* ─── Formateur et forfaits ─── */
+.fp { display: grid; grid-template-columns: 1fr; font-family: 'Outfit', sans-serif }
+.fp-forfaits { background: #fff; padding: clamp(40px,6vw,52px) clamp(20px,5vw,52px) clamp(40px,6vw,52px) clamp(20px,5vw,72px); display: flex; flex-direction: column; gap: 26px; min-height: 0 }
+.fp .parcours-head { max-width: 680px; margin: 0; display: flex; flex-direction: column; gap: 10px }
+.fp .pc-kicker { margin: 0 }
+.fp .pc-title { margin: 0; font-size: clamp(40px,4vw,54px); line-height: .92; color: #0a1a4a }
+.fp .pc-title em { display: block; font-style: normal; color: #1252C0 }
+.fp .pc-lead { margin: 0; font-size: 15.5px; line-height: 1.55; color: #3a3f55 }
+.fp .voies { flex: 1; min-height: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px }
+.fp .voies .tl-step.voie {
+  display: flex; flex-direction: column; min-height: 0; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(165deg, #0D2F6E 0%, #0a1a4a 60%); box-shadow: 0 16px 36px rgba(10,26,74,.2);
+}
+.fp .voies .tl-step.voie:hover { background: linear-gradient(165deg, #0D2F6E 0%, #0a1a4a 60%); box-shadow: 0 16px 36px rgba(10,26,74,.2) }
+.fp .voie-photo { flex: none; height: auto; aspect-ratio: 16 / 5; object-fit: cover }
+.fp .voie-corps { flex: 1; gap: 14px; padding: 20px 22px 22px }
+.fp .voie .tl-badge { margin: 0 0 -10px; width: auto; padding: 0; border: 0; font-size: 11px; color: #FFCF00 }
+.fp .voie .tl-name { font-size: 38px; line-height: .95 }
+.fp .voie .tl-desc { font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.92) }
+.fp .voie-points { gap: 3px }
+.fp .voie-points li { gap: 9px; font-size: 13px; line-height: 1.42; color: rgba(255,255,255,.88) }
+.fp .voie-points li::before { content: ''; width: 5px; height: 5px; margin-top: 7px; border-radius: 50%; background: #FFCF00 }
+.voie-plus { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.8) }
+.voie-plus summary { cursor: pointer; list-style: none; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #FFCF00 }
+.voie-plus summary::-webkit-details-marker { display: none }
+.voie-plus p { margin: 6px 0 0 }
+.fp .voie-btns { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); flex-direction: column; align-items: flex-start; gap: 12px }
+.fp .voie-lien { margin: 0; font-family: 'Outfit', sans-serif; font-size: 13px; letter-spacing: 0; text-transform: none; color: #fff; text-decoration: underline; text-underline-offset: 3px }
+.fp .voie-lien::after { content: none }
+.fp .voie-lien:hover { gap: 8px; color: #FFCF00 }
+.fp .voie-btn--y, .fp-formateur .ac-pal-cta { font-size: 11.5px; letter-spacing: 1.5px; padding: 13px 20px; border-radius: 999px }
+
+.fp-formateur { background: #040a1e; color: #fff; display: flex; flex-direction: column; min-height: 0 }
+.fm-visuel { position: relative; height: clamp(300px, 34vh, 340px); flex: none }
+.fm-podium { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25% }
+.fm-visuel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: linear-gradient(180deg, rgba(4,10,30,0), #040a1e) }
+.fm-id { position: absolute; z-index: 1; left: clamp(20px,3.4vw,48px); right: clamp(20px,3.4vw,48px); bottom: 16px; display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 20px; align-items: end }
+.fm-portrait { width: 104px; height: 104px; object-fit: cover; object-position: 50% 25%; border-radius: 50%; border: 3px solid #FFCF00 }
+.fm-id-txt { display: flex; flex-direction: column; gap: 6px }
+.fp-formateur .jb-kicker { margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #FFCF00 }
+.fp-formateur .jb-name { margin: 0; font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px,3.9vw,56px); line-height: .88; color: #FFCF00 }
+.fp-formateur .jb-sub { margin: 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.8) }
+.fm-corps { flex: 1; min-height: 0; padding: 16px clamp(20px,3.4vw,48px) 52px; display: flex; flex-direction: column; gap: 14px }
+.fp-formateur .jb-quote { margin: 0; padding: 0; border: 0; font-size: 16px; line-height: 1.45; font-weight: 300; font-style: oblique 12deg; color: #fff }
+.fp-formateur .jb-quote::before { content: '« ' }
+.fp-formateur .jb-quote::after { content: ' »' }
+.fm-recit { margin: 0; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.8) }
+.fp-formateur .ac-pal { background: none; padding: 0 }
+.fp-formateur .ac-pal-head { margin: 0 0 2px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
+.fp-formateur .ac-pal-head .sh { margin: 0; font-size: 28px; line-height: 1 }
+.fp-formateur .ac-pal-head .rubrik { margin: 0; font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,.6) }
+.fp-formateur .ac-pal-head .rubrik::after { content: none }
+.fp-formateur .ac-pal-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 24px; max-width: none }
+.fp-formateur .ac-pal-item, .fp-formateur .ac-pal-item:first-child { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 10px; align-items: baseline; padding: 6px 0; border: 0; border-top: 1px solid rgba(255,255,255,.1) }
+.fp-formateur .ac-pal-yr { min-width: 0; font-size: 23px; background: none; -webkit-text-fill-color: #FFCF00; color: #FFCF00 }
+.fp-formateur .ac-pal-cat, .fp-formateur .ac-pal-detail { display: none }
+.fp-formateur .ac-pal-titre { font-family: 'Outfit', sans-serif; font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,.85) }
+.fp-formateur .ac-pal-cta { margin-top: auto; align-self: flex-start; font-family: 'DM Mono', monospace; text-transform: uppercase; color: #040a1e; background: #FFCF00; border: 0 }
+.fp-formateur .ac-pal-cta:hover { background: #ffe066 }
+
+/* ─── Niveaux et journée ─── */
+.nj { display: grid; grid-template-columns: 1fr; font-family: 'Outfit', sans-serif }
+.nj-niveaux.progression { margin: 0; border-radius: 0; box-shadow: none; padding: clamp(40px,6vw,56px) clamp(20px,3.4vw,48px) clamp(40px,6vw,56px) clamp(20px,5vw,72px); gap: 30px; min-height: 0 }
+.nj .prog-tete { flex-direction: column; align-items: flex-start; gap: 10px }
+.nj .prog-titre { margin: 0; font-weight: 400; font-size: 46px; line-height: .95 }
+.nj .prog-titre em { display: block }
+.nj .niveaux { flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; gap: 10px }
+.nj .niv {
+  box-sizing: border-box; width: calc(55% + var(--n) * 9%); max-width: 100%; min-height: 76px; flex: 1;
+  display: grid; grid-template-columns: 64px minmax(0,1fr); align-items: center; column-gap: 4px; padding: 8px 22px 8px 14px;
+  border-radius: 12px; background: linear-gradient(100deg, #0D2F6E, #0a1a4a); border: 1px solid rgba(255,255,255,.08);
+}
+.nj .niv-num { width: auto; height: auto; background: none; font-size: 52px; color: rgba(255,255,255,.28); text-align: center }
+.nj .niv-corps { display: flex; flex-direction: column; gap: 3px }
+.nj .niv-nom { font-size: 26px; color: #fff }
+.nj .niv-txt { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.75) }
+.nj .niv-ligne { flex-wrap: wrap; gap: 12px }
+.nj .niv-ligne::after { content: none }
+.nj .niv--final { background: #FFCF00; border-color: #FFCF00 }
+.nj .niv--final .niv-num { background: none; color: rgba(4,10,30,.35) }
+.nj .niv--final .niv-nom { color: #040a1e }
+.nj .niv--final .niv-txt { color: rgba(4,10,30,.78) }
+.nj .niv-porte { font-size: 9px; letter-spacing: 1.5px; color: #FFCF00; background: #040a1e; padding: 4px 9px; border-radius: 999px; white-space: nowrap }
+
+.nj-journee { background: #fff; padding: clamp(40px,6vw,56px) clamp(20px,5vw,72px) clamp(40px,6vw,56px) clamp(20px,3.6vw,52px); display: flex; flex-direction: column; gap: 30px; min-height: 0 }
+.nj .dr-tete { gap: 10px }
+.nj .dr-kicker { color: #0A3D91 }
+.nj .dr-titre { font-size: 46px; line-height: .95; color: #0a1a4a }
+.nj .dr-titre em { display: block; color: #1252C0 }
+.nj .dr-etapes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px 22px }
+.nj .dr-etapes li { border: 0; padding: 0; gap: 12px; min-width: 0 }
+.dz-cadre { position: relative; height: 208px; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 30px rgba(10,26,74,.16) }
+.dz-cadre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42% }
+.dz-cadre::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,10,30,0) 45%, rgba(4,10,30,.85) 100%) }
+.dz-cadre .dr-heure { position: absolute; z-index: 1; left: 18px; bottom: 12px; font-size: 46px; color: #FFCF00 }
+.dz-cadre .dr-nom { position: absolute; z-index: 1; right: 18px; bottom: 17px; max-width: 55%; text-align: right; font-size: 15px; font-weight: 600; line-height: 1.25; color: #fff }
+.nj .dr-txt { font-size: 14px; line-height: 1.5; color: #3a3f55; padding: 0 4px }
+.nj .dr-etapes .dz--pause { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 12px 22px; border-radius: 22px; background: #FFCF00; color: #040a1e }
+.dz--pause .dr-heure { font-size: 30px; color: #040a1e }
+.dz--pause .dr-nom { font-size: 15px; font-weight: 600 }
+.nj .dz--pause .dr-txt { padding: 0; color: #040a1e }
+.nj .dr-inclus { font-size: 13.5px; color: #4a5068 }
+
+/* ─── Dates : en-tête, filtres et bande du bas ─── */
+.ac-dates { background: #f0f4ff }
+.ad-tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px }
+.ad-bande { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 16px 22px; border-radius: 14px; background: #0a1a4a; color: rgba(255,255,255,.85); font-size: 14px }
+.ad-btns { display: flex; flex-wrap: wrap; gap: 10px }
+.ad-bande .voie-btn { border-radius: 999px; font-size: 11.5px; letter-spacing: 1.5px; padding: 12px 18px }
+.ad-appeler { border: 1px solid rgba(255,255,255,.5); color: #fff }
+.ad-bande [hidden] { display: none }
+
+/* ─── Avis : la note à gauche, six avis et des flèches à droite ─── */
+.jbe-avis .jbe-avis-in { display: grid; grid-template-columns: 1fr; gap: 28px }
+.av-cote { display: flex; flex-direction: column; gap: 14px }
+.av-cote .sh { margin: 0 }
+.avis-resume[hidden], .av-nav[hidden], .av[hidden] { display: none }
+.av-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px }
+.av-compte { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .6 }
+.av-fleches { display: flex; gap: 8px }
+.av-fleches button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer }
+.av-fleches button:disabled { opacity: .3; cursor: default }
+
+@media(min-width:1100px) {
+  .fp { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); min-height: min(900px, 100vh) }
+  .nj { grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); min-height: min(900px, 100vh) }
+  .jbe-avis .jbe-avis-in { grid-template-columns: minmax(240px, 1fr) 3fr; gap: 48px }
+}
+@media(max-width:760px) {
+  .nj .niv { width: 100%; min-height: 0 }
+  .nj .dr-etapes { grid-template-columns: 1fr }
+  .dz-cadre { height: 190px }
+  .fp-formateur .ac-pal-list { grid-template-columns: 1fr }
+  .fm-id { grid-template-columns: 80px minmax(0,1fr); gap: 14px }
+  .fm-portrait { width: 80px; height: 80px }
+}
+.fp .pc-kicker { background: none; padding: 0; color: #0A3D91; font-size: 12px; letter-spacing: 3px }
+.fp .pc-kicker::before { content: none }
+.fp-formateur .jb-kicker { border: 0; padding: 0; background: none }
+.nj-niveaux.progression, .nj-journee { padding-top: clamp(40px,5vw,48px); padding-bottom: clamp(40px,5vw,48px) }
+.jbe-avis[data-avis-defile] .jbe-avis-in { max-width: none }
+.jbe-avis[data-avis-defile] .avis-list { margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) }
+.jbe-avis[data-avis-defile] .avis-resume { margin: 0 }
+.jbe-avis[data-avis-defile] .av-cote { align-items: flex-start }
+.jbe-avis[data-avis-defile] .avis-ta, .jbe-avis[data-avis-defile] .avis-lien { margin: 0; text-align: left }
+.jbe-avis[data-avis-defile] .av-texte { display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden }
+.jbe-avis[data-avis-defile] .av-nav { color: #fff }
+.jbe-avis[data-avis-defile] .av-fleches button { border-color: #FFCF00; color: #FFCF00 }
+.nj .niv { min-height: 72px }

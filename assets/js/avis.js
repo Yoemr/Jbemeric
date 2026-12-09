@@ -87,6 +87,33 @@
   // parlent de karting. Sans réponse, ou sans avis qui passe le filtre, le
   // bloc garde ce qu'il avait (avis de la base, ou cartes d'exemple).
   var SOURCES = { google: { nom: 'Google', fonction: 'avis-google' } }
+  // Les règles nommées (data-avis-regle). « karting », règle de Yoan du
+  // 9 décembre 2026 : les avis 4 et 5 étoiles, sauf ceux qui parlent d'une
+  // voiture ou d'un circuit automobile. Elle remplace le filtre « kart », qui
+  // n'en gardait que cinq.
+  var AUTO = /voiture|v[ée]hicule|\bauto\b|\bmx5\b|m[ée]gane|\bclio\b|\b206\b|350z|robin hood|\bbmw\b|\bmini\b|porsche|formule|monoplace|\d+\s?cv\b|paul ricard|l[ée]denon|circuit du luc|\bspa\b|\bal[eè]s\b|sambuc|roulage libre|nogaro|magny/i
+  var REGLES = {
+    karting: function (a) { return (parseInt(a.note, 10) || 0) >= 4 && !AUTO.test(a.texte || '') }
+  }
+  // data-avis-defile="6" : six avis à l'écran, des flèches pour les suivants.
+  function defiler(bloc, par) {
+    var cartes = bloc.querySelectorAll('.avis-list > .av--direct')
+    var nav = bloc.querySelector('.av-nav')
+    var page = 0, pages = Math.ceil(cartes.length / par)
+    function montrer() {
+      for (var i = 0; i < cartes.length; i++) cartes[i].hidden = Math.floor(i / par) !== page
+      if (!nav) return
+      nav.querySelector('.av-compte').textContent = (page * par + 1) + ' à ' + Math.min(cartes.length, (page + 1) * par) + ' sur ' + cartes.length + ' avis'
+      nav.querySelector('.av-prec').disabled = page === 0
+      nav.querySelector('.av-suiv').disabled = page >= pages - 1
+    }
+    if (nav && pages > 1) {
+      nav.hidden = false
+      nav.querySelector('.av-prec').addEventListener('click', function () { if (page > 0) { page--; montrer() } })
+      nav.querySelector('.av-suiv').addEventListener('click', function () { if (page < pages - 1) { page++; montrer() } })
+    }
+    montrer()
+  }
   function etoilesNote(n) { var k = Math.round(n || 0); return new Array(k + 1).join('★') + new Array(6 - k).join('☆') }
   Array.prototype.forEach.call(blocs, function (bloc) {
     var src = SOURCES[bloc.getAttribute('data-avis-direct')]
@@ -96,7 +123,9 @@
       .then(function (d) {
         if (!d || !d.active || !d.avis) return
         var filtre = bloc.getAttribute('data-avis-filtre')
+        var regle = REGLES[bloc.getAttribute('data-avis-regle')]
         var lot = filtre ? d.avis.filter(function (a) { return new RegExp(filtre, 'i').test(a.texte) }) : d.avis
+        if (regle) lot = lot.filter(regle)
         if (!lot.length) return
         var liste = bloc.querySelector('.avis-list')
         if (!liste) return
@@ -105,7 +134,8 @@
         // bouton, pour qu'une longue liste ne noie pas la page (3 décembre
         // 2026). data-avis-max règle le nombre, 6 par défaut. L'Académie et
         // l'accueil gardent le filtre karting (Yoan, 3 décembre).
-        var max = parseInt(bloc.getAttribute('data-avis-max'), 10) || 6
+        var defile = parseInt(bloc.getAttribute('data-avis-defile'), 10)
+        var max = defile ? Infinity : (parseInt(bloc.getAttribute('data-avis-max'), 10) || 6)
         liste.innerHTML = lot.map(function (a, i) {
           return '<div class="av av--direct' + (i >= max ? ' av--plus' : '') + '">' +
             '<div class="av-note" aria-label="' + ech(a.note) + ' sur 5">' + etoiles(a.note) + '</div>' +
@@ -118,7 +148,8 @@
         // suite des avis Google (demande de Yoan, 3 décembre 2026). Il reste
         // sous la liste tant que Google ne répond pas.
         var ta = bloc.querySelector('.avis-ta')
-        if (ta) { ta.classList.add('av', 'av--ta'); liste.appendChild(ta) }
+        if (ta && !defile) { ta.classList.add('av', 'av--ta'); liste.appendChild(ta) }
+        if (defile) defiler(bloc, defile)
         if (lot.length > max && !bloc.querySelector('.avis-plus')) {
           var reste = lot.length - max
           var bouton = document.createElement('button')
@@ -133,6 +164,7 @@
         }
         var resume = bloc.querySelector('.avis-resume')
         if (!resume) { resume = document.createElement('p'); resume.className = 'avis-resume'; liste.parentNode.insertBefore(resume, liste) }
+        resume.hidden = false
         // Google rend la note en flottant (4.699999809265137) : un chiffre après la virgule.
         resume.innerHTML = '<strong>' + (Math.round(d.note * 10) / 10).toFixed(1).replace('.', ',') + '</strong> ' + etoilesNote(d.note) +
           ' · ' + d.nombre + ' avis ' + src.nom +

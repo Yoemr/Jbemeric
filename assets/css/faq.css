@@ -116,3 +116,18 @@
   .fq-q { font-size: 14px; gap: 10px }
   .fq-a { padding-left: 0 }
 }
+
+/* ── En colonnes (data-faq-colonnes="3"), 9 décembre 2026 ──────────────────
+   Les questions deviennent des cartes, rangées en colonnes de haut en bas.
+   Une seule colonne sur téléphone, deux sur tablette. */
+.jbe-faq[data-faq-colonnes] .faq-list { max-width: none; columns: 1; column-gap: 14px }
+.jbe-faq[data-faq-colonnes] .fq {
+  break-inside: avoid; margin-bottom: 12px; padding: 0 16px;
+  border: 1px solid var(--faq-filet); border-radius: 12px;
+}
+.jbe-faq[data-faq-colonnes] .fq.open { border-color: var(--faq-accent) }
+.jbe-faq[data-faq-colonnes] .fq-q { padding: 14px 0; font-size: 14.5px }
+.jbe-faq[data-faq-colonnes] .fq-a { padding-left: 0 }
+.jbe-faq[data-faq-colonnes] .fq.open .fq-a { padding-bottom: 16px }
+@media (min-width: 700px) { .jbe-faq[data-faq-colonnes] .faq-list { columns: 2 } }
+@media (min-width: 1100px) { .jbe-faq[data-faq-colonnes="3"] .faq-list { columns: 3 } }

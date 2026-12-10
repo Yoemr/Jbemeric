@@ -153,6 +153,11 @@
 [functions."photo-circuits"]
   schedule = "0 3 * * *"
 
+# Les dimanches de stage ouverts sur la fiche Google (horaires-google.js),
+# chaque nuit à 4 h UTC.
+[functions."horaires-google"]
+  schedule = "0 4 * * *"
+
 # Pages privées : jamais dans les moteurs de recherche (passe SEO du
 # 11 décembre 2026). robots.txt les laisse lisibles pour que ce noindex soit vu.
 [[headers]]

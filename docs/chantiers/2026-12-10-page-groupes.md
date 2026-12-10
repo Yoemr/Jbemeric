@@ -37,7 +37,13 @@ Une ligne : « À partir de 7 ans et 1,30 m, marque à partir de 4 ans, je vois 
 
 Mail « Page Groupes – Réponses complémentaires et photos » (boîte de Yoan). Appliqué le jour même : les formules, l'effectif (6 minimum, 350 déjà accueillis), les circuits (Brignoles en plein air, KIP couvert en soirée, d'autres sur demande), les prestations selon devis, le délai de trois mois au-delà de 50 personnes, la soirée de la vidéo (25 invités, sponsors, orchestre) ; pour les colonies : la pédagogie, six enfants par session, les périodes, les lieux en Provence et partout en France, le partage des rôles avec les animateurs, les papiers. Boutons renommés « Demandez votre devis personnalisé » à sa demande.
 
-Non appliqué, à trancher par Yoan : les références (BMW, Société des Eaux de Marseille, Gemalto, Sermap, Alinéa, Eurocopter : JB demande de vérifier le droit de publier), ses deux photos d'archives (une journée Eurocopter), le mot de l'animatrice (envoyé à Yoan sur WhatsApp), et le formulaire de devis qu'il demande (entreprise ou organisme, effectifs, période, lieu, budget, téléphone obligatoire), qui touche la page Contact.
+Accord de Yoan le même jour, appliqué :
+- **Références** : BMW, Société des Eaux de Marseille, Gemalto, Sermap, Alinéa, Eurocopter, en texte, sous les formules entreprises.
+- **Photos d'archives** de JB (journée Eurocopter) : `assets/images/groupe-eurocopter-chronos.webp` et `groupe-eurocopter-monoplace.webp`, réduites à 1400 px, avec un id (D-212).
+- **Devis de groupe sur la page Contact** : un cadre « Votre devis personnalisé » (organisme, participants, période, lieu, budget) n'apparaît que pour les sujets Entreprise et Colonie ; organisme, participants et téléphone y deviennent obligatoires. Mécanisme général dans `contact-form.js` : `data-sujets` affiche un bloc selon le sujet, `data-requis` et `data-requis-sujets` rendent un champ obligatoire, `data-libelle` envoie la réponse en tête du message (aucun changement côté serveur ni base). Éprouvé : colonie incomplète bloquée, colonie complète envoyée avec les lignes en tête, karting sans téléphone envoyé. Aucun texte de la page Contact en base.
+- Accusé de réception envoyé à JB depuis la boîte de Yoan.
+
+Reste : le mot de l'animatrice (chez Yoan, sur WhatsApp).
 
 ## En attente
 

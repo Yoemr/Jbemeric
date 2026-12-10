@@ -79,6 +79,42 @@
       }
     }
 
+    // ── Champs selon le sujet (10 décembre 2026, devis de groupe) ───────────
+    // Tout élément portant data-sujets="entreprise colonie" n'apparaît que pour
+    // ces sujets ; un champ data-requis qu'il contient devient obligatoire, et
+    // data-requis-sujets rend obligatoire un champ toujours visible (le
+    // téléphone). Un champ caché n'est jamais obligatoire : le navigateur
+    // bloquerait l'envoi sur un champ qu'on ne voit pas.
+    function liste(el, attr) { return (el.getAttribute(attr) || '').split(/\s+/) }
+    function selonSujet() {
+      var s = valeur(form, 'sujet')
+      var blocs = form.querySelectorAll('[data-sujets]')
+      for (var b = 0; b < blocs.length; b++) {
+        var voir = s && liste(blocs[b], 'data-sujets').indexOf(s) !== -1
+        blocs[b].hidden = !voir
+        var champs = blocs[b].querySelectorAll('[data-requis]')
+        for (var c = 0; c < champs.length; c++) champs[c].required = voir
+      }
+      var cond = form.querySelectorAll('[data-requis-sujets]')
+      for (var d = 0; d < cond.length; d++) cond[d].required = !!s && liste(cond[d], 'data-requis-sujets').indexOf(s) !== -1
+    }
+    if (choix) choix.addEventListener('change', selonSujet)
+    selonSujet()
+
+    // Les champs visibles portant data-libelle partent en tête du message,
+    // une ligne chacun : JB les lit dans son mail et dans son tableau de bord.
+    function enTete() {
+      var lignes = []
+      var champs = form.querySelectorAll('[data-libelle]')
+      for (var e = 0; e < champs.length; e++) {
+        var bloc = champs[e].closest('[data-sujets]')
+        if (bloc && bloc.hidden) continue
+        var v = String(champs[e].value || '').trim()
+        if (v) lignes.push(champs[e].getAttribute('data-libelle') + ' : ' + v)
+      }
+      return lignes.length ? lignes.join('\n') + '\n\n' : ''
+    }
+
     form.addEventListener('submit', function (ev) {
       // Sans ceci, le navigateur recharge la page et le message est perdu.
       ev.preventDefault()
@@ -94,6 +130,16 @@
         afficher(zone, 'Il manque votre prénom, votre nom, votre email ou votre message.', 'err')
         return
       }
+      // Un champ devenu obligatoire par le sujet (devis de groupe).
+      var requis = form.querySelectorAll('[required]')
+      for (var r = 0; r < requis.length; r++) {
+        if (!String(requis[r].value || '').trim()) {
+          var lab = form.querySelector('label[for="' + requis[r].id + '"]')
+          afficher(zone, 'Il manque : ' + (lab ? lab.textContent.replace(/\s*\*\s*$/, '') : requis[r].name) + '.', 'err')
+          return
+        }
+      }
+      message = enTete() + message
 
       // ── L'envoi direct, depuis le site (19 novembre 2026) ─────────────────
       // La fonction contact-envoyer range le message dans le dashboard de JB
@@ -109,6 +155,7 @@
         afficher(zone, '<strong>Message envoyé.</strong><br>JB vous répond rapidement, par email ou par téléphone. '
           + 'Pour une date proche, appelez-le au <a href="tel:' + TEL_JB + '" style="color:inherit">' + TEL_LU + '</a>.', 'ok')
         form.reset()
+        selonSujet()   // reset() ne déclenche pas « change » : les champs du devis se replient
       }).catch(function () {
         secours()
       }).then(function () {

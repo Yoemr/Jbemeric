@@ -15,7 +15,7 @@ Cinq blocs. Le haut de page vient d'`academie.css`, le reste de `groupes.css`.
 1. **Haut de page** : « Karting en groupe », une phrase, deux boutons (Entreprises et CE, Colonies et centres).
 2. **Entreprises** (`#entreprises`, fond sombre) : la vidéo de la soirée karting (`fDfKSUysAcc`, confirmée par Yoan le 10 décembre comme celle des retrouvailles), les formules, le devis.
 3. **Colonies** (`#colonies`, fond clair, vidéo à droite) : la présentation de la piste de Poullaouen pour une colonie (`9CetfUR_MrU`, à confirmer), l'âge, le devis.
-4. **Qui vous encadre** : une bande courte, médaillon de JB, texte partagé `formateur-recit`, liens vers le Palmarès et vers la journée de l'Académie. Le palmarès détaillé reste sur sa page.
+4. **Qui vous encadre** : une bande courte, médaillon de JB, texte partagé `formateur-recit`, lien vers la journée de l'Académie ; à droite, le palmarès à la une de l'Académie (`palmares-une.js`, tenu à jour depuis la page Palmarès) et son bouton. Le palmarès en entier reste sur sa page.
 5. **Le devis** : deux boutons et le téléphone.
 
 Retirés : le déroulé, l'équipement, la sécurité, les circuits, la FAQ, les vidéos tirées au sort. Ils sont sur l'Académie.

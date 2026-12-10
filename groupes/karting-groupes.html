@@ -120,9 +120,23 @@
     <!-- Texte partagé avec l'Académie (data-jbe-cle) : JB le corrige une fois, les pages suivent. -->
     <p class="fm-recit" id="formateur-recit" data-jbe-cle="formateur-recit">Depuis 1989, l'Académie a formé plusieurs centaines de pilotes, du gamin de sept ans qui découvre le Karting, jusqu'au coureur licencié FFSA qui défend ses chronos en compétition. La méthode n'a pas changé depuis le premier jour : on évalue, on corrige, on valide.</p>
     <div class="grp-jb-liens">
-      <a class="ac-vid-chan" data-route="palmares" href="/paddock/palmares.html" id="grp-jb-palmares">40 ans de compétition, le palmarès →</a>
       <a class="ac-vid-chan" href="/academie.html#deroule" id="grp-jb-journee">La journée type à l’Académie →</a>
     </div>
+  </div>
+  <!-- Le palmarès à la une, repris de l'Académie : palmares-une.js le tient à jour depuis la page Palmarès. -->
+  <div class="fp-formateur grp-jb-pal">
+      <div class="ac-pal" id="palmares-academie">
+      <div class="ac-pal-head">
+        <h2 class="sh"><em>40 ans</em> de compétition</h2>
+        <div class="rubrik">Palmarès · 1986 → 2026</div>
+      </div>
+      <div class="ac-pal-list" data-palmares-une data-jbe-externe>
+        <div class="ac-pal-item"><div class="ac-pal-yr">1988</div><div class="ac-pal-body"><div class="ac-pal-titre">Championnat de France Formule Ford</div></div></div>
+        <div class="ac-pal-item"><div class="ac-pal-yr">1998</div><div class="ac-pal-body"><div class="ac-pal-titre">Vainqueur Coupe Barquette Hommell</div></div></div>
+        <div class="ac-pal-item"><div class="ac-pal-yr">2012</div><div class="ac-pal-body"><div class="ac-pal-titre">Vainqueur général Formule Renault Classic</div></div></div>
+      </div>
+    </div>
+    <a class="ac-pal-cta" data-route="palmares" href="/paddock/palmares.html">En savoir plus sur le palmarès de JB Emeric →</a>
   </div>
 </section>
 
@@ -143,6 +157,7 @@
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/site-data.js"></script>
 <script src="assets/js/videos.js"></script>
+<script src="assets/js/palmares-une.js"></script>
 <script type="module" src="assets/js/live-editor.js"></script>
 <script id="jbe-content-cache" type="application/json">{}</script>
 </body>

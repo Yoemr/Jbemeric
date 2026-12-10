@@ -160,3 +160,13 @@ Mot de Yoan, 11 août 2026 : « reste à réfléchir à la partie business plan,
 ## Wero au Crédit Mutuel (recherche du 8 décembre 2026, demande de JB, aucun contrat)
 
 Wero se paie en ligne depuis 2026, mais l'accès des commerçants français est encore en cours de déploiement. Au Crédit Mutuel, la voie serait Monetico (offre associations, avant Wero : 75 à 350 € HT à l'ouverture, puis 7 à 50 € HT par mois, plus les commissions) ; aucune source ne confirme encore que Monetico accepte Wero, ni de tarif Wero pour les commerçants après 2026 (estimations non officielles de 0,2 à 0,5 % par paiement). Trois questions à poser au conseiller de l'association : Monetico accepte-t-il Wero ? Quel abonnement et quelle commission pour une association ? Les frais fixes s'ajoutent-ils à PayPal ou le remplacent-ils ? Sources : creditmutuel.fr (Monetico associations, Wero), ecommerce-nation.fr (Wero e-commerce).
+
+---
+
+## Revoir l'édition des textes sur le site (idée de Yoan, 10 décembre 2026, à réfléchir)
+
+Point de départ : JB était connecté au site sans le savoir (demande n° 10 de son assistant, 9 décembre). Ce que Yoan n'aime pas ou remet en question dans l'éditeur actuel (`live-editor.js`) :
+- la barre de menu blanche ajoutée en haut des pages quand JB est connecté : « c'est moche » ;
+- le bouton Sauvegarder : pertinence à revoir, maintenant que l'assistant modifie les textes ;
+- l'édition au survol, active en permanence : risque d'erreurs.
+Piste de Yoan : un bouton crayon ; au clic, le pointeur devient un crayon et l'édition s'active, seulement à ce moment-là. À cadrer en fiche avant tout code.

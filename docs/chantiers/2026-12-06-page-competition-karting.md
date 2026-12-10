@@ -74,3 +74,5 @@ Le formateur et ses photos, la grille des cinq niveaux, les chiffres (tous sur l
 ## Hors de cette fiche
 
 Les autres pages. La sortie du masquage (route, périmètre, 301) se fait en fin de chantier, sur accord de Yoan.
+
+**10 décembre, tâche n° 11** dans l'assistant de JB : « La page Compétition karting et vos offres de compétition ». Il parcourt la page d'essai, explique les quatre offres (P1 à P4), et répond au problème du prix unique de 290 € (enfant, adulte et compétition) : la séance compétition doit être une offre distincte, avec son propre contenu et son propre prix.

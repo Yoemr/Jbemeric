@@ -56,6 +56,23 @@ const PAR_JOUR      = 1     // mises en ligne sur main par jour
 const PROD          = 'origin/main'
 const FUSEAU        = 'Europe/Paris'
 
+// Ce qui ne change rien pour un visiteur. Les deux scripts de construction
+// (build-cache.js, contexte.js) restent dehors : ils font le site.
+function sansEffet(f) {
+  if (f === 'outil-dev/build-cache.js' || f === 'outil-dev/contexte.js') return false
+  return /^(docs\/|old\/|outil-dev\/|\.claude\/)/.test(f) || f === 'CLAUDE.md'
+}
+// Les fichiers changés entre ce que main a en ligne et ce qui part. null si
+// on ne sait pas (première mise en ligne, commit inconnu) : la porte laisse
+// alors passer, comme avant.
+function fichiersChanges(avant, apres) {
+  if (!avant || !apres || /^0+$/.test(avant)) return null
+  try {
+    return execFileSync('git', ['diff', '--name-only', avant, apres], { cwd: RACINE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      .split('\n').filter(Boolean)
+  } catch { return null }
+}
+
 function duReflog() {
   const vus = []
   // Seul main coûte. Les pushes de branche ne sont plus enregistrés : chacun
@@ -128,6 +145,17 @@ function main() {
   if (args.includes('--peut-on')) {
     const cible = args[args.indexOf('--peut-on') + 1] || ''
     if (cible !== 'refs/heads/main') return          // branche de travail : gratuit
+    // Une mise en ligne qui ne change rien pour un visiteur (que des notes ou
+    // des outils de test) coûte quand même 15 crédits : elle est refusée.
+    // Le 7 décembre 2026, une publication n'emportait que des notes (Yoan :
+    // « éviter de gaspiller des push »).
+    const avant = args[args.indexOf('--peut-on') + 2], apres = args[args.indexOf('--peut-on') + 3]
+    const changes = fichiersChanges(avant, apres)
+    if (changes && changes.length && changes.every(sansEffet)) {
+      console.error(`\n  MISE EN LIGNE REFUSEE   rien ne change pour un visiteur : ${changes.length} fichier(s), tous des notes ou des outils de test.`)
+      console.error(`  Pousser sur la branche reste libre. Passer outre : git push --no-verify (Yoan)\n`)
+      process.exit(1)
+    }
     if (e.possibles <= 0) {
       console.error(`\n  MISE EN LIGNE REFUSEE   ${e.depense} credits sur ${CREDITS_CYCLE} deja pris (cycle ${e.debut} au ${e.fin}).`)
       console.error(`                          La reserve de ${RESERVE} credits est gardee pour une urgence.`)

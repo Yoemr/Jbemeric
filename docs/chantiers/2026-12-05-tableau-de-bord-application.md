@@ -75,3 +75,13 @@ Construit dans le vrai tableau de bord (`assets/js/gestion-agenda.js`, premier o
 - **Écrire aux familles** (D-233) : bouton dans l'écran d'un stage qui a des inscrits ; texte libre, aperçu du mail final, envoi un par famille. Serveur : `ecrireAuxFamilles` dans `_messages.js`, actions `familles-apercu` et `familles-envoyer` de `message-repondre`, route assistant `POST stages/{id}/familles`, outil `ecrire_aux_familles`. Appel commun des fonctions du site depuis le tableau de bord : `JBE.fonction(nom, corps)`.
 - **Thème clair** (D-234), à la demande de JB.
 - Vérifié : parcours « Calendrier : écrire aux familles, aperçu puis envoi » (contrôle négatif fait : un envoi qui part avant l'aperçu est vu) ; fonction serveur seule, Brevo simulé (deux enfants d'une famille : un mail ; site d'essai : un seul mail vers Yoan) ; tous les parcours du tableau de bord passent ; captures ordinateur et téléphone.
+
+## Quatrième passe, 6 décembre 2026 : Aujourd'hui, Clients, lisibilité
+
+- **Aujourd'hui** : chaque ligne est un bouton qui ouvre la chose elle-même (le message, le jour du stage dans le Calendrier, les bons), par les adresses précises (`data-aller` et `data-detail`, gérés une fois dans `gestion.js`).
+- **Clients** : la fiche d'une personne montre son téléphone et son adresse en grand, avec « Appeler », « Écrire un mail » et « Répondre à son message » ; chaque ligne de son histoire ouvre la chose.
+- **Lisibilité** : base à 17 pixels, chaque petite taille du tableau de bord montée d'un cran (41 règles), recherche à 16 pixels.
+- Vérifié : parcours « une ligne ouvre la chose » (contrôle négatif fait : une ligne qui perd son détail est vue) ; tous les parcours du tableau de bord passent ; captures ordinateur et téléphone.
+- **Listes sur téléphone** (Messages, Réservations, Bons, Réglages) : chaque ligne devient une carte, toutes ses colonnes sous leur titre (`data-l` posé par `gestion.js`), boutons Modifier et Supprimer de 44 pixels ; sur ordinateur, titres de colonnes et boutons agrandis ; les sous-onglets ne se cassent plus. Parcours « téléphone : une ligne de liste montre toutes ses colonnes » (contrôle négatif fait : une colonne cachée est vue).
+- **Formulaires** : seul le milieu de la fenêtre défile (`g-modale-defile`), la tête et les boutons Annuler et Enregistrer restent visibles, plus aucun champ visible sous les boutons ; titres de champs en lettres normales de 17 pixels.
+- **Fin de passe** : un tableau rangé dans une cellule (barème des Tarifs) reste un tableau sur téléphone ; les champs vides ne s'affichent plus dans les cartes ; prix proposés du barème en bleu (le jaune était illisible sur blanc) ; dernières tailles en dur des scripts agrandies. Toutes les listes, Réglages compris, regardées sur ordinateur et téléphone.

@@ -32,7 +32,7 @@
 body {
   margin: 0; background: var(--g-fond); color: var(--g-texte);
   font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-  font-size: 15px; line-height: 1.6;
+  font-size: 17px; line-height: 1.6;
 }
 
 /* ── Barre du haut ─────────────────────────────────────────────────────── */
@@ -43,7 +43,7 @@ body > .g-barre {
 }
 .g-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px }
 .g-logo em { color: var(--g-or); font-style: normal }
-.g-qui { margin-left: auto; font-family: var(--g-mono); font-size: 11px; color: var(--g-nav-texte) }
+.g-qui { margin-left: auto; font-family: var(--g-mono); font-size: 14px; color: var(--g-nav-texte) }
 .g-qui a { color: var(--g-nav-texte); text-decoration: none; margin-left: 14px }
 .g-qui a:hover { color: var(--g-or) }
 
@@ -56,7 +56,7 @@ body > .g-barre {
 .g-onglet {
   border: none; background: none; cursor: pointer;
   padding: 14px 20px; margin-bottom: -1px;
-  font-family: var(--g-mono); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+  font-family: var(--g-mono); font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase;
   color: var(--g-gris); border-bottom: 2px solid transparent;
   transition: color .15s, border-color .15s;
 }
@@ -95,11 +95,15 @@ body > .g-barre {
 .g-carte-nombre { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; color: var(--g-gris2) }
 .g-carte-active .g-carte-nombre { color: var(--g-accent) }
 .g-carte-titre { font-size: 16px; font-weight: 500 }
-.g-carte-liste { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.7 }
+.g-carte-liste { margin: 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.5 }
+/* Une ligne de carte ouvre la chose elle-même (Aujourd'hui, 6 décembre 2026). */
+.g-carte-ligne { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--g-bord); padding: 10px 2px; min-height: 48px; color: var(--g-texte); font: inherit; cursor: pointer }
+.g-carte-ligne:hover { color: var(--g-accent) }
+.g-carte-fleche { margin-left: auto; font-size: 22px; color: var(--g-accent); line-height: 1 }
 .g-carte-aller { align-self: flex-start; margin-top: auto }
 
 /* ── Les fiches (une date, un client) ─────────────────────────────────── */
-.g-fiche-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; font-size: 15px }
+.g-fiche-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; font-size: 17px }
 .g-fiche-table td, .g-fiche-table th { padding: 9px 10px }
 .g-jour { display: flex; gap: 8px; align-items: center; margin-top: 6px }
 .g-jour .g-champ { flex: 1 }
@@ -111,12 +115,22 @@ body > .g-barre {
 }
 .g-client:hover { border-color: rgba(255,207,0,.4) }
 .g-client-nom { font-size: 16px; font-weight: 600 }
-.g-client-detail { font-size: 13px; color: var(--g-gris) }
-.g-pastille { font-size: 11px; font-weight: 600; color: var(--g-sur-or); background: var(--g-or); border-radius: 8px; padding: 1px 7px; margin-left: 4px }
-.g-histoire { display: flex; flex-direction: column; gap: 12px }
-.g-histoire-ligne { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 14px }
-.g-histoire-quand { color: var(--g-gris2); font-family: var(--g-mono); font-size: 11px; padding-top: 3px }
-.g-histoire-texte { color: var(--g-gris); white-space: pre-wrap; margin-top: 2px; max-height: 6.5em; overflow: hidden }
+.g-client-detail { font-size: 15px; color: var(--g-gris) }
+.g-pastille { font-size: 14px; font-weight: 600; color: var(--g-sur-or); background: var(--g-or); border-radius: 8px; padding: 1px 7px; margin-left: 4px }
+.g-histoire { display: flex; flex-direction: column }
+.g-histoire-titre { font-size: 19px; margin: 18px 0 4px }
+.g-histoire-ligne { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 12px; align-items: start; font-size: 17px; width: 100%; text-align: left;
+  background: none; border: none; border-top: 1px solid var(--g-bord); padding: 12px 2px; color: var(--g-texte); font-family: inherit; cursor: pointer }
+.g-histoire-ligne:hover { color: var(--g-accent) }
+.g-histoire-quand { color: var(--g-gris); font-size: 15px; padding-top: 2px }
+.g-histoire-texte { display: block; color: var(--g-gris); white-space: pre-wrap; margin-top: 2px; max-height: 6.5em; overflow: hidden }
+/* La fiche d'un client : de quoi le joindre, en grand (6 décembre 2026). */
+.g-joindre { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px }
+.g-joindre-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: var(--g-carte2); border-radius: 12px; padding: 12px 14px }
+.g-joindre-quoi { flex-basis: 100%; color: var(--g-gris); font-size: 15px }
+.g-joindre-valeur { font-size: 22px; font-weight: 600; overflow-wrap: anywhere; margin-right: auto }
+.g-joindre-btn { min-height: 48px; display: inline-flex; align-items: center; font-size: 16px; text-decoration: none }
+.g-joindre-repondre { min-height: 56px; font-size: 17px }
 
 /* ── L'Agenda en calendrier (gestion-agenda.js) ──────────────────────────
    Maquette du 5 décembre 2026 : pour JB, 65 ans, qui voit mal. Texte de 18
@@ -161,7 +175,7 @@ body > .g-barre {
 .g-ag-chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px }
 .g-ag-chiffres div { background: var(--g-carte2); border-radius: 12px; padding: 10px 12px }
 .g-ag-chiffres b { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; line-height: 1; color: var(--g-accent); white-space: nowrap }
-.g-ag-chiffres span { font-size: 15px; color: var(--g-gris) }
+.g-ag-chiffres span { font-size: 17px; color: var(--g-gris) }
 .g-ag-jauge { height: 14px; border-radius: 7px; background: var(--g-carte2); overflow: hidden; margin-bottom: 16px }
 .g-ag-jauge i { display: block; height: 100%; background: var(--g-or) }
 .g-ag-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
@@ -189,7 +203,7 @@ body > .g-barre {
 .g-ag-texte:focus { outline: 3px solid var(--g-or); outline-offset: 1px }
 .g-ag-mail { border: 2px solid var(--g-bord2); border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-size: 18px; line-height: 1.5 }
 .g-ag-mail p { margin: 0 0 8px }
-.g-ag-mail small { display: block; color: var(--g-gris); font-size: 15px }
+.g-ag-mail small { display: block; color: var(--g-gris); font-size: 17px }
 .g-ag-mail-texte { border-top: 1px solid var(--g-bord2); padding-top: 12px; margin-top: 6px }
 .g-ag-rassure { background: var(--g-carte2); border-radius: 12px; padding: 12px 14px; color: var(--g-gris); font-size: 16px; margin: 10px 0 16px }
 .g-ag-bandeau {
@@ -217,7 +231,7 @@ body > .g-barre {
 .g-page { padding: clamp(20px,3vw,32px); max-width: 1400px; margin: 0 auto }
 .g-tete { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px }
 .g-tete h2 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; margin: 0; letter-spacing: .5px }
-.g-compte { margin: 2px 0 0; font-family: var(--g-mono); font-size: 11px; color: var(--g-gris) }
+.g-compte { margin: 2px 0 0; font-family: var(--g-mono); font-size: 14px; color: var(--g-gris) }
 .g-tete .g-btn { margin-left: auto }
 
 .g-attente, .g-vide, .g-erreur {
@@ -228,11 +242,11 @@ body > .g-barre {
 
 /* ── Le tableau ────────────────────────────────────────────────────────── */
 .g-table-cadre { border: 1px solid var(--g-bord); border-radius: 8px; overflow: auto }
-.g-table { width: 100%; border-collapse: collapse; font-size: 14px }
+.g-table { width: 100%; border-collapse: collapse; font-size: 16px }
 .g-table th {
   text-align: left; padding: 12px 14px;
-  font-family: var(--g-mono); font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase;
-  color: var(--g-gris2); font-weight: 500;
+  font-family: var(--g-mono); font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--g-gris); font-weight: 500;
   background: var(--g-carte2); border-bottom: 1px solid var(--g-bord);
   position: sticky; top: 0;
 }
@@ -245,24 +259,24 @@ body > .g-barre {
 .g-tag {
   display: inline-block; margin: 2px 4px 2px 0; padding: 3px 9px; border-radius: 3px;
   background: rgba(255,207,0,.12); color: var(--g-accent);
-  font-family: var(--g-mono); font-size: 10px;
+  font-family: var(--g-mono); font-size: 13px;
 }
 .g-fade { color: var(--g-gris2); font-style: italic }
-.g-oui  { color: var(--g-vert); font-family: var(--g-mono); font-size: 11px }
-.g-non  { color: var(--g-gris2); font-family: var(--g-mono); font-size: 11px }
-.g-lien { color: var(--g-accent); font-family: var(--g-mono); font-size: 11px }
+.g-oui  { color: var(--g-vert); font-family: var(--g-mono); font-size: 14px }
+.g-non  { color: var(--g-gris2); font-family: var(--g-mono); font-size: 14px }
+.g-lien { color: var(--g-accent); font-family: var(--g-mono); font-size: 14px }
 
 /* ── Boutons ───────────────────────────────────────────────────────────── */
 .g-btn {
   border: 1px solid var(--g-bord2); background: none; color: var(--g-texte);
   cursor: pointer; border-radius: 6px; padding: 11px 18px;
-  font-family: var(--g-mono); font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
+  font-family: var(--g-mono); font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase;
   transition: border-color .15s, background .15s, color .15s;
 }
 .g-btn:hover { border-color: var(--g-bord2); background: rgba(var(--g-encre),.05) }
 .g-btn-or { background: var(--g-or); border-color: var(--g-accent); color: var(--g-sur-or); font-weight: 500 }
 .g-btn-or:hover { filter: brightness(1.08); background: var(--g-or) }
-.g-btn-mini { padding: 7px 12px; font-size: 9px }
+.g-btn-mini { padding: 10px 14px; font-size: 13px; min-height: 44px }
 .g-btn-rouge { border-color: rgba(239,68,68,.45); color: var(--g-rouge-texte) }
 .g-btn-rouge:hover { background: rgba(239,68,68,.14) }
 
@@ -277,7 +291,12 @@ body > .g-barre {
 .g-modale-boite {
   width: 100%; max-width: 720px;
   background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 10px;
+  /* La boîte tient dans l'écran : la tête et les boutons restent visibles,
+     seul le milieu défile (6 décembre 2026). */
+  display: flex; flex-direction: column; max-height: calc(100dvh - 2 * clamp(12px,4vh,48px));
 }
+.g-modale-tete, .g-modale-pied { flex: none }
+.g-modale-defile { flex: 1 1 auto; min-height: 0; overflow: auto; padding-top: 8px }
 .g-modale-tete {
   display: flex; align-items: center; gap: 16px;
   padding: 18px 22px; border-bottom: 1px solid var(--g-bord);
@@ -292,23 +311,20 @@ body > .g-barre {
 .g-modale-pied {
   display: flex; gap: 10px; justify-content: flex-end;
   padding: 16px 22px; border-top: 1px solid var(--g-bord);
-  position: sticky; bottom: 0; background: var(--g-carte);
+  background: var(--g-carte); border-radius: 0 0 10px 10px;
 }
 
 /* ── Les champs ────────────────────────────────────────────────────────── */
 .g-groupe { display: flex; flex-direction: column; gap: 7px }
-.g-label {
-  font-family: var(--g-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--g-gris);
-}
-.g-requis { color: var(--g-accent); letter-spacing: 1px }
-.g-aide { font-size: 12.5px; color: var(--g-gris2); line-height: 1.55; margin-top: -2px }
+.g-label { font-size: 17px; font-weight: 600; color: var(--g-texte) }
+.g-requis { color: var(--g-accent); font-size: 14px; font-weight: 500; margin-left: 4px }
+.g-aide { font-size: 15px; color: var(--g-gris); line-height: 1.55; margin-top: -2px }
 
 .g-champ {
   width: 100%; padding: 12px 14px;
   background: var(--g-champ); color: var(--g-texte);
   border: 1px solid var(--g-bord); border-radius: 6px;
-  font-family: inherit; font-size: 14.5px; line-height: 1.6;
+  font-family: inherit; font-size: 17px; line-height: 1.6;
 }
 .g-champ:focus { outline: none; border-color: rgba(255,207,0,.5) }
 textarea.g-champ { resize: vertical; min-height: 90px }
@@ -318,31 +334,31 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-case {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
   padding: 9px 14px; border: 1px solid var(--g-bord); border-radius: 6px;
-  font-size: 13.5px; color: var(--g-gris);
+  font-size: 16px; color: var(--g-gris);
   transition: border-color .15s, color .15s, background .15s;
 }
 .g-case:hover { border-color: var(--g-bord2); color: var(--g-texte) }
 .g-case.coche { border-color: rgba(255,207,0,.5); background: rgba(255,207,0,.08); color: var(--g-texte) }
 .g-case input { accent-color: var(--g-accent); width: 16px; height: 16px }
 
-.g-bascule { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px }
+.g-bascule { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 16px }
 .g-bascule input { accent-color: var(--g-accent); width: 18px; height: 18px }
 
 /* Le champ photo (type « image ») */
 .g-image { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
 .g-image-apercu { width: 160px; height: 100px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(var(--g-encre),.15) }
 .g-image-choisir, .g-image-retirer {
-  font-size: 14px; padding: 9px 14px; border-radius: 6px; cursor: pointer;
+  font-size: 16px; padding: 9px 14px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--g-or); color: var(--g-accent); background: transparent;
 }
 .g-image-retirer { border-color: rgba(var(--g-encre),.25); color: inherit }
-.g-image-etat { font-size: 13px; opacity: .8; flex-basis: 100% }
+.g-image-etat { font-size: 15px; opacity: .8; flex-basis: 100% }
 
 /* ── Le message ────────────────────────────────────────────────────────── */
 .g-message {
   position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 90px);
   padding: 13px 22px; border-radius: 8px; z-index: 200;
-  font-size: 14px; opacity: 0; pointer-events: none;
+  font-size: 16px; opacity: 0; pointer-events: none;
   transition: transform .28s, opacity .28s;
   background: var(--g-carte2); border: 1px solid var(--g-bord2);
   max-width: min(560px, 92vw);
@@ -352,20 +368,35 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-message.ok  { border-color: rgba(34,197,94,.45); color: var(--g-vert-texte) }
 
 @media (max-width: 720px) {
-  .g-table th:nth-child(3), .g-table td:nth-child(3) { display: none }
-  .g-actions { flex-direction: column; gap: 6px }
+  /* Sur téléphone, chaque ligne d'une liste devient une carte : toutes ses
+     colonnes, chacune précédée de son titre, et des boutons pleine largeur. */
+  /* Seule la liste elle-même devient des cartes : un tableau rangé dans une
+     cellule (le barème des Tarifs) reste un tableau, qui défile de côté. */
+  .g-table-cadre { overflow: visible; border: none; background: none; box-shadow: none }
+  .g-table-cadre > .g-table, .g-table-cadre > .g-table > tbody, .g-table-cadre > .g-table > tbody > tr, .g-table-cadre > .g-table > tbody > tr > td { display: block; width: 100% }
+  .g-table-cadre > .g-table > thead { display: none }
+  .g-table-cadre > .g-table > tbody > tr { background: var(--g-carte); border: 1px solid var(--g-bord); border-radius: 12px; box-shadow: var(--g-ombre); margin-bottom: 12px; padding: 6px 14px }
+  .g-table-cadre > .g-table > tbody > tr > td { border-bottom: 1px solid var(--g-bord); padding: 10px 0 }
+  .g-table-cadre > .g-table > tbody > tr > td:last-child { border-bottom: none }
+  .g-table-cadre > .g-table > tbody > tr > td[data-l]::before { content: attr(data-l); display: block; color: var(--g-gris); font-size: 14px; margin-bottom: 2px }
+  .g-table-cadre > .g-table > tbody > tr > td[data-l]:empty { display: none }
+  .g-table td table { display: block; max-width: 100%; overflow-x: auto }
+  .g-actions { flex-direction: row; flex-wrap: wrap; gap: 8px; white-space: normal }
+  .g-actions .g-btn { flex: 1 1 140px }
+  .g-onglet { white-space: nowrap }
   /* Sur téléphone, les espaces passent en bas, comme une application. */
   .g-espaces {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 0;
     background: var(--g-nav);
   }
-  .g-espace { flex: 1; flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 12px; border: none; border-radius: 8px }
+  .g-espace { flex: 1; flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 15px; border: none; border-radius: 8px }
   .g-espace.actif { background: var(--g-nav-actif) }
   .g-espace-icone { font-size: 20px }
   .g-espaces + .g-onglets { border-top: none; overflow-x: auto; flex-wrap: nowrap }
   .g-page { padding-bottom: 90px }
-  .g-histoire-ligne { grid-template-columns: 1fr; gap: 2px }
+  .g-histoire-ligne { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px }
+  .g-histoire-quand { grid-column: 1 / -1 }
 }
 
 /* ── La veille ─────────────────────────────────────────────────────────────
@@ -397,14 +428,14 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 
 .g-pied-titre {
   font-family: 'DM Mono', monospace;
-  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
   color: rgba(var(--g-encre),.32);
   margin-bottom: 10px;
 }
 
 .g-sources { list-style: none; margin: 0; padding: 0 }
 .g-sources li {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.9;
   color: rgba(var(--g-encre),.38);
   overflow-wrap: anywhere;
@@ -412,21 +443,21 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-sources a { color: rgba(var(--g-encre),.55); text-decoration: none; border-bottom: 1px solid rgba(var(--g-encre),.14) }
 .g-sources a:hover { color: var(--g-fort) }
 
-.g-pied-vide { font-size: 11px; color: rgba(var(--g-encre),.3); margin: 0 }
+.g-pied-vide { font-size: 14px; color: rgba(var(--g-encre),.3); margin: 0 }
 
 /* Le reglage d'horizon, dans l'en-tete de la Veille. */
 .g-tete-reglage { margin-left: auto; margin-right: 14px }
 
 .g-reglage {
   font-family: 'DM Mono', monospace;
-  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
   color: rgba(var(--g-encre),.42);
   display: inline-flex; align-items: center; gap: 8px;
 }
 
 .g-select {
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
+  font-size: 14px;
   background: rgba(var(--g-encre),.06);
   color: var(--g-fort);
   border: 1px solid rgba(var(--g-encre),.14);
@@ -442,12 +473,15 @@ textarea.g-champ { resize: vertical; min-height: 90px }
   background: rgba(var(--g-encre),.04);
   border-left: 2px solid rgba(255,207,0,.4);
   border-radius: 0 6px 6px 0;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
   color: rgba(var(--g-encre),.55);
 }
 .g-modale-sous strong { color: var(--g-fort); font-weight: 600 }
-.g-modale-sous a { color: rgba(255,207,0,.75) }
+.g-modale-sous a { color: var(--g-accent) }
+/* La fiche d'un client se lit en pleine encre, sans le cadre d'introduction. */
+.g-modale-sous:has(.g-joindre) { background: none; border-left: none; padding: 0; color: var(--g-texte) }
+.g-modale-sous a.g-btn { color: var(--g-texte); border-color: var(--g-texte) }
 
 /* ── La barre : recherche et listes deroulantes ────────────────────────────
    Demande de Yoan du 11 aout : « des categories et des listes deroulantes,
@@ -472,7 +506,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-cherche { position: relative; flex: 0 1 320px; min-width: 200px }
 .g-cherche-loupe {
   position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-  font-size: 15px; color: rgba(var(--g-encre),.3); pointer-events: none;
+  font-size: 17px; color: rgba(var(--g-encre),.3); pointer-events: none;
 }
 .g-cherche input {
   width: 100%;
@@ -502,7 +536,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
   border-radius: 7px;
   color: rgba(var(--g-encre),.72);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 15px;
   cursor: pointer;
   white-space: nowrap;
   transition: border-color .15s, background .15s, color .15s;
@@ -522,9 +556,9 @@ textarea.g-champ { resize: vertical; min-height: 90px }
   border-radius: 999px;
   color: var(--g-sur-or);
   font-family: 'DM Mono', monospace;
-  font-size: 10px; font-weight: 600;
+  font-size: 13px; font-weight: 600;
 }
-.g-liste-fleche { font-size: 10px; color: rgba(var(--g-encre),.4) }
+.g-liste-fleche { font-size: 13px; color: rgba(var(--g-encre),.4) }
 .g-liste.ouverte .g-liste-fleche { transform: rotate(180deg) }
 
 /* Le panneau deplie */
@@ -549,7 +583,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
   border-radius: 6px;
   color: var(--g-fort);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
 }
 .g-liste-cherche::placeholder { color: rgba(var(--g-encre),.28) }
 .g-liste-cherche:focus { outline: none; border-color: var(--g-accent) }
@@ -560,7 +594,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
   display: flex; align-items: center; gap: 9px;
   padding: 6px 8px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 15px;
   color: rgba(var(--g-encre),.68);
   cursor: pointer;
   user-select: none;
@@ -571,14 +605,14 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 .g-opt-nom { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .g-opt-n {
   font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-size: 13px;
   color: rgba(var(--g-encre),.3);
 }
 .g-opt.pris .g-opt-n { color: rgba(255,207,0,.75) }
 
 .g-liste-rien {
   padding: 12px 8px;
-  font-size: 12px;
+  font-size: 15px;
   color: rgba(var(--g-encre),.35);
 }
 
@@ -591,7 +625,7 @@ textarea.g-champ { resize: vertical; min-height: 90px }
   border-top: 1px solid rgba(var(--g-encre),.09);
   color: rgba(255,207,0,.8);
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 14px;
   cursor: pointer;
 }
 .g-liste-effacer:hover { color: var(--g-fort) }
@@ -608,3 +642,6 @@ textarea.g-champ { resize: vertical; min-height: 90px }
 /* Le pont vers l'assistant ChatGPT (fiche 2026-12-06-chatgpt-ecrans) : un
    lien qui a l'air d'un bouton, au bleu du site. */
 .g-ag-pont { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 10px; border-color: var(--g-accent); color: var(--g-accent); background: var(--g-carte) }
+
+/* Le code d'un bon ou d'un avoir, à recopier sur le bon papier (gestion-bons.js). */
+.g-code-grand { display: inline-block; margin: 8px 0; font-family: 'DM Mono', Menlo, monospace; font-size: 30px; letter-spacing: 3px; background: #FFCF00; color: #040a1e; padding: 10px 16px; border-radius: 6px }

@@ -46,6 +46,14 @@ Yoan ajoute au chantier « Prochaines journées », « Voir avant de s'inscrire 
 
 Ordre visé : haut de page, formateur et forfaits, niveaux et journée, prochaines journées, vidéos, FAQ, avis pilotes.
 
+**Prochaines journées** (planche `Dates`) : photo « Offrir une journée » à gauche (inclus, boutons Offrir et Appeler), dates à droite en cartes bleu marine, deux par ligne, avec filtres Toutes / Enfant / Adulte, jauge des places, prix de la date, Réserver. Le nombre de cartes suit les dates réelles (`dates.js`).
+
+**Photo de chaque journée** (accord de Yoan du 9 décembre) : la carte d'une date montre la photo de la date (`events.photo`, posée par JB) ou, à défaut, la photo de son circuit. Nouvelle colonne `circuits.photo` avec son crédit (auteur, licence). Les 16 circuits en base reçoivent une photo libre de droits (filtre Creative Commons, Wikimedia Commons), crédit affiché en petit. Pour un circuit ajouté plus tard par JB ou par l'assistant, la fonction qui l'enregistre cherche elle-même une photo sous licence libre et la pose ; JB peut la remplacer.
+
+**Vidéos** (planche `Videos`) : une vidéo à la une, trois en liste. **Mise à jour automatique** (accord de Yoan du 9 décembre) : une fonction Netlify lit le flux public des dernières vidéos de la chaîne YouTube de JB (sans clé), garde celles dont le titre parle de karting, et `videos.js` les affiche. La liste écrite à la main dans `site-data.js` reste en secours si YouTube ne répond pas. Les deux boutons de playlists sans lien (« [PLAYLIST KARTING DE JB] ») disparaissent tant que Yoan n'a pas fourni les liens.
+
+**Avis pilotes** (planche `Avis`), en dernier sur la page : note et classements à gauche, six avis à l'écran, flèches pour les suivants. **Règle automatique** (accord de Yoan du 9 décembre) : avis Google à 4 ou 5 étoiles, sauf ceux qui citent une voiture ou un circuit auto (liste de mots tenue dans le code, contrôle négatif à faire). Remplace le filtre actuel « kart », qui ne laisse passer que 5 avis sur 32. Sur la base du 6 décembre, la règle doit donner une douzaine d'avis.
+
 **Section future, sans page pour l'instant** : « Ils ont été formés par JB et sont devenus pilotes ». Rien n'est créé tant que Yoan n'a pas donné son accord explicite (CLAUDE.md section 3).
 
 ## Hors de cette fiche

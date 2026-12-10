@@ -50,6 +50,12 @@
     ],
 
     champs: [
+      // Une réservation prise au téléphone se complète ici (8 décembre 2026).
+      { cle: 'prenom', titre: 'Prénom du pilote' },
+      { cle: 'nom', titre: 'Nom du pilote' },
+      { cle: 'age', titre: 'Âge', type: 'number' },
+      { cle: 'email', titre: 'Adresse mail de la famille' },
+      { cle: 'telephone', titre: 'Téléphone de la famille' },
       { cle: 'statut', titre: 'Statut', type: 'choix', options: STATUTS },
       { cle: 'notes', titre: 'Note de JB', type: 'texte-long', lignes: 3, aide: 'Jamais montrée au client.' },
     ],

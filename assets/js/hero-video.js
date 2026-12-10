@@ -22,10 +22,10 @@
 // future.
 (function () {
   var SEUIL = 700   // le meme point de bascule que la nav, voir nav.css
-  // La définition vit dans routes.js (ROUTES.VIDEO_FOND : grand écran, et
-  // animations non réduites). Repli identique si ce script passe avant.
+  // La définition vit dans routes.js (ROUTES.VIDEO_FOND : le grand écran).
+  // Repli identique si ce script passe avant.
   function requeteVideoFond() {
-    return (window.ROUTES && window.ROUTES.VIDEO_FOND) || '(min-width: 700px) and (min-height: 450px) and (prefers-reduced-motion: no-preference)'
+    return (window.ROUTES && window.ROUTES.VIDEO_FOND) || '(min-width: 700px) and (min-height: 450px)'
   }
 
   function charger() {

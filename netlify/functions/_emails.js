@@ -78,9 +78,14 @@ async function reservation(ins, ev, lieu) {
   const r = reglages()
   if (!r.cle) return 'eteint'
   const date = quand(ev.date_event)
-  const regle = ins.bon_code ? 'bon cadeau ' + ech(ins.bon_code) : euros(ins.montant) + ' par PayPal'
+  // Un code peut régler toute la place ou une partie, PayPal le reste.
+  const parCode = Number(ins.code_montant || 0), parPaypal = Math.max(0, Number(ins.montant || 0) - parCode)
+  const regle = ins.bon_code
+    ? euros(parCode || ins.montant) + ' par le code ' + ech(ins.bon_code) + (parCode && parPaypal > 0 ? ' et ' + euros(parPaypal) + ' par PayPal' : '')
+    : euros(ins.montant) + ' par PayPal'
+  const avecPaypal = !ins.bon_code || (parCode && parPaypal > 0)
   const restantes = ev.nb_places > 0 ? Math.max(0, ev.nb_places - (ev.nb_inscrits || 0)) : null
-  const pourJb = gabarit(ins.bon_code ? 'Nouvelle réservation, réglée par bon cadeau' : 'Nouvelle réservation payée',
+  const pourJb = gabarit(ins.bon_code ? 'Nouvelle réservation, avec un code' : 'Nouvelle réservation payée',
     tableau([
       ['Journée', ech(ev.type)],
       ['Date', ech(date) + (lieu ? ' · ' + ech(lieu) : '')],
@@ -93,7 +98,7 @@ async function reservation(ins, ev, lieu) {
   const pourClient = gabarit('C\'est réservé, merci !',
     p('Bonjour ' + ech(ins.prenom) + ',') +
     p('La journée est confirmée : <b>' + ech(ev.type) + ', ' + ech(date) + (lieu ? ', ' + ech(lieu) : '') + '</b>.') +
-    tableau([['Horaires', 'de 10 h à 18 h'], ['Compris', 'kart 4 temps, piste, encadrement, théorie, sept sessions et repas du midi'], ['À prévoir', 'boissons et goûter'], ['Réglé', regle + (ins.bon_code ? '' : ' (le reçu PayPal arrive à part)')]]) +
+    tableau([['Horaires', 'de 10 h à 18 h'], ['Compris', 'kart 4 temps, piste, encadrement, théorie, sept sessions et repas du midi'], ['À prévoir', 'boissons et goûter'], ['Réglé', regle + (avecPaypal ? ' (le reçu PayPal arrive à part)' : '')]]) +
     petit(CONDITIONS) +
     p('Une question ? Répondez à cet email ou appelez JB au <b>' + TEL + '</b>.') + p('À bientôt sur la piste,<br>Jean-Baptiste Emeric'), r.site)
   await envoyer(r.jb, 'Nouvelle réservation : ' + ev.type + ', ' + date, pourJb, r)
@@ -114,10 +119,53 @@ async function cadeau(bon) {
     p('Bonjour ' + ech(bon.acheteur_nom) + ',') +
     p('Voici le bon <b>« ' + ech(bon.libelle) + ' »</b>' + (bon.beneficiaire ? ' offert à <b>' + ech(bon.beneficiaire) + '</b>' : '') + ' :') +
     '<p style="font-family:Menlo,monospace;font-size:24px;letter-spacing:2px;background:#FFCF00;display:inline-block;padding:8px 14px;border-radius:6px">' + ech(bon.code) + '</p>' +
-    p('Le bon n\'a pas de durée de validité. Pour réserver, il suffit de choisir une date sur le site, de cliquer sur « Réserver » et de saisir ce code : rien à payer.') +
+    p('Le bon n\'a pas de durée de validité. Pour réserver, il suffit de choisir une date sur le site, de cliquer sur « Réserver » et de saisir ce code : son montant est déduit du prix.') +
     (bon.message ? petit('Votre mot : « ' + ech(bon.message) + ' »') : ''), r.site)
   await envoyer(r.jb, 'Bon cadeau vendu : ' + bon.libelle + ' (' + bon.code + ')', pourJb, r)
   await envoyer(bon.acheteur_email, 'Votre bon cadeau : ' + bon.libelle, pourAcheteur, r)
+  return 'envoye'
+}
+
+// Un code en euros envoyé à une famille : un avoir après la clôture d'un stage
+// (fiche 2026-12-09-bons-et-avoirs), ou un bon créé à la main par JB.
+// bon : code, nature, montant, valable_jusqu, acheteur_nom, acheteur_email, message
+// avoir (pour un avoir seulement) : stage, lieu, prixFinal, n, paye
+async function code(bon, avoir) {
+  const r = reglages()
+  if (!r.cle || !bon.acheteur_email) return 'eteint'
+  const encadre = '<p style="font-family:Menlo,monospace;font-size:24px;letter-spacing:2px;background:#FFCF00;display:inline-block;padding:8px 14px;border-radius:6px">' + ech(bon.code) + '</p>'
+  const validite = bon.valable_jusqu ? 'Il est valable jusqu\'au ' + ech(quand(bon.valable_jusqu)) + '.' : 'Il n\'a pas de durée de validité.'
+  const mode = p('Pour vous en servir : choisissez une date sur le site, cliquez sur « Réserver » et saisissez ce code. Son montant est déduit du prix, et s\'il en reste, le reste se garde pour la fois suivante.')
+  let titre, objet, corps
+  if (bon.nature === 'avoir' && avoir) {
+    titre = 'Votre avoir de ' + euros(bon.montant)
+    objet = 'Votre avoir de ' + euros(bon.montant) + ' (stage du ' + quand(avoir.stage.date_event) + ')'
+    corps = p('Bonjour,') +
+      p('Le stage du <b>' + ech(quand(avoir.stage.date_event)) + (avoir.lieu ? ', ' + ech(avoir.lieu) : '') + '</b> a réuni <b>' + avoir.n + ' enfant' + (avoir.n > 1 ? 's' : '') + '</b>. ' +
+        'Plus le groupe est grand, moins la journée coûte : au barème, elle revient à ' + euros(avoir.prixFinal) + ' par enfant. Vous aviez payé ' + euros(avoir.paye) + ', la différence vous revient en avoir :') +
+      encadre + p(validite) + mode
+  } else {
+    titre = 'Votre bon de ' + euros(bon.montant)
+    objet = 'Votre bon JB EMERIC de ' + euros(bon.montant)
+    corps = p('Bonjour ' + ech(bon.acheteur_nom) + ',') + p('Jean-Baptiste Emeric vous adresse un bon de <b>' + euros(bon.montant) + '</b> :') +
+      encadre + (bon.message ? p('« ' + ech(bon.message) + ' »') : '') + p(validite) + mode
+  }
+  corps += p('Une question ? Répondez à cet email ou appelez JB au <b>' + TEL + '</b>.') + p('À bientôt sur la piste,<br>Jean-Baptiste Emeric')
+  await envoyer(bon.acheteur_email, objet, gabarit(titre, corps, r.site), r)
+  return 'envoye'
+}
+
+// Le lien de connexion à « Mon compte » (fiche 2026-12-10-espace-compte-client).
+// Il part même sur le site d'essai (objet marqué [ESSAI]) : c'est la seule
+// façon de se connecter.
+async function lienCompte(email, lien) {
+  const r = reglages()
+  if (!r.cle) return 'eteint'
+  const corps = p('Bonjour,') +
+    p('Pour ouvrir votre compte JB EMERIC (vos stages, vos avoirs et vos bons), touchez le bouton :') +
+    p('<a href="' + ech(lien) + '" style="display:inline-block;background:#FFCF00;color:#040a1e;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px">Ouvrir mon compte</a>') +
+    petit('Ce lien marche une seule fois, pendant une heure. Vous n\'avez rien demandé ? Ignorez ce mail : personne ne peut entrer sans lui.')
+  await envoyer(email, 'Votre lien de connexion JB EMERIC', gabarit('Votre lien de connexion', corps, r.site), r)
   return 'envoye'
 }
 
@@ -178,4 +226,4 @@ async function rappel(a, objet, corps) {
   return 'envoye'
 }
 
-module.exports = { reservation, cadeau, message, pourYoan, rappel, sansRisque, ech, quand }
+module.exports = { reservation, cadeau, code, lienCompte, message, pourYoan, rappel, sansRisque, ech, quand }

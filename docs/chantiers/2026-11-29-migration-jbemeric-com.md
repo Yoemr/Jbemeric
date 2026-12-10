@@ -184,3 +184,7 @@ Constat de Yoan : une fois sur WordPress, on n'en sortait plus (WordPress écrit
 Décision de JB (mail du 3 décembre) : supprimer `cecilia@` et `marie@`, garder `jessica@`. Contrôles avant suppression : PayPal n'utilise pas `marie@` (adresse du compte : `jbemeric@jbemeric.com`) ; sauvegarde de la messagerie faite (1,11 Go), téléchargée sur l'ordinateur de Yoan, copie dans le Gestionnaire de sauvegardes de Plesk (3 décembre, 09:25). **Supprimées** : `cecilia@` (677 Ko), `marie@` (2,57 Go). **Restent** : `jbemeric@` (298 Mo), `jessica@` (60,6 Mo), `postmaster@` (1,06 Mo). Les mails adressés aux boîtes supprimées sont refusés (presque uniquement du spam d'après les journaux ; deux expéditeurs possiblement réels vus sur `marie@` : v8events.fr, colisgourmands.com).
 
 Reste : JB a demandé à recevoir les mails de `marie@` ; ils sont dans la sauvegarde de Yoan.
+
+## 18. marie@ revient en alias, 7 décembre 2026
+
+Le contrôle du 3 décembre (« PayPal n'utilise pas marie@ ») était faux : le compte PayPal Promotion Sport Auto utilise bien `marie@jbemeric.com`, comme JB l'avait écrit. Boîte supprimée, ni JB ni Yoan ne pouvaient plus se connecter ni recevoir la réinitialisation. Choix de Yoan : `marie` devient un alias de `jbemeric@jbemeric.com` (Plesk, `mail --update jbemeric@jbemeric.com -aliases add:marie`, par l'API), sans boîte propre. La tâche PayPal de JB (n° 2) le fait se connecter avec marie@, puis fait passer l'adresse principale du compte PayPal à jbemeric@jbemeric.com. JB prévenu par mail (Gmail de Yoan, 7 décembre).

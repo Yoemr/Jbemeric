@@ -10,6 +10,7 @@
 // des gestes vient de toolResponseMetadata, que le modèle ne lit pas.
 // Mêmes couleurs que le tableau de bord (menu bleu nuit, fond beige, cartes
 // blanches, jaune pour les boutons), texte de 17 pixels au moins.
+const PONT = require('./_pont-ecran')
 module.exports = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap">
@@ -68,9 +69,10 @@ h3{margin:16px 0 6px;font-size:18px}
 </style></head><body>
 <div class="tete"><span class="logo">JB <em>EMERIC</em></span><button id="grand" hidden>Agrandir</button><button id="site">Tableau de bord ↗</button></div>
 <div class="corps" id="corps"><p class="calme">Chargement…</p></div>
+<script>${PONT}</script>
 <script>
 (function(){
-  var o=window.openai||{}, corps=document.getElementById('corps')
+  var P=window.JBE_PONT, o=window.openai||{}, corps=document.getElementById('corps')
   var d=null, vu=null, jeton=null, sous=null, prix=0, choisi=null, minuteur=null, occupe=false
   var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
   function ech(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -83,8 +85,8 @@ h3{margin:16px 0 6px;font-size:18px}
   // Ce que ChatGPT donne : le résultat de l'outil, et le jeton des gestes.
   function lire(){
     o=window.openai||o
-    var m=o.toolResponseMetadata; if(m&&m.jeton)jeton=m.jeton
-    var t=o.toolOutput; if(t&&t!==vu&&t.ecran){vu=t;d=t;sous=null;choisi=null}
+    var m=P.meta(); if(m&&m.jeton)jeton=m.jeton
+    var t=P.donnees(); if(t&&t!==vu&&t.ecran){vu=t;d=t;sous=null;choisi=null}
   }
   function extraire(r){
     if(!r)return null
@@ -95,9 +97,9 @@ h3{margin:16px 0 6px;font-size:18px}
   function retenir(){try{o.setWidgetState&&o.setWidgetState({nav:{ecran:d.ecran,stage:d.id,mois:d.mois}})}catch(e){}}
 
   function aller(ecran,args){
-    if(!o.callTool||occupe)return
+    if(occupe)return
     occupe=true
-    return o.callTool('ouvrir_ecran',Object.assign({ecran:ecran},args||{})).then(function(r){
+    return P.outil('ouvrir_ecran',Object.assign({ecran:ecran},args||{})).then(function(r){
       occupe=false; var x=extraire(r)
       if(x&&x.ecran){d=x;sous=null;choisi=null;retenir();dessiner();window.scrollTo(0,0)}
       else bandeau((x&&x.erreur)||'Le site n\\'a pas répondu.')
@@ -105,19 +107,19 @@ h3{margin:16px 0 6px;font-size:18px}
   }
   function rafraichir(){return aller(d.ecran,{stage:d.id,mois:d.mois})}
   function geste(g,extra,texte){
-    if(!o.callTool||occupe)return
+    if(occupe)return
     occupe=true
-    return o.callTool('geste_ecran',Object.assign({geste:g,stage:d.id,jeton:jeton},extra||{})).then(function(r){
+    return P.outil('geste_ecran',Object.assign({geste:g,stage:d.id,jeton:jeton},extra||{})).then(function(r){
       occupe=false; var x=extraire(r)||{}
       if(x.erreur)return bandeau(x.erreur)
       if(x.a_confirmer)return bandeau('Le site demande une confirmation : faites-le par la conversation.')
       bandeau(texte,x.numero?function(){
-        return o.callTool('geste_ecran',{geste:'annuler',numero:x.numero,jeton:jeton}).then(function(){bandeau('C\\'est annulé, tout est comme avant.');rafraichir()})
+        return P.outil('geste_ecran',{geste:'annuler',numero:x.numero,jeton:jeton}).then(function(){bandeau('C\\'est annulé, tout est comme avant.');rafraichir()})
       }:null)
       rafraichir()
     },function(){occupe=false;bandeau('Le site n\\'a pas répondu.')})
   }
-  function demander(texte){if(o.sendFollowUpMessage)o.sendFollowUpMessage({prompt:texte})}
+  function demander(texte){P.message(texte)}
 
   function bandeau(texte,defaire){
     var b=document.querySelector('.bandeau'); if(b)b.remove()
@@ -199,13 +201,13 @@ h3{margin:16px 0 6px;font-size:18px}
     var f={accueil:accueil,agenda:agenda,stage:stage,messages:messages,mail:mail}[d.ecran]
     corps.innerHTML=f?f():'<p class="calme">Écran inconnu.</p>'
     document.getElementById('site').hidden=!d.lien
-    var g=document.getElementById('grand'); g.hidden=!o.requestDisplayMode; g.textContent=o.displayMode==='fullscreen'?'Réduire':'Agrandir'
+    var g=document.getElementById('grand'); g.hidden=false; g.textContent=P.modeActuel()==='fullscreen'?'Réduire':'Agrandir'
   }
 
   document.addEventListener('click',function(ev){
     var t=ev.target.closest('button'); if(!t)return; var ds=t.dataset; o=window.openai||o
-    if(t.id==='grand'){o.requestDisplayMode&&o.requestDisplayMode({mode:o.displayMode==='fullscreen'?'inline':'fullscreen'});return}
-    if(t.id==='site'){if(d&&d.lien){if(o.openExternal)o.openExternal({href:d.lien});else window.open(d.lien,'_blank')}return}
+    if(t.id==='grand'){P.afficher(P.modeActuel()==='fullscreen'?'inline':'fullscreen');return}
+    if(t.id==='site'){if(d&&d.lien)P.lien(d.lien);return}
     if(ds.aller)return aller(ds.aller,ds.mois?{mois:ds.mois}:{})
     if(ds.mois&&d.ecran==='agenda')return aller('agenda',{mois:ds.mois})
     if(ds.stage)return aller('stage',{stage:ds.stage})
@@ -219,9 +221,9 @@ h3{margin:16px 0 6px;font-size:18px}
     if(ds.geste==='complet')return geste('complet',null,d.complet?'Une place de plus : les inscriptions sont rouvertes.':'Inscriptions fermées : le stage est complet sur le site.')
     if(ds.geste==='site')return geste('site',null,d.sur_site?'Le stage n\\'apparaît plus sur le site.':'Le stage est de nouveau sur le site.')
     if('envoyer' in ds){
-      if(!o.callTool||occupe)return
+      if(occupe)return
       occupe=true;t.disabled=true;t.textContent='Envoi en cours…'
-      o.callTool(d.outil,Object.assign({},d.args,{code_confirmation:d.code})).then(function(r){
+      P.outil(d.outil,Object.assign({},d.args,{code_confirmation:d.code})).then(function(r){
         occupe=false;var x=extraire(r)||{}
         if(x.ecran==='mail'&&x.envoye){d=x;dessiner()}else{t.disabled=false;t.textContent='Réessayer';bandeau(x.erreur||'Le mail n\\'est pas parti.')}
       },function(){occupe=false;t.disabled=false;t.textContent='Réessayer';bandeau('Le site n\\'a pas répondu.')})
@@ -229,6 +231,8 @@ h3{margin:16px 0 6px;font-size:18px}
   })
 
   window.addEventListener('openai:set_globals',function(){lire();dessiner()})
+  P.surResultat=function(){lire();dessiner()}
+  P.surContexte=function(){if(d)dessiner()}
   lire(); dessiner()
   // Une conversation rouverte : l'écran revient où JB l'avait laissé, à jour.
   var w=o.widgetState; if(w&&w.nav&&w.nav.ecran&&d&&d.ecran!=='mail')aller(w.nav.ecran,{stage:w.nav.stage,mois:w.nav.mois})

@@ -17,7 +17,12 @@ const crypto = require('crypto')
 const A = require('./assistant')
 const B = require('./_boutique')
 
-const CONSIGNES = [
+// Les consignes générales de l'assistant. Depuis le 8 décembre 2026 (Yoan :
+// « éviter de gaspiller des push »), la version qui compte est dans la base,
+// table reglages_assistant, clé « consignes » : la changer ne demande aucune
+// mise en ligne. Celle-ci n'est qu'une copie de secours, servie si la base ne
+// répond pas.
+const CONSIGNES_SECOURS = [
   'Tu es l\'assistant de Jean-Baptiste Emeric, dit JB, 65 ans, moniteur de pilotage. Tu gères son site jbemeric.com avec ces outils. Tu ne touches jamais au code du site.',
   'Vouvoie toujours JB (« vous »), jamais de tutoiement. Parle simplement, phrases courtes, aucun mot technique, une question à la fois.',
   'Avant de modifier un texte ou une image, lis la page (lire_page) et si plusieurs éléments correspondent, montre-les à JB et demande lequel.',
@@ -36,8 +41,21 @@ const CONSIGNES = [
   'Si JB demande une chose qu\'aucun outil ne permet : ne transmets rien tout de suite. Pose-lui d\'abord au moins trois questions, une à la fois (ce qu\'il veut obtenir et pour qui, comment il fait aujourd\'hui, ce que ça lui coûte en temps ou en argent), et fais-lui décrire étape par étape le système qu\'il a en tête : Yoan doit comprendre à la fois le problème et la solution qu\'imagine JB. Donne-lui ensuite ton avis critique et une alternative moderne, discute-la avec lui, puis seulement utilise transmettre_demande avec le problème, les questions et réponses, ton avis et l\'alternative. Yoan préfère une demande bien cadrée à une demande rapide.',
 ].join('\n')
 
+// Relues au plus une fois par minute : une instance de fonction en garde une
+// copie, la base n'est pas interrogée à chaque message.
+let consignesLues = null, consignesLe = 0
+async function consignes() {
+  if (consignesLues && Date.now() - consignesLe < 60e3) return consignesLues
+  try {
+    const l = (await B.sb('reglages_assistant?cle=eq.consignes&select=texte'))[0]
+    consignesLues = l && l.texte && l.texte.trim() ? l.texte : CONSIGNES_SECOURS
+  } catch (e) { consignesLues = CONSIGNES_SECOURS }
+  consignesLe = Date.now()
+  return consignesLues
+}
+
 const TABLES = ['dates', 'formules', 'reservations', 'bons', 'messages', 'veille', 'faq', 'avis', 'circuits', 'modeles', 'tarifs']
-const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), modele_id (tout le reste vient alors du modèle), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons : statut, valable_jusqu, beneficiaire, message. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible. modeles : nom, formule_id, circuit_id, prix, nb_places, status, visible_site, photo, resume, description, actif, ordre. tarifs : frais_fixes, frais_par_place, marge_journee, marge_par_place, plafond, places_max (le barème proposé se recalcule seul), et valider = true pour faire du barème proposé le barème validé (argent : confirmation de JB).' }
+const VALEURS = { type: 'object', additionalProperties: true, description: 'Colonnes à écrire. dates : date_event (AAAA-MM-JJ), modele_id (tout le reste vient alors du modèle), formule_id, circuit_id, prix, nb_places, status (Open, Full, Potential, Draft), visible_site, photo, resume, description. formules : libelle, nature (karting ou groupe), unite (journee, demi-journee, session, forfait, place), prix_conseille, places_defaut, actif, bon_cadeau, ordre, description. Une demi-journée = une formule avec unite demi-journee, puis des dates rattachées à cette formule. reservations : statut, notes, telephone. bons (bons et avoirs) : statut, valable_jusqu, beneficiaire, message ; pour créer un code, utiliser creer_code. messages : statut (nouveau, lu, repondu, archive). veille : statut. faq : question, reponse, tags, ordre, visible. avis : auteur, contexte, texte, note, tags, ordre, visible. modeles : nom, formule_id, circuit_id, prix, nb_places, status, visible_site, photo, resume, description, actif, ordre. tarifs : frais_fixes, frais_par_place, marge_journee, marge_par_place, plafond, places_max (le barème proposé se recalcule seul), et valider = true pour faire du barème proposé le barème validé (argent : confirmation de JB).' }
 
 // outil → appel de la fonction assistant
 const OUTILS = [
@@ -59,8 +77,8 @@ const OUTILS = [
   { name: 'lister_tableau', description: 'Lit une table du tableau de bord : dates, formules, réservations, bons cadeaux, messages, veille, FAQ, avis, circuits.', lecture: true,
     inputSchema: { type: 'object', required: ['table'], properties: { table: { type: 'string', enum: TABLES }, a_venir: { type: 'boolean', description: 'dates : seulement celles à venir' }, statut: { type: 'string' }, limite: { type: 'integer' } } },
     appel: a => ['GET', 'tableau/' + a.table, { a_venir: a.a_venir ? 'true' : undefined, statut: a.statut, limite: a.limite }] },
-  { name: 'creer_ligne', description: 'Crée une ligne (dates, formules, faq, avis, circuits : nom, region, type, pays). Une date reprend le nom, le prix et les places de sa formule. Un prix demande la confirmation de JB.',
-    inputSchema: { type: 'object', required: ['table', 'valeurs'], properties: { table: { type: 'string', enum: ['dates', 'formules', 'faq', 'avis', 'circuits'] }, valeurs: VALEURS, code_confirmation: { type: 'string' } } },
+  { name: 'creer_ligne', description: 'Crée une ligne (dates, formules, faq, avis, circuits : nom, region, type, pays ; reservations : une réservation prise hors du site, avec event_id, prenom, nom, age, email, telephone, montant payé, notes). Une date reprend le nom, le prix et les places de sa formule. Un prix ou un montant demande la confirmation de JB.',
+    inputSchema: { type: 'object', required: ['table', 'valeurs'], properties: { table: { type: 'string', enum: ['dates', 'formules', 'faq', 'avis', 'circuits', 'reservations'] }, valeurs: VALEURS, code_confirmation: { type: 'string' } } },
     appel: a => ['POST', 'tableau/' + a.table, {}, { valeurs: a.valeurs, code_confirmation: a.code_confirmation }] },
   { name: 'modifier_ligne', description: 'Modifie une ligne du tableau de bord. Pour retirer du site : visible_site=false (dates), visible=false (faq, avis), actif=false (formules). Ce qui touche à l\'argent demande la confirmation de JB.',
     inputSchema: { type: 'object', required: ['table', 'id', 'valeurs'], properties: { table: { type: 'string', enum: TABLES }, id: { type: 'string' }, valeurs: VALEURS, code_confirmation: { type: 'string' } } },
@@ -104,6 +122,20 @@ const OUTILS = [
       texte: { type: 'string', description: 'Le corps du mail, sans « Bonjour » ni signature' },
       code_confirmation: { type: 'string' } } },
     appel: a => ['POST', 'stages/' + encodeURIComponent(a.id) + '/familles', {}, { texte: a.texte, code_confirmation: a.code_confirmation }] },
+  { name: 'cloturer_stage', description: 'Clôture un stage passé et fait les avoirs : le site compte les enfants confirmés, lit le barème (290 € pour 1 enfant, 240 pour 2, 224, 204, 186, 179 pour 6) et rend à chaque famille, en avoir valable un an, ce qu\'elle a payé en plus du prix du barème. Chaque famille reçoit son code par mail. Sans code_confirmation, rien n\'est fait : le site renvoie le bilan à montrer à JB. Une clôture ne se défait pas.',
+    inputSchema: { type: 'object', required: ['id'], properties: {
+      id: { type: 'string', description: 'Identifiant du stage (colonne id de lister_tableau dates)' },
+      code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'stages/' + encodeURIComponent(a.id) + '/cloture', {}, { code_confirmation: a.code_confirmation }] },
+  { name: 'creer_code', description: 'Crée un bon en euros à la main : offert par JB, ou payé par la personne (espèces, chèque). Le site donne un code que JB recopie sur un bon papier, et l\'envoie par mail si l\'adresse est donnée. Ce code se déduit du prix d\'une réservation sur le site. Sans code_confirmation, rien n\'est fait.',
+    inputSchema: { type: 'object', required: ['montant', 'nature', 'pour'], properties: {
+      montant: { type: 'number', description: 'Montant en euros' },
+      nature: { type: 'string', enum: ['offert', 'achete'], description: 'offert : cadeau de JB (ne donnera jamais d\'avoir) ; achete : payé par la personne' },
+      pour: { type: 'string', description: 'Prénom et nom de la personne' },
+      email: { type: 'string', description: 'Son adresse mail, facultative' },
+      message: { type: 'string', description: 'Un mot sur le mail, facultatif' },
+      code_confirmation: { type: 'string' } } },
+    appel: a => ['POST', 'codes', {}, { montant: a.montant, nature: a.nature, pour: a.pour, email: a.email, message: a.message, code_confirmation: a.code_confirmation }] },
   { name: 'transmettre_demande', description: 'Prévient Yoan, par mail, d\'une chose que JB voudrait faire et qu\'aucun outil ne permet. Pour que Yoan comprenne, la demande comporte le problème de fond, le système que JB a en tête, au moins trois questions posées à JB avec ses réponses, un avis critique et une alternative moderne. S\'il en manque, le site renvoie les questions à poser à JB.',
     inputSchema: { type: 'object', required: ['demande'], properties: {
       demande: { type: 'string', description: 'Ce que JB a demandé, avec ses mots' },
@@ -126,6 +158,7 @@ const OUTILS = [
 const LISTE_URI = 'ui://widget/taches.html'
 const LISTE_TYPE = 'text/html;profile=mcp-app'
 const DOMAINES_CARTE = ['https://jbemeric.com', 'https://fonts.googleapis.com', 'https://fonts.gstatic.com']
+const PONT = require('./_pont-ecran')
 const LISTE_HTML = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600&display=swap">
 <style>
@@ -142,22 +175,24 @@ const LISTE_HTML = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 </style></head><body><div class="c">
 <div class="h"><img src="https://jbemeric.com/assets/images/LOGO/logo-jb-emeric-web.png" alt="JB EMERIC"><span>Vos tâches</span></div>
 <div id="l"></div></div>
+<script>${PONT}</script>
 <script>
 (function(){
-  var l=document.getElementById('l'), parti=false
+  var P=window.JBE_PONT, l=document.getElementById('l'), parti=false
   function ech(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function donnees(){var o=window.openai&&window.openai.toolOutput;return o&&Array.isArray(o.taches)?o.taches:null}
+  function donnees(){var o=P.donnees();return o&&Array.isArray(o.taches)?o.taches:null}
   function dessiner(){
     var t=donnees(); if(!t){l.innerHTML='<div class="v">Chargement…</div>';return}
     if(!t.length){l.innerHTML='<div class="v">Aucune tâche en attente.</div>';return}
     l.innerHTML=t.map(function(x){return '<div class="t"><div class="x"><div class="n">'+ech(x.titre)+'</div><div class="d">'+ech([x.duree,x.pourquoi].filter(Boolean).join(' · '))+'</div></div><button data-id="'+ech(x.id)+'" data-titre="'+ech(x.titre)+'">Faire</button></div>'}).join('')
   }
   l.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b||parti||!window.openai||!window.openai.sendFollowUpMessage)return
+    var b=e.target.closest('button'); if(!b||parti)return
     parti=true; [].forEach.call(l.querySelectorAll('button'),function(x){x.disabled=true}); b.textContent='C’est parti'
-    window.openai.sendFollowUpMessage({prompt:'Je choisis la tâche n° '+b.dataset.id+' : « '+b.dataset.titre+' ». Faites-la pour moi.'})
+    P.message('Je choisis la tâche n° '+b.dataset.id+' : « '+b.dataset.titre+' ». Faites-la pour moi.')
   })
   window.addEventListener('openai:set_globals',dessiner)
+  P.surResultat=dessiner
   dessiner()
 })()
 </script></body></html>`
@@ -208,9 +243,9 @@ const PORTE = [
       parametres: { type: 'object', additionalProperties: true, description: 'Les paramètres de l\'action (code_confirmation compris quand il est demandé)' } } } },
 ]
 
-function catalogue() {
+async function catalogue() {
   return {
-    consignes: CONSIGNES,
+    consignes: await consignes(),
     actions: OUTILS.map(o => ({ action: o.name, description: o.description, lecture: !!o.lecture, parametres: o.inputSchema })),
     usage: 'Appelez faire_action avec { action, parametres }. Les règles (compte rendu, confirmation pour l\'argent, vouvoiement) s\'appliquent comme pour un outil direct.',
   }
@@ -278,7 +313,7 @@ async function traiter(m) {
         protocolVersion: (m.params && m.params.protocolVersion) || '2025-06-18',
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'jbemeric', title: 'Site de JB EMERIC', version: '1.0.0' },
-        instructions: CONSIGNES,
+        instructions: await consignes(),
       })
     case 'ping':
       return ok(id, {})
@@ -299,7 +334,7 @@ async function traiter(m) {
     case 'tools/call': {
       const nom = m.params && m.params.name
       if (nom === 'actions_disponibles') {
-        const c = catalogue()
+        const c = await catalogue()
         const res = { content: [{ type: 'text', text: JSON.stringify(c) }], isError: false }
         const note = await rappelTaches()
         if (note) res.content.push({ type: 'text', text: note })
@@ -321,6 +356,7 @@ async function traiter(m) {
   }
 }
 
+exports.CONSIGNES_SECOURS = CONSIGNES_SECOURS
 exports.handler = async (event) => {
   const cle = process.env.ASSISTANT_CLE
   const fourni = ((event.path || '').split('/mcp/')[1] || '').split('/')[0]

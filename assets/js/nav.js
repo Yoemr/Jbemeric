@@ -157,22 +157,21 @@
       '<svg viewBox="0 0 24 24"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1C0 18.1 4.4 23.1 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-1.9.9-1.9 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg>' +
     '</a>'
 
-  // ── Auth button (stockent l'URL courante pour retour après connexion) ──
+  // ── Mon compte (fiche 2026-12-10-espace-compte-client) ─────────────
+  // Une seule entrée, pour les familles comme pour JB : la page compte.html
+  // connecte par un lien reçu par mail, et montre à JB le chemin du tableau
+  // de bord. « Se connecter » et « S'inscrire » (page masquée) sont remplacés.
   var AUTH_HTML =
     '<div class="nav-auth">' +
-      '<a class="nav-btn-login"  href="' + R.login  + '" onclick="try{sessionStorage.setItem(\'jbe_return_url\',location.href)}catch(e){}">Se connecter</a>' +
-      '<a class="nav-btn-signup" data-route="signup" href="' + R.signup + '" onclick="try{sessionStorage.setItem(\'jbe_return_url\',location.href)}catch(e){}">S\'inscrire</a>' +
+      '<a class="nav-btn-signup nav-btn-compte" data-route="compte" href="' + R.compte + '">Mon compte</a>' +
     '</div>'
 
-  // ── Connexion dans le menu mobile ───────────────────────────────
-  // Le bouton de la barre (.nav-auth) n'apparaît qu'à partir de 700 px.
-  // En dessous, sans ce bloc, JB n'avait aucun moyen de se connecter depuis
-  // son téléphone. Le live-editor remplace ce bloc par « Déconnexion » une
-  // fois JB connecté (updateNav cherche .nav-mobile-auth).
+  // Le bouton de la barre (.nav-auth) n'apparaît qu'à partir de 700 px ; en
+  // dessous, le menu mobile porte le même lien. Le live-editor remplace ce
+  // bloc par « Déconnexion » quand JB est connecté en administrateur.
   var AUTH_MOBILE_HTML =
     '<div class="nav-mobile-auth">' +
-      '<a class="mob-login" href="' + R.login + '" onclick="try{sessionStorage.setItem(\'jbe_return_url\',location.href)}catch(e){}">Se connecter</a>' +
-      '<a class="mob-signup" data-route="signup" href="' + R.signup + '" onclick="try{sessionStorage.setItem(\'jbe_return_url\',location.href)}catch(e){}">S\'inscrire</a>' +
+      '<a class="mob-signup mob-compte" data-route="compte" href="' + R.compte + '">Mon compte</a>' +
     '</div>'
 
   // ── Injecter la nav ──────────────────────────────────────────────

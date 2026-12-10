@@ -270,6 +270,18 @@ Un écran qui lit `window.openai` une seule fois, au démarrage, reste sur « Ch
 
 Le texte et `structuredContent` d'un résultat d'outil sont lus par le modèle ; le `_meta` du résultat ne l'est pas, seul l'écran le reçoit (`toolResponseMetadata`). Le jeton des gestes de l'écran y est rangé. Un outil réservé à l'écran se déclare avec `_meta.ui.visibility: ["app"]`, et ne doit figurer ni dans `actions_disponibles` ni dans `faire_action`, qui ouvriraient une porte de côté au modèle.
 
+### 2.37 Un écran MCP Apps doit se présenter à ChatGPT
+
+Le 6 décembre 2026, dans le vrai ChatGPT de JB, l'écran du site affichait « Cette application n'a pas répondu à temps », alors qu'il marchait avec un faux ChatGPT qui fournissait `window.openai`. Pour une ressource `text/html;profile=mcp-app`, la norme MCP Apps (SEP-1865) veut que l'écran envoie `ui/initialize` par `window.parent.postMessage`, puis `ui/notifications/initialized` ; ChatGPT ne lui envoie rien avant. `_pont-ecran.js` le fait pour les deux écrans, et passe par la norme (`tools/call`, `ui/message`, `ui/open-link`, `ui/request-display-mode`) quand `window.openai` manque. Test : un faux ChatGPT qui ne parle que la norme ; sans la présentation, l'écran reste vide (contrôle négatif fait).
+
+### 2.38 Un filtre PostgREST ne compare pas deux colonnes
+
+`solde=eq.montant` compare la colonne à la chaîne « montant », pas à l'autre colonne. Pour une condition entre colonnes : lire la ligne, puis filtrer sur la valeur lue, ou passer par une fonction SQL (`code_debiter`, qui débite un code d'un seul geste et refuse si le solde ne suffit pas ; essayée en base le 9 décembre dans un bloc annulé : 60 accepté, 60 refusé, 40 accepté, code « utilise »).
+
+### 2.39 Tester un geste qui dépend du jour
+
+Le bouton de clôture n'apparaît que pour un stage passé ; les stages du banc d'essai sont en 2099. Le parcours remplace `Date` le temps du test (« aujourd'hui » au 1er décembre 2099) puis la remet. Contrôle négatif fait : bouton retiré, le parcours échoue.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.
@@ -284,6 +296,12 @@ Le texte et `structuredContent` d'un résultat d'outil sont lus par le modèle ;
 - **856 lignes de CSS mort ont été retirées** de sept feuilles. Ce qui reste est dans des `@media`, volontairement non traité.
 
 ---
+
+- **Un défaut vu chez JB juste après une mise en ligne est d'abord un cache.** Si la page est neuve mais mise en forme comme avant (ex. le 9 décembre : bloc d'avis neuf, styles anciens), le navigateur a gardé les anciens CSS et JS. Corrigé dans `netlify.toml` (revérification à chaque visite). Pour JB sur l'instant : Ctrl + F5.
+
+- **Le crochet de mise en ligne n'existe pas dans un conteneur neuf.** `core.hooksPath` est une réglage local : un conteneur recloné ne l'a pas, et un push vers `main` passe alors sans contrôle. Le 9 décembre, une deuxième mise en ligne du jour est partie ainsi (2 / 1). Parade : lancer `git config core.hooksPath outil-dev/hooks` avant tout push vers `main`, et lire le compteur de début de session.
+
+- **Un nettoyage de CSS se prouve par les styles calculés, pas par une capture.** Une capture pleine page n'est jamais identique deux fois (vidéos tirées au sort, images paresseuses), et les variables CSS sortent dans un ordre variable. Ce qui tient : tirage figé (`Math.random` remplacé), puis comparaison de `getComputedStyle` de chaque élément, propriétés triées par nom. Contrôle négatif fait le 9 décembre (une hauteur changée d'un pixel est vue). Attention, une altération qu'une règle de téléphone écrase n'est pas vue en 390 px : choisir le défaut selon la largeur.
 
 - **Une image ajoutée à une page se pose avec un id.** Le live-editor numérote les images sans id dans l'ordre de la page (`img-1`, `img-2`), et la base range encore des photos de JB sous ces numéros. Une image sans id insérée avant les autres décale tout, et le contrôle des images est large : la photo de JB tombe sur la nouvelle. Avec un id, l'image ne compte pas dans la numérotation (`scanImages`, live-editor.js). Les textes sans id décalent aussi les `txt-N`, mais leur contrôle de ressemblance refuse le mauvais texte. Constaté le 6 novembre 2026 (D-212).
 

@@ -23,10 +23,12 @@
 
 const crypto = require('crypto')
 const B = require('./_boutique')
+const PhotoCircuit = require('./_photo-circuit')
 const E = require('./_emails')
 const Msg = require('./_messages')
 const Tch = require('./_taches')
 const Tarifs = require('../../assets/js/tarifs-calcul.js')
+const Av = require('./_avoirs')
 const PLAN = require('./_plan-textes.json')
 
 const SITE = 'https://jbemeric.com'
@@ -55,15 +57,25 @@ const TABLES = {
   },
   reservations: {
     table: 'inscriptions', titre: 'les réservations', une: 'la réservation', essai: true,
-    lire: 'id,created_at,prenom,nom,age,email,telephone,statut,montant,paye_le,bon_code,notes,events(date_event,type)',
-    ecrire: ['statut', 'notes', 'telephone'],
-    creer: false, argent: ['statut'], tri: 'created_at.desc',
+    lire: 'id,created_at,prenom,nom,age,email,telephone,statut,montant,code_montant,paye_le,bon_code,notes,events(date_event,type)',
+    // prenom, nom, age, email : une réservation prise au téléphone se complète
+    // ensuite (8 décembre 2026, les deux pilotes du 9 décembre à Trets).
+    ecrire: ['statut', 'notes', 'telephone', 'prenom', 'nom', 'age', 'email'],
+    completer: (v, avant) => {
+      if (v.prenom != null || v.nom != null) v.user_name = [v.prenom != null ? v.prenom : avant.prenom, v.nom != null ? v.nom : avant.nom].filter(Boolean).join(' ')
+      return v
+    },
+    // Une réservation prise hors du site (téléphone, sur place) se saisit par
+    // l'assistant (8 décembre 2026, Brignoles le 22 décembre). Le montant payé
+    // demande la confirmation de JB.
+    creer: true, creerChamps: ['event_id', 'prenom', 'nom', 'age', 'email', 'telephone', 'montant', 'notes'],
+    argent: ['statut', 'montant'], tri: 'created_at.desc',
     page: SITE + '/admin/gestion.html',
     nommer: l => 'la réservation de ' + [l.prenom, l.nom].filter(Boolean).join(' '),
   },
   bons: {
-    table: 'bons_cadeaux', titre: 'les bons cadeaux', une: 'le bon cadeau', essai: true,
-    lire: 'id,code,libelle,montant,acheteur_nom,acheteur_email,beneficiaire,message,statut,cree_le,paye_le,valable_jusqu,utilise_le',
+    table: 'bons_cadeaux', titre: 'les bons et avoirs', une: 'le code', essai: true,
+    lire: 'id,code,nature,libelle,montant,solde,acheteur_nom,acheteur_email,beneficiaire,message,statut,cree_le,paye_le,valable_jusqu,utilise_le',
     ecrire: ['statut', 'valable_jusqu', 'beneficiaire', 'message'],
     creer: false, argent: ['statut', 'valable_jusqu', 'beneficiaire', 'message'], tri: 'cree_le.desc',
     page: SITE + '/admin/gestion.html',
@@ -103,7 +115,8 @@ const TABLES = {
     table: 'circuits', titre: 'les circuits', une: 'le circuit',
     // Création permise depuis le 3 décembre 2026 : JB attendait le circuit du
     // Rove pour publier six dates (demande n° 2).
-    lire: 'id,nom,region,type,pays', ecrire: ['nom', 'region', 'type', 'pays'], creer: true, argent: [], tri: 'nom.asc',
+    // photo, photo_credit : la photo du circuit, posée d'office (photo-circuits.js), que JB peut remplacer.
+    lire: 'id,nom,region,type,pays,photo,photo_credit', ecrire: ['nom', 'region', 'type', 'pays', 'photo', 'photo_credit'], creer: true, argent: [], tri: 'nom.asc',
     nommer: l => 'le circuit ' + l.nom,
   },
   // Les modèles de dates (fiche 2026-12-05-tableau-de-bord-application) : une
@@ -153,7 +166,7 @@ const CHAMP = {
   visible_site: 'l\'affichage sur le site', photo: 'la photo', resume: 'le résumé', description: 'la description',
   libelle: 'le nom', nature: 'pour qui', unite: 'le prix est pour', prix_conseille: 'le prix', places_defaut: 'le nombre de places habituel',
   actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
-  notes: 'les notes', telephone: 'le téléphone', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
+  notes: 'les notes', montant: 'le montant payé', event_id: 'le stage', telephone: 'le téléphone', prenom: 'le prénom', age: 'l\'âge', email: 'l\'adresse mail', user_name: 'le nom complet', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
   message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
   visible: 'l\'affichage sur le site', auteur: 'l\'auteur', contexte: 'le contexte', texte: 'le texte', note: 'la note',
 }
@@ -176,9 +189,9 @@ function enClair(v) {
 }
 // Une valeur dans le compte rendu : les prix avec leur €.
 const EN_CLAIR = { journee: 'la journée', 'demi-journee': 'la demi-journée', session: 'la session', forfait: 'le forfait', place: 'la place',
-  karting: 'karting à la personne', groupe: 'karting en groupe', Open: 'ouvert aux réservations', Full: 'complet', Potential: 'en préparation', Draft: 'brouillon' }
+  karting: 'karting à la personne', groupe: 'karting en groupe', Open: 'ouvert aux réservations', confirmee: 'confirmée', payee: 'payée', annulee: 'annulée', Full: 'complet', Potential: 'en préparation', Draft: 'brouillon' }
 function val(k, v) {
-  if ((k === 'unite' || k === 'nature' || k === 'status') && EN_CLAIR[v]) return EN_CLAIR[v]
+  if ((k === 'unite' || k === 'nature' || k === 'status' || k === 'statut') && EN_CLAIR[v]) return EN_CLAIR[v]
   // Un barème { "1": 290, "2": 232 } se lit « 1 enfant 290 €, 2 enfants 232 € ».
   if (v && typeof v === 'object' && !Array.isArray(v)) {
     return Object.keys(v).map(n => n + (n === '1' ? ' enfant ' : ' enfants ') + v[n] + ' €').join(', ')
@@ -395,7 +408,18 @@ function demandeArgent(op, nom, id, v, explication) {
 async function creer(nom, corps, interne) {
   const d = def(nom)
   if (!d || !d.creer) return rep(403, { erreur: 'L\'assistant ne peut pas créer de ligne dans ' + (d ? d.titre : 'cette table') + '. Utilisez /demandes pour le signaler à Yoan.' })
-  let v = nettoyer(d, corps.valeurs)
+  let v = nettoyer(d.creerChamps ? Object.assign({}, d, { ecrire: d.creerChamps }) : d, corps.valeurs)
+  if (d.table === 'inscriptions') {
+    if (!v.event_id) return rep(400, { erreur: 'Il faut le stage (event_id, l\'identifiant de la date).' })
+    const ev = (await B.sb('events?id=eq.' + encodeURIComponent(v.event_id) + '&' + essaiFiltre() + '&select=id'))[0]
+    if (!ev) return rep(404, { erreur: 'Stage introuvable.' })
+    if (!v.prenom && !v.nom) return rep(400, { erreur: 'Il faut au moins le prénom ou le nom du pilote.' })
+    if (!(Number(v.montant) >= 0)) return rep(400, { erreur: 'Il faut le montant payé (0 si rien encore).' })
+    v.montant = Number(v.montant)
+    v.statut = 'confirmee'
+    v.user_name = [v.prenom, v.nom].filter(Boolean).join(' ')
+    if (!v.email) v.email = 'jbemeric@jbemeric.com'   // adresse provisoire, à compléter
+  }
   if (d.table === 'events') {
     if (!v.date_event) return rep(400, { erreur: 'Il faut une date (date_event, au format AAAA-MM-JJ).' })
     // Une date peut partir d'un modèle (modele_id), comme « Nouvelle date »
@@ -423,7 +447,7 @@ async function creer(nom, corps, interne) {
   const touche = d.argent.filter(k => v[k] != null)
   if (touche.length && !interne && !codeValable(corps.code_confirmation, { op: 'creer', nom, id: null, v })) {
     return demandeArgent('creer', nom, null, v, 'Je vais créer ' + d.une + ' avec ' + touche.map(k => CHAMP[k] + ' = ' + val(k, v[k])).join(', ') +
-      '. Ce prix sera celui que paieront les clients en ligne.')
+      (d.table === 'inscriptions' ? '. C\'est ce que la famille a payé, noté sur sa réservation.' : '. Ce prix sera celui que paieront les clients en ligne.'))
   }
   let ecrit = d.essai ? Object.assign({ essai: B.config().essai }, v) : v
   if (d.table === 'formules') {
@@ -431,6 +455,8 @@ async function creer(nom, corps, interne) {
     ecrit = Object.assign({ cle: cle + '-' + Date.now().toString(36) }, v)
   }
   const l = (await B.sb(d.table, { methode: 'POST', corps: ecrit }))[0]
+  // Un nouveau circuit reçoit tout de suite une photo libre de droits, si JB n'en a pas donné.
+  if (d.table === 'circuits' && !l.photo) { try { await PhotoCircuit.completer(B.sb, l.id) } catch (e) { /* le passage de la nuit réessaiera */ } }
   const cr = 'J\'ai créé ' + d.nommer(l) + ' dans ' + d.titre + '.\n' +
     Object.keys(v).map(k => '• ' + (CHAMP[k] || k) + ' : ' + val(k, v[k])).join('\n')
   const numero = await noter({ action: 'creer', table_cible: d.table, cle: String(l.id), avant: null, apres: v, page: d.page || null, compte_rendu: cr })
@@ -483,7 +509,19 @@ async function annuler(numero) {
   if (!e) return rep(404, { erreur: 'Aucune modification n° ' + numero + '.' })
   if (e.annule_par) return rep(409, { erreur: 'La modification n° ' + numero + ' a déjà été annulée (n° ' + e.annule_par + ').' })
   if (e.action === 'annulation') return rep(409, { erreur: 'On n\'annule pas une annulation : refaites la modification.' })
+  // Une clôture a envoyé des mails : elle ne se défait pas. Un code créé à la
+  // main s'annule s'il n'a pas encore servi.
+  if (e.action === 'cloture') return rep(409, { erreur: 'Une clôture de stage ne se défait pas : les avoirs sont partis par mail. Demandez à Yoan.' })
   let cr
+  if (e.action === 'code') {
+    const bon = (await B.sb('bons_cadeaux?id=eq.' + encodeURIComponent(e.cle) + '&select=montant,solde,statut'))[0]
+    const intact = bon && bon.statut === 'paye' && Number(bon.solde) === Number(bon.montant)
+    const fait = intact ? await B.sb('bons_cadeaux?id=eq.' + encodeURIComponent(e.cle) + '&statut=eq.paye&solde=eq.' + bon.solde, { methode: 'PATCH', corps: { statut: 'annule' } }) : null
+    if (!fait || !fait.length) return rep(409, { erreur: 'Ce code a déjà servi : il ne peut plus être annulé. Demandez à Yoan.' })
+    const n = await noter({ action: 'annulation', table_cible: e.table_cible, cle: e.cle, avant: e.apres, apres: { statut: 'annule' }, page: null, compte_rendu: 'Code ' + (e.apres || {}).code + ' annulé.' })
+    await B.sb('journal_assistant?numero=eq.' + e.numero, { methode: 'PATCH', corps: { annule_par: n } })
+    return rep(200, { ok: true, numero: n, compte_rendu: 'J\'ai annulé le code ' + (e.apres || {}).code + ' : il ne peut plus servir.' })
+  }
   if (e.table_cible === 'site_content') {
     if (e.avant) {
       await B.sb('site_content?id=eq.' + encodeURIComponent(e.cle), { methode: 'PATCH', corps: Object.assign({ updated_at: new Date().toISOString() }, e.avant) })
@@ -753,6 +791,47 @@ async function ecrireFamilles(id, corps) {
   return rep(200, { ok: true, compte_rendu: 'Votre mail est parti à ' + r.envoyes + ' famille' + (r.envoyes > 1 ? 's' : '') + ', objet « ' + r.objet + ' ». Chaque famille l\'a reçu seule, sans voir les autres adresses.' + (r.rates.length ? ' Il n\'est pas parti à : ' + r.rates.join(', ') + '.' : '') + ' Un mail envoyé ne peut pas être annulé.' })
 }
 
+// ── Clôturer un stage et faire les avoirs (fiche 2026-12-09-bons-et-avoirs) ──
+// Même calcul que le bouton de l'Agenda. C'est de l'argent : le bilan est
+// montré à JB, rien n'est créé avant son oui (code de confirmation).
+async function cloturerStage(id, corps) {
+  const b = await Av.bilan(id)
+  if (b.erreur) return rep(404, b)
+  if (b.raison) return rep(400, { erreur: b.raison, bilan: Av.bilanEnClair(b) })
+  const demande = { op: 'cloture', id: String(id), v: b.lignes.map(l => l.inscription_id + ':' + l.avoir).join(',') }
+  if (!codeValable(corps.code_confirmation, demande)) {
+    return rep(200, {
+      a_confirmer: true, bilan: Av.bilanEnClair(b),
+      code_confirmation: codeConfirmation(demande),
+      consigne: 'Rien n\'est fait. Montrez à JB ce bilan en entier (chaque enfant, ce qu\'il a payé, son avoir). Rappelez-lui que chaque famille recevra son avoir par mail, valable un an, et qu\'une clôture ne se défait pas. Demandez-lui de vérifier que tous les enfants sont venus et ont réglé, puis : « Voulez-vous clôturer le stage ? Répondez oui ou non. » S\'il dit oui, refaites le même appel avec code_confirmation.',
+    })
+  }
+  const r = await Av.cloturer(id)
+  if (r.erreur) return rep(409, r)
+  const numero = await noter({ action: 'cloture', table_cible: 'events', cle: String(id), avant: null, apres: { avoirs: r.crees.map(c => ({ code: c.code, montant: c.montant, pour: c.acheteur_nom })) }, compte_rendu: 'Clôture du stage du ' + E.quand(r.bilan.ev.date_event) + ', ' + r.crees.length + ' avoir(s).' })
+  return rep(200, { ok: true, compte_rendu: 'Le stage est clôturé. ' + (r.crees.length ? r.crees.length + ' avoir' + (r.crees.length > 1 ? 's' : '') + ' créé' + (r.crees.length > 1 ? 's' : '') + ' : ' + r.crees.map(c => c.acheteur_nom + ' ' + c.montant + ' € (code ' + c.code + ')').join(', ') + '. Chaque famille a reçu le sien par mail, valable un an.' : 'Aucun avoir à faire.') +
+    (r.sans_mail.length ? ' Pas d\'adresse mail pour : ' + r.sans_mail.join(', ') + ' : donnez-leur le code vous-même.' : '') + ' Une clôture ne se défait pas (n° ' + numero + ' au journal).' })
+}
+
+// ── Créer un code à la main (bon offert ou payé à JB) ──────────────────────
+async function creerCodeMain(corps) {
+  const v = { montant: Number(corps.montant), nature: corps.nature, pour: String(corps.pour || ''), email: String(corps.email || '') }
+  if (!(v.montant > 0)) return rep(400, { erreur: 'Quel montant ?' })
+  const demande = { op: 'code', v }
+  if (!codeValable(corps.code_confirmation, demande)) {
+    return rep(200, {
+      a_confirmer: true,
+      code_confirmation: codeConfirmation(demande),
+      explication: 'Un bon de ' + v.montant + ' € pour ' + v.pour + ', ' + (v.nature === 'achete' ? 'payé par la personne' : 'offert par JB (il ne donnera pas d\'avoir)') + (v.email ? ', envoyé par mail à ' + v.email : ', sans mail : JB recopiera le code sur un bon papier') + '.',
+      consigne: 'Rien n\'est fait. Relisez à JB l\'explication et demandez-lui de répondre oui. S\'il dit oui, refaites exactement le même appel avec code_confirmation.',
+    })
+  }
+  const r = await Av.creerCode(Object.assign({ message: corps.message }, v), B.config().essai)
+  if (r.erreur) return rep(400, r)
+  const numero = await noter({ action: 'code', table_cible: 'bons_cadeaux', cle: r.bon.id, avant: null, apres: { code: r.bon.code, montant: r.bon.montant, nature: r.bon.nature, pour: r.bon.acheteur_nom }, compte_rendu: 'Code ' + r.bon.code + ' créé : ' + r.bon.montant + ' € pour ' + r.bon.acheteur_nom + '.' })
+  return rep(200, { ok: true, code: r.bon.code, compte_rendu: 'Le code est créé : ' + r.bon.code + ', ' + r.bon.montant + ' € pour ' + r.bon.acheteur_nom + '. Recopiez-le sur le bon papier.' + (r.mail ? ' Il est aussi parti par mail.' : '') + ' Pour l\'annuler, dites-le moi : il passera « annulé » (n° ' + numero + ' au journal).' })
+}
+
 // ── PayPal, en lecture (pour Yoan et Claude, pas un outil de JB) ──────────────
 // GET /paypal/transactions?depuis=AAAA-MM-JJ&jusqu=AAAA-MM-JJ (31 jours au plus,
 // 30 derniers jours par défaut). Rien ne s'écrit, aucun remboursement ne part.
@@ -839,6 +918,8 @@ exports.handler = async (event) => {
     if (p[0] === 'messages' && p[1] && !p[2] && m === 'GET') return await lireConversation(p[1])
     if (p[0] === 'messages' && p[1] && p[2] === 'repondre' && m === 'POST') return await repondreMessage(p[1], corps)
     if (p[0] === 'stages' && p[1] && p[2] === 'familles' && m === 'POST') return await ecrireFamilles(p[1], corps)
+    if (p[0] === 'stages' && p[1] && p[2] === 'cloture' && m === 'POST') return await cloturerStage(p[1], corps)
+    if (p[0] === 'codes' && !p[1] && m === 'POST') return await creerCodeMain(corps)
     if (p[0] === 'ecran' && p[1] === 'geste' && m === 'POST') return await ecranGeste(corps)
     if (p[0] === 'ecran' && p[1] && m === 'GET') return await ecranLire(p[1], q)
     return rep(404, { erreur: 'Action inconnue.' })

@@ -232,8 +232,8 @@
    ══════════════════════════════════════════════════
    Un visiteur qui a demandé à son système de réduire les animations ne
    reçoit ni halo qui pulse, ni défilement animé. Chaque animation dure un
-   instant, ses états finaux restent atteints. Les vidéos de fond
-   suivent la même préférence par ROUTES.VIDEO_FOND (routes.js). */
+   instant, ses états finaux restent atteints. Les vidéos de fond, elles,
+   se lancent quand même depuis le 9 décembre 2026 (routes.js). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after {

@@ -6,7 +6,47 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 9 décembre 2026, bons et avoirs
+
+### D-238, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs
+
+Fiche `docs/chantiers/2026-12-09-bons-et-avoirs.md`, feu vert de Yoan le 9 décembre (« ça nous empêche pas de coder »). Règles tirées des deux tableaux Excel de JB (V4, V7) :
+- Barème validé pour la formule « Karting enfant, la journée » : 290, 240, 224, 204, 186, 179 € de 1 à 6 enfants, rangé dans `tarifs_formules.bareme_valide` tel que JB l'a envoyé.
+- Avoir = ce que la famille a vraiment payé moins le prix du barème pour le nombre final d'enfants confirmés, jamais négatif. Un code offert ne compte pas comme payé ; un avoir employé, si.
+- JB clôture le stage lui-même, après coup : Agenda, « Clôturer le stage et faire les avoirs », ou son assistant (`cloturer_stage`). Il voit le bilan avant. Une clôture ne se défait pas.
+- Un avoir vaut un an (réponse de JB du 9 décembre) ; un bon n'expire pas.
+- Un code a une nature (acheté, offert, avoir) et un solde ; il se déduit du prix à la réservation, PayPal encaisse le reste, et ce qui n'est pas employé reste sur le code.
+- JB crée un code à la main (Clients, Bons et avoirs, « + Créer un code », ou `creer_code`) et le recopie sur un bon papier.
+- Les journées à 195 € (Rove, Brignoles, de 10 h à 17 h, repas compris) sont rangées dans la même formule que le coaching de Trets à 290 € ; ce sont d'autres offres (tâche n° 8 de JB pour les nommer). JB, 9 décembre : pas d'avoir sur ces journées. Un stage dont le prix n'est pas celui du barème pour un enfant (290 €) ne donne donc pas d'avoir.
+
+## 8 décembre 2026, publications
+
+### D-239, Les vidéos de fond se lancent même quand les animations sont réduites
+
+9 décembre 2026. Mail de JB : la vidéo du bandeau de l'Académie ne se lance pas dans Chrome. Reproduit : avec « effets d'animation » coupés dans Windows, le site gardait la photo (règle `prefers-reduced-motion` de `ROUTES.VIDEO_FOND`). Yoan : la vidéo se lance pour tout le monde. Restent sans vidéo : le téléphone (décision du 6 août) et une fenêtre de moins de 450 px de haut. La vidéo de l'accueil (45 Mo) avait son index en fin de fichier et ne pouvait démarrer qu'une fois téléchargée en entier : réenregistrée sans perte (`-movflags +faststart`), à reposer par le mode édition.
+
+### D-238, Académie refaite, textes partagés entre pages, avis et vidéos automatiques
+
+9 décembre 2026, fiche `docs/chantiers/2026-12-05-academie-formateur-et-journee.md`, maquettes validées par Yoan dans le canevas. Ordre de la page : haut de page, formateur et forfaits, niveaux et journée, dates, vidéos, avis, FAQ. Prix retiré du haut de page et de la barre de réservation (le prix reste sur chaque date). Footer compacté sur tout le site.
+
+- **Texte partagé** : un élément qui porte `data-jbe-cle="nom"` est rangé en base sous `commun__nom`, quelle que soit la page. Premier usage : `formateur-recit`, sur l'Académie et Compétition karting.
+- **Avis** : `data-avis-regle="karting"`, avis Google 4 et 5 étoiles sauf ceux qui parlent d'une voiture ou d'un circuit auto (15 sur 32 au 9 décembre, contre 5 avec l'ancien filtre « kart »). `data-avis-defile="6"` : six à l'écran, flèches pour la suite.
+- **Vidéos** : fonction `videos-youtube`, flux public de la chaîne, titres contenant « kart », vidéos longues en premier. `site-data.js` reste en secours.
+- **Photos des circuits** : colonnes `photo` et `photo_credit`, remplies depuis Wikimedia Commons (licences libres) chaque nuit et à la création d'un circuit par l'assistant. JB peut remplacer. Une date sans photo prend celle de son circuit.
+
+### D-237, Moins de publications : rien d'inutile, consignes de l'assistant dans la base
+
+Yoan : « Pourquoi faut-il toujours pousser pour lui envoyer des instructions ? On peut éviter de gaspiller des push ? » (le 7 décembre, une publication n'emportait que des notes). Deux changements :
+1. Le crochet `pre-push` refuse une mise en ligne dont tous les fichiers sont sans effet pour un visiteur (`docs/`, `old/`, `.claude/`, `CLAUDE.md`, `outil-dev/` sauf `build-cache.js` et `contexte.js`). Contrôle négatif fait : avec un fichier du site dans l'envoi, ce refus ne joue pas.
+2. Les consignes générales de l'assistant de JB sont dans la base, table `reglages_assistant`, clé `consignes` (migration `2026-12-08-reglages-assistant.sql`) : les changer ne demande plus de mise en ligne. `mcp.js` les relit au plus une fois par minute ; le code garde une copie de secours (`CONSIGNES_SECOURS`), servie si la base ne répond pas. Les tâches de JB étaient déjà dans la base (`taches_jb`).
+
 ## 6 décembre 2026, tableau de bord
+
+### D-236, Dans le tableau de bord, une ligne ouvre la chose
+
+Une ligne d'Aujourd'hui ou de la fiche d'un client est un bouton qui ouvre la chose précise (le message, le jour du stage), par les adresses de D-235. La fiche d'un client met ses moyens de le joindre en grand. Toutes les tailles de texte du tableau de bord montent d'un cran (base 17 pixels), pour JB.
+
+Sur téléphone, chaque ligne d'une liste devient une carte avec toutes ses colonnes. Dans un formulaire, seul le milieu défile : les boutons restent visibles et rien n'apparaît sous eux.
 
 ### D-235, Les écrans du tableau de bord dans le ChatGPT de JB, et les ponts
 

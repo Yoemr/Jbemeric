@@ -226,6 +226,17 @@ const PRELUDE_GESTION = `(function () {
       window.__envois.push({ methode: 'FONCTION', url: 'tache', corps: opt.body, auth: (opt.headers || {}).Authorization })
       return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve({ url:'https://chatgpt.com/?hints=agent&q=essai' }) } })
     }
+    // La fonction des avoirs (cloture, codes) : capturee, jamais appelee.
+    if (u.indexOf('/.netlify/functions/avoirs') !== -1) {
+      var da = JSON.parse(opt.body || '{}')
+      window.__envois.push({ methode: 'FONCTION', url: 'avoirs', corps: opt.body, auth: (opt.headers || {}).Authorization })
+      var lignesA = [{ inscription_id:'i1', nom:'Lucas Martin', email:'parent@exemple.test', paye:290, avoir:66, code:null, sans_adresse:false },
+                     { inscription_id:'i2', nom:'Emma Martin', email:'jbemeric@jbemeric.com', paye:190, avoir:0, code:null, sans_adresse:true }]
+      var ra = da.action === 'bilan' ? { n:3, prix_final:224, total:66, lignes:lignesA, raison:null, alerte:null }
+             : da.action === 'cloturer' ? { ok:true, crees:[{ code:'JB-CCCC-DDDD', montant:66, acheteur_nom:'Lucas Martin' }], sans_mail:[] }
+             : { ok:true, mail:false, bon:{ code:'JB-EEEE-FFFF', montant:Number(da.montant), nature:da.nature, acheteur_nom:da.pour } }
+      return Promise.resolve({ ok:true, status:200, json:function(){ return Promise.resolve(ra) } })
+    }
     // La fonction de reponse aux messages : capturee, jamais appelee.
     if (u.indexOf('/.netlify/functions/message-repondre') !== -1) {
       var d = JSON.parse(opt.body || '{}')
@@ -1355,8 +1366,10 @@ const PARCOURS = [
       if (!bloc) return 'la page ne declare aucun bloc d avis'
       var n = bloc.querySelectorAll('.av').length
       if (n) return n + ' carte(s) d avis sans aucune source : un avis ecrit dans la page'
-      if (!bloc.querySelector('.avis-lien a[href*="writereview"]')) return 'le lien pour laisser un avis Google a disparu'
-      if (!bloc.querySelector('#TA_selfserveprop146')) return 'le widget TripAdvisor a disparu'
+      if (!bloc.querySelector('a[href*="writereview"]')) return 'le lien pour laisser un avis Google a disparu'
+      // Le widget, ou depuis le 9 decembre 2026 un lien vers la fiche
+      // (maquette de l'Academie validee par Yoan).
+      if (!bloc.querySelector('#TA_selfserveprop146, a[href*="tripadvisor"]')) return 'TripAdvisor a disparu'
       // La feuille est-elle vraiment branchee ? Sans le <link>, le bloc
       // resterait la, sans fond ni cartes, et le reste du parcours passerait.
       // C'est la variable qui le dit : elle n'existe que dans avis.css.
@@ -1542,6 +1555,96 @@ const PARCOURS = [
     })()`,
   },
   {
+    nom: 'gestion, Calendrier : cloturer un stage passe, bilan puis cloture',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Fiche 2026-12-09-bons-et-avoirs. Un stage passe avec des inscrits propose
+    // « Cloturer » : JB voit chaque enfant, ce qu'il a paye et son avoir, puis
+    // confirme. Rien ne part avant son geste. « Aujourd'hui » est mis apres le
+    // stage du 19 septembre 2099 pour ce parcours.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      var V = Date
+      function D(a, b, c, d, e, f, g) { return arguments.length ? (arguments.length === 1 ? new V(a) : new V(a, b, c || 1, d || 0, e || 0, f || 0, g || 0)) : new V('2099-12-01T12:00:00') }
+      D.prototype = V.prototype; D.now = function () { return new V('2099-12-01T12:00:00').getTime() }; D.UTC = V.UTC; D.parse = V.parse
+      window.Date = D
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      function appels() { return (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) }) }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('calendrier', '2099-09-19')
+          setTimeout(function () {
+            window.__etapes.bouton = clic('[data-ag-act="cloture"]')
+            setTimeout(function () {
+              window.__etapes.avant = appels().filter(function (d) { return d.action === 'cloturer' }).length
+              window.__etapes.bilan = (document.querySelector('.g-ag-panneau') || {}).textContent || ''
+              clic('[data-ag-cloturer]')
+              setTimeout(function () {
+                window.__etapes.bandeau = (document.getElementById('g-ag-annuler') || {}).textContent || ''
+                window.__etapes.appels = appels()
+                window.Date = V
+                fini()
+              }, 500)
+            }, 500)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (!t.bouton) return 'le bouton Cloturer manque sur un stage passe avec inscrits'
+      if (t.avant !== 0) return 'la cloture est partie avant que JB voie le bilan'
+      if (t.bilan.indexOf('Lucas Martin') === -1 || t.bilan.indexOf('avoir 66') === -1 || t.bilan.indexOf('224') === -1) return 'le bilan ne montre pas enfants, avoirs et prix du bareme : ' + t.bilan.slice(0, 200)
+      if (t.bilan.indexOf('pas d\\'adresse mail') === -1 && t.bilan.indexOf('pas d') === -1) return 'le bilan ne signale pas l enfant sans adresse'
+      var c = (t.appels || []).filter(function (d) { return d.action === 'cloturer' })
+      if (c.length !== 1 || c[0].stage !== 'e1') return 'attendu une cloture du stage e1, trouve ' + JSON.stringify(c)
+      if (t.bandeau.indexOf('1 avoir') === -1) return 'pas de compte rendu apres la cloture : ' + t.bandeau
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, Bons et avoirs : creer un code, il s affiche en grand',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // JB tape un montant et un nom : la demande part avec la nature choisie
+    // (offert par defaut), et le code revient en grand, a recopier.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('bons')
+          setTimeout(function () {
+            window.__bouton = clic('[data-tete="creer-code"]')
+            setTimeout(function () {
+              var m = document.getElementById('ch-montant'); if (m) m.value = '100'
+              var p = document.getElementById('ch-pour'); if (p) p.value = 'Paul Durand'
+              clic('[data-enregistrer]')
+              setTimeout(function () {
+                window.__code = (document.querySelector('.g-code-grand') || {}).textContent || ''
+                fini()
+              }, 500)
+            }, 500)
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      if (!window.__bouton) return 'pas de bouton Creer un code'
+      var a = (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) })
+      if (a.length !== 1) return 'attendu une demande, trouve ' + a.length
+      var d = a[0]
+      if (d.action !== 'creer-code' || Number(d.montant) !== 100 || d.pour !== 'Paul Durand' || d.nature !== 'offert') return 'demande mal formee : ' + JSON.stringify(d)
+      if (window.__code !== 'JB-EEEE-FFFF') return 'le code n est pas affiche en grand : ' + window.__code
+      return true
+    })()`,
+  },
+  {
     nom: 'gestion, ponts : une adresse precise ouvre le stage, le lien vers l assistant porte la demande',
     page: 'admin/gestion.html#calendrier/2099-09-19',
     largeur: 1400,
@@ -1678,6 +1781,100 @@ const PARCOURS = [
       if (t.filtre !== 1) return 'la recherche « durand » devrait laisser un client, trouve ' + t.filtre
       var f = t.fiche || ''
       if (f.indexOf('Réservation') === -1 || f.indexOf('Lucas Martin') === -1 || f.indexOf('Emma Martin') === -1) return 'la fiche ne montre pas les deux reservations'
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, une ligne ouvre la chose : Aujourd hui vers le message, la fiche client vers son message et son stage',
+    page: 'admin/gestion.html',
+    largeur: 1400,
+    // Troisieme passe (6 decembre 2026). Sur Aujourd'hui, la ligne d'un message
+    // ouvre ce message ; dans la fiche d'un client, « Repondre » ouvre son
+    // message, et la ligne d'une reservation ouvre le jour du stage.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      window.__etapes = {}
+      function clic(sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b }
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          window.__etapes.ligne = clic('.g-carte-ligne[data-aller="messages"]')
+          setTimeout(function () {
+            window.__etapes.message = (document.getElementById('g-modale') || {}).textContent || ''
+            JBE.fermer(); JBE.ouvrir('clients')
+            setTimeout(function () {
+              clic('[data-client="donna@exemple.test"]')
+              setTimeout(function () {
+                window.__etapes.fiche = (document.getElementById('g-modale') || {}).textContent || ''
+                window.__etapes.repondre = clic('#g-modale [data-aller="messages"][data-detail="m1"]')
+                setTimeout(function () {
+                  window.__etapes.message2 = (document.getElementById('g-modale') || {}).textContent || ''
+                  JBE.fermer(); JBE.ouvrir('clients')
+                  setTimeout(function () {
+                    clic('[data-client="parent@exemple.test"]')
+                    setTimeout(function () {
+                      window.__etapes.stage = clic('#g-modale .g-histoire-ligne[data-aller="calendrier"][data-detail="2099-09-19"]')
+                      setTimeout(function () {
+                        window.__etapes.panneau = (document.querySelector('.g-ag-panneau') || {}).textContent || ''
+                        fini()
+                      }, 900)
+                    }, 400)
+                  }, 900)
+                }, 900)
+              }, 400)
+            }, 900)
+          }, 900)
+        }, 1200)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var t = window.__etapes || {}
+      if (!t.ligne) return 'la ligne du message manque sur Aujourd hui'
+      if (t.message.indexOf('Message de Donna Rivera') === -1) return 'la ligne n ouvre pas le message : ' + t.message.slice(0, 80)
+      if (t.fiche.indexOf('Écrire un mail') === -1 || t.fiche.indexOf('donna@exemple.test') === -1) return 'la fiche du client n a pas ses moyens de le joindre'
+      if (!t.repondre) return 'pas de bouton Repondre vers le message m1 dans la fiche'
+      if (t.message2.indexOf('Message de Donna Rivera') === -1) return 'Repondre n ouvre pas le message'
+      if (!t.stage) return 'la reservation de la fiche ne mene pas au jour du stage'
+      if (t.panneau.indexOf('19 septembre') === -1) return 'la reservation n ouvre pas le stage du 19 septembre : ' + t.panneau.slice(0, 60)
+      return true
+    })()`,
+  },
+  {
+    nom: 'gestion, telephone : une ligne de liste montre toutes ses colonnes et ses boutons',
+    page: 'admin/gestion.html',
+    largeur: 390,
+    // Sur telephone, une liste devient des cartes (6 decembre 2026) : aucune
+    // colonne cachee, chaque valeur sous son titre, boutons visibles.
+    prelude: PRELUDE_GESTION,
+    action: `(function () {
+      JBE.demarrer('jeton-d-essai')
+      return new Promise(function (fini) {
+        setTimeout(function () {
+          JBE.ouvrir('reservations')
+          setTimeout(function () {
+            var tr = document.querySelector('.g-table tbody tr')
+            var tds = tr ? [].slice.call(tr.children) : []
+            window.__carte = {
+              colonnes: document.querySelectorAll('.g-table thead th').length,
+              visibles: tds.filter(function (td) { return getComputedStyle(td).display !== 'none' && td.getBoundingClientRect().right <= innerWidth + 1 }).length,
+              titre: tds[0] ? getComputedStyle(tds[0], '::before').content : '',
+              bouton: (function () { var b = tr && tr.querySelector('.g-actions .g-btn'); return b ? b.getBoundingClientRect().height : 0 })(),
+              deborde: document.documentElement.scrollWidth - innerWidth,
+            }
+            fini()
+          }, 900)
+        }, 900)
+      })
+    })()`,
+    attente: 200,
+    attendu: `(function () {
+      var c = window.__carte || {}
+      if (!c.colonnes) return 'pas de liste'
+      if (c.visibles !== c.colonnes) return 'colonnes visibles ' + c.visibles + ' sur ' + c.colonnes
+      if (!/Date/.test(c.titre)) return 'la valeur n a pas son titre devant : ' + c.titre
+      if (c.bouton < 44) return 'bouton trop petit : ' + c.bouton
+      if (c.deborde > 0) return 'la page deborde de ' + c.deborde + ' px'
       return true
     })()`,
   },
@@ -1954,10 +2151,87 @@ const PARCOURS = [
     attente: 1500,
     attendu: `(function () {
       var cartes = document.querySelectorAll('#avis .av--direct')
-      var resume = (document.querySelector('#avis .avis-resume') || {}).textContent || ''
+      // La note : la ligne de resume, ou le bloc en grand (data-avis-score).
+      var resume = (document.querySelector('#avis [data-avis-score]:not([hidden]), #avis .avis-resume') || {}).textContent || ''
       if (cartes.length !== 1) return 'attendu un avis karting, trouve ' + cartes.length
       if (!/4,9/.test(resume) || !/37 avis Google/.test(resume)) return 'resume : ' + resume
       return !!document.querySelector('#avis .av--direct a[href*="maps.google"]') || 'pas de lien vers l avis d origine'
+    })()`,
+  },
+  {
+    nom: 'Mon compte, sans session : l adresse part, la page dit de regarder ses mails',
+    page: 'compte.html',
+    largeur: 1300,
+    // Fiche 2026-12-10-espace-compte-client. La fonction compte est simulee.
+    prelude: `(function () {
+      try { localStorage.removeItem('sb-fyaybxamuabawerqzuud-auth-token') } catch (e) {}
+      window.__compte = []
+      var vrai = window.fetch
+      window.fetch = function (u, o) {
+        if (String(u).indexOf('/.netlify/functions/compte') !== -1) { window.__compte.push(JSON.parse(o.body)); return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve({ ok: true }) } }) }
+        return vrai.apply(this, arguments)
+      }
+    })()`,
+    action: `new Promise(function (fini) {
+      setTimeout(function () {
+        var i = document.getElementById('cpt-email'); if (i) i.value = 'claire@exemple.fr'
+        var b = document.querySelector('#cpt-f-lien button'); if (b) b.click()
+        setTimeout(fini, 600)
+      }, 1500)
+    })`,
+    attente: 200,
+    attendu: `(function () {
+      var a = (window.__compte || []).filter(function (d) { return d.action === 'lien' })
+      if (a.length !== 1 || a[0].email !== 'claire@exemple.fr') return 'demande de lien attendue, trouve ' + JSON.stringify(window.__compte)
+      if (!/Regardez vos mails/.test(document.getElementById('cpt').textContent)) return 'la page ne dit pas de regarder ses mails'
+      var m = document.querySelector('.nav-btn-compte')
+      if (!m || !/Mon compte/.test(m.textContent)) return 'le menu n a pas l entree Mon compte'
+      return true
+    })()`,
+  },
+  {
+    nom: 'Mon compte, premiere visite : la question des mails, puis stages, avoirs et famille',
+    page: 'compte.html',
+    largeur: 1300,
+    // Une session simulee (jamais expiree), et la fonction compte simulee :
+    // premiere visite (choix des mails vide), un stage a venir, deux codes.
+    prelude: `(function () {
+      try { localStorage.setItem('sb-fyaybxamuabawerqzuud-auth-token', JSON.stringify({ access_token: 'a.b.c', refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: 4102444800,
+        user: { id: 'u1', aud: 'authenticated', email: 'claire@exemple.fr', app_metadata: {}, user_metadata: {} } })) } catch (e) {}
+      window.__compte = []
+      var donnees = { email: 'claire@exemple.fr', admin: false,
+        contact: { prenom: 'Claire', nom: 'Martin', telephone: '0655550123', enfants: [{ prenom: 'Lucas', age: 10 }], mails: null },
+        prochains: [{ id: 'i1', pilote: 'Lucas', date: '2099-12-16', formule: 'Karting enfant, la journee', lieu: 'Circuit de Trets', resume: 'Rendez-vous a 14 h 45.' }],
+        passes: [], codes: [{ code: 'JB-AAAA-BBBB', nature: 'avoir', libelle: 'Avoir du stage du 9 decembre', montant: 66, solde: 66, valable_jusqu: '2099-12-09' },
+                            { code: 'JB-CCCC-DDDD', nature: 'offert', libelle: 'Bon offert par JB', montant: 100, solde: 40, valable_jusqu: null }] }
+      var vrai = window.fetch
+      window.fetch = function (u, o) {
+        if (String(u).indexOf('/.netlify/functions/compte') !== -1) {
+          var d = JSON.parse(o.body); window.__compte.push({ corps: d, auth: (o.headers || {}).Authorization })
+          return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(d.action === 'lire' ? donnees : { ok: true }) } })
+        }
+        return vrai.apply(this, arguments)
+      }
+    })()`,
+    action: `new Promise(function (fini) {
+      setTimeout(function () {
+        window.__question = !!document.querySelector('[data-cpt-mails="oui"]')
+        var b = document.querySelector('[data-cpt-mails="oui"]'); if (b) b.click()
+        setTimeout(fini, 600)
+      }, 2000)
+    })`,
+    attente: 200,
+    attendu: `(function () {
+      var c = window.__compte || []
+      if (!c.length || c[0].auth !== 'Bearer a.b.c') return 'la lecture du compte ne porte pas la session : ' + JSON.stringify(c[0])
+      if (!window.__question) return 'la premiere visite n a pas pose la question des mails'
+      var m = c.filter(function (x) { return x.corps.action === 'modifier' })
+      if (m.length !== 1 || m[0].corps.mails !== 'oui') return 'le choix oui n est pas parti : ' + JSON.stringify(m)
+      var t = document.getElementById('cpt').textContent
+      if (!document.querySelector('.cpt-billet') || !/Circuit de Trets/.test(t)) return 'le prochain stage ne s affiche pas'
+      if (!/106 €/.test(t)) return 'le total des codes (66 + 40) n est pas affiche'
+      if (!/Lucas/.test(t) || !document.querySelector('[data-cpt-pref="oui"].on')) return 'famille ou choix des mails absents'
+      return true
     })()`,
   },
   {

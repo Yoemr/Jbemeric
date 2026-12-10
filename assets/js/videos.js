@@ -113,6 +113,33 @@
     }
   }
 
+  // data-videos-direct : les dernières vidéos karting de la chaîne, lues par
+  // la fonction videos-youtube (9 décembre 2026). Dans l'ordre de la chaîne,
+  // pas tirées au sort : la plus récente se montre en premier. Sans réponse,
+  // le conteneur garde le tirage dans site-data.js posé juste avant.
+  function direct() {
+    var cibles = document.querySelectorAll('[data-videos-direct]')
+    if (!cibles.length || !window.fetch) return
+    fetch('/.netlify/functions/videos-youtube')
+      .then(function (r) { return r.ok ? r.json() : null })
+      .then(function (d) {
+        if (!d || !d.active || !d.videos || !d.videos.length) return
+        for (var i = 0; i < cibles.length; i++) {
+          var n = parseInt(cibles[i].getAttribute('data-videos-n'), 10) || d.videos.length
+          var html = ''
+          for (var k = 0; k < Math.min(n, d.videos.length); k++) html += carte(d.videos[k])
+          cibles[i].innerHTML = html
+        }
+      })
+      .catch(function () { /* la liste de site-data.js reste */ })
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', direct)
+  } else {
+    direct()
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', remplir)
   } else {

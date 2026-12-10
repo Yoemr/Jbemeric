@@ -62,3 +62,14 @@ Sur le site : la réservation enfant affiche le prix et, selon le choix, l'avoir
 - **Aucun prix de date n'est touché** : la date du 22 décembre reste à 195 € (vérifié le 5 décembre, journal de l'assistant : seules les deux opérations d'essai sur `tarifs_formules`, annulées).
 - Ce qui existe déjà et reste en place sans effet sur le site : `tarifs_formules`, `assets/js/tarifs-calcul.js`, l'onglet Tarifs, la table `tarifs` de l'assistant. Le barème validé n'est lu par rien.
 - Prochaine étape : la tâche n° 5 de l'assistant de JB (ses coûts), puis une discussion Yoan et JB sur la règle de l'avoir, avant tout code.
+
+## Reprise, 8 décembre 2026 : deux règles
+
+JB, mail urgent du 8 décembre : deux pilotes au stage du mercredi 9 décembre à Trets, remise de 50 € au 2e (240 € au lieu de 290 €), avoir de 50 € au 1er pour le 16 décembre ; il demande les tableaux de suivi. Pour le 9 décembre, Yoan a fait créer le stage (retiré du site) avec « Pilote 1 » (290 €, avoir noté) et « Pilote 2 » (240 €), à compléter par JB (tâche n° 6) ; le 16 décembre est son exercice (tâche n° 7).
+
+Pour la suite, modèle retenu par Yoan et expliqué à JB par mail le 8 décembre :
+1. **Tout le monde paie le même prix** (le prix pour un enfant seul) ; le lendemain du stage, le site compte les enfants, lit le barème, et rend la différence à chacun en avoir, envoyé par mail.
+2. **On ne rend jamais plus que ce qui a vraiment été payé** : un bon acheté ou un avoir compte comme payé ; un bon offert par JB (code généré à la main, lié à lui, recopié sur papier) ne donne jamais droit à un avoir (cas soulevé par Yoan : un pilote venu avec un bon offert de 100 € ferait perdre la journée).
+3. **Bons cadeaux et avoirs ne font qu'un** : un code avec un montant en euros, au nom de la famille, reçu par mail, déduit de la réservation suivante.
+
+En attente : le barème (coûts de JB, tâche n° 5), puis la fiche de construction à valider par Yoan.

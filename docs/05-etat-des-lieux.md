@@ -972,7 +972,7 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Boutique PayPal en Sandbox, active : essai de paiement réussi le 19 novembre. Variables Netlify posées sur le compte yoan.emeric@gmail.com (le site n'est pas sur l'autre compte Netlify).
 - Emails Brevo (réservation, bon cadeau, message de contact) : code prêt, éteint jusqu'à `BREVO_API_KEY`. JB a déjà un compte Brevo ; domaine jbemeric.com chez OVH, DNS à régler.
 - Formulaire de contact : envoi direct, messages rangés dans le dashboard. Réponse depuis l'onglet Messages ou l'assistant, mise en forme et aperçu avant envoi, historique par conversation (D-228). Réponses depuis Outlook : construites, éteintes (D-230).
-- Tableau de bord : quatre espaces (Aujourd'hui, Agenda, Clients, Réglages), modèles de dates, fiche d'une date avec ses inscrits, clients regroupés (D-232). Calendrier à gros boutons, « Écrire aux familles » d'un stage (D-233), thème clair (D-234). Écrans du tableau de bord dans le ChatGPT de JB et ponts entre les deux (D-235), en attente de l'actualisation de l'application dans son ChatGPT. Sur le site d'essai seulement au 6 décembre.
+- Tableau de bord : quatre espaces (Aujourd'hui, Agenda, Clients, Réglages), modèles de dates, fiche d'une date avec ses inscrits, clients regroupés (D-232). Calendrier à gros boutons, « Écrire aux familles » d'un stage (D-233), thème clair (D-234). Lignes qui ouvrent la chose, fiche client à gros boutons, listes en cartes sur téléphone, textes agrandis (D-236). Écrans du tableau de bord dans le ChatGPT de JB et ponts entre les deux (D-235), en attente de l'actualisation de l'application dans son ChatGPT. Sur le site d'essai seulement au 6 décembre.
 - Tarifs : onglet « Tarifs » des Réglages, calcul réglable du prix selon le nombre d'enfants, barème à valider (D-231).
 - Restent : avis Google (clé), Trustpilot et TripAdvisor, passage PayPal en réel, réunir les deux comptes Netlify.
 
@@ -989,3 +989,20 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - `PAGE_ALIASES` : `competition-karting` lit `karting`, `karting-groupes` lit `karting-entreprise`.
 
 **3 décembre 2026, menu agrandi** (demande de JB, mesure raisonnable selon Yoan) : onglets en 12 px et 80 % d'opacité (10 px et 55 % avant), 11 px entre 700 et 1199 px de large ; bouton de connexion en 11 px. Défaut antérieur relevé, non corrigé : entre 700 et 1000 px environ (tablette), le bouton « Se connecter » sort de l'écran à droite (mesuré avant et après le changement : 947 px pour un écran de 768).
+
+## Mise à jour du 9 décembre 2026, refonte de l'Académie (D-238)
+
+- `academie.html` : `#parcours` (formateur et forfaits, un écran sur ordinateur), `#deroule` avec `#niveaux` (escalier et journée en photos), `#dates` (cartes avec photo, filtres Enfant et Adulte), `#videos`, `#avis`, `#faq` (trois colonnes). Plus de prix en haut de page.
+- Les textes que JB avait saisis (Aubagne, parents, diplôme de 18 h, citation) sont écrits dans le HTML avec un id. Les anciennes clés positionnelles de la base ne servent plus pour ces blocs.
+- Nouvelle image : `assets/images/jb-emeric-bilan-plan-circuit.jpg` (extrait de la vidéo « Les bases du pilotage »).
+- Fonctions nouvelles : `videos-youtube` (à la demande), `photo-circuits` (chaque nuit à 3 h). Elles ne tournent que chez Netlify : en local, 404 attendue.
+- Circuits sans photo au 9 décembre : Hyères, Barcelone, Magny-Cours, Trets, Grand Sambuc, Rove, Cuges-les-Pins, KIP La Penne (rien de libre et sûr trouvé). Les dates de ces circuits prennent la photo par défaut.
+
+## Mise à jour du 9 décembre 2026, bons et avoirs (D-238)
+
+- Base : `bons_cadeaux` gagne `nature`, `solde`, `source_inscription_id` ; `inscriptions` gagne `code_montant`, `code_nature` ; `events` gagne `cloture_le`, `cloture_nb` ; fonction `code_debiter` (clé de service seulement). Migration `outil-dev/migrations/2026-12-09-avoirs.sql`, appliquée.
+- Fonctions : `_avoirs.js` (calcul, clôture, codes), `avoirs.js` (tableau de bord), routes de l'assistant `stages/{id}/cloture` et `codes`, outils `cloturer_stage` et `creer_code`. `paiement-creer` déduit un code en partie, `paiement-valider` le débite après l'encaissement.
+- Site : la fenêtre de réservation dit ce que le code règle et ce qui reste à payer.
+- Tableau de bord : Agenda, clôture d'un stage passé ; Clients, onglet « Bons et avoirs » avec « + Créer un code ».
+- Parcours : deux nouveaux, tous passent ; contrôle négatif fait sur les deux.
+- Pas encore en ligne au 9 décembre (une publication déjà faite ce jour-là).

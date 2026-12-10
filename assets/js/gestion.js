@@ -511,7 +511,8 @@ window.JBE = (function () {
                 lignes.map(function (l) {
                   return '<tr data-id="' + ech(l.id) + '">' +
                     def.colonnes.map(function (c) {
-                      return '<td>' + (c.rendu ? c.rendu(l) : ech(l[c.cle])) + '</td>'
+                      // data-l : le titre de la colonne, que le téléphone écrit devant la valeur.
+                      return '<td data-l="' + ech(c.titre) + '">' + (c.rendu ? c.rendu(l) : ech(l[c.cle])) + '</td>'
                     }).join('') +
                     '<td class="g-actions">' +
                       actions.filter(function (a) { return !a.quand || a.quand(l) })
@@ -553,9 +554,11 @@ window.JBE = (function () {
           '<h3>' + (neuf ? 'Nouvelle entrée' : 'Modifier') + ' · ' + ech(def.titre) + '</h3>' +
           '<button class="g-fermer" data-fermer>×</button>' +
         '</div>' +
-        '<div class="g-modale-corps">' +
+        // g-modale-defile : seul le milieu défile ; la barre des boutons reste
+        // dessous, sans champ visible sous elle.
+        '<div class="g-modale-defile"><div class="g-modale-corps">' +
           def.champs.map(function (c) { return champHtml(c, ligne ? ligne[c.cle] : null) }).join('') +
-        '</div>' +
+        '</div></div>' +
         '<div class="g-modale-pied">' +
           '<button class="g-btn" data-fermer>Annuler</button>' +
           '<button class="g-btn g-btn-or" data-enregistrer>Enregistrer</button>' +
@@ -581,6 +584,7 @@ window.JBE = (function () {
           '<h3>' + ech(def.titre) + '</h3>' +
           '<button class="g-fermer" data-fermer>×</button>' +
         '</div>' +
+        '<div class="g-modale-defile">' +
         (def.sous ? '<div class="g-modale-sous">' + def.sous + '</div>' : '') +
         '<div class="g-modale-corps">' +
           def.champs.map(function (c) {
@@ -589,7 +593,7 @@ window.JBE = (function () {
           // apres : un morceau libre sous les champs (les jours d'une
           // nouvelle date, qui se choisissent après le modèle).
           (def.apres || '') +
-        '</div>' +
+        '</div></div>' +
         '<div class="g-modale-pied">' +
           '<button class="g-btn" data-fermer>Annuler</button>' +
           '<button class="g-btn g-btn-or" data-enregistrer>' + ech(def.valider || 'Enregistrer') + '</button>' +
@@ -692,6 +696,12 @@ window.JBE = (function () {
       return formulaireCourant ? validerFormulaire() : enregistrer(defEditee || courant)
     }
     if (t.id === 'g-nouveau') return editer(courant, null)
+
+    // Un bouton qui mène à une chose précise (data-aller, data-detail) : une
+    // ligne d'Aujourd'hui, une ligne de la fiche d'un client. La fiche ouverte
+    // se ferme d'abord.
+    var aller = t.closest && t.closest('[data-aller]')
+    if (aller) { fermerModale(); return ouvrir(aller.dataset.aller, aller.dataset.detail || null) }
 
     if (t.closest && t.closest('[data-filtre-vider]')) {
       choix = {}

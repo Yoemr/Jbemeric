@@ -67,3 +67,9 @@ Avec la maquette : une fausse conversation ChatGPT. JB écrit « Bonjour », l'A
 - **Les ponts** : adresses précises dans le tableau de bord (`#calendrier/AAAA-MM-JJ`, `#messages/<id>` ; `JBE.ouvrir(cle, detail)`, `rendre(zone, detail)`, `cible(def, detail)`) ; boutons « Le faire écrire par mon assistant ↗ » (Écrire aux familles) et « Préparer la réponse avec mon assistant ↗ » (un message), qui ouvrent `chatgpt.com/?q=` avec la demande (`JBE.assistant`).
 - **Vérifié** : la chaîne MCP jouée sur une fausse base (liste des outils, ressources, les quatre écrans, aperçu d'un mail) ; contrôles négatifs : un geste sans jeton est refusé sans rien écrire, et `faire_action` ne connaît pas `geste_ecran` ; l'écran joué dans Chromium avec un faux ChatGPT branché sur ce serveur (accueil, stage, « Le même, une semaine après », Annuler, agenda, demande à l'assistant), ordinateur et téléphone sans débordement ; parcours « ponts » (contrôle négatif fait : une adresse précise ignorée est vue) ; tous les parcours du tableau de bord passent.
 - **Reste** : l'actualisation de l'application jbemeric dans le ChatGPT de JB, sur son ordinateur (la même que pour les tâches) ; vérifier chez lui qu'un lien `chatgpt.com/?q=` ouvre bien son application ChatGPT.
+
+## En service chez JB, 6 décembre 2026
+
+Après la présentation à ChatGPT (`_pont-ecran.js`, acquis 2.37), une nouvelle actualisation des outils et une nouvelle conversation, l'écran s'affiche dans le ChatGPT de bureau de JB (Yoan : « ça fonctionne, un peu lent »). Yoan a désormais un accès permanent à l'ordinateur de JB (Bureau à distance Chrome, avec son propre compte Google).
+
+Tâches de JB mises à jour le 7 décembre : PayPal (n° 2) repart avec le compte Promotion Sport Auto (le premier essai s'était fait sur le compte personnel de JB) ; la tâche des coûts (n° 5) perd sa partie de diagnostic, devenue inutile.

@@ -28,7 +28,7 @@
   function lieu(ev) { var c = V.PAR_CIRCUIT[ev.circuit_id]; return c ? c.nom.replace(/^Circuit (de |du |d')?/, '') : 'circuit non précisé' }
   function plein(ev) { return ev.status === 'Full' || (ev.nb_places && (ev.nb_inscrits || 0) >= ev.nb_places) }
 
-  var etat = { a: null, m: null, choisi: null, sous: null, prix: 0, texte: '', mail: null }
+  var etat = { a: null, m: null, choisi: null, sous: null, prix: 0, texte: '', mail: null, bilan: null }
   var dates = {}, modeles = [], inscrits = [], zone = null
 
   // ── Annuler ─────────────────────────────────────────────────────────────
@@ -62,7 +62,7 @@
     var debut = local(new Date(etat.a, etat.m, 1)), fin = local(new Date(etat.a, etat.m + 1, 0))
     return Promise.all([
       JBE.requete('events?formule_id=not.is.null&date_event=gte.' + debut + '&date_event=lte.' + fin +
-        '&select=id,date_event,type,prix,nb_places,nb_inscrits,status,visible_site,circuit_id,formule_id,photo,resume,description&order=date_event.asc'),
+        '&select=id,date_event,type,prix,nb_places,nb_inscrits,status,visible_site,circuit_id,formule_id,photo,resume,description,cloture_le,cloture_nb&order=date_event.asc'),
       JBE.requete('modeles_dates?select=*&actif=eq.true&order=ordre.asc'),
       V.pret,
     ]).then(function (r) {
@@ -142,6 +142,22 @@
         '<div class="g-ag-rassure">Chaque famille le reçoit seule : personne ne voit l\'adresse des autres. Un mail envoyé ne se rattrape pas.</div>' +
         '<button class="g-ag-act g-ag-or g-ag-large" data-ag-envoyer-mail>Envoyer à ' + e(ml.a) + '</button>'
     }
+    // La clôture (fiche 2026-12-09-bons-et-avoirs) : JB voit les avoirs avant
+    // de confirmer ; rien n'est créé avant son geste, et rien ne se défait après.
+    if (etat.sous === 'cloture' && etat.bilan) {
+      var b = etat.bilan
+      return retourStage + '<h2>Clôturer le stage</h2><p class="g-ag-lieu">' + e(lettres(etat.choisi)) + ', ' + e(lieu(ev)) + '</p>' +
+        (b.raison ? '<div class="g-ag-rassure">' + e(b.raison) + '</div>' :
+          '<div class="g-ag-chiffres"><div><b>' + e(b.n) + '</b><span>enfants</span></div><div><b>' + e(b.prix_final) + ' €</b><span>par enfant au barème</span></div><div><b>' + e(b.total) + ' €</b><span>d\'avoirs</span></div></div>' +
+          b.lignes.map(function (l) {
+            return '<div class="g-ag-inscrit"><div><b>' + e(l.nom) + '</b><small>a payé ' + e(l.paye) + ' €' + (l.avoir > 0 && l.sans_adresse ? ', pas d\'adresse mail : vous lui donnerez le code' : '') + '</small></div>' +
+              '<span class="g-ag-etat g-ag-' + (l.avoir > 0 ? 'ok' : 'att') + '">' + (l.avoir > 0 ? 'avoir ' + e(l.avoir) + ' €' : 'pas d\'avoir') + '</span></div>'
+          }).join('') +
+          (b.alerte ? '<div class="g-ag-rassure">' + e(b.alerte) + '</div>' : '') +
+          '<div class="g-ag-rassure">Vérifiez que tous les enfants sont venus et ont réglé. Chaque famille reçoit son avoir par mail, valable un an. Une clôture ne se défait pas.</div>' +
+          '<button class="g-ag-act g-ag-or g-ag-large" data-ag-cloturer>Clôturer et envoyer les avoirs</button>')
+    }
+    var passe = etat.choisi <= local(new Date())
     var encaisse = payes.reduce(function (s, i) { return s + Number(i.montant || 0) }, 0)
     return retour + '<h2>' + e(lettres(etat.choisi)) + '</h2>' +
       '<p class="g-ag-lieu">' + e(ev.type || '') + ', ' + e(lieu(ev)) + (ev.visible_site ? '' : ' · <b class="g-ag-rouge">retiré du site</b>') + (plein(ev) ? ' · <b class="g-ag-vert">complet</b>' : '') + '</p>' +
@@ -155,6 +171,8 @@
         '<button class="g-ag-act" data-ag-act="complet">' + (plein(ev) ? 'Rouvrir, une place de plus' : 'Fermer les inscriptions') + '</button>' +
         '<button class="g-ag-act" data-ag-act="site">' + (ev.visible_site ? 'Retirer du site' : 'Remettre sur le site') + '</button>' +
         (payes.length ? '<button class="g-ag-act g-ag-large" data-ag-act="ecrire">Écrire aux familles</button>' : '') +
+        (passe && payes.length && !ev.cloture_le ? '<button class="g-ag-act g-ag-or g-ag-large" data-ag-act="cloture">Clôturer le stage et faire les avoirs</button>' : '') +
+        (ev.cloture_le ? '<p class="g-ag-calme g-ag-large">Stage clôturé avec ' + e(enfants(ev.cloture_nb || 0)) + ' : les avoirs sont partis. Ils sont dans Clients, Bons et avoirs.</p>' : '') +
         '<button class="g-ag-act g-ag-large" data-ag-act="tout">Tout modifier (photo, texte, circuit…)</button>' +
       '</div><h3>Les enfants</h3>' +
       (inscrits.length ? inscrits.map(function (i) {
@@ -211,6 +229,23 @@
     if (a === 'prix') { etat.prix = Math.round(evt.prix || 0); etat.sous = 'prix'; return dessiner() }
     if (a === 'tout') return JBE.editer(JBE.definition('dates-karting'), evt)
     if (a === 'ecrire') { etat.sous = 'ecrire'; return dessiner() }
+    if (a === 'cloture') {
+      t.disabled = true
+      return JBE.fonction('avoirs', { action: 'bilan', stage: evt.id })
+        .then(function (r) { etat.bilan = r; etat.sous = 'cloture'; dessiner() })
+        .catch(function (x) { t.disabled = false; JBE.dire(x.message, 'err') })
+    }
+    if ('agCloturer' in d) {
+      t.disabled = true; t.textContent = 'Clôture en cours…'
+      return JBE.fonction('avoirs', { action: 'cloturer', stage: evt.id })
+        .then(function (r) {
+          etat.sous = null; etat.bilan = null
+          bandeau('Stage clôturé : ' + r.crees.length + ' avoir' + (r.crees.length > 1 ? 's' : '') + ' créé' + (r.crees.length > 1 ? 's' : '') + '.' +
+            (r.sans_mail.length ? ' Sans adresse mail, à donner vous-même : ' + r.sans_mail.join(', ') + '.' : ''))
+          return charger()
+        })
+        .catch(function (x) { t.disabled = false; t.textContent = 'Réessayer'; JBE.dire(x.message, 'err') })
+    }
     if ('agVoirMail' in d) {
       etat.texte = (document.getElementById('g-ag-texte') || {}).value || ''
       t.disabled = true

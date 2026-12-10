@@ -36,15 +36,28 @@
       lire('taches_jb?statut=in.(a_faire,reportee,acceptee,bloquee)&select=titre,statut,duree&order=cree_le.asc'),
       lire('bons_cadeaux?statut=eq.paye&select=code,beneficiaire,montant,valable_jusqu&order=valable_jusqu.asc&limit=5'),
       V.pret,
+      // Les stages passés pas encore clôturés (avoirs) : JB le fait lui-même
+      // (Yoan, 11 décembre 2026). Liste exacte côté serveur (barème, inscrits) ;
+      // ici, les stages passés des 60 derniers jours qui ont des inscrits.
+      lire('events?formule_id=not.is.null&cloture_le=is.null&nb_inscrits=gt.0&date_event=lt.' + auj() + '&date_event=gte.' + new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10) + '&select=date_event,type,nb_inscrits,prix,formule_id&order=date_event.asc'),
+      lire('tarifs_formules?bareme_valide=not.is.null&select=formule_id,bareme_valide'),
     ]).then(function (r) {
       var msgs = r[0], resas = r[1], dates = r[2], taches = r[3], bons = r[4]
+      var tarifs = r[7] || []
+      var clotures = (r[6] || []).filter(function (x) {
+        var t = tarifs.filter(function (y) { return y.formule_id === x.formule_id })[0]
+        return t && Number(x.prix) === Number(t.bareme_valide['1'])
+      })
       var h = new Date().getHours()
       var salut = h < 18 ? 'Bonjour' : 'Bonsoir'
-      var rien = !msgs.length && !resas.length && !taches.length
+      var rien = !msgs.length && !resas.length && !taches.length && !clotures.length
       zone.innerHTML =
         '<div class="g-tete"><div><h2>' + salut + '</h2><p class="g-compte">' +
           (rien ? 'Rien ne vous attend aujourd\'hui.' : 'Voici ce qui vous attend.') + '</p></div></div>' +
         '<div class="g-cartes">' +
+          (clotures.length ? carte('stage' + (clotures.length > 1 ? 's' : '') + ' à clôturer', clotures.length,
+            clotures.map(function (x) { return ligne('<strong>' + e(jour(x.date_event)) + '</strong> <span class="g-fade">' + e(x.nb_inscrits) + ' enfant' + (x.nb_inscrits > 1 ? 's' : '') + ', avoirs à faire</span>', 'calendrier', String(x.date_event).slice(0, 10)) }),
+            null, '') : '') +
           carte('message' + (msgs.length > 1 ? 's' : '') + ' sans réponse', msgs.length,
             msgs.map(function (m) { return ligne('<strong>' + e(m.prenom + ' ' + m.nom) + '</strong> <span class="g-fade">' + e(jour(m.created_at)) + '</span>', 'messages', m.id) }),
             'messages', msgs.length ? 'Lire et répondre' : 'Tous les messages') +

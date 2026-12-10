@@ -135,6 +135,27 @@ async function cloturer(eventId) {
   return { ok: true, bilan: b, crees, sans_mail: sansMail }
 }
 
+// ── Les stages à clôturer ───────────────────────────────────────────────────
+// Yoan, 11 décembre 2026 : JB clôture lui-même ; le site le lui rappelle. Un
+// stage passé (60 derniers jours), pas encore clôturé, avec au moins un inscrit
+// confirmé, au prix du barème de sa formule. Rend [{ id, date_event, type, n }].
+async function aCloturer() {
+  const auj = jourIso(new Date())
+  const depuis = jourIso(new Date(Date.now() - 60 * 864e5))
+  const evs = await B.sb('events?essai=eq.false&cloture_le=is.null&date_event=lt.' + auj + '&date_event=gte.' + depuis +
+    '&formule_id=not.is.null&select=id,date_event,type,prix,formule_id&order=date_event.asc') || []
+  if (!evs.length) return []
+  const tarifs = await B.sb('tarifs_formules?bareme_valide=not.is.null&select=formule_id,bareme_valide') || []
+  const l = []
+  for (const ev of evs) {
+    const t = tarifs.find(x => x.formule_id === ev.formule_id)
+    if (!t || Number(ev.prix) !== Number(t.bareme_valide['1'])) continue
+    const ins = await B.sb('inscriptions?event_id=eq.' + ev.id + '&statut=in.(payee,confirmee)&select=id') || []
+    if (ins.length) l.push({ id: ev.id, date_event: ev.date_event, type: ev.type, n: ins.length })
+  }
+  return l
+}
+
 // ── Un code créé à la main par JB ──────────────────────────────────────────
 // nature : offert (cadeau de JB) ou achete (payé à JB en main propre).
 async function creerCode(d, essai) {
@@ -157,4 +178,4 @@ async function creerCode(d, essai) {
   return { ok: true, bon, mail }
 }
 
-module.exports = { lireCode, partage, debiter, payeReel, bilan, bilanEnClair, cloturer, creerCode, NATURES, NATURE_EN_CLAIR, ADRESSE_PROVISOIRE }
+module.exports = { lireCode, partage, debiter, payeReel, bilan, bilanEnClair, cloturer, creerCode, aCloturer, NATURES, NATURE_EN_CLAIR, ADRESSE_PROVISOIRE }

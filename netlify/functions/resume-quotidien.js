@@ -12,6 +12,7 @@
 // planifiées ne tournent qu'en production.
 const B = require('./_boutique')
 const E = require('./_emails')
+const A = require('./_avoirs')
 
 exports.handler = async () => {
   if (B.config().essai) return { statusCode: 200, body: 'essai : rien' }
@@ -21,7 +22,10 @@ exports.handler = async () => {
   try {
     const messages = await B.sb('messages?statut=eq.nouveau&order=created_at.asc&select=created_at,prenom,nom,sujet,message') || []
     const resas = await B.sb('inscriptions?essai=eq.false&created_at=gte.' + hier + '&statut=in.(payee,confirmee)&select=prenom,nom,montant,events(date_event,type)') || []
-    if (!messages.length && !resas.length) return { statusCode: 200, body: 'rien à signaler' }
+    // Les stages passés à clôturer (avoirs), rappelés chaque soir jusqu'à ce
+    // que JB le fasse (Yoan, 11 décembre 2026).
+    const clotures = await A.aCloturer().catch(() => [])
+    if (!messages.length && !resas.length && !clotures.length) return { statusCode: 200, body: 'rien à signaler' }
 
     const p = t => '<p style="font-size:15px;line-height:1.6">' + t + '</p>'
     let corps = p('Bonsoir,')
@@ -37,8 +41,15 @@ exports.handler = async () => {
         '<ul style="font-size:15px;line-height:1.6">' + resas.map(r =>
           '<li>' + E.ech(r.prenom + ' ' + r.nom) + ' : ' + E.ech((r.events && r.events.type) || 'journée') + ' du ' + E.quand(r.events && r.events.date_event) + ', ' + E.ech(r.montant) + ' €</li>').join('') + '</ul>'
     }
+    if (clotures.length) {
+      corps += p('<b>' + (clotures.length > 1 ? clotures.length + ' stages passés sont' : 'Un stage passé est') + ' à clôturer</b> : la clôture calcule les avoirs et les envoie aux familles.') +
+        '<ul style="font-size:15px;line-height:1.6">' + clotures.map(c =>
+          '<li>' + E.ech(c.type || 'Stage') + ' du ' + E.quand(c.date_event) + ', ' + c.n + ' enfant' + (c.n > 1 ? 's' : '') +
+          ' : <a href="https://jbemeric.com/admin/gestion.html#calendrier/' + c.date_event + '" style="color:#0A3D91">ouvrir le stage</a></li>').join('') + '</ul>' +
+        p('Dans le stage, touchez « Clôturer le stage et faire les avoirs ». Ou dites à votre assistant ChatGPT : « Clôture le stage du ' + E.quand(clotures[0].date_event) + ' ».')
+    }
     corps += p('<a href="https://jbemeric.com/admin/gestion.html" style="color:#0A3D91">Ouvrir le tableau de bord</a>')
-    const objet = 'JB EMERIC, à traiter : ' + [messages.length ? messages.length + ' message' + (messages.length > 1 ? 's' : '') : '', resas.length ? resas.length + ' réservation' + (resas.length > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')
+    const objet = 'JB EMERIC, à traiter : ' + [messages.length ? messages.length + ' message' + (messages.length > 1 ? 's' : '') : '', resas.length ? resas.length + ' réservation' + (resas.length > 1 ? 's' : '') : '', clotures.length ? clotures.length + ' stage' + (clotures.length > 1 ? 's' : '') + ' à clôturer' : ''].filter(Boolean).join(', ')
     const r = await E.sansRisque(() => E.rappel(a, objet, corps))
     return { statusCode: 200, body: r }
   } catch (e) {

@@ -114,7 +114,7 @@ window.JBEMERIC_DATA = {
         'assets/images/palmares/presse/1987-salon-voit-course.jpg',
         'assets/images/palmares/presse/1987-1988-articles.jpg'
       ],
-      anecdote: 'Résultats remarqués par la presse régionale et nationale, sponsor La Marseillaise.'
+      anecdote: 'L\'Équipe annonce sa victoire au Volant Palmyr-Lédenon, dernier de la saison 1987.'
     },
     {
       annee: 1988,
@@ -148,7 +148,7 @@ window.JBEMERIC_DATA = {
         { texte: 'Un pilote à suivre', source: 'Presse nationale' },
         { texte: 'JB Emeric à l\'ombre des dieux', source: 'Échappement Magazine' }
       ],
-      anecdote: 'Presse compare JB à Alain Prost ("Prost roi du karting et JB Emeric dernier volant"). Diplôme Marlboro remis en fin de saison.'
+      anecdote: 'Diplôme Marlboro remis en fin de saison.'
     },
     {
       annee: 1989,

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Aperçu provisoire de la page Compétition karting (fiche docs/chantiers/2026-12-06-page-competition-karting.md). A supprimer quand Yoan a tranché. -->
+<title>Compétition karting, aperçu</title>
+<meta name="claude:search" content="Aperçu de la page Compétition karting d'une école de pilotage : écran de départ sombre avec feux rouges et tour de classement cliquable des programmes, section sur le parcours du coach du kart à la course auto, frise des étapes, pilotes formés et tarifs. Ressemble à une page d'écurie de course.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Barlow:wght@400;500;600&family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFCF00;--n:#0a1a4a;--k:#08080a;--r:#e10600}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--k);color:#fff;font-family:Barlow,sans-serif}
+.ecran{position:relative;width:1440px;height:900px;overflow:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+.carbone{background-color:#0b0b0e;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 7px)}
+/* écran 1 */
+.contour{position:absolute;left:-30px;top:6px;font-family:Unbounded;font-weight:900;font-size:236px;letter-spacing:-6px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.08);white-space:nowrap;line-height:1}
+.photo{position:absolute;top:0;right:0;width:760px;height:900px;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%);background:url(kart.jpg) center 56%/cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.55),transparent 40%)}
+.livree1{position:absolute;top:0;right:574px;width:64px;height:900px;background:var(--y);clip-path:polygon(78% 0,100% 0,22% 100%,0 100%)}
+.livree2{position:absolute;top:0;right:548px;width:64px;height:900px;background:var(--n);clip-path:polygon(78% 0,100% 0,22% 100%,0 100%)}
+.gauche{position:absolute;left:90px;top:78px;width:620px;display:flex;flex-direction:column;gap:20px}
+.feux{display:flex;gap:10px;align-items:center}
+.feu{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6b,var(--r) 55%,#6d0300);box-shadow:0 0 14px rgba(225,6,0,.6)}
+h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95;letter-spacing:-1px;text-transform:uppercase}
+.bande{display:inline-block;background:var(--y);color:var(--k);padding:6px 40px 10px 26px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);margin-left:-26px}
+.lead{margin:0;font-size:19px;line-height:1.55;color:#c8c8cf;max-width:500px}
+.plaque{position:absolute;right:60px;top:60px;width:118px;height:98px;border-radius:16px;background:var(--y);color:var(--n);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:0 12px 30px rgba(0,0,0,.45);font-family:'Barlow Condensed';font-style:italic;font-weight:900;line-height:.85}
+.plaque b{font-size:66px}.plaque span{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-size:9px;letter-spacing:1.5px}
+.tour{position:absolute;left:90px;bottom:36px;width:760px;background:rgba(10,10,13,.94);border:1px solid #26262c;backdrop-filter:blur(6px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tete{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #26262c;font-size:11px;letter-spacing:2.5px;color:#8a8a93}
+.tete i{font-style:normal;color:var(--r)}
+.ligne{display:grid;grid-template-columns:54px 6px 1fr 150px;gap:16px;align-items:center;padding:11px 18px;border-bottom:1px solid #1d1d22;cursor:pointer;transition:background .15s}
+.ligne:hover{background:rgba(255,255,255,.04)}
+.ligne.on{background:rgba(255,207,0,.1)}
+.pos{font-family:'Barlow Condensed';font-style:italic;font-weight:900;font-size:36px;line-height:1}
+.secteur{height:34px;border-radius:2px}
+.nom{font-family:Unbounded;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase}
+.etat{text-align:right;font-size:13px;letter-spacing:1px}
+.detail{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;padding:20px 18px 22px 94px}
+.detail p{margin:0;font-family:Barlow,sans-serif;font-size:17px;line-height:1.55;color:#cfcfd6}
+.detail .prix{font-family:'JetBrains Mono';font-weight:700;font-size:30px;text-align:right}
+.detail .prix small{display:block;font-size:10px;font-weight:400;letter-spacing:1.5px;color:#8a8a93;margin-top:4px}
+.btn{display:inline-block;background:var(--y);color:var(--k);font-family:Unbounded;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:15px 26px;text-decoration:none;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);padding-right:36px}
+/* écran 2 */
+.e2{background:var(--n)}
+.e2 .contour{-webkit-text-stroke:1.5px rgba(255,255,255,.045);top:auto;bottom:-30px;left:auto;right:-40px}
+.podium{position:absolute;left:0;top:0;width:620px;height:900px;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);background:url(podium.jpg) 30% center/cover;filter:grayscale(1) contrast(1.15)}
+.podium-y{position:absolute;left:500px;top:0;width:150px;height:900px;background:var(--y);clip-path:polygon(80% 0,100% 0,20% 100%,0 100%)}
+.cartouche{position:absolute;left:60px;bottom:60px;background:var(--y);color:var(--n);padding:12px 18px;font-family:'Barlow Condensed';font-style:italic;font-weight:900;font-size:30px;line-height:.9;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);padding-right:30px}
+.cartouche span{display:block;font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-size:11px;letter-spacing:1.5px}
+.droite{position:absolute;left:660px;top:80px;right:90px;display:flex;flex-direction:column;gap:30px}
+.titre2{font-family:Unbounded;font-weight:900;font-size:44px;line-height:1;text-transform:uppercase;margin:0}
+.feuille{background:#fff;color:var(--n);font-family:'JetBrains Mono';font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.feuille .h{display:grid;grid-template-columns:70px 1fr 130px;padding:10px 16px;background:var(--k);color:#8a8a93;font-size:10px;letter-spacing:2px}
+.feuille .r{display:grid;grid-template-columns:70px 1fr 130px;padding:12px 16px;border-bottom:1px solid #e3e6ef;align-items:center}
+.chip{justify-self:end;background:var(--y);padding:3px 8px;font-weight:700;font-size:11px;letter-spacing:1px}
+.chip.gris{background:#e3e6ef}
+.seance{display:grid;grid-template-columns:1fr 330px;gap:34px;align-items:start}
+.tours{display:flex;flex-direction:column;gap:12px}
+.barres{display:flex;gap:6px;align-items:center}
+.barres div{flex:1;height:8px;background:rgba(255,255,255,.25)}
+.barres div.y{background:var(--y)}
+.barres i{width:8px;height:8px;border-radius:50%;background:var(--r)}
+.pass{display:flex;gap:16px}
+.badge{flex:1;display:flex;flex-direction:column;align-items:center}
+.cordon{width:2px;height:36px;background:var(--y)}
+.carte{width:100%;background:#fff;color:var(--n);border-radius:10px;padding:14px 12px 16px;text-align:center;display:flex;flex-direction:column;gap:4px;box-shadow:0 14px 28px rgba(0,0,0,.35);position:relative}
+.carte:before{content:"";position:absolute;top:8px;left:50%;width:30px;height:6px;margin-left:-15px;border-radius:3px;background:#0a1a4a33}
+.carte .t{font-family:Unbounded;font-weight:800;font-size:11px;letter-spacing:1.5px;margin-top:10px}
+.carte .p{font-family:'JetBrains Mono';font-weight:700;font-size:28px}
+.carte .s{font-size:11px;color:#4b557a}
+.carte.y{background:var(--y)}
+.damier{position:absolute;left:0;right:0;bottom:0;height:16px;background-color:#fff;background-image:conic-gradient(var(--k) 25%,transparent 0 50%,var(--k) 0 75%,transparent 0);background-size:16px 16px}
+
+
+.pal{background:radial-gradient(ellipse at 30% 20%,rgba(255,207,0,.03) 0%,transparent 55%),#04060f;font-family:Outfit,sans-serif}
+.pal-in{position:absolute;inset:0;padding:64px 90px 56px;display:flex;flex-direction:column;gap:30px}
+.pal-tete{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:16px}
+.pal-k{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:#FFCF00}
+.pal-grid{display:grid;grid-template-columns:260px 1fr;gap:56px;flex:1}
+.pal-g{display:flex;flex-direction:column;gap:12px}
+.pal-an{font-family:'Bebas Neue';font-size:120px;line-height:.85;color:#FFCF00}
+.pal-tag{align-self:flex-start;background:#FFCF00;color:#04060f;font-family:'DM Mono';font-size:10px;letter-spacing:2px;padding:4px 8px}
+.pal-ph{position:relative;border:1px solid rgba(255,255,255,.08);background:#070b1a;padding:0;margin-top:6px}
+.pal-ph img{display:block;width:100%;height:240px;object-fit:cover}
+.pal-ph:before{content:"";position:absolute;left:0;top:0;width:0;height:0;border-top:22px solid #FFCF00;border-right:22px solid transparent;z-index:1}
+.pal-d{display:flex;flex-direction:column;gap:16px}
+.pal-t{margin:0;font-family:'Bebas Neue';font-weight:400;font-size:56px;line-height:.95;text-transform:uppercase;letter-spacing:.5px}
+.pal-p{margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.72);max-width:760px}
+.pal-barre{display:flex;gap:34px;border-left:3px solid #FFCF00;background:#070b1a;padding:12px 18px;font-size:14px}
+.pal-barre b{font-family:'DM Mono';font-weight:400;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.55);margin-right:12px}
+.pal-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pal-c{display:flex;flex-direction:column;gap:6px;color:#fff;text-decoration:none;font-size:13px;line-height:1.35}
+.pal-c img{width:100%;height:170px;object-fit:cover;border:1px solid rgba(255,255,255,.08)}
+.pal-c b{font-family:'Bebas Neue';font-weight:400;font-size:28px;color:#FFCF00;line-height:1;margin-top:4px}
+.pal-c span{color:rgba(255,255,255,.75)}
+.pal-bas{display:grid;grid-template-columns:1fr 170px 170px 250px;gap:18px;align-items:stretch;border-top:1px solid rgba(255,207,0,.2);padding-top:22px}
+.pal-seance p{margin:8px 0 0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.72)}
+.pal-prix{border:1px solid rgba(255,207,0,.35);padding:12px 16px;display:flex;flex-direction:column;gap:2px;font-family:'DM Mono'}
+.pal-prix span{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.6)}
+.pal-prix b{font-family:'Bebas Neue';font-weight:400;font-size:40px;color:#FFCF00;line-height:1}
+.pal-prix i{font-style:normal;font-size:10px;color:rgba(255,255,255,.55)}
+.pal-cta{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.pal-btn{background:#FFCF00;color:#04060f;font-family:'DM Mono';font-weight:500;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:16px;text-align:center;text-decoration:none}
+.pal-lien{font-family:'DM Mono';font-size:11px;letter-spacing:2px;color:#FFCF00;text-align:center;text-decoration:none}
+
+.pf-intro{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end;margin-bottom:46px}.pf-intro .pal-section-sub{margin-left:0}
+.pf-chiffres{display:flex;gap:40px;justify-content:flex-end}
+.pf-chiffres div{display:flex;flex-direction:column;gap:4px}
+.pf-chiffres b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:54px;line-height:.9;color:#FFCF00}
+.pf-chiffres span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.6);text-transform:uppercase}
+.pf-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pf-carte{background:#0a1128;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
+.pf-photo{position:relative;height:200px;background:#070b1a;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.pf-photo:before{content:"";position:absolute;left:0;top:0;border-top:26px solid #FFCF00;border-right:26px solid transparent}
+.pf-photo span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.35)}
+.pf-photo svg{opacity:.18}
+.pf-corps{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pf-cat{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;color:#FFCF00;text-transform:uppercase}
+.pf-nom{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:38px;line-height:.95;color:#fff;margin:0}
+.pf-res{align-self:flex-start;background:#FFCF00;color:#04060f;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;padding:4px 9px;text-transform:uppercase}
+.pf-res.doux{background:rgba(255,207,0,.12);color:#FFCF00}
+.pf-txt{margin:0;font-family:Outfit,sans-serif;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72)}
+.pf-pied{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.6);text-transform:uppercase}
+.pf-pied i{font-style:normal;color:#FFCF00}
+.pf-appel{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:30px;border-left:3px solid #FFCF00;background:#0a1128;padding:22px 28px}
+.pf-appel p{margin:0;font-family:Outfit,sans-serif;font-size:16px;color:rgba(255,255,255,.8)}
+.pf-appel a{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;color:#FFCF00;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+
+
+.jb,.route,.formes,.bas{background:#04060f;font-family:Outfit,sans-serif}
+.jb{background:radial-gradient(ellipse at 30% 20%,rgba(255,207,0,.035) 0%,transparent 55%),#04060f}
+.jb-in{padding:80px 90px 50px;display:flex;flex-direction:column;gap:30px}
+.route-in{padding:30px 90px 60px;display:flex;flex-direction:column;gap:30px}
+.jb .pal-grid{flex:none}
+.jb-presse{display:flex;gap:16px;align-items:stretch}
+.jb-presse img{height:170px;width:auto;border:1px solid rgba(255,255,255,.08)}
+.jb-cit{flex:1;border-left:3px solid #FFCF00;padding:6px 0 6px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.jb-cit p{margin:0;font-style:italic;font-size:19px;line-height:1.5;color:#fff}
+.jb-cit span{font-family:'DM Mono';font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.55)}
+.route-ligne{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.route-ligne:before{content:"";position:absolute;left:0;right:0;top:139px;height:2px;background:repeating-linear-gradient(90deg,#FFCF00 0 14px,transparent 14px 24px)}
+.etape{position:relative;display:flex;flex-direction:column;gap:8px}
+.etape img{width:100%;height:120px;object-fit:cover;border:1px solid rgba(255,255,255,.08);filter:grayscale(.35)}
+.etape i{width:14px;height:14px;border-radius:50%;background:#04060f;border:2px solid #FFCF00;margin:5px 0 4px;position:relative;z-index:1}
+.etape.on i{background:#FFCF00}
+.etape b{font-family:'Bebas Neue';font-weight:400;font-size:30px;line-height:1;color:#FFCF00}
+.etape span{font-size:13px;line-height:1.4;color:rgba(255,255,255,.78)}
+.formes .pf-photo{height:150px}
+.bas .route-in{padding-bottom:50px}
+.pal-lien{font-family:'DM Mono';font-size:11px;letter-spacing:2px;color:#FFCF00;text-decoration:none}
+.arch{background:radial-gradient(ellipse at 80% 30%,rgba(255,207,0,.05) 0%,transparent 55%),#04060f;font-family:Outfit,sans-serif;overflow:hidden}
+.arch-in{display:grid;grid-template-columns:1fr 600px;gap:60px;padding:90px 90px 70px;align-items:center}
+.arch-txt{display:flex;flex-direction:column;gap:20px}
+.arch-an{font-family:'Bebas Neue';font-size:200px;line-height:.78;color:transparent;-webkit-text-stroke:2px #FFCF00;margin:6px 0 -6px -4px}
+.arch-col{position:relative;height:520px}
+.tir{position:absolute;margin:0;background:#f4efe4;padding:12px 12px 40px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.tir img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.tir figcaption{position:absolute;left:14px;bottom:12px;font-family:'DM Mono';font-size:11px;letter-spacing:1.5px;color:#3a3326;text-transform:uppercase}
+.scotch{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(255,207,0,.78);transform:rotate(-3deg)}
+.t1{left:0;top:40px;width:330px;height:270px;transform:rotate(-5deg);z-index:2}
+.t2{right:0;top:0;width:220px;height:330px;transform:rotate(4deg);padding-bottom:12px;z-index:1}
+.t3{left:170px;bottom:0;width:280px;height:200px;transform:rotate(2deg);z-index:3}
+.piste{background:#04060f;font-family:Outfit,sans-serif}
+.piste-in{padding:20px 90px 80px;display:flex;flex-direction:column;gap:20px}
+.trace{position:relative;height:290px;margin-top:34px}
+.trace svg{position:absolute;left:0;right:0;top:70px;width:100%;height:120px}
+.km{position:absolute;top:0;width:15%;transform:translateX(-8px);display:flex;flex-direction:column;gap:6px}
+.km:nth-of-type(even){top:192px}
+.km b{font-family:'Bebas Neue';font-weight:400;font-size:44px;line-height:.9;color:#fff}
+.km span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.72)}
+.km em{position:absolute;top:-24px;left:0;font-style:normal;font-family:'DM Mono';font-size:10px;letter-spacing:2px;background:#FFCF00;color:#04060f;padding:3px 7px}
+.km.fin b{color:#FFCF00}
+.lien-fort{font-family:'DM Mono';font-size:14px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;color:#FFCF00;border:1.5px solid #FFCF00;padding:13px 22px;transition:background .15s,color .15s}.lien-fort:hover{background:#FFCF00;color:#04060f}
+@media (max-width:700px){.arch-in{grid-template-columns:1fr;padding:40px 16px 30px;gap:30px}.arch-an{font-size:120px}.arch-col{height:440px}.t1{width:230px;height:190px}.t2{width:150px;height:230px}.t3{left:60px;width:220px;height:160px}.piste-in{padding:10px 16px 40px}.trace{height:auto;display:flex;flex-direction:column;gap:22px;border-left:2px dashed #FFCF00;padding-left:20px;margin-top:20px}.trace svg{display:none}.km,.km:nth-of-type(even){position:relative;left:auto!important;top:auto;width:auto;transform:none}.km em{position:static;align-self:flex-start;order:-1}}
+
+@media (max-width:700px){.jb-in{padding:40px 16px 24px}.route-in{padding:20px 16px 36px}.jb .pal-grid{grid-template-columns:1fr;gap:20px}.pal-an{font-size:84px}.pal-t{font-size:40px!important}.pal-barre{flex-direction:column;gap:6px}.jb-presse{flex-wrap:wrap}.jb-presse img{height:140px}.route-ligne{grid-template-columns:1fr 1fr}.route-ligne:before{display:none}.pf-grille{grid-template-columns:1fr}.pal-tete{flex-direction:column;gap:10px;align-items:flex-start!important}.pal-bas{grid-template-columns:1fr 1fr}.pal-seance,.pal-cta{grid-column:1/-1}}
+
+@media (max-width:700px){
+.ecran{width:100%;height:auto;padding-bottom:40px}
+.contour{font-size:90px;top:4px;left:-10px}
+.photo{position:relative;width:100%;height:360px;clip-path:polygon(0 0,100% 0,100% 100%,0 88%)}
+.livree1,.livree2{display:none}
+.gauche{position:relative;left:auto;top:auto;width:auto;padding:28px 20px 0;gap:18px}
+h1{font-size:40px}
+.bande{margin-left:-20px;padding:4px 26px 6px 20px}
+.lead{font-size:16px}
+.tour{position:relative;left:auto;bottom:auto;width:auto;margin:24px 12px 0}
+.tete span:last-child{display:none}
+.ligne{grid-template-columns:38px 5px 1fr;gap:12px;padding:12px}
+.ligne .etat{display:none}
+.pos{font-size:28px}.nom{font-size:13px}
+.detail{grid-template-columns:1fr;padding:16px 14px 18px;gap:16px}
+.detail .prix{text-align:left}
+.detail>div{align-items:flex-start!important}
+.e2{padding-bottom:56px}
+.podium{position:relative;width:100%;height:300px;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+.podium-y{display:none}
+.cartouche{left:16px;bottom:auto;top:236px;font-size:22px}
+.droite{position:relative;left:auto;top:auto;right:auto;padding:28px 16px 0;gap:24px}
+.titre2{font-size:32px}
+.feuille .h,.feuille .r{grid-template-columns:48px 1fr auto;gap:8px;padding:10px 12px;font-size:12px}
+.seance{grid-template-columns:1fr}
+.pass{gap:12px}
+.droite>div:last-child{flex-direction:column;align-items:flex-start!important}
+.pal-in{position:relative;padding:36px 16px 40px;gap:22px}
+.pal-tete{flex-direction:column;gap:6px}
+.pal-grid{grid-template-columns:1fr;gap:22px}
+.pal-an{font-size:84px}
+.pal-t{font-size:40px}
+.pal-barre{flex-direction:column;gap:6px}
+.pal-cartes{grid-template-columns:1fr}
+.pal-c img{height:190px}
+.pal-bas{grid-template-columns:1fr 1fr}
+.pal-seance,.pal-cta{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<section class="ecran carbone">
+<div class="contour">COMPÉTITION</div>
+<div class="photo"></div>
+<div class="livree2"></div><div class="livree1"></div>
+<div class="gauche">
+<div class="feux"><div class="feu"></div><div class="feu"></div><div class="feu"></div><div class="feu"></div><div class="feu"></div><span class="mono" style="font-size:11px;letter-spacing:3px;color:#8a8a93;margin-left:8px">ACADÉMIE JB EMERIC</span></div>
+<h1>Compétition<br><span class="bande">Karting</span></h1>
+<p class="lead">Pour les enfants et les adultes qui veulent courir. Choisissez votre programme dans la tour ci-dessous.</p>
+</div>
+<div class="tour mono" id="tour">
+<div class="tete"><span><i>●</i> PROGRAMMES</span><span>CLIQUEZ POUR LE DÉTAIL</span></div>
+<div class="ligne" data-i="0"><span class="pos" style="color:var(--y)">P1</span><span class="secteur" style="background:#a970ff"></span><span class="nom">Team et kart fournis</span><span class="etat" style="color:#a970ff">HAUT NIVEAU</span></div>
+<div class="ligne" data-i="1"><span class="pos">P2</span><span class="secteur" style="background:#3ddc84"></span><span class="nom">Accompagnement en course</span><span class="etat" style="color:#3ddc84">AVEC SON KART</span></div>
+<div class="ligne on" data-i="2"><span class="pos">P3</span><span class="secteur" style="background:var(--y)"></span><span class="nom">Préparation à la compétition</span><span class="etat" style="color:var(--y)">1RE SAISON</span></div>
+<div class="ligne" data-i="3"><span class="pos">P4</span><span class="secteur" style="background:#fff"></span><span class="nom">Séance de coaching avec JB</span><span class="etat" style="color:#fff">COACHING</span></div>
+<div class="detail" id="detail"></div>
+</div>
+</section>
+
+<section class="arch">
+<div class="arch-in">
+<div class="arch-txt">
+<span class="pal-k">LE COACH · PILOTE DEPUIS 1986</span>
+<div class="arch-an">1986</div>
+<h2 class="pal-t">Tout a commencé <span style="color:#FFCF00">en kart</span></h2>
+<p class="pal-p">En 1986, Jean-Baptiste Emeric gagne en karting National 1. Il prend le départ du Grand Prix de Nice au milieu de 140 pilotes, et se bat à Ganges avec Sandrine Nahon, qu'il retrouvera en finale du Volant Palmyr. La même année, il obtient son diplôme de pilote à l'école AVIA de La Châtre.</p>
+<div class="jb-cit"><p>« Jean-Baptiste, c'est l'amour de la course automobile qu'il sait communiquer à tous, la volonté de progresser. »</p><span>PRÉSENTATION OFFICIELLE JB EMERIC</span></div>
+</div>
+<div class="arch-col" aria-label="Archives de 1986">
+<figure class="tir t1"><img src="1986-karting-nice.jpg" alt="JB Emeric en kart en 1986"><figcaption>Karting National 1 · 1986</figcaption><i class="scotch"></i></figure>
+<figure class="tir t2 coupure"><img src="1986-140-pilotes-nice.jpg" alt="Article : 140 pilotes au Grand Prix de Nice"><i class="scotch"></i></figure>
+<figure class="tir t3"><img src="1986-karting-avia.jpg" alt="Diplôme de l'école AVIA, La Châtre"><figcaption>École AVIA · La Châtre</figcaption><i class="scotch"></i></figure>
+</div>
+</div>
+</section>
+<section class="piste">
+<div class="piste-in">
+<div class="pal-tete" style="border:0;padding:0"><span class="pal-k">DU KART À LA COURSE AUTO</span><a class="lien-fort" href="#">Tout le palmarès →</a></div>
+<div class="trace">
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C120,10 200,10 300,60 S480,110 600,60 S780,10 900,60 S1080,110 1200,60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="26" stroke-linecap="round"/><path d="M0,60 C120,10 200,10 300,60 S480,110 600,60 S780,10 900,60 S1080,110 1200,60" fill="none" stroke="#FFCF00" stroke-width="2" stroke-dasharray="10 8"/></svg>
+<div class="km" style="left:4%"><b>1986</b><span>Victoire en karting National 1</span><em>KART</em></div>
+<div class="km" style="left:21%"><b>1986</b><span>Diplôme de pilote, école AVIA</span></div>
+<div class="km" style="left:39%"><b>1987</b><span>Vainqueur du Volant Palmyr</span></div>
+<div class="km" style="left:57%"><b>1988</b><span>Championnat de France Formule Ford</span></div>
+<div class="km" style="left:75%"><b>1989</b><span>Formule Renault, et son école</span></div>
+<div class="km fin" style="left:86%"><b>1991</b><span>1re victoire en F3, Magny-Cours</span><em>F3</em></div>
+</div>
+</div>
+</section>
+<section class="formes">
+<div class="route-in">
+<div class="pal-tete" style="border:0;padding:0;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:12px"><span class="pal-k">TRANSMISSION</span><h2 class="pal-t" style="font-size:50px">Ils ont été formés <span style="color:#FFCF00">par JB</span></h2></div><a class="lien-fort" href="#">Tous les pilotes, page Palmarès →</a></div>
+<div class="pf-grille">
+<article class="pf-carte">
+<div class="pf-photo"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+<div class="pf-corps">
+<span class="pf-cat">Coupe Hommell RS2 · 2001</span>
+<h3 class="pf-nom">Franck Martinez</h3>
+<span class="pf-res">Vice-champion</span>
+<p class="pf-txt">Débutant complet, il reçoit un stage de pilotage en cadeau. Il suit ensuite la formation de JB jusqu'à la course, et signe des victoires, des pole positions et des records du tour avec le Team JB Emeric.</p>
+<div class="pf-pied"><span>Avec JB</span><i>Stage, puis saison</i></div>
+</div>
+</article>
+<article class="pf-carte">
+<div class="pf-photo"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+<div class="pf-corps">
+<span class="pf-cat">Coupe Hommell · 2000 (à confirmer)</span>
+<h3 class="pf-nom">Nouvel</h3>
+<span class="pf-res">2e de la finale</span>
+<p class="pf-txt">La presse le présente comme le protégé de JB. Parti le plus vite, il termine deuxième de l'épreuve de clôture de la Coupe Hommell, malgré des soucis de freins.</p>
+<div class="pf-pied"><span>Avec JB</span><i>Écurie JB Emeric</i></div>
+</div>
+</article>
+<article class="pf-carte">
+<div class="pf-photo"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+<div class="pf-corps">
+<span class="pf-cat">Moniteur de pilotage</span>
+<h3 class="pf-nom">Julien D'Haennens</h3>
+<span class="pf-res doux">En a fait son métier</span>
+<p class="pf-txt">Formé par JB au métier de moniteur, il est devenu moniteur de pilotage dans l'école JB Emeric.</p>
+<div class="pf-pied"><span>Avec JB</span><i>Formation de moniteur</i></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="bas">
+<div class="route-in">
+<div class="pal-bas" style="border-top:1px solid rgba(255,207,0,.2);display:flex;justify-content:flex-end">
+<div class="pal-cta"><a class="pal-btn" href="#">Demander un devis</a><a class="pal-lien" href="#">Une journée à l'Académie →</a></div>
+</div>
+</div>
+</section>
+
+<script>
+(function(){function z(){var w=innerWidth;document.body.style.zoom=(w>700&&w<1440)?(w/1440):""}addEventListener("resize",z);z()})();
+
+var D=[
+ {t:"Vous voulez courir à haut niveau, sans avoir de kart ni d'équipe. JB vous trouve un team et un kart, et vous suit toute la saison.",p:"SUR DOSSIER",s:"CHAMPIONNATS À CONFIRMER PAR JB",b:"Présenter son dossier"},
+ {t:"Vous avez déjà votre kart. JB vient avec vous le jour de la course : il regarde vos trajectoires, vous aide pour les réglages et fait le point après chaque session.",p:"SUR DEVIS",s:"JOURNÉE · WEEK-END · SAISON",b:"Demander un devis"},
+ {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"1 500 €",s:"L'ANNÉE · À CONFIRMER PAR JB",b:"Demander un devis"},
+ {t:"Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session. En kart 2 temps, la licence FFSA à la journée est en plus (32 €).",p:"290 €",s:"KART 4 TEMPS · 540 € EN 2 TEMPS",b:"Réserver une séance"}]
+function voir(i){document.querySelectorAll('.ligne').forEach(function(l){l.classList.toggle('on',+l.dataset.i===i)});var d=D[i];document.getElementById('detail').innerHTML='<p>'+d.t+'</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="prix">'+d.p+'<small>'+d.s+'</small></div><a class="btn" href="#">'+d.b+'</a></div>'}
+document.querySelectorAll('.ligne').forEach(function(l){l.onclick=function(){voir(+l.dataset.i)}});voir(2)
+</script>
+</body>
+</html>

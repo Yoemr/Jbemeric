@@ -6,7 +6,7 @@
 //   question  : à la première visite, « Voulez-vous recevoir les nouvelles dates ? » ;
 //   compte    : prochains stages, avoirs et bons, stages passés, famille ;
 //   erreur    : un lien déjà servi ou expiré renvoie à la connexion, avec un mot.
-// La connexion se fait par un lien reçu par mail (#lien=<jeton>), échangé ici
+// La connexion se fait par un lien reçu par mail (?lien=<jeton>), échangé ici
 // contre une session Supabase. Les données passent par la fonction compte.
 
 import { sb } from '/assets/js/auth.js'
@@ -175,10 +175,12 @@ zone.addEventListener('click', function (ev) {
 })
 
 // ── Au chargement ──────────────────────────────────────────────────────────
-// Le lien du mail porte #lien=<jeton> : on l'échange contre une session, puis
-// on l'efface de l'adresse (il ne sert qu'une fois).
+// Le lien du mail porte ?lien=<jeton> : on l'échange contre une session, puis
+// on l'efface de l'adresse (il ne sert qu'une fois). Dans l'adresse plutôt
+// qu'après un #, parce que Brevo fait passer chaque lien par son serveur de
+// suivi des clics.
 async function demarrer() {
-  var m = /[#&]lien=([^&]+)/.exec(location.hash)
+  var m = /[?&]lien=([^&#]+)/.exec(location.search)
   if (m) {
     history.replaceState(null, '', location.pathname)
     var r = await sb.auth.verifyOtp({ token_hash: decodeURIComponent(m[1]), type: 'magiclink' })

@@ -8,7 +8,13 @@ const B = require('./_boutique')
 const C = require('./_compte')
 const E = require('./_emails')
 
-const SITE = () => process.env.URL_SITE || 'https://jbemeric.com'
+// Le lien ramène sur le site qui l'a envoyé (jbemeric.com, ou le site d'essai
+// pour un essai), jamais ailleurs.
+function site(event) {
+  const h = String((event.headers || {}).host || '').toLowerCase()
+  if (/^([a-z0-9-]+--)?jbemeric-site\.netlify\.app$|^jbemeric\.com$/.test(h)) return 'https://' + h
+  return process.env.URL_SITE || 'https://jbemeric.com'
+}
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') return B.reponse(405, { erreur: 'POST seulement.' })
@@ -23,7 +29,7 @@ exports.handler = async function (event) {
       if (c && c.lien_le && Date.now() - new Date(c.lien_le).getTime() < 60000) return B.reponse(429, { erreur: 'Un lien vient de partir à cette adresse. Regardez vos mails, ou réessayez dans une minute.' })
       await C.ecrireContact(email, { lien_le: new Date().toISOString() })
       const jeton = await C.jetonConnexion(email)
-      const r = await E.lienCompte(email, SITE() + '/compte.html#lien=' + encodeURIComponent(jeton))
+      const r = await E.lienCompte(email, site(event) + '/compte.html?lien=' + encodeURIComponent(jeton))
       if (r !== 'envoye') return B.reponse(502, { erreur: 'Le mail n\'a pas pu partir. Réessayez, ou appelez JB au 06 60 18 87 87.' })
       return B.reponse(200, { ok: true })
     }

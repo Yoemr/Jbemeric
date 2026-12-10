@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="/assets/css/nav.css">
 <link rel="stylesheet" href="/assets/css/academie.css">
 <link rel="stylesheet" href="/assets/css/videos.css">
+<link rel="stylesheet" href="/assets/css/faq.css">
+<link rel="stylesheet" href="/assets/css/avis.css">
 <link rel="stylesheet" href="/assets/css/groupes.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -164,6 +166,91 @@
   </div>
 </section>
 
+<!-- ═══ FAQ : les questions des groupes, tag « groupes » de la table faq (faq.js).
+     Les questions écrites ici servent de filet si la base ne répond pas. ═══ -->
+<section class="jbe-faq" id="faq" data-faq="groupes" data-gestion="faq" data-faq-fond="sombre" data-faq-colonnes="3">
+  <div class="faq-tete">
+    <div class="faq-kicker" id="grp-faq-kicker">Questions fréquentes</div>
+    <h2 class="faq-titre" id="grp-faq-titre">Karting <em>en groupe</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="fq">
+      <div class="fq-q">À partir de combien de personnes ?</div>
+      <div class="fq-a">À partir de 6 personnes. JB a déjà animé un événement de 350 personnes : pour les grands groupes, il organise des rotations ou une endurance par équipes.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Combien de temps dure une sortie ?</div>
+      <div class="fq-a">De quelques heures à la journée, en demi-journée ou en soirée. Le temps de roulage de chacun dépend de la formule, du circuit, du nombre de participants et du budget.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Qu'est-ce qui est compris ?</div>
+      <div class="fq-a">Les karts, les casques et l'équipement de sécurité, le briefing et l'encadrement par un moniteur diplômé d'État. Selon le devis : cours de pilotage, chronométrage, classement, courses, podium, coupes ou médailles, photos et vidéos, apéritif, cocktail, buffet ou repas, salle de réunion ou de réception, privatisation selon les possibilités du circuit.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Combien de temps à l'avance faut-il réserver ?</div>
+      <div class="fq-a">Selon les disponibilités des circuits, en semaine, le week-end ou en soirée. Au-delà de 50 personnes, prévoyez trois mois à l'avance.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Sur quel circuit ?</div>
+      <div class="fq-a">Brignoles pour les journées en plein air, les courses et l'endurance. Le KIP, à La Penne-sur-Huveaune, est couvert : la journée ne dépend pas de la météo, et il se prête bien aux soirées. JB peut aussi choisir un autre circuit pour se rapprocher de vous, en Provence comme ailleurs en France.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Dès quel âge pour une colonie ou un centre de loisirs ?</div>
+      <div class="fq-a">À partir de 4 ans en kart électrique, et dès 7 ans et 1,30 m en kart 4 temps. Les enfants sont répartis en groupes selon l'âge, la taille et le niveau, six par session.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Que font les enfants qui ne roulent pas ?</div>
+      <div class="fq-a">Pendant les rotations, ils suivent des activités pédagogiques ou observent la piste, sous la surveillance des adultes chargés de leur encadrement.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Qui encadre les enfants ?</div>
+      <div class="fq-a">JB assure l'enseignement, les briefings et l'encadrement sportif, avec les intervenants nécessaires selon l'effectif. Les animateurs de la colonie gardent l'encadrement général et la surveillance hors activité sportive, selon l'organisation convenue avec le directeur.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Quels documents pour le directeur ?</div>
+      <div class="fq-a">JB fournit le programme détaillé, le devis, ses justificatifs de qualification, une attestation de responsabilité civile professionnelle, les conditions de participation et les consignes de sécurité. L'organisme lui communique les effectifs, les âges, les tailles et les éventuelles restrictions. Autorisations parentales et documents sanitaires se règlent avec le directeur.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Quel est le prix ?</div>
+      <div class="fq-a">Un devis personnalisé, selon le nombre de participants, de journées, le temps de roulage, le circuit, l'encadrement et le déplacement. Prix par enfant ou forfait pour le groupe ; un forfait peut aussi comprendre le déplacement et les activités en toute autonomie.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AVIS : les vrais avis Google en direct (avis.js, fonction avis-google),
+     règle du 9 décembre : 4 ou 5 étoiles, sans les stages en voiture. Six à
+     l'écran, flèches pour les suivants. ═══ -->
+<div class="jbe-avis" id="avis" data-avis="groupes" data-avis-tague data-gestion="avis" data-avis-direct="google" data-avis-regle="karting" data-avis-defile="6" data-avis-fond="clair">
+  <div class="jbe-avis-in">
+    <div class="av-cote">
+      <div class="av-tete">
+        <div class="rubrik">Ce qu'ils disent</div>
+        <h2 class="sh">Avis <em>clients</em></h2>
+      </div>
+      <div class="av-score" data-avis-score hidden>
+        <span class="av-score-note"></span>
+        <span class="av-score-etoiles" aria-hidden="true">★★★★★</span>
+        <span class="av-score-nb"></span>
+      </div>
+      <a class="av-ta" href="https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener">
+        <span class="av-ta-k">Classement Tripadvisor</span>
+        <span class="av-ta-v">N°1 sur 8 Activités de plein air sur Aubagne</span>
+      </a>
+      <div class="av-actions">
+        <a class="voie-btn voie-btn--y" href="https://search.google.com/local/writereview?placeid=ChIJz4t8wJKjyRIR321_MPrnG7k" target="_blank" rel="noopener">Laisser un avis sur Google →</a>
+        <a class="av-tous" data-avis-tous href="https://www.google.com/maps?cid=13338509783129353695" target="_blank" rel="noopener">Tous les avis</a>
+      </div>
+    </div>
+    <div class="av-defile">
+      <div class="avis-list"></div>
+      <div class="av-nav" hidden>
+        <span class="av-pages"><span class="av-points"></span><span class="av-compte"></span></span>
+        <span class="av-fleches"><button type="button" class="av-prec" aria-label="Avis précédents">‹</button><button type="button" class="av-suiv" aria-label="Avis suivants">›</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ LE DEVIS ═══ -->
 <section class="grp-devis" id="devis">
   <h2 class="grp-devis-titre" id="grp-devis-titre">Dites-nous <em>combien vous êtes</em></h2>
@@ -182,6 +269,8 @@
 <script src="assets/js/site-data.js"></script>
 <script src="assets/js/videos.js"></script>
 <script src="assets/js/palmares-une.js"></script>
+<script src="assets/js/faq.js"></script>
+<script src="assets/js/avis.js"></script>
 <script type="module" src="assets/js/live-editor.js"></script>
 <script id="jbe-content-cache" type="application/json">{}</script>
 </body>

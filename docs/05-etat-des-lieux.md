@@ -1033,4 +1033,5 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Styles : `academie.css` (haut de page, palmarès) et `groupes.css` (le reste).
 - Page Contact : cadre de devis de groupe pour les sujets Entreprise et Colonie (`contact-form.js`).
 - Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
+- FAQ : dix questions, tag `groupes` en base (éditables dans le tableau de bord), filet dans le HTML. Avis : bloc Google de l'Académie (règle karting).
 - Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.

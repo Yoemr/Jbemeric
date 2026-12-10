@@ -80,6 +80,7 @@
             <li id="ent-point-3">JB encadre lui-même, du briefing au dernier tour</li>
           </ul>
           <div class="voie-btns">
+            <a class="tl-link voie-lien" href="/academie.html#deroule" id="ent-journee">La journée type →</a>
             <a class="voie-btn voie-btn--y" href="/admin/legal/contact.html?sujet=entreprise" id="ent-devis">Demander un devis</a>
           </div>
         </div>
@@ -98,6 +99,7 @@
             <li id="col-point-3">Pour le directeur : programme, attestation d’assurance et diplôme de JB</li>
           </ul>
           <div class="voie-btns">
+            <a class="tl-link voie-lien" href="/academie.html#deroule" id="col-journee">La journée type →</a>
             <a class="voie-btn voie-btn--y" href="/admin/legal/contact.html?sujet=colonie" id="col-devis">Demander un devis</a>
           </div>
         </div>
@@ -108,22 +110,32 @@
 
   <div class="fp-formateur">
     <div class="fm-visuel">
-      <img class="fm-podium" id="grp-fm-podium" src="assets/images/palmares/annees/1991-podium-magny-cours.jpg" alt="Jean-Baptiste Emeric sur le podium de Formule 3 à Magny-Cours en 1991">
+      <img class="fm-podium" id="fm-podium" src="assets/images/palmares/annees/1991-podium-magny-cours.jpg" alt="Jean-Baptiste Emeric sur le podium de Formule 3 à Magny-Cours en 1991">
       <div class="fm-id">
-        <img class="fm-portrait" id="grp-fm-portrait" src="assets/images/Jean Baptiste EMERIC.png" alt="Portrait de Jean-Baptiste Emeric">
+        <img class="fm-portrait" id="fm-portrait" src="assets/images/Jean Baptiste EMERIC.png" alt="Portrait de Jean-Baptiste Emeric">
         <div class="fm-id-txt">
-          <span class="jb-kicker" id="ent-jb-kicker">Qui vous encadre</span>
-          <div class="jb-name" id="ent-jb-nom">Jean-Baptiste Emeric</div>
-          <!-- id repris de l'ancienne page Entreprise : JB y a saisi son diplôme en base. -->
-          <div class="jb-sub" id="ent-jb-diplome">BPJEPS Sport Automobile · Enseigne depuis 1989</div>
+          <span class="jb-kicker" id="jb-kicker-formateur">Le formateur</span>
+          <div class="jb-name" id="jb-name-formateur">Jean-Baptiste Emeric</div>
+          <div class="jb-sub" id="jb-sub-formateur">Pilote depuis 1986 · Formateur depuis 1989</div>
         </div>
       </div>
     </div>
     <div class="fm-corps">
-      <blockquote class="jb-quote" id="grp-jb-citation">Ce que j'enseigne, je l'ai vécu en compétition. Sur la piste, sous pression, avec un chrono qui tourne.</blockquote>
-      <!-- Texte partagé avec l'Académie (data-jbe-cle) : JB le corrige une fois, les pages suivent. -->
+      <blockquote class="jb-quote" id="jb-quote-formateur">Ce que j'enseigne, je l'ai vécu en compétition. Sur la piste, sous pression, avec un chrono qui tourne.</blockquote>
+      <!-- Texte partagé avec la page Compétition karting (data-jbe-cle) : JB le corrige une fois, les deux pages suivent. -->
       <p class="fm-recit" id="formateur-recit" data-jbe-cle="formateur-recit">Depuis 1989, l'Académie a formé plusieurs centaines de pilotes, du gamin de sept ans qui découvre le Karting, jusqu'au coureur licencié FFSA qui défend ses chronos en compétition. La méthode n'a pas changé depuis le premier jour : on évalue, on corrige, on valide.</p>
-      <a class="ac-pal-cta" href="/academie.html#deroule" id="grp-vers-academie">Voir la journée de karting →</a>
+      <div class="ac-pal" id="palmares-academie">
+        <div class="ac-pal-head">
+          <h2 class="sh"><em>40 ans</em> de compétition</h2>
+          <div class="rubrik">Palmarès · 1986 → 2026</div>
+        </div>
+        <div class="ac-pal-list" data-palmares-une data-jbe-externe>
+          <div class="ac-pal-item"><div class="ac-pal-yr">1988</div><div class="ac-pal-body"><div class="ac-pal-titre">Championnat de France Formule Ford</div></div></div>
+          <div class="ac-pal-item"><div class="ac-pal-yr">1998</div><div class="ac-pal-body"><div class="ac-pal-titre">Vainqueur Coupe Barquette Hommell</div></div></div>
+          <div class="ac-pal-item"><div class="ac-pal-yr">2012</div><div class="ac-pal-body"><div class="ac-pal-titre">Vainqueur général Formule Renault Classic</div></div></div>
+        </div>
+      </div>
+      <a class="ac-pal-cta" data-route="palmares" href="/paddock/palmares.html">En savoir plus sur le palmarès de JB Emeric →</a>
     </div>
   </div>
 </section>
@@ -172,6 +184,7 @@
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/site-data.js"></script>
 <script src="assets/js/videos.js"></script>
+<script src="assets/js/palmares-une.js"></script>
 <script type="module" src="assets/js/live-editor.js"></script>
 <script id="jbe-content-cache" type="application/json">{}</script>
 </body>

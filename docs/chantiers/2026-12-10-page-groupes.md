@@ -13,7 +13,7 @@ Yoan, 10 décembre : « Cette page n'a pas besoin d'être très développée, on
 Quatre blocs, avec les composants de l'Académie (`academie.css`). Les exceptions sont dans `groupes.css`.
 
 1. **Haut de page** : « Karting en groupe », une phrase, deux boutons (Entreprises et CE, Colonies et centres).
-2. **Les deux publics et le formateur**, sur un écran : deux cartes de même taille (`#entreprises`, `#colonies`), chacune avec son bouton de devis et le bon sujet dans le formulaire ; à droite, JB (diplôme, citation, texte partagé `formateur-recit`) et un lien vers la journée de l'Académie.
+2. **Les deux publics et le formateur**, sur un écran : deux cartes de même taille (`#entreprises`, `#colonies`), chacune avec son bouton de devis et le bon sujet dans le formulaire ; à droite, la colonne du formateur copiée telle quelle de l'Académie (photo, citation, texte partagé `formateur-recit`, palmarès à la une, lien vers le Palmarès), sur demande de Yoan du 10 décembre. Chaque carte porte « La journée type », vers le déroulé de l'Académie.
 3. **Une journée de groupe en images** : une vidéo choisie, écrite dans la page.
 4. **Le devis** : deux boutons et le téléphone.
 
@@ -25,7 +25,7 @@ Tous viennent des réponses de JB (`2026-11-05-reponses-jb.md`, questions 11, 20
 
 ## Textes de JB en base
 
-- `karting-entreprise__ent-jb-diplome` (« BPJEPS Sport Automobile et karting · Enseigne depuis 1989 ») : l'id est gardé, le texte s'affiche sous le nom de JB.
+- `karting-entreprise__ent-jb-diplome` (« BPJEPS Sport Automobile et karting · Enseigne depuis 1989 ») : plus d'élément pour lui depuis la copie de la colonne de l'Académie, qui dit « Pilote depuis 1986 · Formateur depuis 1989 ». La ligne reste en base.
 - `karting-entreprise__ent-jb-texte-2` (un texte sur les stages enfants, tombé par erreur sur la page Groupes) : l'élément qui le portait n'existe plus, le texte ne s'affiche plus. La ligne reste en base.
 
 ## En attente

@@ -998,7 +998,7 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Fonctions nouvelles : `videos-youtube` (à la demande), `photo-circuits` (chaque nuit à 3 h). Elles ne tournent que chez Netlify : en local, 404 attendue.
 - Circuits sans photo au 9 décembre : Hyères, Barcelone, Magny-Cours, Trets, Grand Sambuc, Rove, Cuges-les-Pins, KIP La Penne (rien de libre et sûr trouvé). Les dates de ces circuits prennent la photo par défaut.
 
-## Mise à jour du 9 décembre 2026, bons et avoirs (D-238)
+## Mise à jour du 9 décembre 2026, bons et avoirs (D-240)
 
 - Base : `bons_cadeaux` gagne `nature`, `solde`, `source_inscription_id` ; `inscriptions` gagne `code_montant`, `code_nature` ; `events` gagne `cloture_le`, `cloture_nb` ; fonction `code_debiter` (clé de service seulement). Migration `outil-dev/migrations/2026-12-09-avoirs.sql`, appliquée.
 - Fonctions : `_avoirs.js` (calcul, clôture, codes), `avoirs.js` (tableau de bord), routes de l'assistant `stages/{id}/cloture` et `codes`, outils `cloturer_stage` et `creer_code`. `paiement-creer` déduit un code en partie, `paiement-valider` le débite après l'encaissement.
@@ -1007,7 +1007,7 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Parcours : deux nouveaux, tous passent ; contrôle négatif fait sur les deux.
 - Pas encore en ligne au 9 décembre (une publication déjà faite ce jour-là).
 
-## Mise à jour du 10 décembre 2026, Mon compte (D-239)
+## Mise à jour du 10 décembre 2026, Mon compte (D-241)
 
 - Page `compte.html` (dans le périmètre de l'audit), `assets/js/compte.js`, `assets/css/compte.css` ; fonctions `compte.js` et `_compte.js` ; mail `lienCompte` dans `_emails.js`.
 - Base : table `contacts`, colonnes `inscriptions.codes` et `code_offert`, fonction `code_rendre`. Migration `outil-dev/migrations/2026-12-10-espace-compte.sql`, appliquée.

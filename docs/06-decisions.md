@@ -8,7 +8,7 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 10 décembre 2026, espace Mon compte
 
-### D-239, Un espace « Mon compte » pour les familles, connexion sans mot de passe
+### D-241, Un espace « Mon compte » pour les familles, connexion sans mot de passe
 
 Fiche `docs/chantiers/2026-12-10-espace-compte-client.md`, maquette validée par Yoan (« Mon compte », dans le menu). Choix techniques :
 - Connexion par lien reçu par mail : `compte.js` crée le compte de connexion s'il manque, fabrique un jeton à usage unique (Supabase `generate_link`, type magiclink) et l'envoie par Brevo ; `compte.html?lien=<jeton>` l'échange contre une session (`verifyOtp`). Aucun réglage d'adresses de retour chez Supabase n'est nécessaire.
@@ -19,7 +19,7 @@ Fiche `docs/chantiers/2026-12-10-espace-compte-client.md`, maquette validée par
 
 ## 9 décembre 2026, bons et avoirs
 
-### D-238, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs
+### D-240, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs
 
 Fiche `docs/chantiers/2026-12-09-bons-et-avoirs.md`, feu vert de Yoan le 9 décembre (« ça nous empêche pas de coder »). Règles tirées des deux tableaux Excel de JB (V4, V7) :
 - Barème validé pour la formule « Karting enfant, la journée » : 290, 240, 224, 204, 186, 179 € de 1 à 6 enfants, rangé dans `tarifs_formules.bareme_valide` tel que JB l'a envoyé.

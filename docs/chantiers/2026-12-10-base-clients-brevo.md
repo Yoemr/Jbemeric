@@ -49,3 +49,9 @@
 1. **Les clients qui ont déjà réservé** : la loi permet d'écrire à un client pour des services du même genre s'il a été prévenu et peut refuser à tout moment. Les mettre dans les listes par défaut (avec un lien de désinscription dans chaque mail), ou seulement ceux qui cochent la case ? Les simples demandes de renseignement, elles, demandent la case.
 2. **Les listes Brevo de JB** : reprendre ses listes actuelles, ou en créer trois neuves par catégorie.
 3. **La copie à JB** : seulement les réponses et les mails aux familles, ou aussi les confirmations de réservation (il les reçoit déjà en avis séparé).
+
+## Réponses de Yoan, 10 décembre 2026
+
+1. Le choix de la publicité se demande à la personne elle-même (« à leur prochaine connexion, un message leur demandant de choisir »). Les clients n'ont pas de compte sur le site : le choix se pose donc à leur prochaine réservation ou prochain message, et par un mail unique avec deux boutons (oui, non). Personne n'entre dans une liste sans avoir dit oui.
+2. Listes Brevo : Yoan ne sait pas. Proposition de Claude : trois listes neuves, les listes actuelles de JB laissées telles quelles (rien n'est effacé ni mélangé).
+3. Pas de copie à JB : il serait noyé de mails. Les réponses restent lisibles dans la fiche du client, espace Clients. Le point 6 et l'étape 1 du découpage sont retirés.

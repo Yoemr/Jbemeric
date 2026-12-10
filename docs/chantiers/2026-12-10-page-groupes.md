@@ -31,5 +31,7 @@ Tous viennent des réponses de JB (`2026-11-05-reponses-jb.md`, questions 11, 20
 
 ## En attente
 
+- **Les réponses de JB.** Le lien et 15 questions lui ont été envoyés le 10 décembre par mail, depuis la boîte de Yoan (« La page Groupes du site : à valider, et quelques questions ») : formats, taille de groupe, ce qui est compris, périodes, circuits, la soirée de la vidéo et les références pour les entreprises ; la colonie de l'été, ses commentaires, la capacité, l'encadrement, les papiers, les périodes, le prix et les déplacements pour les colonies.
+
 - **Les commentaires de la colonie de l'été.** À recevoir de JB. Ils prendront place dans la carte Colonies ou sous les cartes, mot pour mot.
 - **Remise dans le site** : sortir la page des masquées (`theme.css`, `netlify.toml`, `sitemap.xml`), l'ajouter à `perimetre.js`. La route et les redirections existent déjà.

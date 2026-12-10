@@ -1015,3 +1015,12 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Réservation : une famille connectée trouve la fenêtre remplie (« Pour qui ? ») et tous ses codes déduits.
 - Vérifié : parcours (4 nouveaux, tous passent, contrôle négatif fait), calcul à plusieurs codes sur base simulée, connexion réelle sur le site d'essai par Yoan.
 - Pas encore sur jbemeric.com au 10 décembre au matin.
+
+## Mise à jour du 11 décembre 2026, passe SEO (D-242)
+
+- Données structurées : école (`SportsActivityLocation`), JB (`Person`), dates (`Event`), fil d'Ariane, vérifiées dans un navigateur sur l'accueil, l'Académie, le palmarès et le contact.
+- Icône : `favicon.ico`, `favicon.svg`, `assets/images/LOGO/apple-touch-icon.png`, `icone-192.png`, `icone-512.png`, `site.webmanifest`.
+- `robots.txt` réécrit ; noindex des pages privées dans `netlify.toml` ; plan du site daté automatiquement.
+- Dimensions d'images : tailles affichées identiques avant et après (relevé navigateur, 1300 et 390 pixels).
+- Parcours et audit : tout passe.
+- Reste dans la page palmarès le texte visible « Champion de France Formule Ford 1988 », à faire confirmer par JB.

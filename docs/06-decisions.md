@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, passe SEO
+
+### D-242, Passe SEO : données structurées, icône, plan du site, vitesse, titres karting
+
+Fiche `docs/chantiers/2026-12-11-passe-seo.md`, tout validé par Yoan. Données structurées posées par un seul script (`assets/js/donnees-structurees.js`) depuis `site-data.js` et les dates (`dates.js`) : l'école, JB, chaque date de stage, le fil d'Ariane. Icône du site (trois barres sur fond jaune). Pages privées en `noindex` par en-tête Netlify et laissées lisibles dans `robots.txt` (sinon le noindex n'est pas vu). Plan du site daté par `outil-dev/plan-du-site.js` à chaque construction. Images avec largeur et hauteur, et `:where(img[width][height]) { height: auto }` dans `theme.css`. Vidéo d'accueil compressée (`presentation-fond.mp4`, 7,7 Mo au lieu de 44, originale gardée). Écran blanc du live-editor ramené de 1,2 à 0,4 seconde. Titres et descriptions : « stage de karting », les trois circuits (Trets, Rove, Brignoles), descriptions sous 155 caractères ; « Champion de France Formule Ford 1988 » retiré de la description du palmarès, non confirmé par JB.
+
 ## 10 décembre 2026, espace Mon compte
 
 ### D-241, Un espace « Mon compte » pour les familles, connexion sans mot de passe

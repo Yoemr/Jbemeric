@@ -282,6 +282,14 @@ Le 6 décembre 2026, dans le vrai ChatGPT de JB, l'écran du site affichait « C
 
 Le bouton de clôture n'apparaît que pour un stage passé ; les stages du banc d'essai sont en 2099. Le parcours remplace `Date` le temps du test (« aujourd'hui » au 1er décembre 2099) puis la remet. Contrôle négatif fait : bouton retiré, le parcours échoue.
 
+### 2.40 Les liens des mails passent par le serveur de suivi de Brevo
+
+Brevo remplace chaque lien d'un mail par une adresse de son serveur de suivi des clics, qui redirige ensuite. Ce serveur n'est pas joignable depuis l'environnement de Claude (refus du proxy) : un lien de mail ne se teste pas ici, Yoan le touche. Un jeton passé après un `#` risque de ne pas survivre à la redirection : il passe dans l'adresse (`?lien=`). Vérifié le 10 décembre sur le site d'essai, par Yoan : la connexion à Mon compte marche.
+
+### 2.41 Le premier lien de connexion menait à l'ancien WordPress
+
+Sur le site d'essai, la variable `URL_SITE` vaut `ancien.jbemeric.com` : le premier mail de connexion y menait (page introuvable). `compte.js` prend désormais l'adresse du site qui reçoit la demande (jbemeric.com ou un site `*--jbemeric-site.netlify.app`). Reste à vérifier la valeur de `URL_SITE` en production : `_emails.js` s'en sert pour le logo et les liens de tous les mails.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

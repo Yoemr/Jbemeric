@@ -6,6 +6,17 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 10 décembre 2026, espace Mon compte
+
+### D-239, Un espace « Mon compte » pour les familles, connexion sans mot de passe
+
+Fiche `docs/chantiers/2026-12-10-espace-compte-client.md`, maquette validée par Yoan (« Mon compte », dans le menu). Choix techniques :
+- Connexion par lien reçu par mail : `compte.js` crée le compte de connexion s'il manque, fabrique un jeton à usage unique (Supabase `generate_link`, type magiclink) et l'envoie par Brevo ; `compte.html?lien=<jeton>` l'échange contre une session (`verifyOtp`). Aucun réglage d'adresses de retour chez Supabase n'est nécessaire.
+- Une famille n'a aucun rôle et ne lit rien en direct dans la base : tout passe par la fonction `compte`, qui vérifie la session et ne rend que ce qui porte son adresse. L'éditeur et le menu de JB restent réservés au rôle administrateur.
+- Table `contacts` (une ligne par adresse : nom, téléphone, enfants, choix pour les mails), qui servira aussi à Brevo.
+- Une réservation peut employer plusieurs codes ; connectée, une famille emploie tous ses avoirs et bons d'un coup. `code_offert` retient la part offerte, qui ne compte pas comme payée pour les avoirs.
+- Le menu remplace « Se connecter » par « Mon compte » ; JB peut aussi s'y connecter par lien, et y trouve « Ouvrir le tableau de bord ».
+
 ## 9 décembre 2026, bons et avoirs
 
 ### D-238, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs

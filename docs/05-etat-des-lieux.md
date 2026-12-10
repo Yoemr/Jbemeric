@@ -1006,3 +1006,12 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Tableau de bord : Agenda, clôture d'un stage passé ; Clients, onglet « Bons et avoirs » avec « + Créer un code ».
 - Parcours : deux nouveaux, tous passent ; contrôle négatif fait sur les deux.
 - Pas encore en ligne au 9 décembre (une publication déjà faite ce jour-là).
+
+## Mise à jour du 10 décembre 2026, Mon compte (D-239)
+
+- Page `compte.html` (dans le périmètre de l'audit), `assets/js/compte.js`, `assets/css/compte.css` ; fonctions `compte.js` et `_compte.js` ; mail `lienCompte` dans `_emails.js`.
+- Base : table `contacts`, colonnes `inscriptions.codes` et `code_offert`, fonction `code_rendre`. Migration `outil-dev/migrations/2026-12-10-espace-compte.sql`, appliquée.
+- Menu : « Mon compte » à la place de « Se connecter ». Espace Clients du tableau de bord : compte, choix des mails et enfants sur la fiche.
+- Réservation : une famille connectée trouve la fenêtre remplie (« Pour qui ? ») et tous ses codes déduits.
+- Vérifié : parcours (4 nouveaux, tous passent, contrôle négatif fait), calcul à plusieurs codes sur base simulée, connexion réelle sur le site d'essai par Yoan.
+- Pas encore sur jbemeric.com au 10 décembre au matin.

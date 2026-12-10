@@ -17,7 +17,7 @@ Fiche `docs/chantiers/2026-12-09-bons-et-avoirs.md`, feu vert de Yoan le 9 déce
 - Un avoir vaut un an (réponse de JB du 9 décembre) ; un bon n'expire pas.
 - Un code a une nature (acheté, offert, avoir) et un solde ; il se déduit du prix à la réservation, PayPal encaisse le reste, et ce qui n'est pas employé reste sur le code.
 - JB crée un code à la main (Clients, Bons et avoirs, « + Créer un code », ou `creer_code`) et le recopie sur un bon papier.
-- Les journées à 195 € (Rove, Brignoles) sont rangées dans la même formule que le coaching de Trets à 290 € ; ce sont d'autres offres. Tâche n° 8 de JB pour les nommer. D'ici là, la règle « jamais plus que payé » leur donne un avoir nul ou petit, jamais une perte.
+- Les journées à 195 € (Rove, Brignoles, de 10 h à 17 h, repas compris) sont rangées dans la même formule que le coaching de Trets à 290 € ; ce sont d'autres offres (tâche n° 8 de JB pour les nommer). JB, 9 décembre : pas d'avoir sur ces journées. Un stage dont le prix n'est pas celui du barème pour un enfant (290 €) ne donne donc pas d'avoir.
 
 ## 8 décembre 2026, publications
 

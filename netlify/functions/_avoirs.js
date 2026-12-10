@@ -82,6 +82,11 @@ async function bilan(eventId) {
   let raison = null
   if (ev.cloture_le) raison = 'Ce stage est déjà clôturé.'
   else if (!bareme) raison = 'Ce stage n\'a pas de barème validé : pas d\'avoir.'
+  // Le barème part du prix pour un enfant seul (290 €). Un stage à un autre prix
+  // de la même formule (les journées à 195 € du Rove et de Brignoles) ne donne
+  // pas d'avoir : mail de JB du 9 décembre 2026, en attendant que ses offres
+  // soient séparées (tâche n° 8).
+  else if (Number(ev.prix) !== Number(bareme['1'])) raison = 'Ce stage est à ' + Number(ev.prix) + ' €, pas au prix du barème (' + Number(bareme['1']) + ' €) : pas d\'avoir.'
   else if (ev.date_event > jourIso(new Date())) raison = 'Le stage n\'a pas encore eu lieu : il se clôture après.'
   else if (!n) raison = 'Aucun inscrit confirmé sur ce stage.'
   return {

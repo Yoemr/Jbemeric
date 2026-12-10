@@ -29,6 +29,10 @@ Tous viennent des réponses de JB (`2026-11-05-reponses-jb.md`, questions 11, 20
 - `karting-entreprise__ent-jb-diplome` (« BPJEPS Sport Automobile et karting · Enseigne depuis 1989 ») : plus d'élément pour lui ; la bande de JB dit « Pilote depuis 1986 · Formateur depuis 1989 · Diplômé d'État ». La ligne reste en base.
 - `karting-entreprise__ent-jb-texte-2` (un texte sur les stages enfants, tombé par erreur sur la page Groupes) : l'élément qui le portait n'existe plus, le texte ne s'affiche plus. La ligne reste en base.
 
+## Réponse de JB, 10 décembre
+
+Une ligne : « À partir de 7 ans et 1,30 m, marque à partir de 4 ans, je vois le reste avec GPT ». Appliqué : la section Colonies dit « À partir de 4 ans : kart électrique de 4 à 6 ans, puis kart 4 temps dès 7 ans et 1,30 m » (le kart électrique de 4 à 6 ans vient de sa réponse du 20 octobre, question 7). Le reste des questions attend.
+
 ## En attente
 
 - **Les réponses de JB.** Le lien et 15 questions lui ont été envoyés le 10 décembre par mail, depuis la boîte de Yoan (« La page Groupes du site : à valider, et quelques questions ») : formats, taille de groupe, ce qui est compris, périodes, circuits, la soirée de la vidéo et les références pour les entreprises ; la colonie de l'été, ses commentaires, la capacité, l'encadrement, les papiers, les périodes, le prix et les déplacements pour les colonies.

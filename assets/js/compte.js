@@ -90,7 +90,7 @@ function famille(c) {
     : '<div class="cpt-ligne"><span>Nom</span><span class="cpt-petit">' + e([c.prenom, c.nom].filter(Boolean).join(' ') || 'à compléter') + '</span></div>' +
       '<div class="cpt-ligne"><span>Téléphone</span><span class="cpt-petit">' + e(c.telephone || 'à compléter') + '</span></div>' +
       '<div class="cpt-barre"><button class="cpt-btn sec" data-cpt-edition="1">Modifier mes coordonnées</button></div>'
-  return '<h2>Votre famille</h2>' +
+  return '<div class="cpt-famille"><div><h2>Votre famille</h2>' +
     (enfants.length ? enfants.map(function (x, i) {
       return '<div class="cpt-ligne"><b>' + e(x.prenom) + '</b><span><span class="cpt-petit">' + (x.age ? e(x.age) + ' ans' : '') + '</span> <button class="cpt-retirer" data-cpt-retirer="' + i + '" aria-label="Retirer ' + e(x.prenom) + '">Retirer</button></span></div>'
     }).join('') : '<p class="cpt-petit">Ajoutez vos enfants : la réservation les proposera directement.</p>') +
@@ -99,10 +99,10 @@ function famille(c) {
         '<div><label for="cpt-e-age">Âge</label><input id="cpt-e-age" type="number" min="3" max="99" inputmode="numeric"></div>' +
         '<button class="cpt-btn" type="submit">Ajouter</button></form>'
       : '<div class="cpt-barre"><button class="cpt-btn sec" data-cpt-ajout>+ Ajouter un enfant</button></div>') +
-    '<h2 style="margin-top:26px">Vos coordonnées</h2>' + coord +
+    '</div><div class="cpt-col-coord"><h2>Vos coordonnées</h2>' + coord +
     '<div class="cpt-pref"><span>Les nouvelles dates par mail</span><span class="cpt-choix">' +
       '<button class="cpt-btn sec' + (c.mails === 'oui' ? ' on' : '') + '" data-cpt-pref="oui" aria-pressed="' + (c.mails === 'oui') + '">Oui</button>' +
-      '<button class="cpt-btn sec' + (c.mails === 'non' ? ' on' : '') + '" data-cpt-pref="non" aria-pressed="' + (c.mails === 'non') + '">Non</button></span></div>'
+      '<button class="cpt-btn sec' + (c.mails === 'non' ? ' on' : '') + '" data-cpt-pref="non" aria-pressed="' + (c.mails === 'non') + '">Non</button></span></div></div></div>'
 }
 
 function compte() {
@@ -110,16 +110,16 @@ function compte() {
   var admin = d.admin ? '<div class="cpt-admin"><span>Vous êtes connecté comme administrateur du site.</span><a class="cpt-btn" href="' + e((window.ROUTES && window.ROUTES.gestion) || '/admin/gestion.html') + '">Ouvrir le tableau de bord</a></div>' : ''
   zone.innerHTML = bande(admin +
     '<div class="cpt-tete"><div><h1>Bonjour' + (c.prenom ? ' ' + e(c.prenom) : '') + '</h1><p class="cpt-sous">' + e(d.email) + '</p></div>' +
-    '<button class="cpt-btn sec" data-cpt-sortir>Se déconnecter</button></div>' + message() +
-    '<div class="cpt-grille"><div><h2>' + (d.prochains.length > 1 ? 'Vos prochains stages' : 'Votre prochain stage') + '</h2>' +
-      (d.prochains.length ? d.prochains.map(billet).join('') : '<div class="cpt-vide"><p>Aucun stage à venir pour l\'instant.</p></div>') +
-      '<div class="cpt-barre"><a class="cpt-btn" href="/academie.html#dates">Réserver un stage</a></div></div>' +
-      '<div class="cpt-carte"><h2>Vos avoirs et bons</h2>' + codes(d.codes) + '</div></div>' +
-    '<div class="cpt-deux"><div class="cpt-carte"><h2>Vos stages passés</h2>' +
+    '<button class="cpt-sortir" data-cpt-sortir>Se déconnecter</button></div>' + message() +
+    '<div class="cpt-grille"><div class="cpt-carte cpt-carte-stage"><h2>' + (d.prochains.length > 1 ? 'Vos prochains stages' : 'Votre prochain stage') + '</h2>' +
+      (d.prochains.length ? d.prochains.map(billet).join('') : '<p class="cpt-petit">Aucun stage à venir pour l\'instant.</p>') +
+      '<div class="cpt-pied"><a class="cpt-btn" href="/academie.html#dates">Réserver un stage</a></div></div>' +
+      '<div class="cpt-carte"><h2>Vos avoirs et bons</h2>' + codes(d.codes) + '</div>' +
+    '<div class="cpt-carte cpt-large">' + famille(c) + '</div>' +
+    '<div class="cpt-carte cpt-large"><h2>Vos stages passés</h2>' +
       (d.passes.length ? d.passes.map(function (s) {
         return '<div class="cpt-ligne"><div><b>' + e(s.formule || 'Stage') + '</b><div class="cpt-petit">' + e(s.pilote) + (s.lieu ? ' · ' + e(s.lieu) : '') + '</div></div><span class="cpt-petit" style="white-space:nowrap">' + e(complet(s.date)) + '</span></div>'
-      }).join('') : '<p class="cpt-petit">Vos stages apparaîtront ici une fois passés.</p>') + '</div>' +
-      '<div class="cpt-carte">' + famille(c) + '</div></div>', true)
+      }).join('') : '<p class="cpt-petit">Vos stages apparaîtront ici une fois passés.</p>') + '</div></div>', true)
 }
 
 function afficher() { if (!etat.d) return; if (!etat.d.contact.mails) question(); else compte() }

@@ -1,19 +1,18 @@
 User-agent: *
 Allow: /
 
-Disallow: /admin.html
-Disallow: /login.html
-Disallow: /signup.html
-Disallow: /mot-de-passe-oublie.html
-Disallow: /coming-soon.html
+# Les pages privées (connexion, tableau de bord de JB, espace des familles)
+# restent lisibles par les robots : elles portent « noindex » (balise et
+# en-tête Netlify), qu'un robot ne verrait pas si on les bloquait ici. Les
+# fonctions du site restent ouvertes : Google en a besoin pour afficher les
+# avis et les dates quand il lit les pages.
 
-Sitemap: https://jbemeric.com/sitemap.xml
-
-Disallow: /_data/
-
-# Netlify publie la racine entiere (publish = "." dans netlify.toml), donc
+# Netlify publie la racine entière (publish = "." dans netlify.toml), donc
 # l'atelier, la documentation et les archives partent en ligne avec le site.
 # Rien n'y renvoie et rien n'y est indexable, mais autant le dire.
 Disallow: /outil-dev/
 Disallow: /docs/
 Disallow: /old/
+Disallow: /_data/
+
+Sitemap: https://jbemeric.com/sitemap.xml

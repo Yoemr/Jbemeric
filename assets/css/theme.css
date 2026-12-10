@@ -242,3 +242,9 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Passe SEO du 11 décembre 2026 : les images portent leur largeur et leur
+   hauteur dans le HTML, pour que la page ne bouge pas pendant le chargement.
+   :where() ne pèse rien : toute règle de mise en page déjà écrite garde la
+   main, et une image sans règle de hauteur reste proportionnée. */
+:where(img[width][height]) { height: auto }

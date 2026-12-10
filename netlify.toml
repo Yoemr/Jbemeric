@@ -5,7 +5,7 @@
   # contenu saisi par JB des que Supabase ne repond pas.
   # Le script sort toujours en code 0 : une publication ne doit jamais etre
   # bloquee par une indisponibilite de Supabase.
-  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js"
+  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js"
 
 # Les versions d'essai (branche essai, aperçus) ne doivent pas être lues par
 # les moteurs de recherche : Netlify n'envoie aucun « noindex » sur une
@@ -152,3 +152,30 @@
 # chaque nuit à 3 h UTC.
 [functions."photo-circuits"]
   schedule = "0 3 * * *"
+
+# Pages privées : jamais dans les moteurs de recherche (passe SEO du
+# 11 décembre 2026). robots.txt les laisse lisibles pour que ce noindex soit vu.
+[[headers]]
+  for = "/admin/login.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/signup.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/dashboard.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/gestion.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/mot-de-passe-oublie.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/compte.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"

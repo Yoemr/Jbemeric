@@ -12,7 +12,8 @@
   .grp-offre { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) }
   /* La vidéo passe à droite et garde la grande colonne. */
   .grp-offre--inverse { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) }
-  .grp-offre--inverse .grp-offre-video { order: 2 }
+  .grp-offre--inverse .grp-offre-video { grid-column: 2; grid-row: 1 }
+  .grp-offre--inverse .grp-offre-corps { grid-column: 1; grid-row: 1 }
 }
 .grp-offre--sombre { background: #040a1e; color: #fff }
 .grp-offre--clair { background: #fff; color: #040a1e }
@@ -73,3 +74,15 @@
 .grp-devis-titre em { font-style: normal; color: #FFCF00 }
 .grp-devis-texte { margin: 0; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.85) }
 .grp-devis .hero-btns { margin-top: 10px }
+
+/* ─── Les formules (entreprises) et l'organisation (colonies) : une rangée sous la section ─── */
+.grp-formats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px }
+.grp-format { border-top: 3px solid #FFCF00; padding: 16px 0 0; display: flex; flex-direction: column; gap: 8px }
+.grp-format-nom { font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1 }
+.grp-format p { margin: 0; font-size: 15px; line-height: 1.55 }
+.grp-offre--sombre .grp-format-nom { color: #FFCF00 }
+.grp-offre--sombre .grp-format p { color: rgba(255,255,255,.8) }
+.grp-offre--clair .grp-format { border-top-color: #1252C0 }
+.grp-offre--clair .grp-format-nom { color: #040a1e }
+.grp-offre--clair .grp-format p { color: #3a3f55 }
+.grp-offre .yt-title { font-weight: 400; line-height: 1.45 }

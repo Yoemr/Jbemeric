@@ -33,6 +33,12 @@ Tous viennent des réponses de JB (`2026-11-05-reponses-jb.md`, questions 11, 20
 
 Une ligne : « À partir de 7 ans et 1,30 m, marque à partir de 4 ans, je vois le reste avec GPT ». Appliqué : la section Colonies dit « À partir de 4 ans : kart électrique de 4 à 6 ans, puis kart 4 temps dès 7 ans et 1,30 m » (le kart électrique de 4 à 6 ans vient de sa réponse du 20 octobre, question 7). Le reste des questions attend.
 
+## Réponses complètes de JB, 10 décembre
+
+Mail « Page Groupes – Réponses complémentaires et photos » (boîte de Yoan). Appliqué le jour même : les formules, l'effectif (6 minimum, 350 déjà accueillis), les circuits (Brignoles en plein air, KIP couvert en soirée, d'autres sur demande), les prestations selon devis, le délai de trois mois au-delà de 50 personnes, la soirée de la vidéo (25 invités, sponsors, orchestre) ; pour les colonies : la pédagogie, six enfants par session, les périodes, les lieux en Provence et partout en France, le partage des rôles avec les animateurs, les papiers. Boutons renommés « Demandez votre devis personnalisé » à sa demande.
+
+Non appliqué, à trancher par Yoan : les références (BMW, Société des Eaux de Marseille, Gemalto, Sermap, Alinéa, Eurocopter : JB demande de vérifier le droit de publier), ses deux photos d'archives (une journée Eurocopter), le mot de l'animatrice (envoyé à Yoan sur WhatsApp), et le formulaire de devis qu'il demande (entreprise ou organisme, effectifs, période, lieu, budget, téléphone obligatoire), qui touche la page Contact.
+
 ## En attente
 
 - **Les réponses de JB.** Le lien et 15 questions lui ont été envoyés le 10 décembre par mail, depuis la boîte de Yoan (« La page Groupes du site : à valider, et quelques questions ») : formats, taille de groupe, ce qui est compris, périodes, circuits, la soirée de la vidéo et les références pour les entreprises ; la colonie de l'été, ses commentaires, la capacité, l'encadrement, les papiers, les périodes, le prix et les déplacements pour les colonies.

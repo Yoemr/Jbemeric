@@ -32,6 +32,16 @@
     return i > 0 ? t.slice(0, i + 1) : t
   }
 
+  // « Ils ont été formés par JB » : data-formes, rempli depuis la liste
+  // formes de site-data.js (10 décembre 2026). data-formes="3" en garde trois.
+  var cibles = document.querySelectorAll('[data-formes]')
+  if (D.formes && D.formes.length) for (var c = 0; c < cibles.length; c++) {
+    var n = parseInt(cibles[c].getAttribute('data-formes'), 10) || D.formes.length
+    cibles[c].innerHTML = D.formes.slice(0, n).map(function (f) {
+      return '<li class="fm-forme"><span class="fm-forme-nom">' + ech(f.nom) + '</span><span class="fm-forme-txt">' + ech(f.phrase) + '</span></li>'
+    }).join('')
+  }
+
   var une = D.palmares.filter(function (e) { return e.highlight })
     .sort(function (a, b) { return a.annee - b.annee })
   if (!une.length) return

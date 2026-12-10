@@ -55,3 +55,9 @@
 1. Le choix de la publicité se demande à la personne elle-même (« à leur prochaine connexion, un message leur demandant de choisir »). Les clients n'ont pas de compte sur le site : le choix se pose donc à leur prochaine réservation ou prochain message, et par un mail unique avec deux boutons (oui, non). Personne n'entre dans une liste sans avoir dit oui.
 2. Listes Brevo : Yoan ne sait pas. Proposition de Claude : trois listes neuves, les listes actuelles de JB laissées telles quelles (rien n'est effacé ni mélangé).
 3. Pas de copie à JB : il serait noyé de mails. Les réponses restent lisibles dans la fiche du client, espace Clients. Le point 6 et l'étape 1 du découpage sont retirés.
+
+## Yoan, 10 décembre 2026 (suite) : un espace compte client et la base Access de JB
+
+- Yoan : « il est peut-être temps de créer un espace compte client ». Le choix de la publicité s'y ferait à la connexion. Nouvelle page : à cadrer avec Yoan avant tout code (CLAUDE.md §3).
+- JB a une grosse base de données Access qu'il aimerait lier au site. Gros travail. Premier pas proposé : recevoir le fichier, en faire l'inventaire (tables, nombre de fiches, champs), puis décider ce qui passe dans le site. La table `contacts` de cette fiche est pensée pour la recevoir.
+- La fiche reste en attente tant que ces deux points ne sont pas cadrés.

@@ -19,7 +19,7 @@ Yoan : l'écran 2 doit être **toute une section sur JB**, son palmarès de **ka
 2. **Page Compétition karting** : un extrait de cette section, plus la section JB.
 3. **Page Académie** : seulement un petit bouton « Ils ont été formés par JB » près du palmarès, vers la section du Palmarès, sans rien développer (la page est déjà pleine, et refaite dans une autre conversation : à coordonner).
 
-Les données sont dans un courriel de JB à l'adresse Hotmail de Yoan, que Claude ne peut pas lire (seule la boîte Gmail est connectée) : Yoan doit le transférer sur sa boîte Gmail. Déjà connus dans le dépôt et l'ancien site, à recouper : Franck Martinez, Guy Landini, Pierre Setti (élèves de l'école, coéquipiers de JB), Frédéric Dedours (victoire sous les couleurs du Team JB EMERIC), Hugo Makinadjian (vainqueur du Challenge karting 2022, mineur : accord des parents).
+Rapport de la boîte Hotmail reçu le 10 décembre : `docs/chantiers/2026-12-09-rapport-anciens-eleves.md`. Pour compléter, deux tâches créées le 10 décembre dans l'assistant ChatGPT de JB (n° 9 « Votre parcours de pilote, du kart à la course auto » et n° 10 « Les pilotes que vous avez formés »), questions détaillées, photos et vidéos à envoyer à la boîte Gmail de Yoan. Avant ce rapport : Les données sont dans un courriel de JB à l'adresse Hotmail de Yoan, que Claude ne peut pas lire (seule la boîte Gmail est connectée) : Yoan doit le transférer sur sa boîte Gmail. Déjà connus dans le dépôt et l'ancien site, à recouper : Franck Martinez, Guy Landini, Pierre Setti (élèves de l'école, coéquipiers de JB), Frédéric Dedours (victoire sous les couleurs du Team JB EMERIC), Hugo Makinadjian (vainqueur du Challenge karting 2022, mineur : accord des parents).
 
 ## Design retenu (9 décembre)
 

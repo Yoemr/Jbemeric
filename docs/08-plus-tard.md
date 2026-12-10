@@ -170,3 +170,5 @@ Point de départ : JB était connecté au site sans le savoir (demande n° 10 de
 - le bouton Sauvegarder : pertinence à revoir, maintenant que l'assistant modifie les textes ;
 - l'édition au survol, active en permanence : risque d'erreurs.
 Piste de Yoan : un bouton crayon ; au clic, le pointeur devient un crayon et l'édition s'active, seulement à ce moment-là. À cadrer en fiche avant tout code.
+
+- **Plaquette « Activités 2009 » de JB** (mail « Avis » du 23 novembre 2026, `PHOTOS ET ART 2 009.pdf`, 10 pages scannées) : voitures de l'écurie (proto et formule France Boulon, Ferrari F430 jaune, 106 rallye), expositions (golf de Pont Royal, Néoules, soirée Seven2one à Aix), course de côte Gémenos la Baume (lettre de l'ASA Alliance), coupures de La Provence. Rien sur le karting : matière pour le palmarès ou une page histoire, le jour où elle revient. Le lien « laisser un avis Google » du même mail est déjà sur l'accueil et l'Académie.

@@ -26,6 +26,7 @@ const PAGES = [
   'admin/legal/confidentialite.html',
   'admin/login.html',
   'paddock/palmares.html',        // reaffiche le 13 octobre 2026 (D-207)
+  'compte.html',                  // Mon compte des familles, 10 decembre 2026 (accord de Yoan)
 ]
 
 // Masquees le 9 octobre 2026 (theme.css section 5), donc sorties du

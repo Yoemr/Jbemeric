@@ -34,6 +34,9 @@ function ancresDuJavaScript(ctx) {
     }
     // '/page.html#ancre' ecrit en clair
     for (const m of f.code.matchAll(/'\/?([a-zA-Z0-9/_-]+\.html)#([^']+)'/g)) {
+      // '#lien=' porte une valeur pour le script de la page (jeton de connexion
+      // de compte.html, 10 decembre 2026), ce n'est pas un element a viser.
+      if (m[2].includes('=')) continue
       trouvees.push({ fichier: f.chemin, cible: m[1], ancre: m[2] })
     }
   }

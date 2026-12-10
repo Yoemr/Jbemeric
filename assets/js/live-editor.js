@@ -903,7 +903,9 @@ function applyImages() {
 
 // ─── NAV ─────────────────────────────────────
 function updateNav(user, isAdmin) {
-  if (!user) return
+  // Une famille connectée (espace Mon compte) garde le lien « Mon compte » ;
+  // seul JB, administrateur, voit son prénom et « Déconnexion ».
+  if (!user || !isAdmin) return
   var prenom = (user.user_metadata && user.user_metadata.prenom)
                ? user.user_metadata.prenom
                : (user.email ? user.email.split('@')[0] : 'Admin')

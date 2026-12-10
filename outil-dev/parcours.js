@@ -2159,6 +2159,82 @@ const PARCOURS = [
     })()`,
   },
   {
+    nom: 'Mon compte, sans session : l adresse part, la page dit de regarder ses mails',
+    page: 'compte.html',
+    largeur: 1300,
+    // Fiche 2026-12-10-espace-compte-client. La fonction compte est simulee.
+    prelude: `(function () {
+      try { localStorage.removeItem('sb-fyaybxamuabawerqzuud-auth-token') } catch (e) {}
+      window.__compte = []
+      var vrai = window.fetch
+      window.fetch = function (u, o) {
+        if (String(u).indexOf('/.netlify/functions/compte') !== -1) { window.__compte.push(JSON.parse(o.body)); return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve({ ok: true }) } }) }
+        return vrai.apply(this, arguments)
+      }
+    })()`,
+    action: `new Promise(function (fini) {
+      setTimeout(function () {
+        var i = document.getElementById('cpt-email'); if (i) i.value = 'claire@exemple.fr'
+        var b = document.querySelector('#cpt-f-lien button'); if (b) b.click()
+        setTimeout(fini, 600)
+      }, 1500)
+    })`,
+    attente: 200,
+    attendu: `(function () {
+      var a = (window.__compte || []).filter(function (d) { return d.action === 'lien' })
+      if (a.length !== 1 || a[0].email !== 'claire@exemple.fr') return 'demande de lien attendue, trouve ' + JSON.stringify(window.__compte)
+      if (!/Regardez vos mails/.test(document.getElementById('cpt').textContent)) return 'la page ne dit pas de regarder ses mails'
+      var m = document.querySelector('.nav-btn-compte')
+      if (!m || !/Mon compte/.test(m.textContent)) return 'le menu n a pas l entree Mon compte'
+      return true
+    })()`,
+  },
+  {
+    nom: 'Mon compte, premiere visite : la question des mails, puis stages, avoirs et famille',
+    page: 'compte.html',
+    largeur: 1300,
+    // Une session simulee (jamais expiree), et la fonction compte simulee :
+    // premiere visite (choix des mails vide), un stage a venir, deux codes.
+    prelude: `(function () {
+      try { localStorage.setItem('sb-fyaybxamuabawerqzuud-auth-token', JSON.stringify({ access_token: 'a.b.c', refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: 4102444800,
+        user: { id: 'u1', aud: 'authenticated', email: 'claire@exemple.fr', app_metadata: {}, user_metadata: {} } })) } catch (e) {}
+      window.__compte = []
+      var donnees = { email: 'claire@exemple.fr', admin: false,
+        contact: { prenom: 'Claire', nom: 'Martin', telephone: '0655550123', enfants: [{ prenom: 'Lucas', age: 10 }], mails: null },
+        prochains: [{ id: 'i1', pilote: 'Lucas', date: '2099-12-16', formule: 'Karting enfant, la journee', lieu: 'Circuit de Trets', resume: 'Rendez-vous a 14 h 45.' }],
+        passes: [], codes: [{ code: 'JB-AAAA-BBBB', nature: 'avoir', libelle: 'Avoir du stage du 9 decembre', montant: 66, solde: 66, valable_jusqu: '2099-12-09' },
+                            { code: 'JB-CCCC-DDDD', nature: 'offert', libelle: 'Bon offert par JB', montant: 100, solde: 40, valable_jusqu: null }] }
+      var vrai = window.fetch
+      window.fetch = function (u, o) {
+        if (String(u).indexOf('/.netlify/functions/compte') !== -1) {
+          var d = JSON.parse(o.body); window.__compte.push({ corps: d, auth: (o.headers || {}).Authorization })
+          return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(d.action === 'lire' ? donnees : { ok: true }) } })
+        }
+        return vrai.apply(this, arguments)
+      }
+    })()`,
+    action: `new Promise(function (fini) {
+      setTimeout(function () {
+        window.__question = !!document.querySelector('[data-cpt-mails="oui"]')
+        var b = document.querySelector('[data-cpt-mails="oui"]'); if (b) b.click()
+        setTimeout(fini, 600)
+      }, 2000)
+    })`,
+    attente: 200,
+    attendu: `(function () {
+      var c = window.__compte || []
+      if (!c.length || c[0].auth !== 'Bearer a.b.c') return 'la lecture du compte ne porte pas la session : ' + JSON.stringify(c[0])
+      if (!window.__question) return 'la premiere visite n a pas pose la question des mails'
+      var m = c.filter(function (x) { return x.corps.action === 'modifier' })
+      if (m.length !== 1 || m[0].corps.mails !== 'oui') return 'le choix oui n est pas parti : ' + JSON.stringify(m)
+      var t = document.getElementById('cpt').textContent
+      if (!document.querySelector('.cpt-billet') || !/Circuit de Trets/.test(t)) return 'le prochain stage ne s affiche pas'
+      if (!/106 €/.test(t)) return 'le total des codes (66 + 40) n est pas affiche'
+      if (!/Lucas/.test(t) || !document.querySelector('[data-cpt-pref="oui"].on')) return 'famille ou choix des mails absents'
+      return true
+    })()`,
+  },
+  {
     nom: 'formulaire de contact, l envoi direct depuis le site',
     page: 'admin/legal/contact.html',
     largeur: 1300,

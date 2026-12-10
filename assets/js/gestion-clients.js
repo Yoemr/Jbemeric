@@ -17,7 +17,9 @@
 
   var clients = [], cherche = ''
 
-  function regrouper(msgs, resas, bons) {
+  // contacts : les fiches de l'espace Mon compte (fiche 2026-12-10-espace-
+  // compte-client) ; une famille qui a un compte y porte son choix pour les mails.
+  function regrouper(msgs, resas, bons, contacts) {
     var par = {}
     function client(email, nom, tel, quand) {
       var k = String(email || '').trim().toLowerCase()
@@ -43,6 +45,10 @@
       if (c) c.histoire.push({ quand: b.cree_le, quoi: 'Bon cadeau ' + (b.code || ''), etat: BON[b.statut] || b.statut,
         texte: (b.libelle || '') + (b.beneficiaire ? ' pour ' + b.beneficiaire : '') + (b.montant ? ', ' + b.montant + ' €' : ''), aller: 'bons' })
     })
+    ;(contacts || []).forEach(function (k) {
+      var c = client(k.email, [k.prenom, k.nom].filter(Boolean).join(' '), k.telephone, k.compte_le)
+      if (c) { c.compte = !!k.compte_le; c.mails = k.mails || null; c.enfants = k.enfants || [] }
+    })
     return Object.keys(par).map(function (k) {
       var c = par[k]
       c.histoire.sort(function (a, b) { return a.quand < b.quand ? 1 : -1 })
@@ -59,6 +65,7 @@
           return '<button class="g-client" data-client="' + e(c.email) + '">' +
             '<span class="g-client-nom">' + e(c.noms[0] || c.email) + (alerte ? ' <span class="g-pastille">à répondre</span>' : '') + '</span>' +
             '<span class="g-client-detail">' + e(c.email) + (c.tel ? ' · ' + e(c.tel) : '') + '</span>' +
+            (c.compte ? '<span class="g-client-detail">A un compte' + (c.mails === 'oui' ? ', accepte les mails' : c.mails === 'non' ? ', refuse les mails' : '') + '</span>' : '') +
             '<span class="g-client-detail">' + c.histoire.length + ' échange' + (c.histoire.length > 1 ? 's' : '') + ', le dernier le ' + e(jour(c.dernier)) + '</span>' +
             '</button>'
         }).join('')
@@ -71,8 +78,9 @@
       lire('messages?select=id,prenom,nom,email,telephone,message,statut,created_at&order=created_at.desc'),
       lire('inscriptions?select=prenom,nom,email,telephone,statut,montant,created_at,events(date_event,type)&order=created_at.desc'),
       lire('bons_cadeaux?select=code,libelle,montant,acheteur_nom,acheteur_email,beneficiaire,statut,cree_le&order=cree_le.desc'),
+      lire('contacts?compte_le=not.is.null&select=email,prenom,nom,telephone,enfants,mails,compte_le'),
     ]).then(function (r) {
-      clients = regrouper(r[0], r[1], r[2])
+      clients = regrouper(r[0], r[1], r[2], r[3])
       zone.innerHTML = '<div class="g-tete"><div><h2>Clients</h2><p class="g-compte">' + clients.length + ' personne' + (clients.length > 1 ? 's' : '') +
         ', tout ce qu\'elles vous ont écrit, réservé ou offert</p></div></div>' +
         '<div class="g-barre"><div class="g-cherche"><span class="g-cherche-loupe" aria-hidden="true">⌕</span>' +
@@ -99,6 +107,8 @@
             '<a class="g-btn g-joindre-btn" href="mailto:' + e(c.email) + '">Écrire un mail</a></div>' +
           (msg ? '<button class="g-btn g-btn-or g-joindre-repondre" data-aller="messages" data-detail="' + e(msg.message) + '">' + (attend ? 'Répondre à son message' : 'Revoir son dernier message') + '</button>' : '') +
         '</div>' +
+        (c.compte ? '<p>A un compte sur le site' + (c.mails === 'oui' ? ' et accepte de recevoir vos nouvelles dates.' : c.mails === 'non' ? ' et ne veut pas de mails d\'information.' : ', sans avoir encore répondu pour les mails.') +
+          (c.enfants && c.enfants.length ? ' Enfants : ' + e(c.enfants.map(function (x) { return x.prenom + (x.age ? ' (' + x.age + ' ans)' : '') }).join(', ')) + '.' : '') + '</p>' : '') +
         (c.noms.length > 1 ? '<p class="g-fade">Aussi inscrit sous : ' + e(c.noms.slice(1).join(', ')) + '</p>' : '') +
         '<h3 class="g-histoire-titre">Son histoire</h3><div class="g-histoire">' + c.histoire.map(function (h) {
           return '<button class="g-histoire-ligne" data-aller="' + e(h.aller) + '"' + (h.detail ? ' data-detail="' + e(h.detail) + '"' : '') + '>' +

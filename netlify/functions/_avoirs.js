@@ -52,7 +52,8 @@ async function debiter(bonId, montant, inscriptionId) {
 // Ce qu'une famille a vraiment payé pour sa place : le prix, moins la part
 // réglée par un code offert.
 function payeReel(ins) {
-  return arrondi(Number(ins.montant || 0) - (ins.code_nature === 'offert' ? Number(ins.code_montant || 0) : 0))
+  const offert = Number(ins.code_offert || 0) || (ins.code_nature === 'offert' ? Number(ins.code_montant || 0) : 0)
+  return arrondi(Number(ins.montant || 0) - offert)
 }
 
 // ── Le bilan d'un stage, avant et après clôture ────────────────────────────
@@ -64,7 +65,7 @@ async function bilan(eventId) {
   const t = ev.formule_id ? (await B.sb('tarifs_formules?formule_id=eq.' + ev.formule_id + '&select=bareme_valide'))[0] : null
   const bareme = t && t.bareme_valide
   const ins = await B.sb('inscriptions?event_id=eq.' + encodeURIComponent(ev.id) + '&statut=in.(payee,confirmee)' +
-    '&select=id,prenom,nom,email,montant,code_montant,code_nature&order=created_at.asc') || []
+    '&select=id,prenom,nom,email,montant,code_montant,code_nature,code_offert&order=created_at.asc') || []
   const deja = ins.length ? await B.sb('bons_cadeaux?nature=eq.avoir&source_inscription_id=in.(' + ins.map(i => i.id).join(',') + ')&select=code,montant,source_inscription_id') || [] : []
   const n = ins.length
   const prixFinal = bareme && n ? Tarifs.prixDans(bareme, n) : null

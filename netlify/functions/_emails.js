@@ -155,6 +155,20 @@ async function code(bon, avoir) {
   return 'envoye'
 }
 
+// Le lien de connexion à « Mon compte » (fiche 2026-12-10-espace-compte-client).
+// Il part même sur le site d'essai (objet marqué [ESSAI]) : c'est la seule
+// façon de se connecter.
+async function lienCompte(email, lien) {
+  const r = reglages()
+  if (!r.cle) return 'eteint'
+  const corps = p('Bonjour,') +
+    p('Pour ouvrir votre compte JB EMERIC (vos stages, vos avoirs et vos bons), touchez le bouton :') +
+    p('<a href="' + ech(lien) + '" style="display:inline-block;background:#FFCF00;color:#040a1e;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px">Ouvrir mon compte</a>') +
+    petit('Ce lien marche une seule fois, pendant une heure. Vous n\'avez rien demandé ? Ignorez ce mail : personne ne peut entrer sans lui.')
+  await envoyer(email, 'Votre lien de connexion JB EMERIC', gabarit('Votre lien de connexion', corps, r.site), r)
+  return 'envoye'
+}
+
 // Un message du formulaire de contact, pour JB. Répondre écrit au visiteur.
 // m : prenom, nom, email, telephone, sujet, message
 // L'adresse de suivi des réponses (voie A), seulement quand elle est branchée
@@ -212,4 +226,4 @@ async function rappel(a, objet, corps) {
   return 'envoye'
 }
 
-module.exports = { reservation, cadeau, code, message, pourYoan, rappel, sansRisque, ech, quand }
+module.exports = { reservation, cadeau, code, lienCompte, message, pourYoan, rappel, sansRisque, ech, quand }

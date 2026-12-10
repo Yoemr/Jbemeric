@@ -48,6 +48,7 @@
     article:    '/paddock/article.html',
 
     // ── Admin ──────────────────────────────────────────────────────
+    compte:     '/compte.html',     // Mon compte des familles (10 décembre 2026)
     login:      '/admin/login.html',
     signup:     '/admin/signup.html',
     dashboard:  '/admin/dashboard.html',

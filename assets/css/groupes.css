@@ -10,6 +10,8 @@
 }
 @media(min-width:960px) {
   .grp-offre { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) }
+  /* La vidéo passe à droite et garde la grande colonne. */
+  .grp-offre--inverse { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) }
   .grp-offre--inverse .grp-offre-video { order: 2 }
 }
 .grp-offre--sombre { background: #040a1e; color: #fff }

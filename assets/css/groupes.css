@@ -1,0 +1,22 @@
+/* groupes.css : les exceptions de la page Groupes.
+   Le reste vient d'academie.css (haut de page, cartes, formateur, vidéos). */
+
+/* Une seule vidéo, choisie : elle prend la largeur d'une grande vidéo. */
+.grp-video .grp-video-une { grid-template-columns: 1fr; max-width: 880px }
+
+/* Le devis, en pied de page */
+.grp-devis {
+  background: #0A3D91; color: #fff; font-family: 'Outfit', sans-serif;
+  padding: clamp(56px,7vw,88px) clamp(20px,5vw,72px);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.grp-devis-titre {
+  margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+  font-size: clamp(44px,5.5vw,72px); line-height: .9;
+}
+.grp-devis-titre em { font-style: normal; color: #FFCF00 }
+.grp-devis-texte { margin: 0; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.85) }
+.grp-devis .hero-btns { margin-top: 10px }
+
+/* Deux cartes courtes : l'écran n'a pas à remplir toute la hauteur. */
+#groupes.fp { min-height: 0 }

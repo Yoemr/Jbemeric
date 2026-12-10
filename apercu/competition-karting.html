@@ -21,7 +21,7 @@ body{margin:0;overflow-x:hidden;background:var(--k);color:#fff;font-family:Barlo
 .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.55),transparent 40%)}
 .livree1{position:absolute;top:0;right:574px;width:64px;height:900px;background:var(--y);clip-path:polygon(78% 0,100% 0,22% 100%,0 100%)}
 .livree2{position:absolute;top:0;right:548px;width:64px;height:900px;background:var(--n);clip-path:polygon(78% 0,100% 0,22% 100%,0 100%)}
-.gauche{position:absolute;left:90px;top:120px;width:620px;display:flex;flex-direction:column;gap:26px}
+.gauche{position:absolute;left:90px;top:78px;width:620px;display:flex;flex-direction:column;gap:20px}
 .feux{display:flex;gap:10px;align-items:center}
 .feu{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6b,var(--r) 55%,#6d0300);box-shadow:0 0 14px rgba(225,6,0,.6)}
 h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95;letter-spacing:-1px;text-transform:uppercase}
@@ -29,10 +29,10 @@ h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95
 .lead{margin:0;font-size:19px;line-height:1.55;color:#c8c8cf;max-width:500px}
 .plaque{position:absolute;right:60px;top:60px;width:118px;height:98px;border-radius:16px;background:var(--y);color:var(--n);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:0 12px 30px rgba(0,0,0,.45);font-family:'Barlow Condensed';font-style:italic;font-weight:900;line-height:.85}
 .plaque b{font-size:66px}.plaque span{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-size:9px;letter-spacing:1.5px}
-.tour{position:absolute;left:90px;bottom:70px;width:760px;background:rgba(10,10,13,.94);border:1px solid #26262c;backdrop-filter:blur(6px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tour{position:absolute;left:90px;bottom:36px;width:760px;background:rgba(10,10,13,.94);border:1px solid #26262c;backdrop-filter:blur(6px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .tete{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #26262c;font-size:11px;letter-spacing:2.5px;color:#8a8a93}
 .tete i{font-style:normal;color:var(--r)}
-.ligne{display:grid;grid-template-columns:54px 6px 1fr 150px;gap:16px;align-items:center;padding:14px 18px;border-bottom:1px solid #1d1d22;cursor:pointer;transition:background .15s}
+.ligne{display:grid;grid-template-columns:54px 6px 1fr 150px;gap:16px;align-items:center;padding:11px 18px;border-bottom:1px solid #1d1d22;cursor:pointer;transition:background .15s}
 .ligne:hover{background:rgba(255,255,255,.04)}
 .ligne.on{background:rgba(255,207,0,.1)}
 .pos{font-family:'Barlow Condensed';font-style:italic;font-weight:900;font-size:36px;line-height:1}
@@ -152,6 +152,30 @@ h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95
 .formes .pf-photo{height:150px}
 .bas .route-in{padding-bottom:50px}
 .pal-lien{font-family:'DM Mono';font-size:11px;letter-spacing:2px;color:#FFCF00;text-decoration:none}
+.arch{background:radial-gradient(ellipse at 80% 30%,rgba(255,207,0,.05) 0%,transparent 55%),#04060f;font-family:Outfit,sans-serif;overflow:hidden}
+.arch-in{display:grid;grid-template-columns:1fr 600px;gap:60px;padding:90px 90px 70px;align-items:center}
+.arch-txt{display:flex;flex-direction:column;gap:20px}
+.arch-an{font-family:'Bebas Neue';font-size:200px;line-height:.78;color:transparent;-webkit-text-stroke:2px #FFCF00;margin:6px 0 -6px -4px}
+.arch-col{position:relative;height:520px}
+.tir{position:absolute;margin:0;background:#f4efe4;padding:12px 12px 40px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.tir img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.tir figcaption{position:absolute;left:14px;bottom:12px;font-family:'DM Mono';font-size:11px;letter-spacing:1.5px;color:#3a3326;text-transform:uppercase}
+.scotch{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(255,207,0,.78);transform:rotate(-3deg)}
+.t1{left:0;top:40px;width:330px;height:270px;transform:rotate(-5deg);z-index:2}
+.t2{right:0;top:0;width:220px;height:330px;transform:rotate(4deg);padding-bottom:12px;z-index:1}
+.t3{left:170px;bottom:0;width:280px;height:200px;transform:rotate(2deg);z-index:3}
+.piste{background:#04060f;font-family:Outfit,sans-serif}
+.piste-in{padding:20px 90px 80px;display:flex;flex-direction:column;gap:20px}
+.trace{position:relative;height:290px;margin-top:34px}
+.trace svg{position:absolute;left:0;right:0;top:70px;width:100%;height:120px}
+.km{position:absolute;top:0;width:15%;transform:translateX(-8px);display:flex;flex-direction:column;gap:6px}
+.km:nth-of-type(even){top:192px}
+.km b{font-family:'Bebas Neue';font-weight:400;font-size:44px;line-height:.9;color:#fff}
+.km span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.72)}
+.km em{position:absolute;top:-24px;left:0;font-style:normal;font-family:'DM Mono';font-size:10px;letter-spacing:2px;background:#FFCF00;color:#04060f;padding:3px 7px}
+.km.fin b{color:#FFCF00}
+@media (max-width:700px){.arch-in{grid-template-columns:1fr;padding:40px 16px 30px;gap:30px}.arch-an{font-size:120px}.arch-col{height:440px}.t1{width:230px;height:190px}.t2{width:150px;height:230px}.t3{left:60px;width:220px;height:160px}.piste-in{padding:10px 16px 40px}.trace{height:auto;display:flex;flex-direction:column;gap:22px;border-left:2px dashed #FFCF00;padding-left:20px;margin-top:20px}.trace svg{display:none}.km,.km:nth-of-type(even){position:relative;left:auto!important;top:auto;width:auto;transform:none}.km em{position:static;align-self:flex-start;order:-1}}
+
 @media (max-width:700px){.jb-in{padding:40px 16px 24px}.route-in{padding:20px 16px 36px}.jb .pal-grid{grid-template-columns:1fr;gap:20px}.pal-an{font-size:84px}.pal-t{font-size:40px!important}.pal-barre{flex-direction:column;gap:6px}.jb-presse{flex-wrap:wrap}.jb-presse img{height:140px}.route-ligne{grid-template-columns:1fr 1fr}.route-ligne:before{display:none}.pf-grille{grid-template-columns:1fr}.pal-tete{flex-direction:column;gap:10px;align-items:flex-start!important}.pal-bas{grid-template-columns:1fr 1fr}.pal-seance,.pal-cta{grid-column:1/-1}}
 
 @media (max-width:700px){
@@ -210,40 +234,38 @@ h1{font-size:40px}
 <div class="ligne" data-i="0"><span class="pos" style="color:var(--y)">P1</span><span class="secteur" style="background:#a970ff"></span><span class="nom">Team et kart fournis</span><span class="etat" style="color:#a970ff">HAUT NIVEAU</span></div>
 <div class="ligne" data-i="1"><span class="pos">P2</span><span class="secteur" style="background:#3ddc84"></span><span class="nom">Accompagnement en course</span><span class="etat" style="color:#3ddc84">AVEC SON KART</span></div>
 <div class="ligne on" data-i="2"><span class="pos">P3</span><span class="secteur" style="background:var(--y)"></span><span class="nom">Préparation à la compétition</span><span class="etat" style="color:var(--y)">1RE SAISON</span></div>
+<div class="ligne" data-i="3"><span class="pos">P4</span><span class="secteur" style="background:#fff"></span><span class="nom">Une séance avec JB</span><span class="etat" style="color:#fff">POUR ESSAYER</span></div>
 <div class="detail" id="detail"></div>
 </div>
 </section>
 
-<section class="jb">
-<div class="jb-in">
-<div class="pal-tete"><span class="pal-k">LE COACH · PILOTE DEPUIS 1986</span><span class="pal-k" style="color:rgba(255,255,255,.6)">ÉCOLE FONDÉE EN 1989</span></div>
-<div class="pal-grid">
-<div class="pal-g">
-<div class="pal-an">1986</div>
-<div class="pal-k" style="color:rgba(255,255,255,.6)">KARTING NATIONAL 1</div>
-<span class="pal-tag">★ 1RE VICTOIRE</span>
-<div class="pal-ph"><img src="1986-karting-nice.jpg" alt="JB Emeric en kart en 1986"></div>
-</div>
-<div class="pal-d">
+<section class="arch">
+<div class="arch-in">
+<div class="arch-txt">
+<span class="pal-k">LE COACH · PILOTE DEPUIS 1986</span>
+<div class="arch-an">1986</div>
 <h2 class="pal-t">Tout a commencé <span style="color:#FFCF00">en kart</span></h2>
 <p class="pal-p">En 1986, Jean-Baptiste Emeric gagne en karting National 1. Il prend le départ du Grand Prix de Nice au milieu de 140 pilotes, et se bat à Ganges avec Sandrine Nahon, qu'il retrouvera en finale du Volant Palmyr. La même année, il obtient son diplôme de pilote à l'école AVIA de La Châtre.</p>
-<div class="pal-barre"><span><b>CATÉGORIE</b>Karting National 1</span><span><b>CIRCUITS</b>Nice · Ganges · La Châtre</span><span><b>ADVERSAIRE</b>Sandrine Nahon</span></div>
-<div class="pal-k" style="color:rgba(255,255,255,.6);margin-top:4px">▪ LA PRESSE EN 1986</div>
-<div class="jb-presse"><img src="1986-140-pilotes-nice.jpg" alt="Article de presse : 140 pilotes au Grand Prix de Nice"><img src="1986-articles-pages-1.jpg" alt="Article de presse de 1986"><div class="jb-cit"><p>« Jean-Baptiste, c'est l'amour de la course automobile qu'il sait communiquer à tous, la volonté de progresser. »</p><span>PRÉSENTATION OFFICIELLE JB EMERIC</span></div></div>
+<div class="jb-cit"><p>« Jean-Baptiste, c'est l'amour de la course automobile qu'il sait communiquer à tous, la volonté de progresser. »</p><span>PRÉSENTATION OFFICIELLE JB EMERIC</span></div>
 </div>
+<div class="arch-col" aria-label="Archives de 1986">
+<figure class="tir t1"><img src="1986-karting-nice.jpg" alt="JB Emeric en kart en 1986"><figcaption>Karting National 1 · 1986</figcaption><i class="scotch"></i></figure>
+<figure class="tir t2 coupure"><img src="1986-140-pilotes-nice.jpg" alt="Article : 140 pilotes au Grand Prix de Nice"><i class="scotch"></i></figure>
+<figure class="tir t3"><img src="1986-karting-avia.jpg" alt="Diplôme de l'école AVIA, La Châtre"><figcaption>École AVIA · La Châtre</figcaption><i class="scotch"></i></figure>
 </div>
 </div>
 </section>
-<section class="route">
-<div class="route-in">
+<section class="piste">
+<div class="piste-in">
 <div class="pal-tete" style="border:0;padding:0"><span class="pal-k">DU KART À LA COURSE AUTO</span><a class="pal-lien" href="#">TOUT LE PALMARÈS →</a></div>
-<div class="route-ligne">
-<div class="etape"><img src="1986-karting-nice.jpg" alt=""><i></i><b>1986</b><span>Victoire en karting National 1</span></div>
-<div class="etape"><img src="1986-karting-avia.jpg" alt=""><i></i><b>1986</b><span>Diplôme de pilote, école AVIA, La Châtre</span></div>
-<div class="etape"><img src="1987-formule-ford.jpg" alt=""><i></i><b>1987</b><span>Vainqueur du Volant Palmyr, Lédenon</span></div>
-<div class="etape"><img src="1988-ff-albi.jpg" alt=""><i></i><b>1988</b><span>Championnat de France de Formule Ford</span></div>
-<div class="etape"><img src="1989-formule-renault.jpg" alt=""><i></i><b>1989</b><span>Formule Renault, et fondation de son école</span></div>
-<div class="etape on"><img src="1991-f3-magny.jpg" alt=""><i></i><b>1991</b><span>1re victoire en F3, Magny-Cours</span></div>
+<div class="trace">
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C120,10 200,10 300,60 S480,110 600,60 S780,10 900,60 S1080,110 1200,60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="26" stroke-linecap="round"/><path d="M0,60 C120,10 200,10 300,60 S480,110 600,60 S780,10 900,60 S1080,110 1200,60" fill="none" stroke="#FFCF00" stroke-width="2" stroke-dasharray="10 8"/></svg>
+<div class="km" style="left:4%"><b>1986</b><span>Victoire en karting National 1</span><em>KART</em></div>
+<div class="km" style="left:21%"><b>1986</b><span>Diplôme de pilote, école AVIA</span></div>
+<div class="km" style="left:39%"><b>1987</b><span>Vainqueur du Volant Palmyr</span></div>
+<div class="km" style="left:57%"><b>1988</b><span>Championnat de France Formule Ford</span></div>
+<div class="km" style="left:75%"><b>1989</b><span>Formule Renault, et son école</span></div>
+<div class="km fin" style="left:86%"><b>1991</b><span>1re victoire en F3, Magny-Cours</span><em>F3</em></div>
 </div>
 </div>
 </section>
@@ -286,10 +308,7 @@ h1{font-size:40px}
 </section>
 <section class="bas">
 <div class="route-in">
-<div class="pal-bas" style="border-top:1px solid rgba(255,207,0,.2)">
-<div class="pal-seance"><span class="pal-k">UNE SÉANCE AVEC JB</span><p>Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session.</p></div>
-<div class="pal-prix"><span>KART 4 TEMPS</span><b>290 €</b></div>
-<div class="pal-prix"><span>KART 2 TEMPS</span><b>540 €</b><i>+ licence 32 €</i></div>
+<div class="pal-bas" style="border-top:1px solid rgba(255,207,0,.2);display:flex;justify-content:flex-end">
 <div class="pal-cta"><a class="pal-btn" href="#">Demander un devis</a><a class="pal-lien" href="#">Une journée à l'Académie →</a></div>
 </div>
 </div>
@@ -301,7 +320,8 @@ h1{font-size:40px}
 var D=[
  {t:"Vous voulez courir à haut niveau, sans avoir de kart ni d'équipe. JB vous trouve un team et un kart, et vous suit toute la saison.",p:"SUR DOSSIER",s:"CHAMPIONNATS À CONFIRMER PAR JB",b:"Présenter son dossier"},
  {t:"Vous avez déjà votre kart. JB vient avec vous le jour de la course : il regarde vos trajectoires, vous aide pour les réglages et fait le point après chaque session.",p:"SUR DEVIS",s:"JOURNÉE · WEEK-END · SAISON",b:"Demander un devis"},
- {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"1 500 €",s:"L'ANNÉE · À CONFIRMER PAR JB",b:"Demander un devis"}]
+ {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"1 500 €",s:"L'ANNÉE · À CONFIRMER PAR JB",b:"Demander un devis"},
+ {t:"Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session. En kart 2 temps, la licence FFSA à la journée est en plus (32 €).",p:"290 €",s:"KART 4 TEMPS · 540 € EN 2 TEMPS",b:"Réserver une séance"}]
 function voir(i){document.querySelectorAll('.ligne').forEach(function(l){l.classList.toggle('on',+l.dataset.i===i)});var d=D[i];document.getElementById('detail').innerHTML='<p>'+d.t+'</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="prix">'+d.p+'<small>'+d.s+'</small></div><a class="btn" href="#">'+d.b+'</a></div>'}
 document.querySelectorAll('.ligne').forEach(function(l){l.onclick=function(){voir(+l.dataset.i)}});voir(2)
 </script>

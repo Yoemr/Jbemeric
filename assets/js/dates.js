@@ -148,6 +148,8 @@
     })
     var circuits = {}
     ;(res[1] || []).forEach(function (c) { circuits[c.id] = c })
+    // Les dates pour Google (donnees-structurees.js, passe SEO du 11 décembre 2026).
+    if (window.JBE_DONNEES) window.JBE_DONNEES.dates(events, circuits)
     var total = 0
     for (var i = 0; i < listes.length; i++) {
       var el = listes[i]

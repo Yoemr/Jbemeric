@@ -141,8 +141,8 @@
         </div>
 
         <div>
-          <label for="cf-telephone" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Téléphone</label>
-          <input id="cf-telephone" autocomplete="tel" type="tel" name="telephone" placeholder="06 00 00 00 00" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          <label for="cf-telephone" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Téléphone<span data-sujets="entreprise colonie" hidden> *</span></label>
+          <input id="cf-telephone" autocomplete="tel" type="tel" name="telephone" data-requis-sujets="entreprise colonie" placeholder="06 00 00 00 00" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
         </div>
 
         <div>
@@ -163,6 +163,40 @@
                  vers la compétition. -->
           </select>
         </div>
+
+        <!-- Devis de groupe : visible seulement pour les sujets Entreprise et Colonie
+             (data-sujets, contact-form.js). Demande de JB du 10 décembre 2026 :
+             organisme, effectifs, période, lieu, budget, téléphone obligatoire.
+             Les réponses partent en tête du message. -->
+        <fieldset data-sujets="entreprise colonie" hidden style="border:1px solid rgba(255,207,0,.35);border-radius:8px;padding:16px;margin:0">
+          <legend style="padding:0 8px;font-family:'DM Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FFCF00">Votre devis personnalisé</legend>
+          <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <label for="cf-organisme" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Entreprise ou organisme *</label>
+            <input id="cf-organisme" type="text" name="organisme" autocomplete="organization" data-libelle="Entreprise ou organisme" data-requis placeholder="Nom de votre entreprise, CSE ou colonie" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label for="cf-effectifs" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Nombre de participants *</label>
+            <input id="cf-effectifs" type="text" name="effectifs" autocomplete="off" data-libelle="Nombre de participants" data-requis placeholder="Ex. 20" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          </div>
+          <div>
+            <label for="cf-periode" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Période souhaitée</label>
+            <input id="cf-periode" type="text" name="periode" autocomplete="off" data-libelle="Période souhaitée" placeholder="Ex. juillet 2027" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label for="cf-lieu" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Lieu ou ville</label>
+            <input id="cf-lieu" type="text" name="lieu" autocomplete="off" data-libelle="Lieu ou ville" placeholder="Ex. Marseille" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          </div>
+          <div>
+            <label for="cf-budget" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Budget approximatif</label>
+            <input id="cf-budget" type="text" name="budget" autocomplete="off" data-libelle="Budget approximatif" placeholder="Ex. 1 500 €" style="width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;font-family:'DM Mono';font-size:16px;outline:none;box-sizing:border-box" onfocus="this.style.borderColor='#FFCF00'" onblur="this.style.borderColor='rgba(255,255,255,.1)'">
+          </div>
+          </div>
+          </div>
+        </fieldset>
 
         <div>
           <label for="cf-message" style="display:block;font-family:'DM Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Message *</label>

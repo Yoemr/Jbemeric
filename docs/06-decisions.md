@@ -6,6 +6,16 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 10 décembre 2026, page Groupes
+
+### D-243, Page Groupes refaite courte et remise dans le site ; devis de groupe sur la page Contact
+
+Fiche `docs/chantiers/2026-12-10-page-groupes.md`. Yoan : « cette page n'a pas besoin d'être très développée, on a déjà tout dans Académie », penser à qui arrive par Google. Une section par public, chacune avec sa vidéo (la soirée des sponsors pour les entreprises, la piste de Poullaouen pour les colonies), les réponses de JB du 10 décembre, ses références et deux photos d'archives (accord de Yoan), une bande sur JB avec le palmarès à la une de l'Académie (`palmares-une.js`). Remise dans le site le même jour sur demande de Yoan : retirée des masquées (`theme.css`, `netlify.toml`), ajoutée au plan du site et à `perimetre.js` ; l'entrée Groupes du menu et du pied de page réapparaît d'elle-même.
+
+Devis de groupe : sur la page Contact, un cadre « Votre devis personnalisé » (organisme, participants, période, lieu, budget ; organisme, participants et téléphone obligatoires) n'apparaît que pour les sujets Entreprise et Colonie. Mécanisme général de `contact-form.js` (`data-sujets`, `data-requis`, `data-requis-sujets`, `data-libelle`) : les réponses partent en tête du message, sans changement côté serveur ni base.
+
+Publiée depuis une copie de `main`, et non depuis la branche `claude/page-groupes`, qui portait par la branche d'essai le travail non validé d'autres conversations.
+
 ## 11 décembre 2026, passe SEO
 
 ### D-242, Passe SEO : données structurées, icône, plan du site, vitesse, titres karting

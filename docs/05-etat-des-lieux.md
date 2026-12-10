@@ -1024,3 +1024,13 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Dimensions d'images : tailles affichées identiques avant et après (relevé navigateur, 1300 et 390 pixels).
 - Parcours et audit : tout passe.
 - Reste dans la page palmarès le texte visible « Champion de France Formule Ford 1988 », à faire confirmer par JB.
+
+
+## Page Groupes, 10 décembre 2026 (D-243)
+
+- `groupes/karting-groupes.html` publique, dans le périmètre, au plan du site, dans le menu (Groupes ▾ Entreprises et CE, Colonies et centres de loisirs) et le pied de page.
+- Contenu : haut de page ; Entreprises (vidéo `fDfKSUysAcc`, formules, effectifs, circuits, prestations, références, deux photos Eurocopter) ; Colonies (vidéo `9CetfUR_MrU`, âges dès 4 ans, six enfants par session, périodes, lieux, rôles, papiers) ; bande JB avec palmarès à la une ; devis.
+- Styles : `academie.css` (haut de page, palmarès) et `groupes.css` (le reste).
+- Page Contact : cadre de devis de groupe pour les sujets Entreprise et Colonie (`contact-form.js`).
+- Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
+- Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.

@@ -63,10 +63,6 @@
 # Pour réafficher une page : retirer son bloc ici, sa ligne dans theme.css,
 # et la remettre dans sitemap.xml.
 [[headers]]
-  for = "/groupes/karting-groupes.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
   for = "/academie/competition-karting.html"
   [headers.values]
     X-Robots-Tag = "noindex"

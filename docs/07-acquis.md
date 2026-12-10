@@ -290,6 +290,18 @@ Brevo remplace chaque lien d'un mail par une adresse de son serveur de suivi des
 
 Sur le site d'essai, la variable `URL_SITE` vaut `ancien.jbemeric.com` : le premier mail de connexion y menait (page introuvable). `compte.js` prend désormais l'adresse du site qui reçoit la demande (jbemeric.com ou un site `*--jbemeric-site.netlify.app`). Reste à vérifier la valeur de `URL_SITE` en production : `_emails.js` s'en sert pour le logo et les liens de tous les mails.
 
+### 2.37 Une branche de page porte le travail des autres
+
+La consigne de montrer son travail par `git merge origin/essai` fait entrer dans la branche d'une page tout ce que les autres conversations ont poussé sur l'essai, validé ou non. Le 10 décembre, la branche `claude/page-groupes` portait 31 commits d'avance sur `main`, dont un aperçu provisoire de la page Compétition karting. **Règle** : une mise en ligne se fait depuis une copie de `main` (`git worktree add <dossier> -b <nom> origin/main`), où l'on reporte seulement les fichiers de la page et les retouches communes, puis audit, fumée et parcours dans cette copie.
+
+### 2.38 `hidden` ne cache rien sous un `display` écrit dans l'attribut `style`
+
+Le 10 décembre, le cadre de devis de la page Contact (`<fieldset hidden style="display:flex">`) restait visible : un `display` en ligne l'emporte sur la règle du navigateur pour `[hidden]`. Mettre la mise en page sur un élément intérieur, ou ne jamais donner de `display` en ligne à un élément qu'on masque par `hidden`.
+
+### 2.39 Le parcours « accordéon FAQ, Académie » échoue parfois seul
+
+Vu une fois le 10 décembre, puis vert deux fois de suite sans rien changer, et vert sur `main` intact. Un échec isolé de ce parcours se rejoue avant d'être cru.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

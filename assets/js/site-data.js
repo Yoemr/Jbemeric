@@ -780,6 +780,20 @@ window.JBEMERIC_DATA = {
     { media: 'Caradisiac',           titre: 'Stage de pilotage JB EMERIC en toute simplicité', url: 'https://www.caradisiac.com/Stage-de-pilotage-J-B-Emeric-en-toute-simplicite-16312.htm' }
   ],
 
+  /* ── ILS ONT ÉTÉ FORMÉS PAR JB ───────────────────────────────────
+     Demande de Yoan, 10 décembre 2026. Une seule liste pour tout le site :
+     l'aperçu de l'Académie (palmares-une.js, data-formes) et, plus tard,
+     la section complète de la page Palmarès. Source des faits :
+     docs/chantiers/2026-12-09-rapport-anciens-eleves.md et le palmarès
+     ci-dessus. Seuls les élèves dont la formation par JB est établie.
+     Schéma : nom, phrase (une ligne), photo facultative.
+     ───────────────────────────────────────────────────────────── */
+  formes: [
+    { nom: 'Franck Martinez', phrase: 'Débutant à l\'école, vice-champion Coupe Hommell RS2 en 2001' },
+    { nom: 'Guy Landini',     phrase: 'Élève de l\'école, puis coéquipier de JB en endurance' },
+    { nom: 'Pierre Setti',    phrase: 'Élève de l\'école, puis coéquipier de JB en Porsche 911' }
+  ],
+
   /* ── ÉQUIPE HISTORIQUE ────────────────────────────────────────── */
   equipe: [
     { prenom: 'Jean-Baptiste', nom: 'Emeric',    role: 'Fondateur & Directeur technique', depuis: 1989 },

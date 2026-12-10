@@ -6,9 +6,36 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 10 décembre 2026, page Groupes
+
+### D-243, Page Groupes refaite courte et remise dans le site ; devis de groupe sur la page Contact
+
+Fiche `docs/chantiers/2026-12-10-page-groupes.md`. Yoan : « cette page n'a pas besoin d'être très développée, on a déjà tout dans Académie », penser à qui arrive par Google. Une section par public, chacune avec sa vidéo (la soirée des sponsors pour les entreprises, la piste de Poullaouen pour les colonies), les réponses de JB du 10 décembre, ses références et deux photos d'archives (accord de Yoan), une bande sur JB avec le palmarès à la une de l'Académie (`palmares-une.js`). Remise dans le site le même jour sur demande de Yoan : retirée des masquées (`theme.css`, `netlify.toml`), ajoutée au plan du site et à `perimetre.js` ; l'entrée Groupes du menu et du pied de page réapparaît d'elle-même.
+
+Devis de groupe : sur la page Contact, un cadre « Votre devis personnalisé » (organisme, participants, période, lieu, budget ; organisme, participants et téléphone obligatoires) n'apparaît que pour les sujets Entreprise et Colonie. Mécanisme général de `contact-form.js` (`data-sujets`, `data-requis`, `data-requis-sujets`, `data-libelle`) : les réponses partent en tête du message, sans changement côté serveur ni base.
+
+Publiée depuis une copie de `main`, et non depuis la branche `claude/page-groupes`, qui portait par la branche d'essai le travail non validé d'autres conversations.
+
+## 11 décembre 2026, passe SEO
+
+### D-242, Passe SEO : données structurées, icône, plan du site, vitesse, titres karting
+
+Fiche `docs/chantiers/2026-12-11-passe-seo.md`, tout validé par Yoan. Données structurées posées par un seul script (`assets/js/donnees-structurees.js`) depuis `site-data.js` et les dates (`dates.js`) : l'école, JB, chaque date de stage, le fil d'Ariane. Icône du site (trois barres sur fond jaune). Pages privées en `noindex` par en-tête Netlify et laissées lisibles dans `robots.txt` (sinon le noindex n'est pas vu). Plan du site daté par `outil-dev/plan-du-site.js` à chaque construction. Images avec largeur et hauteur, et `:where(img[width][height]) { height: auto }` dans `theme.css`. Vidéo d'accueil compressée (`presentation-fond.mp4`, 7,7 Mo au lieu de 44, originale gardée). Écran blanc du live-editor ramené de 1,2 à 0,4 seconde. Titres et descriptions : « stage de karting », les trois circuits (Trets, Rove, Brignoles), descriptions sous 155 caractères ; « Champion de France Formule Ford 1988 » retiré de la description du palmarès, non confirmé par JB.
+
+## 10 décembre 2026, espace Mon compte
+
+### D-241, Un espace « Mon compte » pour les familles, connexion sans mot de passe
+
+Fiche `docs/chantiers/2026-12-10-espace-compte-client.md`, maquette validée par Yoan (« Mon compte », dans le menu). Choix techniques :
+- Connexion par lien reçu par mail : `compte.js` crée le compte de connexion s'il manque, fabrique un jeton à usage unique (Supabase `generate_link`, type magiclink) et l'envoie par Brevo ; `compte.html?lien=<jeton>` l'échange contre une session (`verifyOtp`). Aucun réglage d'adresses de retour chez Supabase n'est nécessaire.
+- Une famille n'a aucun rôle et ne lit rien en direct dans la base : tout passe par la fonction `compte`, qui vérifie la session et ne rend que ce qui porte son adresse. L'éditeur et le menu de JB restent réservés au rôle administrateur.
+- Table `contacts` (une ligne par adresse : nom, téléphone, enfants, choix pour les mails), qui servira aussi à Brevo.
+- Une réservation peut employer plusieurs codes ; connectée, une famille emploie tous ses avoirs et bons d'un coup. `code_offert` retient la part offerte, qui ne compte pas comme payée pour les avoirs.
+- Le menu remplace « Se connecter » par « Mon compte » ; JB peut aussi s'y connecter par lien, et y trouve « Ouvrir le tableau de bord ».
+
 ## 9 décembre 2026, bons et avoirs
 
-### D-238, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs
+### D-240, Un seul code en euros ; JB clôture ses stages et le site fait les avoirs
 
 Fiche `docs/chantiers/2026-12-09-bons-et-avoirs.md`, feu vert de Yoan le 9 décembre (« ça nous empêche pas de coder »). Règles tirées des deux tableaux Excel de JB (V4, V7) :
 - Barème validé pour la formule « Karting enfant, la journée » : 290, 240, 224, 204, 186, 179 € de 1 à 6 enfants, rangé dans `tarifs_formules.bareme_valide` tel que JB l'a envoyé.

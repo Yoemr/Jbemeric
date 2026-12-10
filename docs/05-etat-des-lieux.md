@@ -998,7 +998,7 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Fonctions nouvelles : `videos-youtube` (à la demande), `photo-circuits` (chaque nuit à 3 h). Elles ne tournent que chez Netlify : en local, 404 attendue.
 - Circuits sans photo au 9 décembre : Hyères, Barcelone, Magny-Cours, Trets, Grand Sambuc, Rove, Cuges-les-Pins, KIP La Penne (rien de libre et sûr trouvé). Les dates de ces circuits prennent la photo par défaut.
 
-## Mise à jour du 9 décembre 2026, bons et avoirs (D-238)
+## Mise à jour du 9 décembre 2026, bons et avoirs (D-240)
 
 - Base : `bons_cadeaux` gagne `nature`, `solde`, `source_inscription_id` ; `inscriptions` gagne `code_montant`, `code_nature` ; `events` gagne `cloture_le`, `cloture_nb` ; fonction `code_debiter` (clé de service seulement). Migration `outil-dev/migrations/2026-12-09-avoirs.sql`, appliquée.
 - Fonctions : `_avoirs.js` (calcul, clôture, codes), `avoirs.js` (tableau de bord), routes de l'assistant `stages/{id}/cloture` et `codes`, outils `cloturer_stage` et `creer_code`. `paiement-creer` déduit un code en partie, `paiement-valider` le débite après l'encaissement.
@@ -1006,3 +1006,31 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Tableau de bord : Agenda, clôture d'un stage passé ; Clients, onglet « Bons et avoirs » avec « + Créer un code ».
 - Parcours : deux nouveaux, tous passent ; contrôle négatif fait sur les deux.
 - Pas encore en ligne au 9 décembre (une publication déjà faite ce jour-là).
+
+## Mise à jour du 10 décembre 2026, Mon compte (D-241)
+
+- Page `compte.html` (dans le périmètre de l'audit), `assets/js/compte.js`, `assets/css/compte.css` ; fonctions `compte.js` et `_compte.js` ; mail `lienCompte` dans `_emails.js`.
+- Base : table `contacts`, colonnes `inscriptions.codes` et `code_offert`, fonction `code_rendre`. Migration `outil-dev/migrations/2026-12-10-espace-compte.sql`, appliquée.
+- Menu : « Mon compte » à la place de « Se connecter ». Espace Clients du tableau de bord : compte, choix des mails et enfants sur la fiche.
+- Réservation : une famille connectée trouve la fenêtre remplie (« Pour qui ? ») et tous ses codes déduits.
+- Vérifié : parcours (4 nouveaux, tous passent, contrôle négatif fait), calcul à plusieurs codes sur base simulée, connexion réelle sur le site d'essai par Yoan.
+- Pas encore sur jbemeric.com au 10 décembre au matin.
+
+## Mise à jour du 11 décembre 2026, passe SEO (D-242)
+
+- Données structurées : école (`SportsActivityLocation`), JB (`Person`), dates (`Event`), fil d'Ariane, vérifiées dans un navigateur sur l'accueil, l'Académie, le palmarès et le contact.
+- Icône : `favicon.ico`, `favicon.svg`, `assets/images/LOGO/apple-touch-icon.png`, `icone-192.png`, `icone-512.png`, `site.webmanifest`.
+- `robots.txt` réécrit ; noindex des pages privées dans `netlify.toml` ; plan du site daté automatiquement.
+- Dimensions d'images : tailles affichées identiques avant et après (relevé navigateur, 1300 et 390 pixels).
+- Parcours et audit : tout passe.
+- Reste dans la page palmarès le texte visible « Champion de France Formule Ford 1988 », à faire confirmer par JB.
+
+
+## Page Groupes, 10 décembre 2026 (D-243)
+
+- `groupes/karting-groupes.html` publique, dans le périmètre, au plan du site, dans le menu (Groupes ▾ Entreprises et CE, Colonies et centres de loisirs) et le pied de page.
+- Contenu : haut de page ; Entreprises (vidéo `fDfKSUysAcc`, formules, effectifs, circuits, prestations, références, deux photos Eurocopter) ; Colonies (vidéo `9CetfUR_MrU`, âges dès 4 ans, six enfants par session, périodes, lieux, rôles, papiers) ; bande JB avec palmarès à la une ; devis.
+- Styles : `academie.css` (haut de page, palmarès) et `groupes.css` (le reste).
+- Page Contact : cadre de devis de groupe pour les sujets Entreprise et Colonie (`contact-form.js`).
+- Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
+- Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.

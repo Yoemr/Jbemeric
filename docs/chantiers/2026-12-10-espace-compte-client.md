@@ -2,7 +2,7 @@
 
 10 décembre 2026. Fiche à valider par Yoan (« Faisons l'espace compte »). Crée une page et une entrée de menu : rien ne se code avant son accord sur cette fiche.
 
-**Statut** : fiche validée par Yoan le 10 décembre (« Mon compte », dans le menu). Maquette cliquable publiée (artifact « Mon compte JB EMERIC »), en attente de son avis avant tout code.
+**Statut** : construit le 10 décembre 2026 (D-241), essayé par Yoan sur le site d'essai (connexion réelle par mail). En attente de mise en ligne sur jbemeric.com.
 
 ## Pourquoi
 

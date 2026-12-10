@@ -220,9 +220,9 @@
 [data-route="signup"],
 [data-route="boutique"],
 [data-route="courses"],
-/* 30 novembre 2026, Yoan : Groupes et Compétition karting se refont dans une
-   conversation à part ; masquées en attendant, focus sur enfant et adulte. */
-[data-route="groupes"],
+/* 30 novembre 2026, Yoan : Compétition karting se refait dans une
+   conversation à part ; masquée en attendant. Groupes réaffichée le
+   10 décembre 2026 (accord de Yoan). */
 [data-route="competitionKarting"] {
   display: none !important;
 }
@@ -242,3 +242,9 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Passe SEO du 11 décembre 2026 : les images portent leur largeur et leur
+   hauteur dans le HTML, pour que la page ne bouge pas pendant le chargement.
+   :where() ne pèse rien : toute règle de mise en page déjà écrite garde la
+   main, et une image sans règle de hauteur reste proportionnée. */
+:where(img[width][height]) { height: auto }

@@ -61,13 +61,16 @@ function tableau(lignes) {
 const p = t => '<p style="font-size:15px;line-height:1.6">' + t + '</p>'
 const petit = t => '<p style="font-size:12px;line-height:1.6;color:#6b7390">' + t + '</p>'
 
-async function envoyer(a, objet, html, r) {
+// pieces : [{ name, content }] (contenu en base64), joints par Brevo.
+async function envoyer(a, objet, html, r, pieces) {
   if (r.essai && a === r.jb) return
   if (r.essai) objet = '[ESSAI] ' + objet
+  const corps = { sender: { name: 'JB EMERIC', email: r.de }, to: [{ email: a }], replyTo: { email: r.reponse }, subject: objet, htmlContent: html }
+  if (pieces && pieces.length) corps.attachment = pieces
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': r.cle, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ sender: { name: 'JB EMERIC', email: r.de }, to: [{ email: a }], replyTo: { email: r.reponse }, subject: objet, htmlContent: html }),
+    body: JSON.stringify(corps),
   })
   if (!res.ok) throw new Error('Brevo ' + res.status + ' ' + (await res.text()).slice(0, 200))
 }
@@ -106,6 +109,15 @@ async function reservation(ins, ev, lieu) {
   return 'envoye'
 }
 
+// Le bon en PDF, prêt à joindre. Un échec du PDF ne bloque jamais le mail :
+// il part alors sans pièce jointe.
+function bonJoint(bon) {
+  try {
+    const pdf = require('./_bon-pdf').bonPdf(bon)
+    return [{ name: 'Bon cadeau JB EMERIC ' + String(bon.code || '').replace(/[^A-Z0-9-]/gi, '') + '.pdf', content: pdf.toString('base64') }]
+  } catch (e) { console.error('[emails] PDF du bon', e.message); return null }
+}
+
 // Un bon cadeau payé. bon : code, libelle, montant, acheteur_nom, acheteur_email, beneficiaire, message
 async function cadeau(bon) {
   const r = reglages()
@@ -119,10 +131,10 @@ async function cadeau(bon) {
     p('Bonjour ' + ech(bon.acheteur_nom) + ',') +
     p('Voici le bon <b>« ' + ech(bon.libelle) + ' »</b>' + (bon.beneficiaire ? ' offert à <b>' + ech(bon.beneficiaire) + '</b>' : '') + ' :') +
     '<p style="font-family:Menlo,monospace;font-size:24px;letter-spacing:2px;background:#FFCF00;display:inline-block;padding:8px 14px;border-radius:6px">' + ech(bon.code) + '</p>' +
-    p('Le bon n\'a pas de durée de validité. Pour réserver, il suffit de choisir une date sur le site, de cliquer sur « Réserver » et de saisir ce code : son montant est déduit du prix.') +
+    p('Le bon à imprimer est joint à ce mail (une feuille A4 à plier en deux). Il n\'a pas de durée de validité. Pour réserver, il suffit de choisir une date sur le site, de cliquer sur « Réserver » et de saisir ce code : son montant est déduit du prix.') +
     (bon.message ? petit('Votre mot : « ' + ech(bon.message) + ' »') : ''), r.site)
   await envoyer(r.jb, 'Bon cadeau vendu : ' + bon.libelle + ' (' + bon.code + ')', pourJb, r)
-  await envoyer(bon.acheteur_email, 'Votre bon cadeau : ' + bon.libelle, pourAcheteur, r)
+  await envoyer(bon.acheteur_email, 'Votre bon cadeau : ' + bon.libelle, pourAcheteur, r, bonJoint(bon))
   return 'envoye'
 }
 
@@ -148,10 +160,11 @@ async function code(bon, avoir) {
     titre = 'Votre bon de ' + euros(bon.montant)
     objet = 'Votre bon JB EMERIC de ' + euros(bon.montant)
     corps = p('Bonjour ' + ech(bon.acheteur_nom) + ',') + p('Jean-Baptiste Emeric vous adresse un bon de <b>' + euros(bon.montant) + '</b> :') +
-      encadre + (bon.message ? p('« ' + ech(bon.message) + ' »') : '') + p(validite) + mode
+      encadre + (bon.message ? p('« ' + ech(bon.message) + ' »') : '') + p(validite) + mode +
+      p('Le bon à imprimer est joint à ce mail (une feuille A4 à plier en deux).')
   }
   corps += p('Une question ? Répondez à cet email ou appelez JB au <b>' + TEL + '</b>.') + p('À bientôt sur la piste,<br>Jean-Baptiste Emeric')
-  await envoyer(bon.acheteur_email, objet, gabarit(titre, corps, r.site), r)
+  await envoyer(bon.acheteur_email, objet, gabarit(titre, corps, r.site), r, bon.nature === 'avoir' ? null : bonJoint(bon))
   return 'envoye'
 }
 
@@ -226,4 +239,49 @@ async function rappel(a, objet, corps) {
   return 'envoye'
 }
 
-module.exports = { reservation, cadeau, code, lienCompte, message, pourYoan, rappel, sansRisque, ech, quand }
+// ── Les mails automatiques aux familles (mails-familles.js) ────────────────
+// Fiche docs/chantiers/2026-12-11-mails-familles-et-bon-cadeau.md.
+// La fiche Google de JB, la même que site-data.js (google.laisserAvis).
+const AVIS_GOOGLE = 'https://search.google.com/local/writereview?placeid=ChIJz4t8wJKjyRIR321_MPrnG7k'
+const A_APPORTER = 'des chaussures fermées, une tenue adaptée à la météo, des boissons et un goûter'
+const FOURNI = 'le kart, le casque, la combinaison et les gants, le repas du midi'
+// « 10:00:00 » devient « 10 h », « 14:45 » devient « 14 h 45 ».
+function heure(h) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(h || ''))
+  if (!m) return ''
+  return Number(m[1]) + ' h' + (m[2] !== '00' ? ' ' + m[2] : '')
+}
+function jourCourt(iso) { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00'); return JOURS[d.getDay()] }
+function pilotes(f) { const n = (f.enfants || []).filter(Boolean); return n.length ? (n.length > 1 ? 'Pilotes : ' : 'Pilote : ') + n.join(', ') + '.' : '' }
+
+// Le rappel, la veille. f : { email, enfants } ; ev : date_event, type, heure_rdv ; lieu : nom du circuit.
+// a : l'adresse où il part (celle de la famille, ou l'adresse d'essai).
+async function rappelVeille(a, f, ev, lieu, note) {
+  const r = reglages()
+  if (!r.cle || !a) return 'eteint'
+  const h = heure(ev.heure_rdv)
+  const carte = lieu ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(lieu) + '" style="color:#0A3D91">' + ech(lieu) + '</a>' : ''
+  const corps = p('Bonjour,') +
+    p('C\'est demain : <b>' + ech(ev.type || 'Stage de karting') + ', ' + ech(quand(ev.date_event)) + (lieu ? ', ' + ech(lieu) : '') + '.</b> ' + ech(pilotes(f))) +
+    tableau([['Rendez-vous', h ? ech(h) : ''], ['Lieu', carte], ['À apporter', ech(A_APPORTER)], ['Fourni', ech(FOURNI)]]) +
+    p('Un empêchement ou un retard ? Appelez JB au <b>' + TEL + '</b>.') +
+    p('À demain sur la piste,<br>Jean-Baptiste Emeric') + (note ? petit(ech(note)) : '')
+  await envoyer(a, 'Demain, votre journée karting' + (lieu ? ', ' + lieu : ''), gabarit('C\'est demain', corps, r.site), r)
+  return 'envoye'
+}
+
+// La demande d'avis, le lendemain.
+async function demandeAvis(a, f, ev, lieu, note) {
+  const r = reglages()
+  if (!r.cle || !a) return 'eteint'
+  const corps = p('Bonjour,') +
+    p('Merci d\'être venus au stage de ' + ech(jourCourt(ev.date_event)) + (lieu ? ' au ' + ech(lieu.replace(/^Circuit /, 'circuit ')) : '') + '.') +
+    p('Si la journée vous a plu, quelques mots sur Google aident d\'autres familles à trouver JB. Une minute suffit :') +
+    p('<a href="' + AVIS_GOOGLE + '" style="display:inline-block;background:#FFCF00;color:#040a1e;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px">Laisser un avis sur Google</a>') +
+    p('Une remarque ? Répondez à ce mail, JB le lit.') +
+    p('Merci,<br>Jean-Baptiste Emeric') + (note ? petit(ech(note)) : '')
+  await envoyer(a, 'Merci pour la journée de ' + jourCourt(ev.date_event), gabarit('Merci pour la journée', corps, r.site), r)
+  return 'envoye'
+}
+
+module.exports = { reservation, cadeau, code, lienCompte, message, pourYoan, rappel, rappelVeille, demandeAvis, sansRisque, ech, quand, heure }

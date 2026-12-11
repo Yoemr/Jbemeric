@@ -172,3 +172,11 @@ Point de départ : JB était connecté au site sans le savoir (demande n° 10 de
 Piste de Yoan : un bouton crayon ; au clic, le pointeur devient un crayon et l'édition s'active, seulement à ce moment-là. À cadrer en fiche avant tout code.
 
 - **Plaquette « Activités 2009 » de JB** (mail « Avis » du 23 novembre 2026, `PHOTOS ET ART 2 009.pdf`, 10 pages scannées) : voitures de l'écurie (proto et formule France Boulon, Ferrari F430 jaune, 106 rallye), expositions (golf de Pont Royal, Néoules, soirée Seven2one à Aix), course de côte Gémenos la Baume (lettre de l'ASA Alliance), coupures de La Provence. Rien sur le karting : matière pour le palmarès ou une page histoire, le jour où elle revient. Le lien « laisser un avis Google » du même mail est déjà sur l'accueil et l'Académie.
+
+## Inscriptions de robots dans Supabase (11 décembre 2026)
+
+Trois comptes jamais confirmés, adresses Gmail à points (`x.y.z…@gmail.com`), créés du 5 au 10 décembre, supprimés le 11 avec la page `admin/signup.html` (accord de Yoan). L'inscription reste ouverte côté Supabase (Authentication, « Allow new users to sign up ») : un robot peut encore appeler l'API directement. La couper demande de vérifier d'abord que le lien de connexion de Mon compte (`generate_link`, API d'administration) marche toujours sans elle.
+
+## Boîtes mail : quitter l'ancien serveur (11 décembre 2026)
+
+Certificat de la messagerie Plesk valable jusqu'au 3 mars 2027. Deux boîtes selon Yoan : celle de JB (jbemeric@) et celle de Jessica Emeric. Google Workspace : environ 8 € HT par mois et par boîte. OVH Zimbra Starter : 0,36 € TTC par mois et par boîte, domaine déjà chez OVH. Recommandation : Zimbra chez OVH. À décider par Yoan avant février 2027, migration avec l'informaticien ou par Claude Bureau.

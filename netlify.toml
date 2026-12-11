@@ -111,10 +111,6 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]
-  for = "/admin/signup.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
   for = "/maquettes.html"
   [headers.values]
     X-Robots-Tag = "noindex"
@@ -144,19 +140,26 @@
 [functions."resume-quotidien"]
   schedule = "0 17 * * *"
 
+# Les mails automatiques aux familles (mails-familles.js) : rappel des stages
+# du lendemain, demande d'avis des stages de la veille. 16 h UTC, 17 h à
+# Gémenos en hiver, avant le mail du soir de JB.
+[functions."mails-familles"]
+  schedule = "0 16 * * *"
+
 # Une photo libre de droits pour les circuits qui n'en ont pas (photo-circuits.js),
 # chaque nuit à 3 h UTC.
 [functions."photo-circuits"]
   schedule = "0 3 * * *"
 
+# Les dimanches de stage ouverts sur la fiche Google (horaires-google.js),
+# chaque nuit à 4 h UTC.
+[functions."horaires-google"]
+  schedule = "0 4 * * *"
+
 # Pages privées : jamais dans les moteurs de recherche (passe SEO du
 # 11 décembre 2026). robots.txt les laisse lisibles pour que ce noindex soit vu.
 [[headers]]
   for = "/admin/login.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
-  for = "/admin/signup.html"
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]

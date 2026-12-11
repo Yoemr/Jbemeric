@@ -43,7 +43,7 @@
 /groupes/karting-entreprise.html  /groupes/karting-groupes.html#entreprises  301!
 /groupes/karting-colonie.html     /groupes/karting-groupes.html#colonies     301!
 /courses         /courses-karting.html                301
-/inscription     /admin/signup.html                   301
+/inscription     /compte.html                         301
 /connexion       /admin/login.html                    301
 /academie-pilotage /academie.html                     301
 
@@ -54,7 +54,8 @@
 /articles.html              /paddock/articles.html           301
 /article.html               /paddock/article.html            301
 /login.html                 /admin/login.html                301
-/signup.html                /admin/signup.html               301
+/signup.html                /compte.html                     301
+/admin/signup.html          /compte.html                     301
 /admin.html                 /admin/dashboard.html            301
 /mot-de-passe-oublie.html   /admin/mot-de-passe-oublie.html  301
 /contact.html               /admin/legal/contact.html        301

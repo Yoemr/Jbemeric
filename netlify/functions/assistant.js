@@ -587,13 +587,16 @@ async function ecranDonnees(ecran, q) {
   const auj = aujourdhui()
   if (ecran === 'accueil') {
     const semaine = new Date(Date.now() - 7 * 864e5).toISOString()
-    const [msgs, resas, stages, taches] = await Promise.all([
+    const [msgs, resas, stages, taches, clotures] = await Promise.all([
       B.sb('messages?statut=eq.nouveau&select=id,prenom,nom,created_at&order=created_at.desc&limit=5'),
       B.sb('inscriptions?' + essaiFiltre() + '&statut=in.(payee,confirmee)&created_at=gte.' + semaine + '&select=prenom,nom,event_id,events(date_event)&order=created_at.desc&limit=5'),
       B.sb('events?' + filtreDates() + '&date_event=gte.' + auj + '&select=id,date_event,type,prix,nb_places,nb_inscrits,circuit_id,visible_site,status&order=date_event.asc&limit=4'),
       B.sb('taches_jb?' + essaiFiltre() + '&statut=in.(a_faire,reportee,acceptee)&select=id,titre,duree&order=cree_le.asc'),
+      // Les stages passés à clôturer (Yoan, 11 décembre 2026) : JB le fait lui-même.
+      B.config().essai ? [] : Av.aCloturer().catch(() => []),
     ])
     return { ecran, lien: lien + 'aujourdhui',
+      a_cloturer: (clotures || []).map(x => ({ id: x.id, jour: x.date_event, type: x.type, enfants: x.n })),
       messages: (msgs || []).map(m => ({ id: m.id, nom: (m.prenom + ' ' + m.nom).trim(), quand: m.created_at })),
       reservations: (resas || []).map(r => ({ nom: (r.prenom + ' ' + r.nom).trim(), stage: r.event_id, jour: r.events ? r.events.date_event : null })),
       stages: (stages || []).map(e => stageCourt(e, c)),
@@ -920,6 +923,8 @@ exports.handler = async (event) => {
     if (p[0] === 'stages' && p[1] && p[2] === 'familles' && m === 'POST') return await ecrireFamilles(p[1], corps)
     if (p[0] === 'stages' && p[1] && p[2] === 'cloture' && m === 'POST') return await cloturerStage(p[1], corps)
     if (p[0] === 'codes' && !p[1] && m === 'POST') return await creerCodeMain(corps)
+    // Horaires Google des dimanches de stage : GET montre, POST envoie (_horaires.js).
+    if (p[0] === 'google' && p[1] === 'horaires' && (m === 'GET' || m === 'POST')) return B.reponse(200, await require('./_horaires').synchroniser(m === 'POST'))
     if (p[0] === 'ecran' && p[1] === 'geste' && m === 'POST') return await ecranGeste(corps)
     if (p[0] === 'ecran' && p[1] && m === 'GET') return await ecranLire(p[1], q)
     return rep(404, { erreur: 'Action inconnue.' })

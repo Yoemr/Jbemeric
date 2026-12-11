@@ -6,6 +6,29 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, mails aux familles et bon cadeau en PDF
+
+### D-246, Rappel la veille, avis le lendemain, bon cadeau joint en PDF
+
+Fiche `docs/chantiers/2026-12-11-mails-familles-et-bon-cadeau.md`, demandes validées par Yoan le 11 décembre. Une fonction planifiée (`mails-familles`, 16 h UTC) écrit aux familles des stages du lendemain (heure de rendez-vous, lieu, à apporter, fourni) et à celles de la veille (avis Google). Un mail par adresse, inscriptions payées ou confirmées, hors essais ; `events.rappel_le` et `avis_le` empêchent un second envoi. L'heure de rendez-vous devient une donnée du stage (`heure_rdv`, 10 h par défaut), réglée par JB dans le tableau de bord. Le bon cadeau acheté sur le site et le bon créé par JB avec une adresse partent avec un PDF : A4 paysage plié en carte, recto noir au logo, verso karting avec le code ; l'ancien verso voitures est abandonné. PDF écrit sans bibliothèque (le site n'a aucune dépendance npm).
+
+## 11 décembre 2026, périmètre rouvert
+
+### D-245, Le périmètre s'ouvre de nouveau à la voiture, au Coaching, aux Événements et au Paddock
+
+Yoan : « rouvre le périmètre et lance les deux conversations ». `coaching.html`, `evenements.html`, `evenement.html` et `paddock.html` rentrent dans `outil-dev/audit/perimetre.js` : leurs défauts font de nouveau échouer l'audit (5 fautes au moment de la réouverture, toutes dans `track-render.js` et `track.css` : tirets cadratins, trois images manquantes, 49 % de sélecteurs morts). Les pages restent masquées au public jusqu'à leur fin. Découpage validé par Yoan : une conversation « Socle voiture » (dates voiture fournie ou perso, calendrier filtrable, FAQ, avis, questions pour JB), puis « Stages » et « Track days » après validation du socle ; « Page Coaching » continue ; une conversation « Paddock », qui décide d'abord avec « Page Événements » laquelle garde « À la une » et le calendrier.
+
+## 11 décembre 2026, ancien site hors de Google
+
+### D-244, L'ancien WordPress n'est plus indexé ; horaires dans les données structurées
+
+Constat sur le rapport Search Console : l'ancien sitemap `jbemeric.com/sitemap_index.xml` mène au sitemap du WordPress (ancien.jbemeric.com), qui livrait à Google des centaines de pages de l'ancienne offre (Ferrari, Porsche, boutique), toutes indexables, et la propriété « Domaine » couvre ce sous-domaine. Accord de Yoan : réglage WordPress « demander aux moteurs de ne pas indexer » (`blog_public` à 0, par WP Toolkit de Plesk). Les pages restent en ligne pour la règle finale de `_redirects`, avec `noindex, nofollow`, et `robots.txt` les laisse lisibles pour que Google voie ce noindex. Retour arrière : `option update blog_public 1`. Les deux anciens sitemaps ont été retirés de Search Console le 11 décembre (Claude Bureau) ; seul `https://jbemeric.com/sitemap.xml` reste. Données structurées : `openingHoursSpecification` lundi à samedi 7 h à 19 h, comme la fiche, depuis `site-data.js` (`identite.horaires`).
+
+## 11 décembre 2026, horaires Google
+
+### D-243, Les dimanches de stage s'ouvrent seuls sur la fiche Google
+
+Demande de Yoan (relayée de Claude Bureau). Horaires standards de la fiche : lundi à samedi 7 h à 19 h, dimanche fermé. La fonction planifiée `horaires-google` (4 h UTC, production seulement) lit les dates confirmées (Open, Full) des 120 prochains jours, garde les dimanches, et les écrit en horaires exceptionnels aux heures du samedi. Google remplace toute la liste à chaque envoi : elle relit l'existant et renvoie tout ce qui a été saisi à la main (fermetures, fériés). Un jour fermé à la main l'emporte sur un stage. Un dimanche ouvert dont le stage a disparu est retiré. « En préparation » n'ouvre rien. Aperçu sans écriture : `GET assistant google/horaires`. Accès Google commun avec les avis dans `_google.js`.
 ## 10 décembre 2026, page Groupes
 
 ### D-243, Page Groupes refaite courte et remise dans le site ; devis de groupe sur la page Contact

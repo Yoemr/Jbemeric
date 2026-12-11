@@ -80,6 +80,7 @@
       '</div>' +
       '<div class="date-info">' +
         '<span class="date-type">' + ech(e.type) + '</span>' +
+        (e._cachee ? '<span class="date-cachee">Visible par vous seul</span>' : '') +
         (lieu ? '<span class="date-lieu">' + ech(lieu) + '</span>' : '') +
       '</div>' +
       '<div class="date-pied">' +
@@ -133,6 +134,22 @@
   // que le public ne peut pas lire : il les demande à la fonction dates-essai
   // (fiche 2026-12-03-reservation-essai-et-reel).
   var essai = /--jbemeric-site\.netlify\.app$/.test(location.hostname)
+  // JB connecté voit aussi ses dates retirées du site, marquées « visible par
+  // vous seul » : il peut y essayer un vrai paiement (11 décembre 2026). La base
+  // ne les donne qu'à un compte administrateur.
+  var admin = (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('sb-fyaybxamuabawerqzuud-auth-token') || 'null')
+      var r = s && s.user && s.user.app_metadata && s.user.app_metadata.role
+      return s && s.access_token && s.expires_at * 1000 > Date.now() && (r === 'admin' || r === 'moderateur') ? s.access_token : null
+    } catch (e) { return null }
+  })()
+  var cachees = (admin && !essai)
+    ? fetch(SB + 'events?visible_site=eq.false&essai=eq.false&date_event=gte.' + iso +
+        '&order=date_event.asc&limit=20&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo',
+        { headers: { apikey: H.headers.apikey, Authorization: 'Bearer ' + admin } })
+        .then(function (r) { return r.ok ? r.json() : [] }).catch(function () { return [] })
+    : Promise.resolve([])
   Promise.all([
     fetch(essai ? '/.netlify/functions/dates-essai'
                 : SB + 'events?visible_site=eq.true&date_event=gte.' + iso +
@@ -141,15 +158,19 @@
     // Les circuits à part : une jointure renvoyait une erreur 400 (index-sb.js).
     fetch(SB + 'circuits?select=id,nom,photo,photo_credit', H)
       .then(function (r) { return r.ok ? r.json() : [] })
-      .catch(function () { return [] })
+      .catch(function () { return [] }),
+    cachees
   ]).then(function (res) {
     var events = (res[0] || []).filter(function (e) {
       return !/annul|cancel|clos/i.test(e.status || '')
     })
+    var publiques = events.slice()
+    ;(res[2] || []).forEach(function (e) { if (e.status === 'Open') { e._cachee = true; events.push(e) } })
+    events.sort(function (a, b) { return a.date_event < b.date_event ? -1 : a.date_event > b.date_event ? 1 : 0 })
     var circuits = {}
     ;(res[1] || []).forEach(function (c) { circuits[c.id] = c })
     // Les dates pour Google (donnees-structurees.js, passe SEO du 11 décembre 2026).
-    if (window.JBE_DONNEES) window.JBE_DONNEES.dates(events, circuits)
+    if (window.JBE_DONNEES) window.JBE_DONNEES.dates(publiques, circuits)
     var total = 0
     for (var i = 0; i < listes.length; i++) {
       var el = listes[i]

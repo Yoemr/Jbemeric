@@ -1025,6 +1025,14 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Parcours et audit : tout passe.
 - Reste dans la page palmarès le texte visible « Champion de France Formule Ford 1988 », à faire confirmer par JB.
 
+## Mise à jour du 11 décembre 2026, mails aux familles et bon en PDF (D-246)
+
+- Fonctions : `mails-familles` (planifiée, 16 h UTC), `mails-familles-essai`, `_bon-pdf.js`, `_bon-pdf-donnees.js` ; `_emails.js` (rappel, avis, pièce jointe), `resume-quotidien.js` (ligne des rappels), `_messages.js` (exporte `famillesDe`).
+- Base : `events.heure_rdv`, `rappel_le`, `avis_le`, appliquée.
+- Tableau de bord : « Heure de rendez-vous » sur une date.
+- Vérifié en local : deux mails sur trois inscriptions (deux enfants d'une même famille, un mail), marque posée en production et pas en essai ; PDF rendu et relu en image ; pièce jointe sur le bon acheté et le bon de JB, aucune sur l'avoir.
+- **Banc `outil-dev/boutique.js` : 10 scénarios en échec, avant comme après ce chantier** (même nombre avec le travail mis de côté). La fausse base répond « date plus ouverte » : le banc n'a pas suivi les changements de la boutique (codes, statuts). À reprendre.
+- Pas encore sur jbemeric.com.
 
 ## Page Groupes, 10 décembre 2026 (D-243)
 

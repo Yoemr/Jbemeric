@@ -71,3 +71,7 @@ Le barème vient des tableaux de JB du 9 décembre ; il se saisit dans l'onglet 
 1. **L'envoi des avoirs** : JB confirme d'un geste chaque lendemain de stage (proposé, il peut corriger un absent), ou le site envoie seul.
 2. **Durée de validité** : aucune, comme les bons aujourd'hui (règle de JB dans la FAQ), ou un an pour les avoirs.
 3. **Un code employé par une autre famille** : autorisé (un avoir se donne comme un bon), ou réservé à la famille à qui il a été envoyé.
+
+## 11 décembre 2026 : JB clôture lui-même, le site le lui rappelle
+
+Yoan : « pour les événements passés, mon père devrait être notifié pour qu'il le fasse lui-même ». Un stage passé (60 derniers jours), non clôturé, au prix du barème, avec des inscrits confirmés, apparaît : dans le mail du soir (`resume-quotidien.js`, chaque soir jusqu'à la clôture), sur l'écran d'accueil de son ChatGPT (bouton « Clôturer et faire les avoirs ») et dans « Aujourd'hui » du tableau de bord. Fonction commune `aCloturer()` dans `_avoirs.js`. Premier cas : Trets, 9 décembre (Gabriel Delfaux et Gustave Palumbo, 290 € chacun, corrigés le 11 décembre d'après le vocal de JB) : 50 € d'avoir chacun.

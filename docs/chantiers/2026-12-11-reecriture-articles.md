@@ -41,4 +41,5 @@
 - Le plan du site (`outil-dev/plan-du-site.js`) ne liste pas encore les articles.
 - Les anciennes adresses du WordPress (`jbemeric.com/<article>/`) à renvoyer vers les nouvelles.
 - « Challenge JB EMERIC résultats » et « Newsletter » sont visibles dans les Articles : le premier parle d'une offre morte (D-008).
+- **Vidéo du pilote** : la vidéo d'origine (`peg7mS8Gpjg`, 2016) est privée sur la chaîne. En attendant, « Les trajectoires à appliquer sur piste mouillée » (`InweoT-TECo`, publique et intégrable). Tâche 19 envoyée à JB le 11 décembre : relire le pilote sur le site d'essai, remettre la vidéo en public. Quand elle l'est, remettre `peg7mS8Gpjg` dans l'article.
 

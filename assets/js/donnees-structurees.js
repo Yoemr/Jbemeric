@@ -83,37 +83,15 @@
     { '@type': 'ListItem', position: 2, name: nom, item: SITE + location.pathname },
   ] })
 
-  // Une entrée Event par date de stage affichée. events : les lignes de la
-  // table events ; circuits : { id: { nom, photo } }.
+  // Une entrée Event par date de stage affichée (le dessin de l'Event est
+  // dans date-carte.js, commun avec la construction). events : les lignes de
+  // la table events ; circuits : { id: { nom, photo, region } }.
   function dates(events, circuits) {
+    var C = window.JBE_DATE_CARTE
+    if (!C) return
     var vus = {}
     var liste = (events || []).filter(function (e) { if (vus[e.id]) return false; vus[e.id] = 1; return e.date_event }).map(function (e) {
-      var c = circuits[e.circuit_id] || {}
-      // « Circuit du Rove » donne « Le Rove », « Circuit de Trets » donne « Trets ».
-      var ville = (c.nom || '').replace(/^Circuit\s+/i, '').replace(/^du\s+/i, 'Le ').replace(/^des\s+/i, 'Les ').replace(/^de la\s+/i, 'La ').replace(/^(de\s+|d')/i, '')
-      var places = e.nb_places > 0 ? Math.max(0, e.nb_places - (e.nb_inscrits || 0)) : null
-      var photo = e.photo || c.photo
-      return {
-        '@type': 'Event',
-        name: (e.type || 'Stage de karting') + (c.nom ? ', ' + c.nom : ''),
-        startDate: e.date_event,
-        // Une journée : elle finit le jour où elle commence.
-        endDate: e.date_event,
-        eventStatus: 'https://schema.org/EventScheduled',
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        location: { '@type': 'Place', name: c.nom || 'Circuit de karting',
-          address: { '@type': 'PostalAddress', addressLocality: ville || undefined, addressRegion: c.region || undefined, addressCountry: 'FR' } },
-        image: photo ? (/^https?:/.test(photo) ? photo : SITE + '/' + photo.replace(/^\//, '')) : SITE + '/assets/images/karting-enfant-circuit.jpg',
-        description: (e.type || 'Stage de karting') + '. Stage encadré par Jean-Baptiste Emeric.',
-        // En entier, et pas par renvoi @id : le renvoi vise un autre bloc
-        // script, que l'outil de Google ne relie pas toujours (point 12).
-        organizer: { '@type': 'Organization', name: ECOLE.name, url: ECOLE.url },
-        performer: { '@type': 'Person', name: JB.name },
-        offers: e.prix > 0 ? {
-          '@type': 'Offer', price: Number(e.prix), priceCurrency: 'EUR', url: SITE + '/academie.html#dates',
-          availability: places === 0 ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
-        } : undefined,
-      }
+      return C.evenement(e, circuits)
     })
     if (liste.length) poser('dates', { '@context': 'https://schema.org', '@graph': liste })
   }

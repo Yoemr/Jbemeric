@@ -5,13 +5,10 @@
   # contenu saisi par JB des que Supabase ne repond pas.
   # Le script sort toujours en code 0 : une publication ne doit jamais etre
   # bloquee par une indisponibilite de Supabase.
-<<<<<<< Updated upstream
   # dates-html.js : les prochaines dates écrites dans le HTML pour les robots
-  # (11 décembre 2026, fiche référencement point 8).
-  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js && node outil-dev/dates-html.js"
-=======
-  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js && node outil-dev/publication-propre.js"
->>>>>>> Stashed changes
+  # (11 décembre 2026, fiche référencement point 8). publication-propre.js en
+  # dernier : retire les commentaires des fichiers servis (D-250).
+  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js && node outil-dev/dates-html.js && node outil-dev/publication-propre.js"
 
 # Une seule adresse par page (11 decembre 2026, fiche referencement point 6).
 # Les « Pretty URLs » de Netlify reecrivaient les liens des pages en

@@ -316,6 +316,18 @@ Le 10 décembre, le cadre de devis de la page Contact (`<fieldset hidden style="
 
 Vu une fois le 10 décembre, puis vert deux fois de suite sans rien changer, et vert sur `main` intact. Un échec isolé de ce parcours se rejoue avant d'être cru.
 
+### 2.44 Un texte de la base gagne sur le HTML, même après une refonte du titre
+
+Le 11 décembre 2026, le titre de l'Académie a reçu un sous-titre (« Stages de karting dès 7 ans ») dans le HTML. La base gardait « L'ACADÉMIE JB EMERIC » sous la clé du titre : le live-editor l'a reconstruit en « L'ACADÉMIE JB <em>EMERIC</em> », sous-titre perdu. Et réécrire la base tout de suite changeait le site en ligne avant la mise en ligne du HTML. Solution retenue : retirer la ligne de la base quand son contenu est identique au HTML en ligne (rien ne change pour le visiteur), puis vérifier que l'ancienne clé `txt-N` n'est pas reprise à sa place. Pour un texte qui ne doit plus jamais venir de la base : `data-jbe-verrou`.
+
+### 2.45 Un parcours qui comptait des liens cachés
+
+`sous-menu Academie, bureau` comptait `a[href*="karting"]` dans le menu : il trouvait Compétition karting et Groupes, cachés par le style. Le jour où le menu a cessé d'écrire les pages masquées, il a échoué alors que Karting enfant et adulte étaient là. Il compte maintenant les entrées par leur libellé (contrôle négatif fait).
+
+### 2.46 Les redémarrages du conteneur arrêtent le serveur local
+
+Trois fois le 11 décembre, après un redémarrage du processus, `dev-server.js` était arrêté : 45 parcours en échec, un relevé `plan-textes.js` bloqué cinq minutes. Premier réflexe après tout redémarrage : `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

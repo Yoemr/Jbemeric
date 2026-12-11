@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, référencement Google
+
+### D-249, Référencement : anciennes adresses en 301, titres karting verrouillés, dates écrites dans le HTML
+
+Fiche `docs/chantiers/2026-12-11-referencement-google.md`, audit par cinq agents, validée point par point par Yoan. Construit : 26 anciennes adresses WordPress karting et générales en 301 vers les pages neuves (`_redirects`), avec l'inventaire de ce qu'elles contenaient dans la fiche ; « karting » dans les grands titres de l'accueil et de l'Académie, et ces titres verrouillés (`data-jbe-verrou` : le mode édition ne les ouvre pas, la base ne les remplace pas, l'assistant refuse, demande de Yoan « JB proof ») ; libellés karting du pied de page ; une seule adresse par page (`pretty_urls = false`, accueil en « / ») ; menu et pied de page n'écrivent plus les pages masquées (`ROUTES.masquee()` interroge theme.css) ; noindex des adresses courtes ; vitesse (image prioritaire, place du menu, photos réduites à 1200 px à l'envoi) ; dates de stage écrites dans le HTML à chaque mise en ligne (`outil-dev/dates-html.js`, dessin commun `assets/js/date-carte.js`) ; Event complétés et limités aux dates affichées ; bouton du Palmarès vers l'Académie ; titre de la page Contact ; ancres écrites avec leur page. Pas de page par date (D-108 abandonné pour le karting). En attente de JB : les circuits et prix (point 2), les réponses de la FAQ (point 3).
+
 ## 11 décembre 2026, menu
 
 ### D-248, « Académie karting » regroupe les groupes ; le menu Groupes disparaît

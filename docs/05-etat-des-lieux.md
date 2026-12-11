@@ -1053,3 +1053,14 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Page Contact : cadre de devis de groupe pour les sujets Entreprise et Colonie (`contact-form.js`).
 - Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
 - Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.
+
+## Mise à jour du 11 décembre 2026, référencement Google (D-249)
+
+- 26 anciennes adresses du WordPress partent en 301 vers l'Académie, le Palmarès, Groupes ou l'accueil. Les pages de voitures et les articles de pilotage restent en 302 vers l'ancien site, intacts.
+- Grands titres : « JB Emeric / École de karting, enfants et adultes » et « L'Académie JB EMERIC / Stages de karting dès 7 ans », verrouillés (`data-jbe-verrou`).
+- `netlify.toml` : `pretty_urls = false`, noindex sur 16 adresses courtes, `dates-html.js` dans la construction de production. **À vérifier en ligne après la mise en ligne** : liens des pages en `.html`, en-tête noindex sur `/coaching`, cartes de dates présentes dans le HTML servi.
+- Menu et pied de page : plus aucun lien vers une page masquée (12 par page avant).
+- Saut de l'Académie au chargement sur téléphone lent : 0,097 ramené à 0,022.
+- Photos des dates déjà en ligne : lourdes (1240 × 1753), seules les nouvelles sont réduites.
+- En attente de JB : circuits karting et prix (Trets ?), réponses FAQ (licence, pluie, âge adulte, combinaison).
+

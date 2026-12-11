@@ -45,3 +45,9 @@ Posées à Yoan une par une, réponses notées ici.
 - Les 22 lignes de `docs` sans adresse, d'avril 2026 : à juger.
 - Les articles des Articles enregistrés en texte brut (sans paragraphes) s'affichent en un seul bloc : à vérifier.
 
+
+## Retours de JB, 11 décembre 2026 au soir (tâches 16, 19, 20)
+
+- **Tâche 16, faite.** JB a retrouvé l'accès à un second blog, `moniteurdepilotageautomobile.unblog.fr`. **Unblog ferme le 31 décembre 2026** ; téléchargement des archives possible jusqu'au 31 janvier 2027, redirections jusqu'au 28 février 2027. JB a déjà téléchargé deux fichiers le 11 décembre (export WordPress et sauvegarde complète), dans les Téléchargements de son ordinateur ; il prévoit de les partager par OneDrive. Contenu non vérifié. JB n'a pas tenu de forum ; Pilote du Dimanche ne lui appartient pas ; ses cours de pilotage sont sur l'ancien site WordPress ; ses archives techniques sont sur OneDrive.
+- **Tâche 19, acceptée mais bloquée.** L'assistant ChatGPT de JB n'arrive pas à ouvrir les dix pages d'essai des articles, et aucune de ses actions ne lit le Paddock ni ne change la visibilité YouTube. Relecture à reprendre par un autre moyen (texte des articles dans le message, ou action de lecture).
+- **Tâche 20, choix faits par JB** (pas encore appliqués) : garder Stage en voiture personnelle à Lédenon, La copropriété, Challenge JB EMERIC Résultats, Cadeau, Relations publiques, Devenez partenaire de la saison, Voiture idéale pour circuit Ventes, Coaching en pilotage automobile, Challenge Sessions à Brignoles, Du simulateur à l'auto (10) ; masquer Sorties circuits juin et juillet 2018, Nouveau site JB EMERIC 2018, Newsletter 2023, Circuits automobiles Newsletter 2020, Du kart à l'auto, Le sport auto pour tous (6). À actualiser avant publication : challenges 2027, copropriété, véhicules et pièces à vendre, vidéo à 49,99 €, offres et tarifs.

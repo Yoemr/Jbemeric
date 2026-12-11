@@ -30,9 +30,9 @@ Accueil                 index.html
 Académie ▾              academie.html
   Karting enfant        academie/karting-enfant.html
   Karting adulte        academie/karting-adulte.html
-Groupes ▾               (pas de page à lui)
-  Entreprises et CE     groupes/karting-entreprise.html
-  Colonies et centres   groupes/karting-colonie.html
+Groupes ▾               groupes/karting-groupes.html (publique le 10 décembre 2026, D-243)
+  Entreprises et CE     #entreprises
+  Colonies et centres   #colonies
 Palmarès                paddock/palmares.html
 Hors menu               contact, mentions légales, confidentialité, connexion
 

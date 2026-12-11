@@ -36,6 +36,16 @@ Constat sur le rapport Search Console : l'ancien sitemap `jbemeric.com/sitemap_i
 
 Demande de Yoan (relayée de Claude Bureau). Horaires standards de la fiche : lundi à samedi 7 h à 19 h, dimanche fermé. La fonction planifiée `horaires-google` (4 h UTC, production seulement) lit les dates confirmées (Open, Full) des 120 prochains jours, garde les dimanches, et les écrit en horaires exceptionnels aux heures du samedi. Google remplace toute la liste à chaque envoi : elle relit l'existant et renvoie tout ce qui a été saisi à la main (fermetures, fériés). Un jour fermé à la main l'emporte sur un stage. Un dimanche ouvert dont le stage a disparu est retiré. « En préparation » n'ouvre rien. Aperçu sans écriture : `GET assistant google/horaires`. Accès Google commun avec les avis dans `_google.js`.
 
+## 10 décembre 2026, page Groupes
+
+### D-243, Page Groupes refaite courte et remise dans le site ; devis de groupe sur la page Contact
+
+Fiche `docs/chantiers/2026-12-10-page-groupes.md`. Yoan : « cette page n'a pas besoin d'être très développée, on a déjà tout dans Académie », penser à qui arrive par Google. Une section par public, chacune avec sa vidéo (la soirée des sponsors pour les entreprises, la piste de Poullaouen pour les colonies), les réponses de JB du 10 décembre, ses références et deux photos d'archives (accord de Yoan), une bande sur JB avec le palmarès à la une de l'Académie (`palmares-une.js`). Remise dans le site le même jour sur demande de Yoan : retirée des masquées (`theme.css`, `netlify.toml`), ajoutée au plan du site et à `perimetre.js` ; l'entrée Groupes du menu et du pied de page réapparaît d'elle-même.
+
+Devis de groupe : sur la page Contact, un cadre « Votre devis personnalisé » (organisme, participants, période, lieu, budget ; organisme, participants et téléphone obligatoires) n'apparaît que pour les sujets Entreprise et Colonie. Mécanisme général de `contact-form.js` (`data-sujets`, `data-requis`, `data-requis-sujets`, `data-libelle`) : les réponses partent en tête du message, sans changement côté serveur ni base.
+
+Publiée depuis une copie de `main`, et non depuis la branche `claude/page-groupes`, qui portait par la branche d'essai le travail non validé d'autres conversations.
+
 ## 11 décembre 2026, passe SEO
 
 ### D-242, Passe SEO : données structurées, icône, plan du site, vitesse, titres karting

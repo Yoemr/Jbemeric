@@ -1043,3 +1043,13 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Gestion : onglets Forum et Réponses (`gestion-forum.js`).
 - Vérifié : fonction sur fausse base (piège, lien, nom réservé, sujet absent, JB connecté) ; page dans un navigateur (une, forum, envoi, réponse) ; contrôle négatif de l'échappement fait. Audit : 5 fautes, toutes antérieures (`track-render.js`, `track.css`, images). Parcours : 7 échecs, antérieurs (accueil, page Événements).
 - Forum : 6 sujets d'avril cachés (Challenge, BMW HTCC), 23 visibles sans tiret cadratin. Le mail du soir de JB compte les messages du forum (testé sur fausse base, contrôle négatif : rien posté, pas de mail).
+
+
+## Page Groupes, 10 décembre 2026 (D-243)
+
+- `groupes/karting-groupes.html` publique, dans le périmètre, au plan du site, dans le menu (Groupes ▾ Entreprises et CE, Colonies et centres de loisirs) et le pied de page.
+- Contenu : haut de page ; Entreprises (vidéo `fDfKSUysAcc`, formules, effectifs, circuits, prestations, références, deux photos Eurocopter) ; Colonies (vidéo `9CetfUR_MrU`, âges dès 4 ans, six enfants par session, périodes, lieux, rôles, papiers) ; bande JB avec palmarès à la une ; devis.
+- Styles : `academie.css` (haut de page, palmarès) et `groupes.css` (le reste).
+- Page Contact : cadre de devis de groupe pour les sujets Entreprise et Colonie (`contact-form.js`).
+- Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
+- Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.

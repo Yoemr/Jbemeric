@@ -27,6 +27,7 @@ const PAGES = [
   'admin/login.html',
   'paddock/palmares.html',        // reaffiche le 13 octobre 2026 (D-207)
   'compte.html',                  // Mon compte des familles, 10 decembre 2026 (accord de Yoan)
+  'groupes/karting-groupes.html', // reaffichee le 10 decembre 2026 (accord de Yoan)
   // 11 decembre 2026, Yoan : « rouvre le perimetre ». Chantiers voiture
   // (stages, track days), Coaching et Paddock, chacun dans sa conversation.
   // Ces pages restent masquees au public tant qu'elles ne sont pas finies.
@@ -41,8 +42,7 @@ const PAGES = [
 const MASQUEES = [
   'academie/competition.html',
   'courses-karting.html',       // masquee le 5 novembre 2026 : JB ne fait plus de courses
-  'academie/competition-karting.html', // masquees le 30 novembre 2026, refaites dans une
-  'groupes/karting-groupes.html',      // conversation a part (Yoan)
+  'academie/competition-karting.html', // masquee le 30 novembre 2026, refaite dans une conversation a part (Yoan)
 ]
 
 // Volontairement dehors : le tableau de bord et les autres pages admin/, les

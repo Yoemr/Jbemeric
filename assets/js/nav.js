@@ -49,7 +49,7 @@
         { href:R.paddock + '#blog',   route:'paddock',  label:'Biblioth&egrave;que tech.' },
         { href:R.paddock + '#forum',  route:'paddock',  label:'Forum pilotes' },
         { href:R.paddock + '#media',  route:'paddock',  label:'Cha&icirc;ne YouTube' },
-        { href:R.paddock + '#events', route:'paddock',  label:'Calendrier 2026' },
+        { href:R.paddock + '#une',    route:'paddock',  label:'&Agrave; la une' },
       ]
     },
   ]

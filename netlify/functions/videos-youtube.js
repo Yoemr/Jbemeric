@@ -9,6 +9,10 @@
 // videos.js s'en sert pour un conteneur qui porte data-videos-direct. Sans
 // réponse, ou sans vidéo karting dans le flux, la page garde la liste écrite
 // dans site-data.js. La réponse est gardée un jour par le réseau de Netlify.
+//
+// ?tout=1 : toutes les vidéos de la chaîne, karting ou non (le Paddock, décision
+// de Yoan du 11 décembre 2026 : « les dernières vidéos de la chaîne qui se
+// mettent à jour seules »).
 
 const CHAINE = 'UCMTQjYff8llakx2twVNH2SA'
 const KARTING = /kart/i
@@ -23,13 +27,13 @@ function propre(titre) {
   return titre.replace(/#\S+/g, '').replace(/\s*\|\s*$/, '').replace(/\s{2,}/g, ' ').trim()
 }
 
-function lire(xml) {
+function lire(xml, tout) {
   const out = []
   const entrees = xml.split('<entry>').slice(1)
   for (const e of entrees) {
     const id = (e.match(/<yt:videoId>([^<]+)</) || [])[1]
     const brut = texte((e.match(/<title>([^<]*)<\/title>/) || [])[1] || '')
-    if (!id || !KARTING.test(brut) || ECARTER.test(brut) || /^untitled/i.test(brut)) continue
+    if (!id || (!tout && !KARTING.test(brut)) || ECARTER.test(brut) || /^untitled/i.test(brut)) continue
     const titre = propre(brut)
     if (titre.length < 8) continue
     out.push({
@@ -45,12 +49,13 @@ function lire(xml) {
   return out.filter(v => !v.court).concat(out.filter(v => v.court))
 }
 
-exports.handler = async () => {
+exports.handler = async (event) => {
+  const tout = !!(event && event.queryStringParameters && event.queryStringParameters.tout)
   const entetes = { 'Content-Type': 'application/json; charset=utf-8' }
   try {
     const r = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + CHAINE)
     if (!r.ok) throw new Error('HTTP ' + r.status)
-    const videos = lire(await r.text())
+    const videos = lire(await r.text(), tout)
     return {
       statusCode: 200,
       headers: Object.assign(entetes, { 'Cache-Control': 'public, max-age=3600', 'Netlify-CDN-Cache-Control': 'public, max-age=86400, stale-while-revalidate=86400' }),

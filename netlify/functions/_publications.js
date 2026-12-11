@@ -25,6 +25,11 @@ const RESERVER = SITE + '/academie.html#dates'
 const HORIZON = 60 // jours
 const MAX_PAR_PASSAGE = 10
 
+// Un titre saisi à la main peut différer d'une majuscule, d'un accent ou d'une
+// espace : on compare sans eux, pour ne jamais publier une date deux fois.
+function normal(t) {
+  return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
 function iso(d) { return d.year + '-' + String(d.month).padStart(2, '0') + '-' + String(d.day).padStart(2, '0') }
 function gDate(s) { const [y, m, d] = s.split('-').map(Number); return { year: y, month: m, day: d } }
 
@@ -56,7 +61,7 @@ async function datesVoulues() {
     const debut = heure(e.heure_rdv, { hours: 10 })
     const t = titre(e, circuits[e.circuit_id])
     return {
-      cle: jour + '|' + t,
+      cle: jour + '|' + normal(t),
       jour, titre: t,
       corps: {
         languageCode: 'fr',
@@ -95,7 +100,7 @@ async function synchroniser(ecrire) {
   const auj = new Date().toISOString().slice(0, 10)
   const voulues = await datesVoulues()
   const existantes = (await publications(a, loc)).filter(duSite)
-  const cle = p => iso(p.event.schedule.startDate) + '|' + p.event.title
+  const cle = p => iso(p.event.schedule.startDate) + '|' + normal(p.event.title)
   const deja = existantes.map(cle)
   const ajouts = voulues.filter(v => !deja.includes(v.cle)).slice(0, MAX_PAR_PASSAGE)
   const vcles = voulues.map(v => v.cle)

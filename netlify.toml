@@ -7,6 +7,13 @@
   # bloquee par une indisponibilite de Supabase.
   command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js"
 
+# Une seule adresse par page (11 decembre 2026, fiche referencement point 6).
+# Les « Pretty URLs » de Netlify reecrivaient les liens des pages en
+# /academie alors que la canonique, le plan du site et le menu disent
+# /academie.html : Google voyait deux adresses pour chaque page.
+[build.processing.html]
+  pretty_urls = false
+
 # Les versions d'essai (branche essai, aperçus) ne doivent pas être lues par
 # les moteurs de recherche : Netlify n'envoie aucun « noindex » sur une
 # branche. Leur robots.txt interdit tout (fiche

@@ -5,6 +5,7 @@
 **Statut** : validation point par point en cours avec Yoan.
 - Point 1 : validé et construit (26 adresses en 301), avec l'inventaire plus bas.
 - Point 2 : en attente de JB. Yoan : « il y a des circuits voiture et des circuits karting, ce n'est pas la même chose ». « À 25 minutes de Marseille » pour Le Rove : accordé, vérifié (guide Red Bull).
+- Points 4, 5, 6 : validés et construits. Titres « JB Emeric / École de karting, enfants et adultes » et « L'Académie JB EMERIC / Stages de karting dès 7 ans » (base mise à jour : ligne de l'accueil réécrite, ligne du titre de l'Académie retirée pour que le HTML l'emporte, `academie__txt-2` remis avec son accent). Pied de page : « Stage de karting enfant », « Stage de karting adulte », « Karting entreprises et CE », « Karting colonies » (il n'y avait pas d'entrée « Groupes »). Accueil vers « / » ; `pretty_urls = false` dans `netlify.toml`, à vérifier en ligne après la mise en ligne (les liens des pages doivent rester en `.html`).
 
 ## Où on en est, en chiffres
 

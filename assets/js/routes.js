@@ -22,7 +22,7 @@
 (function() {
   var ROUTES = {
     // ── Hubs principaux (restent à la racine) ──────────────────────
-    index:      '/index.html',
+    index:      '/',              // l'adresse canonique de l'accueil (11 decembre 2026)
     academie:   '/academie.html',
     coaching:   '/coaching.html',
     evenements: '/evenements.html',
@@ -104,7 +104,7 @@
   // Le repli sur le nom de fichier ne sert que si le chemin exact échoue.
   ROUTES.matchCurrent = function() {
     var path = window.location.pathname || '/'
-    if (path === '/') path = ROUTES.index
+    if (path === '/index.html') path = ROUTES.index
 
     function internes(cb) {
       for (var k in ROUTES) {

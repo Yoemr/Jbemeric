@@ -47,11 +47,11 @@
     // Académie
     '<div class="ft-col">' +
       '<div class="ft-col-title">Karting</div>' +
-      '<a href="' + R.academie + '#enfant' + '">Karting enfant</a>' +
-      '<a href="' + R.academie + '#adulte' + '">Karting adulte</a>' +
+      '<a href="' + R.academie + '#enfant' + '">Stage de karting enfant</a>' +
+      '<a href="' + R.academie + '#adulte' + '">Stage de karting adulte</a>' +
       '<a data-route="competitionKarting" href="' + R.competitionKarting + '">Compétition karting</a>' +
-      '<a data-route="groupes" href="' + R.groupes + '#entreprises' + '">Entreprises et CE</a>' +
-      '<a data-route="groupes" href="' + R.groupes + '#colonies' + '">Colonies</a>' +
+      '<a data-route="groupes" href="' + R.groupes + '#entreprises' + '">Karting entreprises et CE</a>' +
+      '<a data-route="groupes" href="' + R.groupes + '#colonies' + '">Karting colonies</a>' +
       '<a data-route="competition" href="' + R.competition + '">Vers la Compétition</a>' +
       '<a data-route="coaching" href="' + R.coaching + '">Coaching vidéo</a>' +
     '</div>' +

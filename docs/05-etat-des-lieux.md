@@ -1042,4 +1042,4 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Base : `forum_replies.visible`, lecture publique des réponses visibles, droits de JB (lire, masquer, effacer), écriture directe retirée. Appliqué.
 - Gestion : onglets Forum et Réponses (`gestion-forum.js`).
 - Vérifié : fonction sur fausse base (piège, lien, nom réservé, sujet absent, JB connecté) ; page dans un navigateur (une, forum, envoi, réponse) ; contrôle négatif de l'échappement fait. Audit : 5 fautes, toutes antérieures (`track-render.js`, `track.css`, images). Parcours : 7 échecs, antérieurs (accueil, page Événements).
-- **Ouvert** : les 29 sujets d'avril 2026 du forum (Challenge, BMW HTCC, tirets cadratins dans les titres), en attente de Yoan.
+- Forum : 6 sujets d'avril cachés (Challenge, BMW HTCC), 23 visibles sans tiret cadratin. Le mail du soir de JB compte les messages du forum (testé sur fausse base, contrôle négatif : rien posté, pas de mail).

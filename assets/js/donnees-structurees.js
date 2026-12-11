@@ -59,6 +59,7 @@
     telephone: id.tel ? '+33' + id.tel.replace(/\D/g, '').replace(/^0/, '') : undefined,
     email: id.email,
     address: adresse(),
+    openingHoursSpecification: id.horaires ? { '@type': 'OpeningHoursSpecification', dayOfWeek: id.horaires.jours, opens: id.horaires.de, closes: id.horaires.a } : undefined,
     logo: SITE + '/assets/images/LOGO/icone-512.png',
     image: SITE + '/assets/images/karting-enfant-circuit.jpg',
     foundingDate: id.ecole ? String(id.ecole) : undefined,

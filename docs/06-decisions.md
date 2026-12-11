@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, ancien site hors de Google
+
+### D-244, L'ancien WordPress n'est plus indexé ; horaires dans les données structurées
+
+Constat sur le rapport Search Console : l'ancien sitemap `jbemeric.com/sitemap_index.xml` mène au sitemap du WordPress (ancien.jbemeric.com), qui livrait à Google des centaines de pages de l'ancienne offre (Ferrari, Porsche, boutique), toutes indexables, et la propriété « Domaine » couvre ce sous-domaine. Accord de Yoan : réglage WordPress « demander aux moteurs de ne pas indexer » (`blog_public` à 0, par WP Toolkit de Plesk). Les pages restent en ligne pour la règle finale de `_redirects`, avec `noindex, nofollow`, et `robots.txt` les laisse lisibles pour que Google voie ce noindex. Retour arrière : `option update blog_public 1`. Les deux anciens sitemaps sont à retirer de Search Console (Claude Bureau). Données structurées : `openingHoursSpecification` lundi à samedi 7 h à 19 h, comme la fiche, depuis `site-data.js` (`identite.horaires`).
+
 ## 11 décembre 2026, horaires Google
 
 ### D-243, Les dimanches de stage s'ouvrent seuls sur la fiche Google

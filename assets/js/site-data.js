@@ -19,6 +19,9 @@ window.JBEMERIC_DATA = {
     adresse:      '475 Chemin du Bon Civet, 13400 Aubagne',
     tel:          '06 60 18 87 87',
     email:        'jbemeric@jbemeric.com',
+    // Les mêmes que la fiche Google (11 décembre 2026). Le dimanche est fermé :
+    // les dimanches de stage s'ouvrent seuls sur Google (horaires-google.js).
+    horaires:     { jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], de: '07:00', a: '19:00' },
     siret:        '39775077900035',
     association:  'Promotion Sport Auto (fondée mars 1987)',
     diplome:      'BPJEPS mention circuit et perfectionnement pilotage',

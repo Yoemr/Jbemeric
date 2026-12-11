@@ -49,6 +49,10 @@ Reste : le mot de l'animatrice (chez Yoan, sur WhatsApp).
 
 Demande de Yoan : « on n'a pas mis la FAQ groupe, les éventuels avis groupe aussi ». Dix questions écrites d'après les réponses de JB (aucun fait ajouté), insérées en base avec le tag `groupes` ; la base refusait ce tag, contraintes élargies pour la FAQ et les avis. Contrôle négatif : une fausse réponse de la base remplace bien les questions du HTML. Avis : le bloc Google de l'Académie, règle karting ; aucun avis Google ne parle d'un groupe, le seul proche raconte les 8 heures du Roussillon en relais.
 
+## Ordre et barre de devis, 11 décembre
+
+Yoan : le bloc « Dites-nous combien vous êtes » retiré, remplacé par la barre de devis collée en bas de l'écran (composant `resa-barre` de l'Académie : « Demander un devis », « Appeler »). Ordre : haut de page, Entreprises, Colonies, JB, avis, FAQ.
+
 ## En attente
 
 - **Les réponses de JB.** Le lien et 15 questions lui ont été envoyés le 10 décembre par mail, depuis la boîte de Yoan (« La page Groupes du site : à valider, et quelques questions ») : formats, taille de groupe, ce qui est compris, périodes, circuits, la soirée de la vidéo et les références pour les entreprises ; la colonie de l'été, ses commentaires, la capacité, l'encadrement, les papiers, les périodes, le prix et les déplacements pour les colonies.

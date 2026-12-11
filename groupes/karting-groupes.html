@@ -166,6 +166,42 @@
   </div>
 </section>
 
+
+
+<!-- ═══ AVIS : les vrais avis Google en direct (avis.js, fonction avis-google),
+     règle du 9 décembre : 4 ou 5 étoiles, sans les stages en voiture. Six à
+     l'écran, flèches pour les suivants. ═══ -->
+<div class="jbe-avis" id="avis" data-avis="groupes" data-avis-tague data-gestion="avis" data-avis-direct="google" data-avis-regle="karting" data-avis-defile="6" data-avis-fond="clair">
+  <div class="jbe-avis-in">
+    <div class="av-cote">
+      <div class="av-tete">
+        <div class="rubrik">Ce qu'ils disent</div>
+        <h2 class="sh">Avis <em>clients</em></h2>
+      </div>
+      <div class="av-score" data-avis-score hidden>
+        <span class="av-score-note"></span>
+        <span class="av-score-etoiles" aria-hidden="true">★★★★★</span>
+        <span class="av-score-nb"></span>
+      </div>
+      <a class="av-ta" href="https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener">
+        <span class="av-ta-k">Classement Tripadvisor</span>
+        <span class="av-ta-v">N°1 sur 8 Activités de plein air sur Aubagne</span>
+      </a>
+      <div class="av-actions">
+        <a class="voie-btn voie-btn--y" href="https://search.google.com/local/writereview?placeid=ChIJz4t8wJKjyRIR321_MPrnG7k" target="_blank" rel="noopener">Laisser un avis sur Google →</a>
+        <a class="av-tous" data-avis-tous href="https://www.google.com/maps?cid=13338509783129353695" target="_blank" rel="noopener">Tous les avis</a>
+      </div>
+    </div>
+    <div class="av-defile">
+      <div class="avis-list"></div>
+      <div class="av-nav" hidden>
+        <span class="av-pages"><span class="av-points"></span><span class="av-compte"></span></span>
+        <span class="av-fleches"><button type="button" class="av-prec" aria-label="Avis précédents">‹</button><button type="button" class="av-suiv" aria-label="Avis suivants">›</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ FAQ : les questions des groupes, tag « groupes » de la table faq (faq.js).
      Les questions écrites ici servent de filet si la base ne répond pas. ═══ -->
 <section class="jbe-faq" id="faq" data-faq="groupes" data-gestion="faq" data-faq-fond="sombre" data-faq-colonnes="3">
@@ -217,50 +253,15 @@
   </div>
 </section>
 
-<!-- ═══ AVIS : les vrais avis Google en direct (avis.js, fonction avis-google),
-     règle du 9 décembre : 4 ou 5 étoiles, sans les stages en voiture. Six à
-     l'écran, flèches pour les suivants. ═══ -->
-<div class="jbe-avis" id="avis" data-avis="groupes" data-avis-tague data-gestion="avis" data-avis-direct="google" data-avis-regle="karting" data-avis-defile="6" data-avis-fond="clair">
-  <div class="jbe-avis-in">
-    <div class="av-cote">
-      <div class="av-tete">
-        <div class="rubrik">Ce qu'ils disent</div>
-        <h2 class="sh">Avis <em>clients</em></h2>
-      </div>
-      <div class="av-score" data-avis-score hidden>
-        <span class="av-score-note"></span>
-        <span class="av-score-etoiles" aria-hidden="true">★★★★★</span>
-        <span class="av-score-nb"></span>
-      </div>
-      <a class="av-ta" href="https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener">
-        <span class="av-ta-k">Classement Tripadvisor</span>
-        <span class="av-ta-v">N°1 sur 8 Activités de plein air sur Aubagne</span>
-      </a>
-      <div class="av-actions">
-        <a class="voie-btn voie-btn--y" href="https://search.google.com/local/writereview?placeid=ChIJz4t8wJKjyRIR321_MPrnG7k" target="_blank" rel="noopener">Laisser un avis sur Google →</a>
-        <a class="av-tous" data-avis-tous href="https://www.google.com/maps?cid=13338509783129353695" target="_blank" rel="noopener">Tous les avis</a>
-      </div>
-    </div>
-    <div class="av-defile">
-      <div class="avis-list"></div>
-      <div class="av-nav" hidden>
-        <span class="av-pages"><span class="av-points"></span><span class="av-compte"></span></span>
-        <span class="av-fleches"><button type="button" class="av-prec" aria-label="Avis précédents">‹</button><button type="button" class="av-suiv" aria-label="Avis suivants">›</button></span>
-      </div>
-    </div>
-  </div>
+<!-- ═══ BARRE DE DEVIS, collée en bas de l'écran (composant de l'Académie, academie.css).
+     Remplace le bloc « Dites-nous combien vous êtes » (Yoan, 11 décembre 2026). ═══ -->
+<div class="resa-barre" id="resa-barre">
+  <span class="resa-txt" id="grp-barre-texte">Entreprises, CE, colonies : <strong>un devis pour votre groupe</strong></span>
+  <span class="resa-btns">
+    <a class="resa-btn resa-btn--y" href="/admin/legal/contact.html" id="grp-barre-devis">Demander un devis</a>
+    <a class="resa-btn resa-btn--contour" href="tel:+33660188787" id="grp-barre-appeler">Appeler</a>
+  </span>
 </div>
-
-<!-- ═══ LE DEVIS ═══ -->
-<section class="grp-devis" id="devis">
-  <h2 class="grp-devis-titre" id="grp-devis-titre">Dites-nous <em>combien vous êtes</em></h2>
-  <p class="grp-devis-texte" id="grp-devis-texte">JB vous répond avec une proposition pour votre groupe.</p>
-  <div class="hero-btns">
-    <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=entreprise" id="grp-devis-entreprise">Devis personnalisé entreprise</a>
-    <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=colonie" id="grp-devis-colonie">Devis personnalisé colonie</a>
-    <a class="hero-btn hero-btn--w" href="tel:+33660188787" id="grp-devis-telephone">06 60 18 87 87</a>
-  </div>
-</section>
 
 <div id="footer-root"></div>
 <script src="assets/js/routes.js"></script>

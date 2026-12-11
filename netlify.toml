@@ -144,6 +144,12 @@
 [functions."resume-quotidien"]
   schedule = "0 17 * * *"
 
+# Les mails automatiques aux familles (mails-familles.js) : rappel des stages
+# du lendemain, demande d'avis des stages de la veille. 16 h UTC, 17 h à
+# Gémenos en hiver, avant le mail du soir de JB.
+[functions."mails-familles"]
+  schedule = "0 16 * * *"
+
 # Une photo libre de droits pour les circuits qui n'en ont pas (photo-circuits.js),
 # chaque nuit à 3 h UTC.
 [functions."photo-circuits"]

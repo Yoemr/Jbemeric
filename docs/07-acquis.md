@@ -292,6 +292,14 @@ Brevo remplace chaque lien d'un mail par une adresse de son serveur de suivi des
 
 Sur le site d'essai, la variable `URL_SITE` vaut `ancien.jbemeric.com` : le premier mail de connexion y menait (page introuvable). `compte.js` prend désormais l'adresse du site qui reçoit la demande (jbemeric.com ou un site `*--jbemeric-site.netlify.app`). Reste à vérifier la valeur de `URL_SITE` en production : `_emails.js` s'en sert pour le logo et les liens de tous les mails.
 
+### 2.42 Une fonction planifiée ne s'appelle pas par son adresse, même sur le site d'essai
+
+`/.netlify/functions/resume-quotidien` répond 403 sur `essai--jbemeric-site.netlify.app` : Netlify refuse l'appel direct d'une fonction planifiée, et ne la lance pas hors production. Pour l'essayer, une petite fonction HTTP muette en production (`mails-familles-essai.js`, sur le modèle de `dates-essai.js`) appelle la même logique. Constaté le 11 décembre 2026.
+
+### 2.43 Le site d'essai suit la branche `essai`, pas `espace-compte`
+
+Seul `essai--jbemeric-site.netlify.app` est joignable depuis l'environnement de Claude (`espace-compte--…` refusé par le relais). Pour essayer un travail de `espace-compte`, le fusionner dans `essai` et pousser `essai` (gratuit).
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

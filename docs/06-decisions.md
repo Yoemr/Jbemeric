@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, mails aux familles et bon cadeau en PDF
+
+### D-246, Rappel la veille, avis le lendemain, bon cadeau joint en PDF
+
+Fiche `docs/chantiers/2026-12-11-mails-familles-et-bon-cadeau.md`, demandes validées par Yoan le 11 décembre. Une fonction planifiée (`mails-familles`, 16 h UTC) écrit aux familles des stages du lendemain (heure de rendez-vous, lieu, à apporter, fourni) et à celles de la veille (avis Google). Un mail par adresse, inscriptions payées ou confirmées, hors essais ; `events.rappel_le` et `avis_le` empêchent un second envoi. L'heure de rendez-vous devient une donnée du stage (`heure_rdv`, 10 h par défaut), réglée par JB dans le tableau de bord. Le bon cadeau acheté sur le site et le bon créé par JB avec une adresse partent avec un PDF : A4 paysage plié en carte, recto noir au logo, verso karting avec le code ; l'ancien verso voitures est abandonné. PDF écrit sans bibliothèque (le site n'a aucune dépendance npm).
+
 ## 11 décembre 2026, périmètre rouvert
 
 ### D-245, Le périmètre s'ouvre de nouveau à la voiture, au Coaching, aux Événements et au Paddock

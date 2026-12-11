@@ -13,6 +13,7 @@
 const B = require('./_boutique')
 const E = require('./_emails')
 const A = require('./_avoirs')
+const M = require('./_messages')
 
 exports.handler = async () => {
   if (B.config().essai) return { statusCode: 200, body: 'essai : rien' }
@@ -25,6 +26,11 @@ exports.handler = async () => {
     // Les stages passés à clôturer (avoirs), rappelés chaque soir jusqu'à ce
     // que JB le fasse (Yoan, 11 décembre 2026).
     const clotures = await A.aCloturer().catch(() => [])
+    // Les rappels partis cet après-midi aux familles des stages de demain
+    // (mails-familles.js), pour que JB sache que c'est fait.
+    const depuis = new Date(Date.now() - 6 * 3600 * 1000).toISOString()
+    const rappels = await B.sb('events?essai=eq.false&rappel_le=gte.' + depuis + '&select=id,type,date_event').catch(() => []) || []
+    for (const r of rappels) { const d = await M.famillesDe(r.id).catch(() => null); r.n = d ? d.familles.length : 0; r.lieu = d ? d.lieu : '' }
     if (!messages.length && !resas.length && !clotures.length) return { statusCode: 200, body: 'rien à signaler' }
 
     const p = t => '<p style="font-size:15px;line-height:1.6">' + t + '</p>'
@@ -47,6 +53,9 @@ exports.handler = async () => {
           '<li>' + E.ech(c.type || 'Stage') + ' du ' + E.quand(c.date_event) + ', ' + c.n + ' enfant' + (c.n > 1 ? 's' : '') +
           ' : <a href="https://jbemeric.com/admin/gestion.html#calendrier/' + c.date_event + '" style="color:#0A3D91">ouvrir le stage</a></li>').join('') + '</ul>' +
         p('Dans le stage, touchez « Clôturer le stage et faire les avoirs ». Ou dites à votre assistant ChatGPT : « Clôture le stage du ' + E.quand(clotures[0].date_event) + ' ».')
+    }
+    if (rappels.length) {
+      corps += p(rappels.map(r => 'Rappel parti à ' + r.n + ' famille' + (r.n > 1 ? 's' : '') + ' pour le stage de demain' + (r.lieu ? ' (' + E.ech(r.lieu) + ')' : '') + '.').join('<br>'))
     }
     corps += p('<a href="https://jbemeric.com/admin/gestion.html" style="color:#0A3D91">Ouvrir le tableau de bord</a>')
     const objet = 'JB EMERIC, à traiter : ' + [messages.length ? messages.length + ' message' + (messages.length > 1 ? 's' : '') : '', resas.length ? resas.length + ' réservation' + (resas.length > 1 ? 's' : '') : '', clotures.length ? clotures.length + ' stage' + (clotures.length > 1 ? 's' : '') + ' à clôturer' : ''].filter(Boolean).join(', ')

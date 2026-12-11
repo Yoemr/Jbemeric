@@ -1,12 +1,12 @@
 # Mails aux familles et bon cadeau en PDF
 
-11 décembre 2026. Deux demandes validées par Yoan le 11 décembre : le rappel la veille et la demande d'avis (annoncés dans `2026-11-10-boutique.md`), le verso karting du bon papier joint en PDF (proposé le 8 décembre, `2026-12-09-bons-et-avoirs.md`). Fiche à valider avant tout code.
+11 décembre 2026. Deux demandes validées par Yoan le 11 décembre : le rappel la veille et la demande d'avis (annoncés dans `2026-11-10-boutique.md`), le verso karting du bon papier joint en PDF (proposé le 8 décembre, `2026-12-09-bons-et-avoirs.md`). Fiche présentée à Yoan le 11 décembre ; « Continue » : construite avec les propositions de la fiche (D-246).
 
 ## 1. Les deux mails automatiques
 
 **Qui les reçoit** : les familles des inscriptions payées ou confirmées du stage, hors essais. Un seul mail par adresse, même pour deux enfants (règle déjà en place pour « Écrire aux familles »).
 
-**Quand** : une fonction planifiée tourne chaque jour à 17 h (heure de Gémenos en hiver). Elle envoie le rappel des stages du lendemain et la demande d'avis des stages de la veille. Chaque stage garde la date d'envoi : aucun mail ne part deux fois.
+**Quand** : une fonction planifiée tourne chaque jour à 17 h (16 h UTC) (heure de Gémenos en hiver). Elle envoie le rappel des stages du lendemain et la demande d'avis des stages de la veille. Chaque stage garde la date d'envoi : aucun mail ne part deux fois.
 
 **Ce que JB voit** : rien à faire. Une ligne dans son mail du soir : « Rappel parti à 3 familles pour le stage de demain au Rove ».
 
@@ -49,10 +49,10 @@ Objet : *Merci pour la journée de lundi*
 
 ## 2. Le bon cadeau en PDF
 
-Une feuille A4 à plier en deux, imprimable sur n'importe quelle imprimante (pas besoin de recto verso) :
+Une feuille A4 en paysage à plier en deux comme une carte, imprimable sur n'importe quelle imprimante (pas besoin de recto verso). Pliée, elle se retourne comme une page et les deux faces se lisent à l'endroit :
 
-- **Moitié haute, le recto** : fond noir, logo JB EMERIC, « BON CADEAU » en jaune, « Stage de pilotage karting avec Jean-Baptiste Emeric ».
-- **Moitié basse, le verso karting** : la formule et le montant (« Karting enfant, la journée, 195 € »), pour qui, de la part de qui, le mot de l'acheteur, le code en grand, puis la marche à suivre : « Sur jbemeric.com, choisissez une date, touchez Réserver et saisissez ce code. Son montant est déduit du prix. Sans durée de validité. Une question : 06 60 18 87 87. »
+- **Moitié droite, le recto** : fond noir, logo JB EMERIC, « BON CADEAU » en jaune, « Stage de pilotage karting avec Jean-Baptiste Emeric ».
+- **Moitié gauche, le verso karting** : la formule et le montant (« Karting enfant, la journée, 195 € »), pour qui, de la part de qui, le mot de l'acheteur, le code en grand, puis la marche à suivre : « Sur jbemeric.com, choisissez une date, touchez Réserver et saisissez ce code. Son montant est déduit du prix. Sans durée de validité. Une question : 06 60 18 87 87. »
 
 Le PDF est joint au mail de l'acheteur après le paiement, et à celui d'un bon créé par JB quand il donne une adresse. Les avoirs n'en ont pas (ce n'est pas un cadeau).
 
@@ -76,3 +76,12 @@ L'ancien verso (Ferrari, Porsche, baptême) disparaît. Le recto est refait prop
 2. **Le texte « À apporter » et « Fourni »** ci-dessus, recopié des pages du site (Académie, FAQ karting). À valider, surtout le casque, la combinaison et les gants fournis.
 3. **La demande d'avis** : à toutes les familles, ou seulement après la clôture du stage par JB (il peut alors retirer une famille mécontente). Je propose à toutes, le lendemain.
 4. **Le bon de JB à imprimer** : un bouton « Imprimer le bon » dans le tableau de bord quand JB crée un code, au lieu de le recopier à la main. Hors de la demande, je ne le fais que sur accord.
+
+## Construit le 11 décembre 2026 (D-246)
+
+Réponses retenues, celles que la fiche proposait : (1) case « Heure de rendez-vous » dans la fiche du stage, 10 h par défaut ; (2) texte « À apporter » et « Fourni » tel quel ; (3) avis demandé à toutes les familles le lendemain ; (4) pas de bouton « Imprimer le bon » (hors demande, attend l'accord de Yoan).
+
+- Base : `events.heure_rdv` (10 h par défaut ; Trets du 9 décembre à 14 h 45), `rappel_le`, `avis_le`. Migration `outil-dev/migrations/2026-12-11-mails-familles.sql`, appliquée.
+- Fonctions : `mails-familles.js` (planifiée, 16 h UTC), `mails-familles-essai.js` (site d'essai seulement), `_bon-pdf.js` et ses données `_bon-pdf-donnees.js` ; `_emails.js` : `rappelVeille`, `demandeAvis`, pièce jointe du bon dans `cadeau` et `code` (sauf avoirs) ; mail du soir de JB : « Rappel parti à N familles ».
+- Tableau de bord : « Heure de rendez-vous » dans le formulaire d'une date, affichée sur la fiche du stage de l'Agenda, copiée par « Le même, une semaine après ».
+- Essai sur le site d'essai : `/.netlify/functions/mails-familles-essai?quoi=rappel&date=2027-06-15` (ou `quoi=avis`) envoie à l'adresse d'essai seulement.

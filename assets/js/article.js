@@ -102,6 +102,7 @@
     var premier = contenu.firstElementChild
     if (premier && premier.tagName === 'P') premier.classList.add('art-chapeau')
 
+    offres(contenu, a)
     sommaire(contenu)
     videos(contenu)
     google(a, url, rub, contenu)
@@ -127,6 +128,37 @@
       if (matchMedia('(max-width:900px)').matches) bloc.open = false
     })
     if (matchMedia('(max-width:900px)').matches) bloc.open = false
+  }
+
+  // « Progresser avec JB » : les offres de site-data.js (offres) dont la page
+  // est ouverte au public. Démasquer une page dans theme.css la fait apparaître
+  // ici, dans tous les articles, sans toucher aux textes. Un article peut
+  // placer le bloc et dire son sujet : <aside class="art-offres"
+  // data-pour="karting"></aside>. Sinon le bloc se pose avant les questions
+  // fréquentes, ou à la fin, pour la voiture et le karting.
+  function offres(contenu, a) {
+    contenu.querySelectorAll('.art-cta').forEach(function (x) { x.remove() })
+    var place = contenu.querySelector('.art-offres')
+    if (!place) {
+      place = document.createElement('aside')
+      place.className = 'art-offres'
+      var faq = contenu.querySelector('.art-faq')
+      faq ? contenu.insertBefore(place, faq) : contenu.appendChild(place)
+    }
+    var pour = (place.getAttribute('data-pour') || 'voiture karting').split(/[\s,]+/)
+    var liste = ((window.JBEMERIC_DATA || {}).offres || []).filter(function (o) {
+      return R[o.route] && !(R.masquee && R.masquee(o.route)) &&
+        o.pour.some(function (p) { return pour.indexOf(p) !== -1 })
+    }).slice(0, 3)
+    var boutons = liste.map(function (o, i) {
+      return '<a class="art-cta-btn' + (i ? ' art-cta-btn--ligne' : '') + '" href="' + ech(R[o.route] + (o.ancre || '')) + '">' + ech(o.titre) + '</a>'
+    })
+    if (R.contact && !(R.masquee && R.masquee('contact'))) boutons.push('<a class="art-cta-btn art-cta-btn--ligne" href="' + ech(R.contact) + '">Contacter JB</a>')
+    if (!boutons.length) { place.remove(); return }
+    place.className = 'art-cta'
+    place.innerHTML = '<p class="art-cta-titre">Progresser avec JB</p>' +
+      (liste.length ? '<p>' + liste.map(function (o) { return ech(o.texte) }).join(' ') + '</p>' : '<p>Une question sur le pilotage ? JB vous répond.</p>') +
+      '<p>' + boutons.join(' ') + '</p>'
   }
 
   function videos(contenu) {

@@ -175,11 +175,24 @@
 
   // ── Fix <base href="/"> : les liens fragment-only (#anchor) doivent
   //    scroller dans la page courante, pas naviguer vers la racine.
+  //    Depuis le 11 décembre 2026 (référencement point 14), une ancre peut
+  //    aussi s'écrire avec le chemin de sa page (« academie.html#dates ») :
+  //    c'est la forme qu'un robot lit juste. Un lien vers la page courante
+  //    défile de la même façon, quelle que soit la forme de l'adresse
+  //    (avec ou sans .html).
+  function memePage(p) { return p.replace(/\.html$/, '').replace(/\/index$/, '/') }
   document.addEventListener('click', function(e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]')
+    var a = e.target && e.target.closest && e.target.closest('a[href*="#"]')
     if (!a) return
     var href = a.getAttribute('href')
-    if (!href || href.length < 2) return
+    if (!href) return
+    if (href.charAt(0) !== '#') {
+      var u
+      try { u = new URL(a.href) } catch (err) { return }
+      if (u.origin !== location.origin || memePage(u.pathname) !== memePage(location.pathname) || u.search !== location.search) return
+      href = decodeURIComponent(u.hash)
+    }
+    if (href.length < 2) return
     var el = document.getElementById(href.slice(1))
     if (el) {
       e.preventDefault()

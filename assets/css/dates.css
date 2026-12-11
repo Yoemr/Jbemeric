@@ -35,6 +35,7 @@
 
 .date-info { padding: 14px 18px 8px 100px; display: flex; flex-direction: column; gap: 4px; min-height: 58px }
 .date-type { font-size: 15.5px; font-weight: 600; line-height: 1.25 }
+.date-cachee { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 3px; background: var(--jaune, #FFCF00); color: #111; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase }
 .date-lieu { font-size: 13px; color: rgba(255,255,255,.7) }
 
 .date-pied { margin-top: auto; padding: 8px 18px 16px; display: flex; flex-direction: column; gap: 12px }

@@ -176,3 +176,7 @@ Piste de Yoan : un bouton crayon ; au clic, le pointeur devient un crayon et l'�
 ## Inscriptions de robots dans Supabase (11 décembre 2026)
 
 Trois comptes jamais confirmés, adresses Gmail à points (`x.y.z…@gmail.com`), créés du 5 au 10 décembre, supprimés le 11 avec la page `admin/signup.html` (accord de Yoan). L'inscription reste ouverte côté Supabase (Authentication, « Allow new users to sign up ») : un robot peut encore appeler l'API directement. La couper demande de vérifier d'abord que le lien de connexion de Mon compte (`generate_link`, API d'administration) marche toujours sans elle.
+
+## Boîtes mail : quitter l'ancien serveur (11 décembre 2026)
+
+Certificat de la messagerie Plesk valable jusqu'au 3 mars 2027. Deux boîtes selon Yoan : celle de JB (jbemeric@) et celle de Jessica Emeric. Google Workspace : environ 8 € HT par mois et par boîte. OVH Zimbra Starter : 0,36 € TTC par mois et par boîte, domaine déjà chez OVH. Recommandation : Zimbra chez OVH. À décider par Yoan avant février 2027, migration avec l'informaticien ou par Claude Bureau.

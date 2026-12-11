@@ -33,7 +33,7 @@
 
 - **Une adresse par article** : `/paddock/articles/<adresse>` (`_redirects`). Avant, tous les articles avaient la même adresse pour Google (`paddock/article.html`, le nom après un `#` qu'il ignore). Les anciens liens en `#` marchent encore.
 - **La page d'article** refaite : `assets/css/article.css`, `assets/js/article.js` (le style n'est plus écrit dans la page). Tête en photo, fil d'Ariane, sommaire tiré des intertitres, auteur, vidéo chargée au clic, « À lire aussi », données Google (Article, fil d'Ariane, FAQPage). JB connecté voit un article caché, pour le relire.
-- **L'article pilote** : en base, caché, adresse `le-transfert-de-charge-en-automobile-nouveau`. Photo de l'ancien site (Mégane RS), quatre schémas redessinés en SVG (`assets/images/articles/`). À la validation, il prendra l'adresse de l'article actuel, gardé en copie.
+- **L'article pilote** : en base, rendu visible le 11 décembre pour que Yoan le voie sur le site d'essai (essai--jbemeric-site.netlify.app, page d'article reprise seule sur la branche essai), adresse `le-transfert-de-charge-en-automobile-nouveau`. Photo de l'ancien site (Mégane RS), quatre schémas redessinés en SVG (`assets/images/articles/`). À la validation, il prendra l'adresse de l'article actuel, gardé en copie.
 
 ## 6. Reste à décider ou à faire
 

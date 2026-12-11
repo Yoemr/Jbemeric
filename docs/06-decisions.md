@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, reprise des anciens contenus
+
+### D-251, L'ancien blog unblog entre dans les Articles, rubrique Archives
+
+Fiche `docs/chantiers/2026-12-11-reprise-anciens-contenus.md`. Yoan veut tout rassembler sur le site. Google ne connaît aucun ancien forum ; question posée à JB (tâche 16). Le blog `emericjb.unblog.fr` n'existe plus : Claude Bureau a recopié ses copies archive.org dans un Google Docs privé de Yoan (archive.org est refusé à Claude Code). 47 articles (2012 à 2018, dont 5 extraits) rangés dans `docs`, rubrique `archives`, date d'origine, adresse d'origine dans `keywords`, tirets cadratins remplacés. Yoan a choisi d'en publier 18 : vie de l'école (Téléthons, Ladies Driver, club Promotion Sport Auto, Franck Martinez), courses de JB en 2013, conseils de pilotage, salaire des moniteurs. Les 29 autres restent cachés (offres et prix de l'époque, Mitjet à vendre, litige d'assurance, extraits). Dans les 18 : anciens blocs de coordonnées retirés (fax, SIRET, Gmail personnel, adresse de Gémenos), ancien fixe remplacé par le portable. Import par une table de passage, supprimée aussitôt. Les 29 sujets du forum, copies des articles du blog, sont cachés.
+
 ## 11 décembre 2026, code source propre
 
 ### D-250, Les commentaires ne partent plus en ligne

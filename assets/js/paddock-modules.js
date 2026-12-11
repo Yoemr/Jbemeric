@@ -31,6 +31,7 @@ const CAT_MAP = {
   regl:     { label:'Réglages',      cls:'cat-regl',     icon:'⚙' },
   coaching: { label:'Coaching',      cls:'cat-coaching', icon:'🎯' },
   actu:     { label:'Actualités',    cls:'cat-actu',     icon:'📣' },
+  archives: { label:'Archives',      cls:'cat-archives', icon:'📜' },
 }
 
 function getFilteredDocs() {

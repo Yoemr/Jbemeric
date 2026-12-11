@@ -445,7 +445,6 @@ body { background: var(--night) }
 /* Tags filtre : coaching & actu */
 .lib-tag-coaching { --tc:#FFCF00 }
 .lib-tag-actu     { --tc:#fb7185 }
-.lib-tag-archives { --tc:#c4a77d }
 
 /* ════════════════════════════════════════════
    FORUM

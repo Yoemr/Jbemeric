@@ -174,7 +174,7 @@ function renderGrid() {
 
   grid.innerHTML = page.map(a => {
     const cat = CAT_MAP[a.category] || { label: a.category, cls: 'cat-coaching', icon: '📁' }
-    const href = a.slug ? 'article.html#' + encodeURIComponent(a.slug) : '#'
+    const href = a.slug ? '/paddock/articles/' + encodeURIComponent(a.slug) : '#'
     const date = a.published_at ? new Date(a.published_at).toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric' }) : ''
     const imgHtml = a.image_url
       ? '<img src="' + a.image_url + '" alt="' + (a.title||'').replace(/"/g,'') + '" loading="lazy">'

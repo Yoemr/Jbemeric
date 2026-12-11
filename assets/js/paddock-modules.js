@@ -65,7 +65,7 @@ function renderLib() {
 
   grid.innerHTML = page.map(function(doc) {
     var cat = CAT_MAP[doc.category] || { label: doc.category, cls: 'cat-coaching', icon: '📁' }
-    var href = doc.slug ? 'article.html#' + encodeURIComponent(doc.slug) : '#'
+    var href = doc.slug ? '/paddock/articles/' + encodeURIComponent(doc.slug) : '#'
     var imgHtml = doc.image_url
       ? '<img src="' + doc.image_url + '" alt="' + doc.title.replace(/"/g,'') + '" loading="lazy">'
       : '<div class="lib-card-img-placeholder">' + cat.icon + '</div>'

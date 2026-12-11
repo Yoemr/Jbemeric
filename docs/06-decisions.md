@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, réécriture des articles
+
+### D-254, Une adresse par article, une nouvelle page d'article, un pilote
+
+Fiche `docs/chantiers/2026-12-11-reecriture-articles.md`. Yoan : tout réécrire, photos, référencement, aspect professionnel ; Claude écrit, JB relit ; photos de l'ancien WordPress ; doublons fusionnés ; pilote « Le transfert de charge ». Chaque article a maintenant son adresse (`/paddock/articles/<adresse>`, réécriture dans `_redirects`) : avant, Google ne voyait qu'une page pour tous. Page refaite (`article.css`, `article.js`), données Article, fil d'Ariane et FAQPage. Pilote caché en base, en attente de l'avis de Yoan.
+
 ## 11 décembre 2026, publications Google
 
 ### D-253, Le site publie chaque date de stage sur la fiche Google

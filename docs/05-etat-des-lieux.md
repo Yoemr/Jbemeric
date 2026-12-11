@@ -1070,3 +1070,10 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Forum : les 29 sujets d'avril 2026 cachés, forum vide.
 - Vérifié avec la vraie base dans un navigateur : article affiché (titre, date de 2016, étiquette, paragraphes), filtre Archives (18).
 
+## Mise à jour du 11 décembre 2026, page d'article (D-254)
+
+- Articles à leur propre adresse `/paddock/articles/<adresse>` ; page `paddock/article.html` refaite avec `assets/css/article.css` et `assets/js/article.js` ; cartes du Paddock et de la page de tous les articles pointent vers ces adresses.
+- Vérifié dans un navigateur (réécriture simulée, le serveur local ne lit pas `_redirects`) : article lu dans le chemin, adresse canonique, sommaire, vidéo, « À lire aussi », données Google, ancienne forme en `#`. Contrôle négatif fait : sans la lecture du chemin, pas d'article.
+- L'audit range les classes de mise en forme des articles (`.art-retenir`, `.art-cta`…) en sélecteurs morts : elles vivent dans les textes en base, qu'il ne lit pas (docs/07, 2.3).
+- Base : « Le rallye de Monte Carlo » (caché) ; paragraphes rétablis dans trois anciens articles ; pilote caché.
+

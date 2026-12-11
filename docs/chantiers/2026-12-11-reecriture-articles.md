@@ -1,0 +1,44 @@
+# Réécrire les articles du Paddock
+
+**11 décembre 2026. Lancé par Yoan. Étape 1 faite : article pilote et nouvelle page, en attente de l'avis de Yoan (D-254).**
+
+## 1. Ce que Yoan veut
+
+> « On va devoir tous les réécrire correctement de toute façon. Changer la mise en page. Mettre des photos. Des trucs bien clean et bien propre. »
+> « Faut y mettre des photos, proposer des choses qui aident au référencement. Faut que ça ait l'air professionnel. »
+
+## 2. Décisions de Yoan, 11 décembre
+
+1. **Rédaction** : Claude écrit, JB relit. Avec photos, et ce qui aide le référencement.
+2. **Photos** : celles de l'ancien WordPress, rapatriées sur le site et redimensionnées.
+3. **Doublons** (six sujets en deux versions, ancien site et blog 2016) : fusionnés en un seul article ; l'autre adresse renvoie vers lui ; rien n'est effacé en base.
+4. **Pilote** : « Le transfert de charge ». Yoan valide l'apparence, puis les autres suivent le même modèle.
+
+## 3. Le modèle d'article
+
+- Un titre qui reprend ce que les gens cherchent, une description Google de moins de 155 caractères.
+- Une photo en tête, des schémas dessinés pour le site quand ceux d'origine sont trop petits.
+- Un chapeau, un sommaire, des intertitres, un encadré « À retenir ».
+- Les questions fréquentes en fin d'article, déclarées à Google (données structurées `FAQPage` et `Article`).
+- Des liens vers les articles voisins et vers l'offre de JB qui correspond.
+- Les faits, chiffres et souvenirs de JB gardés ; ni tiret cadratin ni ton IA (docs/04).
+
+## 4. Ordre
+
+1. Article pilote et nouvelle page d'article, montrés à Yoan.
+2. Après son accord : les autres articles, par lots, cachés jusqu'à la relecture de JB (tâche dans son ChatGPT).
+3. Redirections des doublons.
+
+## 5. Fait le 11 décembre (étape 1)
+
+- **Une adresse par article** : `/paddock/articles/<adresse>` (`_redirects`). Avant, tous les articles avaient la même adresse pour Google (`paddock/article.html`, le nom après un `#` qu'il ignore). Les anciens liens en `#` marchent encore.
+- **La page d'article** refaite : `assets/css/article.css`, `assets/js/article.js` (le style n'est plus écrit dans la page). Tête en photo, fil d'Ariane, sommaire tiré des intertitres, auteur, vidéo chargée au clic, « À lire aussi », données Google (Article, fil d'Ariane, FAQPage). JB connecté voit un article caché, pour le relire.
+- **L'article pilote** : en base, caché, adresse `le-transfert-de-charge-en-automobile-nouveau`. Photo de l'ancien site (Mégane RS), quatre schémas redessinés en SVG (`assets/images/articles/`). À la validation, il prendra l'adresse de l'article actuel, gardé en copie.
+
+## 6. Reste à décider ou à faire
+
+- L'avis de Yoan sur le pilote.
+- Le plan du site (`outil-dev/plan-du-site.js`) ne liste pas encore les articles.
+- Les anciennes adresses du WordPress (`jbemeric.com/<article>/`) à renvoyer vers les nouvelles.
+- « Challenge JB EMERIC résultats » et « Newsletter » sont visibles dans les Articles : le premier parle d'une offre morte (D-008).
+

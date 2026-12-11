@@ -457,3 +457,7 @@ Les trois derniers ont besoin du serveur local, `node outil-dev/dev-server.js`.
 **Avant d'annoncer un résultat favorable** : contrôle négatif.
 
 **En fin de session** : ajouter les pièges rencontrés en section 2, mettre à jour la section 3, et rien d'autre. Ce fichier doit rester court pour rester lu.
+
+### Commentaires retirés à la construction (11 décembre 2026)
+
+Les commentaires du dépôt ne sont plus servis : `outil-dev/publication-propre.js` les retire pendant la construction Netlify. Conséquence : « Afficher le code source » sur jbemeric.com ne montre plus de commentaire, et un écart entre le dépôt et le site en ligne sur ce point est normal. Pour vérifier le nettoyage : copier le dépôt, lancer le script sur la copie, servir la copie (`PORT=3100 node outil-dev/dev-server.js` depuis la copie) et passer `JBE_BASE=http://localhost:3100 node outil-dev/parcours.js`. Le texte visible (noms dans les avis, palmarès) n'est pas concerné.

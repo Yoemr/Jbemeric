@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, code source propre
+
+### D-250, Les commentaires ne partent plus en ligne
+
+Yoan : dans Chrome, le code source montrait nos commentaires de travail (dates, décisions, noms, échanges). `outil-dev/publication-propre.js`, dernière étape de la construction Netlify (les trois commandes de `netlify.toml`), retire les commentaires des `.html`, `.css` et `.js` servis, et des `<script>` et `<style>` en ligne, sur la copie de construction. Le dépôt garde ses commentaires. Sans dépendance ; hors de Netlify il exige un dossier de copie. Contrôles du 11 décembre sur une copie : arbre TypeScript identique avant et après pour 68 fichiers JS et HTML (contrôle négatif : une lettre changée est vue), 24 feuilles identiques une fois commentaires et blancs retirés, mêmes résultats de `parcours.js` qu'avant nettoyage, 183 Ko retirés. Échec de construction si un fichier JS ne se lit plus.
+
 ## 11 décembre 2026, référencement Google
 
 ### D-249, Référencement : anciennes adresses en 301, titres karting verrouillés, dates écrites dans le HTML

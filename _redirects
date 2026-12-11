@@ -23,6 +23,13 @@
 /evenements/     /evenements.html                     200
 /evenements/*    /evenement.html                      200
 
+# ── Les articles du Paddock (11 decembre 2026) ──────────────────
+# Une adresse par article, pour Google : /paddock/articles/<adresse>.
+# Meme principe que les evenements : article.js lit l'adresse dans le
+# chemin. Les anciens liens paddock/article.html#<adresse> marchent encore.
+/paddock/articles/   /paddock/articles.html               200
+/paddock/articles/*  /paddock/article.html                200
+
 # track.html a ete renomme le 9 aout 2026. Le nom ne voulait plus rien
 # dire : les track-days ne sont qu'une section parmi celles a venir.
 /track.html      /evenements.html                     301

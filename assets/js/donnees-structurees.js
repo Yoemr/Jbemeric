@@ -113,5 +113,7 @@
     if (liste.length) poser('dates', { '@context': 'https://schema.org', '@graph': liste })
   }
 
-  window.JBE_DONNEES = { dates: dates }
+  // poser : pour les pages qui décrivent elles-mêmes leur contenu (un article
+  // du Paddock : Article, FAQPage, fil d'Ariane), avec JB et l'école par leur @id.
+  window.JBE_DONNEES = { dates: dates, poser: poser, site: SITE, jb: { '@id': SITE + '/#jb' }, ecole: { '@id': SITE + '/#ecole' } }
 })()

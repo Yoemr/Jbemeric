@@ -6,6 +6,11 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, menu
+
+### D-248, « Académie karting » regroupe les groupes ; le menu Groupes disparaît
+
+Yoan. Sous-menu dans l'ordre : Karting enfant, Karting adulte, Compétition karting, Entreprises et CE, Colonies et centres de loisirs (`assets/js/nav.js`). « Vers la Compétition » (voiture) sort de l'académie et ira avec les chantiers voiture. Les entrées dont la page est masquée restent invisibles : demain, seuls Karting enfant et Karting adulte s'affichent. Vérifié à 1024 px.
 ## 11 décembre 2026, Paddock
 
 ### D-247, Le Paddock garde sa une ; forum ouvert à tous ; vidéos de la chaîne

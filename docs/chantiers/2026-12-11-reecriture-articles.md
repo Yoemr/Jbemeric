@@ -42,4 +42,7 @@
 - Les anciennes adresses du WordPress (`jbemeric.com/<article>/`) à renvoyer vers les nouvelles.
 - « Challenge JB EMERIC résultats » et « Newsletter » sont visibles dans les Articles : le premier parle d'une offre morte (D-008).
 - **Vidéo du pilote** : la vidéo d'origine (`peg7mS8Gpjg`, 2016) est privée sur la chaîne. En attendant, « Les trajectoires à appliquer sur piste mouillée » (`InweoT-TECo`, publique et intégrable). Tâche 19 envoyée à JB le 11 décembre : relire le pilote sur le site d'essai, remettre la vidéo en public. Quand elle l'est, remettre `peg7mS8Gpjg` dans l'article.
+- **Lot 1, 11 décembre** : sous-virage, survirage, freinage dégressif, drift. Sources fusionnées (ancien WordPress et blog 2016), photos de l'ancien site, trois schémas SVG (trajectoires de sous-virage et de survirage, pression au freinage dégressif). En base, visibles, adresses provisoires `<adresse>-nouveau`, vérifiés en ligne sur le site d'essai (images envoyées seules sur la branche essai). Leurs liens pointent déjà vers les adresses définitives.
+- **Mise en place définitive** (après l'accord de JB) : pour chaque sujet, copier l'ancien texte dans une ligne cachée, donner au nouveau l'adresse définitive, cacher les versions `archives-2016-…` du même sujet.
+- « Voiture personnelle » : mis de côté, surtout une ancienne offre (prix, horaires de 2018).
 

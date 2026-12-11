@@ -28,6 +28,9 @@
 # Meme principe que les evenements : article.js lit l'adresse dans le
 # chemin. Les anciens liens paddock/article.html#<adresse> marchent encore.
 /paddock/articles/   /paddock/articles.html               200
+# Articles fusionnes (fiche reecriture-articles) : l'ancienne adresse
+# renvoie vers l'article qui reprend son sujet. Avant le joker.
+/paddock/articles/le-rallye-de-la-sainte-baume  /paddock/articles/le-rallycircuit  301
 /paddock/articles/*  /paddock/article.html                200
 
 # track.html a ete renomme le 9 aout 2026. Le nom ne voulait plus rien

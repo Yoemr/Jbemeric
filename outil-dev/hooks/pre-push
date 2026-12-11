@@ -8,6 +8,11 @@
 # Pour passer outre, quand Yoan le demande : git push --no-verify
 
 while read local_ref local_sha remote_ref remote_sha; do
+  # Un marqueur de fusion oublie casse la construction (11 decembre 2026,
+  # netlify.toml) : refuse sur toute branche.
+  if git grep -nE '^(<<<<<<< |>>>>>>> )' "$local_sha" -- . ':!old' >/dev/null 2>&1; then
+    echo "  PUSH REFUSE : marqueur de fusion oublie :"; git grep -nE '^(<<<<<<< |>>>>>>> )' "$local_sha" -- . ':!old' | head -5; exit 1
+  fi
   node "$(dirname "$0")/../deploiements.js" --peut-on "$remote_ref" "$remote_sha" "$local_sha" || exit 1
 done
 exit 0

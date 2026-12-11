@@ -79,9 +79,10 @@ L'ancien verso (Ferrari, Porsche, baptême) disparaît. Le recto est refait prop
 
 ## Construit le 11 décembre 2026 (D-246)
 
-Réponses retenues, celles que la fiche proposait : (1) case « Heure de rendez-vous » dans la fiche du stage, 10 h par défaut ; (2) texte « À apporter » et « Fourni » tel quel ; (3) avis demandé à toutes les familles le lendemain ; (4) pas de bouton « Imprimer le bon » (hors demande, attend l'accord de Yoan).
+Réponses de Yoan, posées une par une le 11 décembre : (1) case « Heure de rendez-vous » gardée, 10 h par défaut ; (2) « À apporter » et « Fourni » : Yoan demande à JB, texte tel quel en attendant (constantes `A_APPORTER` et `FOURNI` de `_emails.js`) ; (3) avis à toutes les familles le lendemain ; (4) bouton « Imprimer le bon » : oui.
 
 - Base : `events.heure_rdv` (10 h par défaut ; Trets du 9 décembre à 14 h 45), `rappel_le`, `avis_le`. Migration `outil-dev/migrations/2026-12-11-mails-familles.sql`, appliquée.
 - Fonctions : `mails-familles.js` (planifiée, 16 h UTC), `mails-familles-essai.js` (site d'essai seulement), `_bon-pdf.js` et ses données `_bon-pdf-donnees.js` ; `_emails.js` : `rappelVeille`, `demandeAvis`, pièce jointe du bon dans `cadeau` et `code` (sauf avoirs) ; mail du soir de JB : « Rappel parti à N familles ».
 - Tableau de bord : « Heure de rendez-vous » dans le formulaire d'une date, affichée sur la fiche du stage de l'Agenda, copiée par « Le même, une semaine après ».
 - Essai sur le site d'essai : `/.netlify/functions/mails-familles-essai?quoi=rappel&date=2027-06-15` (ou `quoi=avis`) envoie à l'adresse d'essai seulement.
+- « Imprimer le bon » : dans Clients, Bons et avoirs, juste après « Créer un code » et sur chaque bon (pas les avoirs). Il télécharge le même PDF que celui des mails (`avoirs.js`, action `pdf`, réservée à l'administrateur). Parcours « Bons et avoirs » étendu ; contrôle négatif fait (bouton retiré, le parcours échoue).

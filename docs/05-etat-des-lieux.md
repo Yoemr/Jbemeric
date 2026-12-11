@@ -1029,7 +1029,8 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 
 - Fonctions : `mails-familles` (planifiée, 16 h UTC), `mails-familles-essai`, `_bon-pdf.js`, `_bon-pdf-donnees.js` ; `_emails.js` (rappel, avis, pièce jointe), `resume-quotidien.js` (ligne des rappels), `_messages.js` (exporte `famillesDe`).
 - Base : `events.heure_rdv`, `rappel_le`, `avis_le`, appliquée.
-- Tableau de bord : « Heure de rendez-vous » sur une date.
+- Tableau de bord : « Heure de rendez-vous » sur une date ; « Imprimer le bon » dans Bons et avoirs.
+- **En attente de JB** : le texte « À apporter » et « Fourni » du rappel (casque, combinaison et gants fournis ?), dans `_emails.js`.
 - Vérifié en local : deux mails sur trois inscriptions (deux enfants d'une même famille, un mail), marque posée en production et pas en essai ; PDF rendu et relu en image ; pièce jointe sur le bon acheté et le bon de JB, aucune sur l'avoir.
 - **Banc `outil-dev/boutique.js` : 10 scénarios en échec, avant comme après ce chantier** (même nombre avec le travail mis de côté). La fausse base répond « date plus ouverte » : le banc n'a pas suivi les changements de la boutique (codes, statuts). À reprendre.
 - Pas encore sur jbemeric.com.

@@ -1626,7 +1626,11 @@ const PARCOURS = [
               clic('[data-enregistrer]')
               setTimeout(function () {
                 window.__code = (document.querySelector('.g-code-grand') || {}).textContent || ''
-                fini()
+                // « Imprimer le bon » (11 decembre 2026) : visible, et demande le PDF du code.
+                var imp = document.querySelector('[data-imprimer-bon]')
+                window.__imprimerVisible = !!(imp && imp.offsetParent)
+                if (imp) imp.click()
+                setTimeout(fini, 300)
               }, 500)
             }, 500)
           }, 900)
@@ -1637,10 +1641,12 @@ const PARCOURS = [
     attendu: `(function () {
       if (!window.__bouton) return 'pas de bouton Creer un code'
       var a = (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) })
-      if (a.length !== 1) return 'attendu une demande, trouve ' + a.length
+      if (a.length !== 2) return 'attendu deux demandes (creer, imprimer), trouve ' + a.length
       var d = a[0]
       if (d.action !== 'creer-code' || Number(d.montant) !== 100 || d.pour !== 'Paul Durand' || d.nature !== 'offert') return 'demande mal formee : ' + JSON.stringify(d)
       if (window.__code !== 'JB-EEEE-FFFF') return 'le code n est pas affiche en grand : ' + window.__code
+      if (!window.__imprimerVisible) return 'pas de bouton Imprimer le bon visible'
+      if (a[1].action !== 'pdf' || a[1].code !== 'JB-EEEE-FFFF') return 'Imprimer le bon ne demande pas le PDF du code : ' + JSON.stringify(a[1])
       return true
     })()`,
   },

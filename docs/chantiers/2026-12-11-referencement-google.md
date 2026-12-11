@@ -2,7 +2,9 @@
 
 11 décembre 2026. Demande de Yoan : un audit complet du référencement, puis les actions classées. Audit fait par cinq agents (technique, contenu, maillage, concurrence, présence hors site). Rien n'est modifié.
 
-**Statut** : à valider point par point.
+**Statut** : validation point par point en cours avec Yoan.
+- Point 1 : validé et construit (26 adresses en 301), avec l'inventaire plus bas.
+- Point 2 : en attente de JB. Yoan : « il y a des circuits voiture et des circuits karting, ce n'est pas la même chose ». « À 25 minutes de Marseille » pour Le Rove : accordé, vérifié (guide Red Bull).
 
 ## Où on en est, en chiffres
 
@@ -59,6 +61,27 @@ Classées par gain attendu, puis par effort.
 - Pages par date de stage (D-108) : voir point 8.
 - Balisage FAQPage : Google ne l'affiche plus pour ce type de site depuis 2023.
 - Pages par ville : remplacées par les circuits nommés dans les pages existantes, sauf décision de Yoan.
+
+## Ce que les anciennes pages avaient
+
+Point 1 validé le 11 décembre (« oui mais faut noter les éléments présents sur ces pages qu'on n'a pas sur les nouvelles, pour ne rien perdre »). 26 anciennes adresses karting et générales partent en 301 (`_redirects`). Les pages de voitures et les articles de pilotage restent sur l'ancien site, en 302, intactes. Relevé fait le 11 décembre depuis l'API du WordPress. **Les photos, PDF et vidéos mp4 sont hébergés par l'ancien WordPress** : ils disparaîtront s'il est éteint. L'export de `assets/resources/` ne garde que le texte.
+
+Les plus précieux :
+1. **Tarifs et formules karting absents** : 130 € de 4 à 7 ans ; coaching demi-journée 4 temps 290 € ; coaching 2 temps 540 € ; tarif dégressif sur plusieurs journées. À confirmer par JB.
+2. **Presse absente du Palmarès** : PA Sport (4 articles, 2023-2024 : 206 S16 au Grand Sambuc, « Du kart à la F1 », karting dès 4 ans pour enfants de salariés, Coupe de France à Nogaro), BFM TV 19 novembre 2023 (vidéo `5cLuNWl7zxs`), karting-jm.com, Aubagne magazine novembre 2022, Guide Prestige 2021, La Provence 2021, Échappement 2016 « Les filles pilotent aussi ».
+3. **Vidéos par circuit karting** : Le Rove `gQe0MCQQpwM`, `pjspAD_25II`, `XRyvSrJ8-qI` ; Trets `7VwPVRDqtbw` ; déroulé d'un stage `wacIvfM-5u8` ; palmarès `_DeZkf4uHVk`. Longueur des pistes : Cuges 500 m, Hyères 700 m, Trets 700 m, Brignoles 987 m.
+4. **Détails de la journée enfant** : karts SODI Funkid (7 à 12 ans, 120 cc, 45 km/h) et RX8 (dès 14 ans et 1,55 m, 270 cc) ; baptême en kart biplace avec JB ; diplôme remis ; navette depuis Aubagne à 9 h ; repas au Vieux Pressoir à Brignoles ; stages le mercredi et pendant les vacances.
+5. **Fidélisation** : inscription à la lettre d'information (11 lettres de 2023 à 2024) ; soirée annuelle « Les retrouvailles » au KIP (7e édition le 12 décembre 2024 : chronos, endurance, repas, podium).
+
+Le reste :
+- Partenariat ORECA Store (10 %, code JBE10) ; offre comités d'entreprise (15 % sur le karting).
+- Stagiaires de 4 à 84 ans ; une cliente qui a roulé jusqu'à 85 ans.
+- France Boulon, sponsor depuis 1987 (le site dit 1986, à trancher) ; le maire d'Aubagne Jean Tardito ; lycée La Cordeille, Thomas Racing.
+- JB diplômé moniteur de karting en 2024 (PDF) ; moniteurs avec photos sur l'ancien calendrier.
+- Karting enfant en compétition depuis 2022, 26 engagés la première année.
+- Livre d'or : environ 65 témoignages de 2004 à 2013, presque tous sur les stages auto (offre morte) ; 3 PDF (2005, 2007, 2023).
+- 7 PDF de presse et de palmarès (dossier de presse 2009, France Auto n° 99, Var-Matin, « Un Aubagnais en piste » 2021…).
+- Morts, à ne pas reprendre : le Challenge et ses inscriptions, la dotation BMW, les voitures (Ferrari, 206, Porsche).
 
 ## Découpage proposé
 

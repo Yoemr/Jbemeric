@@ -289,6 +289,9 @@ async function modifierTexte(corps) {
   const el = elementDe(cle)
   const p = pageDe(cle)
   if (!el || !p || el.nature === 'image' || el.nature === 'vidéo') return rep(404, { erreur: 'Ce texte n\'existe pas. Lisez d\'abord la page avec /pages/{page} pour trouver la bonne référence (cle).' })
+  // Les grands titres qui portent les mots cherchés sur Google sont
+  // verrouillés (data-jbe-verrou, 11 décembre 2026, demande de Yoan).
+  if (el.verrou) return rep(403, { erreur: 'Ce texte sert au référencement Google (les mots que les gens tapent pour trouver JB). Il ne se modifie pas d\'ici : demandez à Yoan.' })
   const texte = B.texte(corps.texte, 5000)
   if (!texte) return rep(400, { erreur: 'Le nouveau texte est vide. Pour retirer un texte, demandez à Yoan.' })
   const db = await contenusDe(p.page)

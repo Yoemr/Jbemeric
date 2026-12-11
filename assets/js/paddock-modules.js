@@ -128,7 +128,7 @@ function renderForumList() {
   if (!list) return
 
   if (!posts.length) {
-    list.innerHTML = '<div style="padding:32px;text-align:center;color:rgba(255,255,255,.3);font-family:DM Mono,monospace;font-size:10px">Aucun sujet dans cette cat&#233;gorie</div>'
+    list.innerHTML = '<div style="padding:32px;text-align:center;color:rgba(255,255,255,.3);font-family:DM Mono,monospace;font-size:10px">' + (DEMO_POSTS.length ? 'Aucun sujet dans cette cat&#233;gorie' : 'Aucun sujet pour l\'instant. Lancez le premier avec « Nouveau sujet ».') + '</div>'
     return
   }
 

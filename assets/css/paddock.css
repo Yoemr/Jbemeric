@@ -516,8 +516,6 @@ body { background: var(--night) }
 .forum-dit { font-family:'DM Mono'; font-size:10px; color:rgba(255,255,255,.6); margin-top:8px; min-height:14px }
 .forum-dit.err { color:#f87171 }
 #forum-nouveau { margin-bottom:14px }
-.legacy-banner { display:flex; align-items:center; gap:10px; padding:10px 18px; background:rgba(148,163,184,.06); border-top:1px solid rgba(148,163,184,.12); font-family:'DM Mono'; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(148,163,184,.5) }
-.legacy-banner::before { content:'📦'; font-size:14px }
 
 /* Load more */
 .forum-loadmore { text-align:center; padding:16px }

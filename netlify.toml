@@ -115,10 +115,6 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]
-  for = "/admin/signup.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
   for = "/maquettes.html"
   [headers.values]
     X-Robots-Tag = "noindex"
@@ -162,10 +158,6 @@
 # 11 décembre 2026). robots.txt les laisse lisibles pour que ce noindex soit vu.
 [[headers]]
   for = "/admin/login.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
-  for = "/admin/signup.html"
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]

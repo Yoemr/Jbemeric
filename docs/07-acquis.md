@@ -328,6 +328,14 @@ Le 11 décembre 2026, le titre de l'Académie a reçu un sous-titre (« Stages d
 
 Trois fois le 11 décembre, après un redémarrage du processus, `dev-server.js` était arrêté : 45 parcours en échec, un relevé `plan-textes.js` bloqué cinq minutes. Premier réflexe après tout redémarrage : `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`.
 
+### 2.47 Une requête SQL à plusieurs instructions échoue en entier
+
+Le 11 décembre, une expression régulière invalide (`.{0,900}` dépasse la limite de répétition de Postgres, 255) dans la dernière instruction a annulé les trois mises à jour qui la précédaient, sans le dire autrement que par l'erreur. Après une erreur, revérifier chaque modification de la même requête ; garder les lectures de contrôle dans une requête à part.
+
+### 2.48 ChatGPT ne lit pas une page rendue par JavaScript
+
+L'assistant de JB n'a pu ouvrir aucune page d'article : son outil de lecture web ne fait pas tourner le JavaScript, et le texte des articles vient de la base. Pour lui faire lire un contenu du site, passer par une action de l'assistant (`assistant.js`, `mcp.js`), jamais par un lien.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

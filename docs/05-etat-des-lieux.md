@@ -1077,3 +1077,11 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - L'audit range les classes de mise en forme des articles (`.art-retenir`, `.art-cta`…) en sélecteurs morts : elles vivent dans les textes en base, qu'il ne lit pas (docs/07, 2.3).
 - Base : « Le rallye de Monte Carlo » (caché) ; paragraphes rétablis dans trois anciens articles ; pilote caché.
 
+## Mise à jour du 11 décembre 2026 au soir, articles réécrits (D-256)
+
+- Table `docs`, articles : 27 visibles, tous dans la nouvelle mise en forme sauf « Sessions à Brignoles » (deux lignes, attend JB). 7 réécrits cachés pour la relecture de JB (circuits automobiles, le sport auto pour tous, Nogaro 2024, perfectionnement au Paul Ricard, drift, Isola 2000, Monte-Carlo). Anciennes versions gardées cachées sous `<adresse>-version-2018`. Les 47 archives unblog sont cachées ; le filtre « Archives » est retiré.
+- `_redirects` : 301 des sources fusionnées (Sainte-Baume, douze archives, sorties circuits 2018, du simulateur à l'auto, du kart à l'auto).
+- Assistant de JB : table `articles` et outil `lire_ligne`, testés sur base simulée ; **en ligne seulement après la prochaine mise en ligne sur main**.
+- Vérifié en ligne sur le site d'essai : les articles des lots 1 à 5 (titre, images, bloc des offres, redirections). Les miniatures YouTube ne se chargent pas depuis le conteneur (hôte refusé), pas une panne.
+- Reste : plan du site (`outil-dev/plan-du-site.js`) sans les articles ; anciennes adresses du WordPress (`jbemeric.com/<article>/`, 302 vers l'ancien site) à renvoyer vers les nouvelles.
+

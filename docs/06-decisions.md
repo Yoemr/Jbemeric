@@ -6,6 +6,14 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, tous les anciens articles réécrits
+
+### D-256, Tout l'ancien contenu est réécrit ; JB garde, corrige ou cache avec son assistant
+
+Yoan : « tout ce que tu peux réécrire, fais-le », et JB décide ensuite de garder et corriger, cacher ou supprimer. 27 articles affichés sont dans la nouvelle mise en forme (fiche `2026-12-11-reecriture-articles`), 7 réécrits restent cachés pour JB, les sources sans rien de durable restent cachées (calendriers, annonces, vœux). Les choix de JB de la tâche 20 sont appliqués (10 gardés, 6 masqués). Prix, dates et offres datées sont retirés des textes et posés en questions à JB (tâche 19). L'assistant ChatGPT de JB ne sait pas ouvrir une page d'article, dont le texte s'affiche par programme : il lit maintenant les articles par une table `articles` (`assistant.js`, outil `lire_ligne` dans `mcp.js`), corrige, cache ; il ne supprime pas, il cache et le dit à Yoan. Fusions renvoyées en 301 dans `_redirects`.
+
+---
+
 ## 11 décembre 2026, un seul mail par jour pour JB
 
 ### D-255, Les tâches de Yoan arrivent dans le mail du soir

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">Le survirage</title><desc id="d">Vue de dessus d’un virage : en survirage, l’arrière de la voiture glisse vers l’extérieur et la voiture tourne trop ; le pilote contre-braque.</desc>
+<rect width="640" height="360" rx="14" fill="#0b1120"/>
+<text x="330" y="186" fill="#FFCF00" font-family="DM Mono,monospace" font-size="15" letter-spacing="3">LE SURVIRAGE</text>
+<defs><marker id="mj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFCF00"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker></defs>
+<path d="M90 330 L90 190 Q90 90 190 90 L560 90" fill="none" stroke="#1d2741" stroke-width="96" stroke-linecap="butt"/>
+<path d="M42 330 L42 190 Q42 42 190 42 L560 42" fill="none" stroke="#8b93a7" stroke-width="2"/>
+<path d="M138 330 L138 190 Q138 138 190 138 L560 138" fill="none" stroke="#8b93a7" stroke-width="2"/>
+<path d="M60 330 L60 230 Q70 120 135 112 Q200 108 300 70 L560 60" fill="none" stroke="#FFCF00" stroke-width="4" stroke-dasharray="7 7"/><g transform="translate(128 128) rotate(-20)"><rect x="-17" y="-34" width="34" height="68" rx="9" fill="#0b1120" stroke="#e8ecf4" stroke-width="3"/><rect x="-12" y="-28" width="24" height="14" rx="3" fill="#8b93a7"/></g>
+<path d="M112 172 Q86 182 64 176" fill="none" stroke="#f87171" stroke-width="4" marker-end="url(#mr)"/>
+<text x="160" y="196" fill="#f87171" font-family="Outfit,sans-serif" font-size="13">l’arrière décroche</text>
+<text x="160" y="214" fill="#f87171" font-family="Outfit,sans-serif" font-size="13">vers l’extérieur</text><line x1="330" y1="220" x2="370" y2="220" stroke="#FFCF00" stroke-width="4" stroke-dasharray="7 7"/><text x="382" y="225" fill="#e8ecf4" font-family="Outfit,sans-serif" font-size="14">trajectoire idéale</text><line x1="330" y1="250" x2="370" y2="250" stroke="#f87171" stroke-width="4"/><text x="382" y="255" fill="#e8ecf4" font-family="Outfit,sans-serif" font-size="14">survirage : la voiture tourne trop</text><text x="330" y="300" fill="#8b93a7" font-family="Outfit,sans-serif" font-size="13">Remède : contre-braquer, puis reprendre</text><text x="330" y="320" fill="#8b93a7" font-family="Outfit,sans-serif" font-size="13">l’accélérateur en douceur pour charger l’arrière.</text></svg>

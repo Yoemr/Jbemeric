@@ -1,6 +1,13 @@
 # Socle voiture : dates, calendrier, FAQ, avis
 
-**Ouvert le** : 11 décembre 2026 (D-245). **Statut** : fiche à valider par Yoan, rien n'est construit.
+**Ouvert le** : 11 décembre 2026 (D-245). **Statut** : validée par Yoan le 11 décembre, construction en cours.
+
+**Réponses de Yoan (11 décembre)** :
+1. Voiture portée par la formule : oui, **à revalider après les essais**.
+2. Onglet « Track-days » : tout passe dans l'Agenda.
+3. Calendrier posé sur `evenements.html`.
+4. Étiquettes `stages` et `trackdays`.
+5. Questions pour JB : envoyées telles quelles, tâche n° 15 (mail parti).
 
 Ce qui sert à la fois aux futures pages Stages et Track days, et à l'offre amateur de Coaching. Aucune page, section ni entrée de menu n'est créée ici.
 

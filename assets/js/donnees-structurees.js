@@ -72,6 +72,7 @@
   var FIL = {
     '/academie.html': 'Académie',
     '/paddock/palmares.html': 'Palmarès',
+    '/groupes/karting-groupes.html': 'Karting en groupe',
     '/admin/legal/contact.html': 'Contact',
     '/admin/legal/mentions-legales.html': 'Mentions légales',
     '/admin/legal/confidentialite.html': 'Confidentialité',
@@ -96,14 +97,18 @@
         '@type': 'Event',
         name: (e.type || 'Stage de karting') + (c.nom ? ', ' + c.nom : ''),
         startDate: e.date_event,
+        // Une journée : elle finit le jour où elle commence.
+        endDate: e.date_event,
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: { '@type': 'Place', name: c.nom || 'Circuit de karting',
-          address: { '@type': 'PostalAddress', addressLocality: ville || undefined, addressCountry: 'FR' } },
+          address: { '@type': 'PostalAddress', addressLocality: ville || undefined, addressRegion: c.region || undefined, addressCountry: 'FR' } },
         image: photo ? (/^https?:/.test(photo) ? photo : SITE + '/' + photo.replace(/^\//, '')) : SITE + '/assets/images/karting-enfant-circuit.jpg',
         description: (e.type || 'Stage de karting') + '. Stage encadré par Jean-Baptiste Emeric.',
-        organizer: { '@id': SITE + '/#ecole' },
-        performer: { '@id': SITE + '/#jb' },
+        // En entier, et pas par renvoi @id : le renvoi vise un autre bloc
+        // script, que l'outil de Google ne relie pas toujours (point 12).
+        organizer: { '@type': 'Organization', name: ECOLE.name, url: ECOLE.url },
+        performer: { '@type': 'Person', name: JB.name },
         offers: e.prix > 0 ? {
           '@type': 'Offer', price: Number(e.prix), priceCurrency: 'EUR', url: SITE + '/academie.html#dates',
           availability: places === 0 ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',

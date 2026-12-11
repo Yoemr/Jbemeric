@@ -156,7 +156,7 @@
           '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo', essai ? {} : H)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() }),
     // Les circuits à part : une jointure renvoyait une erreur 400 (index-sb.js).
-    fetch(SB + 'circuits?select=id,nom,photo,photo_credit', H)
+    fetch(SB + 'circuits?select=id,nom,photo,photo_credit,region', H)
       .then(function (r) { return r.ok ? r.json() : [] })
       .catch(function () { return [] }),
     cachees
@@ -164,13 +164,14 @@
     var events = (res[0] || []).filter(function (e) {
       return !/annul|cancel|clos/i.test(e.status || '')
     })
-    var publiques = events.slice()
     ;(res[2] || []).forEach(function (e) { if (e.status === 'Open') { e._cachee = true; events.push(e) } })
     events.sort(function (a, b) { return a.date_event < b.date_event ? -1 : a.date_event > b.date_event ? 1 : 0 })
     var circuits = {}
     ;(res[1] || []).forEach(function (c) { circuits[c.id] = c })
-    // Les dates pour Google (donnees-structurees.js, passe SEO du 11 décembre 2026).
-    if (window.JBE_DONNEES) window.JBE_DONNEES.dates(publiques, circuits)
+    // Les dates pour Google (donnees-structurees.js, passe SEO du 11 décembre
+    // 2026) : seulement celles que la page affiche (référencement point 12).
+    // Une date cachée aux visiteurs n'est pas annoncée.
+    var affichees = []
     var total = 0
     for (var i = 0; i < listes.length; i++) {
       var el = listes[i]
@@ -184,6 +185,7 @@
         } else total += 0.5
         continue
       }
+      pour.forEach(function (e) { if (!e._cachee) affichees.push(e) })
       el.innerHTML = pour.map(function (e) { return carte(e, circuits) }).join('')
       var bloc = el.closest('[data-dates-bloc]')
       if (bloc) bloc.hidden = false
@@ -191,6 +193,7 @@
       total += pour.length
       document.dispatchEvent(new CustomEvent('jbe-dates-chargees'))
     }
+    if (window.JBE_DONNEES) window.JBE_DONNEES.dates(affichees, circuits)
     if (!total) {
       var liens = document.querySelectorAll('[data-si-dates]')
       for (var j = 0; j < liens.length; j++) liens[j].hidden = true

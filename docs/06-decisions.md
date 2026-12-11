@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, périmètre rouvert
+
+### D-245, Le périmètre s'ouvre de nouveau à la voiture, au Coaching, aux Événements et au Paddock
+
+Yoan : « rouvre le périmètre et lance les deux conversations ». `coaching.html`, `evenements.html`, `evenement.html` et `paddock.html` rentrent dans `outil-dev/audit/perimetre.js` : leurs défauts font de nouveau échouer l'audit (5 fautes au moment de la réouverture, toutes dans `track-render.js` et `track.css` : tirets cadratins, trois images manquantes, 49 % de sélecteurs morts). Les pages restent masquées au public jusqu'à leur fin. Découpage validé par Yoan : une conversation « Socle voiture » (dates voiture fournie ou perso, calendrier filtrable, FAQ, avis, questions pour JB), puis « Stages » et « Track days » après validation du socle ; « Page Coaching » continue ; une conversation « Paddock », qui décide d'abord avec « Page Événements » laquelle garde « À la une » et le calendrier.
+
 ## 11 décembre 2026, ancien site hors de Google
 
 ### D-244, L'ancien WordPress n'est plus indexé ; horaires dans les données structurées

@@ -52,6 +52,14 @@ Classées par gain attendu, puis par effort.
 | 19 | **Facebook** : trois ou quatre pages pour JB. En garder une. | moyen | Yoan |
 | 20 | **Fiches périmées** (Dakotabox avec la 206, Yumping, Fréquence Sud avec la Ferrari) : mise à jour ou retrait. | faible | Yoan |
 
+### Suivi des points hors code, 11 décembre 2026 (conversation principale)
+
+- **16, une seule adresse** : en cours. Claude Bureau relève les coordonnées fiche par fiche. LinkedIn : la page affiche deux anciennes adresses de Gémenos ; tâche n° 18 pour JB (donner à Yoan l'accès administrateur). Tripadvisor, Loisirs.fr, Yumping, PagesJaunes : rien de fait à notre connaissance.
+- **17, fiche Google** : fait par Claude Bureau. Lien de réservation vers `academie.html`, quatre publications « Événement » (19, 21, 22 et 23 décembre), quatre photos en attente d'examen. Questions-réponses impossibles (rubrique retirée par Google). Suite automatique : D-253.
+- **18, offices de tourisme et circuits** : pas fait.
+- **19, Facebook** : en cours. Page « JB Emeric Ecole de Pilotage » (code postal 13420 au lieu de 13400, ancien site) et ancienne page « Stage pilotage JB Emeric » (Gémenos) : tâche n° 17 pour JB (accès administrateur à Yoan). Aucune page supprimée ni fusionnée.
+- **20, fiches périmées** : pas fait.
+
 ## Questions pour Yoan
 
 - **A.** Les trois circuits (Trets, Le Rove, Brignoles) sont-ils tous actifs ? Même prix partout (le registre des avoirs porte 290 € à Trets, le site affiche « dès 195 € ») ?

@@ -1064,3 +1064,9 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Photos des dates déjà en ligne : lourdes (1240 × 1753), seules les nouvelles sont réduites.
 - En attente de JB : circuits karting et prix (Trets ?), réponses FAQ (licence, pluie, âge adulte, combinaison).
 
+## Mise à jour du 11 décembre 2026, anciens contenus (D-251)
+
+- Table `docs` : 47 articles de l'ancien blog unblog, rubrique `archives`, 18 visibles. Filtre « Archives » sur le Paddock et la page de tous les articles ; étiquette sur la page d'un article.
+- Forum : les 29 sujets d'avril 2026 cachés, forum vide.
+- Vérifié avec la vraie base dans un navigateur : article affiché (titre, date de 2016, étiquette, paragraphes), filtre Archives (18).
+

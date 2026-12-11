@@ -1,6 +1,6 @@
 # Reprendre sur le site tout ce que JB a écrit ailleurs
 
-**11 décembre 2026. Lancé par Yoan (« on le lance maintenant »). Inventaire fait, questions en cours, rien de transféré.**
+**11 décembre 2026. Lancé par Yoan. Ancien blog unblog repris (D-251) ; en attente des réponses de JB (tâche 16).**
 
 ## 1. Ce que Yoan veut
 
@@ -12,8 +12,8 @@ Tout rassembler sur le nouveau site : anciens forums, dossiers techniques, ancie
 |---|---|---|
 | Blog de l'ancien site (ancien.jbemeric.com, 30 articles, 2018 à 2026) | lisible par l'API WordPress | 29 sur 30 dans la table `docs`, rubrique Articles du Paddock. Manque « Le rallye de Monte Carlo » (2020) |
 | Pages de l'ancien site (une trentaine : circuits, palmarès, vidéos, livre d'or, partenaires, liens, voitures) | lisibles | pages karting redirigées (chantier référencement) ; le reste non repris |
-| Ancien blog `emericjb.unblog.fr` | bloqué par le réseau de cette conversation | non |
-| Page du club sur pilotedudimanche.net | bloquée par le réseau | non |
+| Ancien blog `emericjb.unblog.fr` | le site n'existe plus ; copies archive.org recopiées par Claude Bureau dans un Google Docs privé de Yoan (« Anciens contenus JB, archive.org ») | 47 articles en base, rubrique Archives, 18 publiés (D-251). Pages fixes (Présentation, L'équipe, Palmarès, Nos circuits…) non reprises : matière pour la page de JB et le palmarès |
+| Page du club sur pilotedudimanche.net | le site refuse tout visiteur ; texte recopié dans le même Google Docs | non repris |
 | Anciens forums | **aucun trouvé** sur Google (recherches du 11 décembre) | question à JB (tâche 16) |
 | Dossiers techniques | inconnus | question à JB (tâche 16) |
 
@@ -30,3 +30,18 @@ Tout rassembler sur le nouveau site : anciens forums, dossiers techniques, ancie
 ## 4. Questions
 
 Posées à Yoan une par une, réponses notées ici.
+
+1. Anciens forums : Google, puis JB (tâche 16).
+2. Les 23 copies d'articles du forum : cachées.
+3. Accès aux deux sites : ouvert, mais les deux sont morts ; archive.org par Claude Bureau.
+4. Publication : tout ranger caché, publier une sélection.
+5. Sélection : les quatre groupes proposés, 18 articles.
+
+## 5. Reste à faire
+
+- Réponses de JB (tâche 16) : forums, autres sites, dossiers techniques.
+- « Le rallye de Monte Carlo » (2020), seul article de l'ancien WordPress absent des Articles.
+- Les pages fixes du blog et la page du club : matière pour la page de JB et le palmarès, à décider.
+- Les 22 lignes de `docs` sans adresse, d'avril 2026 : à juger.
+- Les articles des Articles enregistrés en texte brut (sans paragraphes) s'affichent en un seul bloc : à vérifier.
+

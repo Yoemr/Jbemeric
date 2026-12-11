@@ -8,9 +8,21 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ## 11 décembre 2026, publications Google
 
-### D-250, Le site publie chaque date de stage sur la fiche Google
+### D-253, Le site publie chaque date de stage sur la fiche Google
 
 Accord de Yoan après les quatre publications faites à la main par Claude Bureau. Fonction planifiée `publications-google` (4 h 20 UTC, production seulement), travail dans `_publications.js` : chaque date karting ouverte (Open) des 60 prochains jours reçoit une publication « Événement » (titre « Karting enfant, Circuit du Rove », heure de rendez-vous ou 10 h, fin 18 h, bouton Réserver vers `academie.html#dates`) ; une publication du site dont la date a disparu, est complète ou annulée est retirée. Est « du site » tout Événement dont le bouton mène à `jbemeric.com/academie.html`, donc les quatre faites à la main sont reconnues et ne sont pas doublées. Les autres publications ne sont jamais touchées, les passées restent. Aperçu sans écriture : `GET assistant google/publications`. API Google My Business v4 (`localPosts`), même jeton que les horaires. Banc local fait (doublon, retrait, publication étrangère, date passée) ; **l'appel réel n'est essayable qu'en production** : si l'aperçu répond « API non activée », il faut activer « Google My Business API » dans le projet Google Cloud.
+
+## 11 décembre 2026, reprise des anciens contenus
+
+### D-251, L'ancien blog unblog entre dans les Articles, rubrique Archives
+
+Fiche `docs/chantiers/2026-12-11-reprise-anciens-contenus.md`. Yoan veut tout rassembler sur le site. Google ne connaît aucun ancien forum ; question posée à JB (tâche 16). Le blog `emericjb.unblog.fr` n'existe plus : Claude Bureau a recopié ses copies archive.org dans un Google Docs privé de Yoan (archive.org est refusé à Claude Code). 47 articles (2012 à 2018, dont 5 extraits) rangés dans `docs`, rubrique `archives`, date d'origine, adresse d'origine dans `keywords`, tirets cadratins remplacés. Yoan a choisi d'en publier 18 : vie de l'école (Téléthons, Ladies Driver, club Promotion Sport Auto, Franck Martinez), courses de JB en 2013, conseils de pilotage, salaire des moniteurs. Les 29 autres restent cachés (offres et prix de l'époque, Mitjet à vendre, litige d'assurance, extraits). Dans les 18 : anciens blocs de coordonnées retirés (fax, SIRET, Gmail personnel, adresse de Gémenos), ancien fixe remplacé par le portable. Import par une table de passage, supprimée aussitôt. Les 29 sujets du forum, copies des articles du blog, sont cachés.
+
+## 11 décembre 2026, code source propre
+
+### D-250, Les commentaires ne partent plus en ligne
+
+Yoan : dans Chrome, le code source montrait nos commentaires de travail (dates, décisions, noms, échanges). `outil-dev/publication-propre.js`, dernière étape de la construction Netlify (les trois commandes de `netlify.toml`), retire les commentaires des `.html`, `.css` et `.js` servis, et des `<script>` et `<style>` en ligne, sur la copie de construction. Le dépôt garde ses commentaires. Sans dépendance ; hors de Netlify il exige un dossier de copie. Contrôles du 11 décembre sur une copie : arbre TypeScript identique avant et après pour 68 fichiers JS et HTML (contrôle négatif : une lettre changée est vue), 24 feuilles identiques une fois commentaires et blancs retirés, mêmes résultats de `parcours.js` qu'avant nettoyage, 183 Ko retirés. Échec de construction si un fichier JS ne se lit plus.
 
 ## 11 décembre 2026, référencement Google
 
@@ -49,7 +61,7 @@ Constat sur le rapport Search Console : l'ancien sitemap `jbemeric.com/sitemap_i
 
 ## 11 décembre 2026, horaires Google
 
-### D-243, Les dimanches de stage s'ouvrent seuls sur la fiche Google
+### D-252, Les dimanches de stage s'ouvrent seuls sur la fiche Google
 
 Demande de Yoan (relayée de Claude Bureau). Horaires standards de la fiche : lundi à samedi 7 h à 19 h, dimanche fermé. La fonction planifiée `horaires-google` (4 h UTC, production seulement) lit les dates confirmées (Open, Full) des 120 prochains jours, garde les dimanches, et les écrit en horaires exceptionnels aux heures du samedi. Google remplace toute la liste à chaque envoi : elle relit l'existant et renvoie tout ce qui a été saisi à la main (fermetures, fériés). Un jour fermé à la main l'emporte sur un stage. Un dimanche ouvert dont le stage a disparu est retiré. « En préparation » n'ouvre rien. Aperçu sans écriture : `GET assistant google/horaires`. Accès Google commun avec les avis dans `_google.js`.
 

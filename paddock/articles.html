@@ -73,6 +73,7 @@
       <button class="lib-tag active" onclick="artFilter(this,'all')">Tout</button>
       <button class="lib-tag lib-tag-coaching" onclick="artFilter(this,'coaching')">🎯 Coaching</button>
       <button class="lib-tag lib-tag-actu"     onclick="artFilter(this,'actu')">📣 Actualités</button>
+      <button class="lib-tag lib-tag-archives" onclick="artFilter(this,'archives')">📜 Archives</button>
       <button class="lib-tag lib-tag-meca"     onclick="artFilter(this,'meca')">🔧 Mécanique</button>
       <button class="lib-tag lib-tag-regl"     onclick="artFilter(this,'regl')">⚙ Réglages</button>
     </div>
@@ -119,6 +120,7 @@ const CAT_MAP = {
   regl:     { label:'Réglages',   cls:'cat-regl',     icon:'⚙' },
   coaching: { label:'Coaching',   cls:'cat-coaching', icon:'🎯' },
   actu:     { label:'Actualités', cls:'cat-actu',     icon:'📣' },
+  archives: { label:'Archives',   cls:'cat-archives', icon:'📜' },
 }
 
 let _allArticles = []

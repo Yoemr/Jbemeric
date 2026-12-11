@@ -31,6 +31,18 @@
 # Articles fusionnes (fiche reecriture-articles) : l'ancienne adresse
 # renvoie vers l'article qui reprend son sujet. Avant le joker.
 /paddock/articles/le-rallye-de-la-sainte-baume  /paddock/articles/le-rallycircuit  301
+/paddock/articles/archives-2012-telethon-2012-circuit-du-var-jb-emeric-9-decembre-2012  /paddock/articles/telethon-circuit-du-luc  301
+/paddock/articles/archives-2013-telethon-et-sorties-circuit-et-la-competition-en-2-013  /paddock/articles/telethon-circuit-du-luc  301
+/paddock/articles/archives-2015-telethon-2015-sur-le-circuit-du-var-le-dimanche-6-decembre  /paddock/articles/telethon-circuit-du-luc  301
+/paddock/articles/archives-2013-serie-ffsa-v-h-2-013-les-5-6-et-7-avril-circuit-de-dijon  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-historacing-festival-dijon-05-07-avril-2013  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-spa-francorchamp-les-14-15-et-16-juin  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-circuit-du-mans-pour-la-serie-ffsa-v-h-les-5-6-et-7-juillet-le-l-m-sto  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-circuit-paul-ricard-serie-ffsa-v-h-2-013-les-30-31-aout-et-1er-septemb  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2014-nouveau-challenge-pour-jb-emeric  /paddock/articles/mitjet-supertourisme-gt-tour-2014  301
+/paddock/articles/archives-2015-journee-circuit-ladies-driver-09-08-15-le-luc  /paddock/articles/ladies-drivers-day-circuit-du-luc  301
+/paddock/articles/archives-2017-le-salaire-des-moniteurs-de-pilotage-automobile  /paddock/articles/salaire-moniteur-de-pilotage-automobile  301
+/paddock/articles/archives-2018-le-club-promotion-sport-auto  /paddock/articles/club-promotion-sport-auto  301
 /paddock/articles/*  /paddock/article.html                200
 
 # track.html a ete renomme le 9 aout 2026. Le nom ne voulait plus rien

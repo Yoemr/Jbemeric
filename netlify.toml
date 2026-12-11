@@ -232,6 +232,11 @@
 [functions."horaires-google"]
   schedule = "0 4 * * *"
 
+# Une publication « Événement » par date de stage karting ouverte sur la fiche
+# Google (_publications.js), chaque nuit à 4 h 20 UTC.
+[functions."publications-google"]
+  schedule = "20 4 * * *"
+
 # Pages privées : jamais dans les moteurs de recherche (passe SEO du
 # 11 décembre 2026). robots.txt les laisse lisibles pour que ce noindex soit vu.
 [[headers]]

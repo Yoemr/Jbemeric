@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, publications Google
+
+### D-250, Le site publie chaque date de stage sur la fiche Google
+
+Accord de Yoan après les quatre publications faites à la main par Claude Bureau. Fonction planifiée `publications-google` (4 h 20 UTC, production seulement), travail dans `_publications.js` : chaque date karting ouverte (Open) des 60 prochains jours reçoit une publication « Événement » (titre « Karting enfant, Circuit du Rove », heure de rendez-vous ou 10 h, fin 18 h, bouton Réserver vers `academie.html#dates`) ; une publication du site dont la date a disparu, est complète ou annulée est retirée. Est « du site » tout Événement dont le bouton mène à `jbemeric.com/academie.html`, donc les quatre faites à la main sont reconnues et ne sont pas doublées. Les autres publications ne sont jamais touchées, les passées restent. Aperçu sans écriture : `GET assistant google/publications`. API Google My Business v4 (`localPosts`), même jeton que les horaires. Banc local fait (doublon, retrait, publication étrangère, date passée) ; **l'appel réel n'est essayable qu'en production** : si l'aperçu répond « API non activée », il faut activer « Google My Business API » dans le projet Google Cloud.
+
 ## 11 décembre 2026, référencement Google
 
 ### D-249, Référencement : anciennes adresses en 301, titres karting verrouillés, dates écrites dans le HTML

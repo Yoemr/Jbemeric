@@ -928,6 +928,9 @@ exports.handler = async (event) => {
     if (p[0] === 'codes' && !p[1] && m === 'POST') return await creerCodeMain(corps)
     // Horaires Google des dimanches de stage : GET montre, POST envoie (_horaires.js).
     if (p[0] === 'google' && p[1] === 'horaires' && (m === 'GET' || m === 'POST')) return B.reponse(200, await require('./_horaires').synchroniser(m === 'POST'))
+    // Les publications « Événement » de la fiche Google (11 décembre 2026) :
+    // GET montre ce qui serait publié ou retiré, POST le fait.
+    if (p[0] === 'google' && p[1] === 'publications' && (m === 'GET' || m === 'POST')) return B.reponse(200, await require('./_publications').synchroniser(m === 'POST'))
     if (p[0] === 'ecran' && p[1] === 'geste' && m === 'POST') return await ecranGeste(corps)
     if (p[0] === 'ecran' && p[1] && m === 'GET') return await ecranLire(p[1], q)
     return rep(404, { erreur: 'Action inconnue.' })

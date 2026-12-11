@@ -66,6 +66,16 @@
     delete item.subs
   })
 
+  // ── Les pages masquées ne sont plus écrites (11 décembre 2026) ────
+  // theme.css décide toujours ; ROUTES.masquee() le lui demande. Une entrée
+  // qui mène à l'ancien site reste.
+  if (R.masquee) {
+    NAV_ITEMS = NAV_ITEMS.filter(function (item) { return item.ancien || !R.masquee(item.key) })
+    NAV_ITEMS.forEach(function (item) {
+      if (item.subs) item.subs = item.subs.filter(function (s) { return !R.masquee(s.route) })
+    })
+  }
+
   // ── Clé de route : c'est elle qui masque une entrée ──────────────
   // Une entrée dont la page est masquée disparaît par la règle de la
   // section 5 de theme.css. Rien n'est filtré ici, pour qu'il n'existe

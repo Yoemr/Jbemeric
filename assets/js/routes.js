@@ -85,6 +85,22 @@
     'evenements': '/calendrier/',
     'paddock':    '/blog/',
   }
+  // Une page masquée par la section 5 de theme.css : le menu et le pied de
+  // page n'écrivent plus ses liens (11 décembre 2026, référencement point 9).
+  // Cachés par le style, ils restaient lus par Google, une vingtaine par page,
+  // vers des pages en noindex. La décision reste dans theme.css, seul endroit :
+  // on demande au navigateur si un lien de cette clé y serait caché.
+  var _masquees = {}
+  ROUTES.masquee = function (k) {
+    if (!k || !document.body || !window.getComputedStyle) return false
+    if (k in _masquees) return _masquees[k]
+    var t = document.createElement('a')
+    t.setAttribute('data-route', k)
+    document.body.appendChild(t)
+    var m = getComputedStyle(t).display === 'none'
+    document.body.removeChild(t)
+    return (_masquees[k] = m)
+  }
   ROUTES.ancien = function (k) { return ANCIEN[k] ? ROUTES.ANCIEN_SITE + ANCIEN[k] : null }
   // Le lien d'une clé : la page neuve, ou l'ancien site avec sa flèche.
   // attr remplace data-route : une entrée qui mène à l'ancien site ne doit

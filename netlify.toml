@@ -125,6 +125,73 @@
   for = "/maquettes.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+# Les memes pages sous leur adresse courte, que Netlify sert aussi sans
+# le .html (11 decembre 2026, fiche referencement point 10). Sans ces
+# blocs, /coaching ou /paddock repondaient sans noindex.
+[[headers]]
+  for = "/academie/competition-karting"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/coaching"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/evenement"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/events"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/paddock"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/paddock/articles"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/paddock/article"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/courses-karting"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/academie/competition"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/maquettes"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/login"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/dashboard"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/gestion"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/mot-de-passe-oublie"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/signup"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/compte"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 # ── Pages de connexion et d'administration : jamais dans les moteurs ──
 # Les pages légales et le contact restent indexables, d'où une ligne par page.

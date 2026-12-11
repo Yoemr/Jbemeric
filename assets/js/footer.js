@@ -11,8 +11,12 @@
   // de la section 5 de theme.css, sans que ce fichier ait à le savoir.
   // lien() : une page masquée qui a un équivalent sur l'ancien WordPress y
   // mène, avec sa flèche (routes.js, 29 novembre 2026).
+  // Un lien vers une page masquée n'est plus écrit (11 décembre 2026) :
+  // theme.css décide, ROUTES.masquee() le lui demande.
+  function seul(k, html) { return (R.masquee && R.masquee(k)) ? '' : html }
   function lien(k, label) {
     var l = R.lien ? R.lien(k, label) : { href: R[k], label: label, attr: ' data-route="' + k + '"' }
+    if (!l.ancien && R.masquee && R.masquee(k)) return ''
     return '<a' + l.attr + ' href="' + l.href + '">' + l.label + '</a>'
   }
 
@@ -37,7 +41,7 @@
       '<div class="ft-col-title">Navigation</div>' +
       '<a href="' + R.index + '">Accueil</a>' +
       '<a href="' + R.academie + '">Académie</a>' +
-      '<a data-route="courses" href="' + R.courses + '">Courses de karting</a>' +
+      seul('courses', '<a data-route="courses" href="' + R.courses + '">Courses de karting</a>') +
       '<a href="' + R.palmares + '">Palmarès</a>' +
       lien('coaching', 'Coaching') +
       lien('evenements', 'Événements') +
@@ -49,11 +53,11 @@
       '<div class="ft-col-title">Karting</div>' +
       '<a href="' + R.academie + '#enfant' + '">Stage de karting enfant</a>' +
       '<a href="' + R.academie + '#adulte' + '">Stage de karting adulte</a>' +
-      '<a data-route="competitionKarting" href="' + R.competitionKarting + '">Compétition karting</a>' +
-      '<a data-route="groupes" href="' + R.groupes + '#entreprises' + '">Karting entreprises et CE</a>' +
-      '<a data-route="groupes" href="' + R.groupes + '#colonies' + '">Karting colonies</a>' +
-      '<a data-route="competition" href="' + R.competition + '">Vers la Compétition</a>' +
-      '<a data-route="coaching" href="' + R.coaching + '">Coaching vidéo</a>' +
+      seul('competitionKarting', '<a data-route="competitionKarting" href="' + R.competitionKarting + '">Compétition karting</a>') +
+      seul('groupes', '<a data-route="groupes" href="' + R.groupes + '#entreprises' + '">Karting entreprises et CE</a>') +
+      seul('groupes', '<a data-route="groupes" href="' + R.groupes + '#colonies' + '">Karting colonies</a>') +
+      seul('competition', '<a data-route="competition" href="' + R.competition + '">Vers la Compétition</a>') +
+      seul('coaching', '<a data-route="coaching" href="' + R.coaching + '">Coaching vidéo</a>') +
     '</div>' +
 
     // Contact

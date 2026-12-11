@@ -56,9 +56,9 @@ Classées par gain attendu, puis par effort.
 
 - **16, une seule adresse** : en cours. Claude Bureau relève les coordonnées fiche par fiche. LinkedIn : la page affiche deux anciennes adresses de Gémenos ; tâche n° 18 pour JB (donner à Yoan l'accès administrateur). Tripadvisor, Loisirs.fr, Yumping, PagesJaunes : rien de fait à notre connaissance.
 - **17, fiche Google** : fait par Claude Bureau. Lien de réservation vers `academie.html`, quatre publications « Événement » (19, 21, 22 et 23 décembre), quatre photos en attente d'examen. Questions-réponses impossibles (rubrique retirée par Google). Suite automatique : D-253.
-- **18, offices de tourisme et circuits** : pas fait.
+- **18, offices de tourisme et circuits** : fait pour les offices le 11 décembre (mails de Yoan, JB en copie) : Office de tourisme du Pays d'Aubagne, Provence Verte (circuit Jean Vial à Brignoles), Région Sud (fiche Apidae). Réponses attendues sur le Gmail de JB. Circuits volontairement pas sollicités : idée de partenariat (lien dans chaque sens) proposée à JB, à discuter entre eux.
 - **19, Facebook** : en cours. Page « JB Emeric Ecole de Pilotage » (code postal 13420 au lieu de 13400, ancien site) et ancienne page « Stage pilotage JB Emeric » (Gémenos) : tâche n° 17 pour JB (accès administrateur à Yoan). Aucune page supprimée ni fusionnée.
-- **20, fiches périmées** : pas fait.
+- **20, fiches périmées** : en cours. Fréquence Sud : demande de mise à jour ou de retrait envoyée le 11 décembre au nom de JB (réponse sur son Gmail). Dakotabox, Smartbox, GoToTheGrid : rien trouvé dans les mails, à faire.
 
 ## Questions pour Yoan
 

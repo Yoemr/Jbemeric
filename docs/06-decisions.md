@@ -55,7 +55,7 @@ Constat sur le rapport Search Console : l'ancien sitemap `jbemeric.com/sitemap_i
 
 ## 11 décembre 2026, horaires Google
 
-### D-243, Les dimanches de stage s'ouvrent seuls sur la fiche Google
+### D-252, Les dimanches de stage s'ouvrent seuls sur la fiche Google
 
 Demande de Yoan (relayée de Claude Bureau). Horaires standards de la fiche : lundi à samedi 7 h à 19 h, dimanche fermé. La fonction planifiée `horaires-google` (4 h UTC, production seulement) lit les dates confirmées (Open, Full) des 120 prochains jours, garde les dimanches, et les écrit en horaires exceptionnels aux heures du samedi. Google remplace toute la liste à chaque envoi : elle relit l'existant et renvoie tout ce qui a été saisi à la main (fermetures, fériés). Un jour fermé à la main l'emporte sur un stage. Un dimanche ouvert dont le stage a disparu est retiré. « En préparation » n'ouvre rien. Aperçu sans écriture : `GET assistant google/horaires`. Accès Google commun avec les avis dans `_google.js`.
 

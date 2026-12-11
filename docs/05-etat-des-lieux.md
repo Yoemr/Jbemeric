@@ -1034,3 +1034,12 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Vérifié en local : deux mails sur trois inscriptions (deux enfants d'une même famille, un mail), marque posée en production et pas en essai ; PDF rendu et relu en image ; pièce jointe sur le bon acheté et le bon de JB, aucune sur l'avoir.
 - **Banc `outil-dev/boutique.js` : 10 scénarios en échec, avant comme après ce chantier** (même nombre avec le travail mis de côté). La fausse base répond « date plus ouverte » : le banc n'a pas suivi les changements de la boutique (codes, statuts). À reprendre.
 - Pas encore sur jbemeric.com.
+
+## Mise à jour du 11 décembre 2026, Paddock (D-247)
+
+- `paddock.html` : une lue dans la base (événements, forum, vidéos de la chaîne), agenda écrit à la main et pavé « En chiffres » retirés, description Google corrigée. Toujours masquée.
+- Forum : fonction `forum.js`, fenêtre « Nouveau sujet », réponses, tout texte de visiteur échappé. Les discussions ne s'ouvraient pas (guillemets cassés dans le clic) : corrigé.
+- Base : `forum_replies.visible`, lecture publique des réponses visibles, droits de JB (lire, masquer, effacer), écriture directe retirée. Appliqué.
+- Gestion : onglets Forum et Réponses (`gestion-forum.js`).
+- Vérifié : fonction sur fausse base (piège, lien, nom réservé, sujet absent, JB connecté) ; page dans un navigateur (une, forum, envoi, réponse) ; contrôle négatif de l'échappement fait. Audit : 5 fautes, toutes antérieures (`track-render.js`, `track.css`, images). Parcours : 7 échecs, antérieurs (accueil, page Événements).
+- **Ouvert** : les 29 sujets d'avril 2026 du forum (Challenge, BMW HTCC, tirets cadratins dans les titres), en attente de Yoan.

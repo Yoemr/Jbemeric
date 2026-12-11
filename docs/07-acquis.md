@@ -300,6 +300,10 @@ Sur le site d'essai, la variable `URL_SITE` vaut `ancien.jbemeric.com` : le prem
 
 Seul `essai--jbemeric-site.netlify.app` est joignable depuis l'environnement de Claude (`espace-compte--…` refusé par le relais). Pour essayer un travail de `espace-compte`, le fusionner dans `essai` et pousser `essai` (gratuit).
 
+### 2.42 Un faux identifiant qui en contient un autre
+
+Banc du forum, 11 décembre 2026 : la fausse base reconnaissait le sujet par `url.includes('aaaaaaaa')`, et l'identifiant « inconnu » `bbbbbbbb-aaaa-…-aaaaaaaaaaaa` le contenait. Le cas « sujet absent » passait pour présent. Comparer l'identifiant entier (`endsWith('eq.' + id)`).
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

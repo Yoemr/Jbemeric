@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, Paddock
+
+### D-247, Le Paddock garde sa une ; forum ouvert à tous ; vidéos de la chaîne
+
+Fiche `docs/chantiers/2026-12-11-paddock.md`. Yoan : Paddock et Événements montrent tous deux « À la une », d'un seul code (écrit par le chantier Événements), avec un habillage différent ; « le paddock est un hub social ». En attendant ce module, `paddock-une.js` lit la base comme `dates.js` (à venir, ni annulé ni clos, circuits à part : la jointure rendait une erreur 400 et la une n'avait jamais rien affiché). Retirés : l'agenda écrit à la main, le pavé « En chiffres », la BMW 325i HTCC de la une. Forum ouvert à tous sans compte (« c'est l'intérêt ») : écriture par la fonction `forum` (clé de service, champ piège, liens refusés, nom « JB EMERIC » réservé à JB connecté, qui reçoit l'étoile), plus d'écriture directe en base ; JB retire un sujet ou une réponse depuis la gestion (onglets Forum et Réponses). Vidéos : `videos-youtube?tout=1`, toute la chaîne. Menu Paddock : « Calendrier 2026 » devient « À la une ».
+
 ## 11 décembre 2026, mails aux familles et bon cadeau en PDF
 
 ### D-246, Rappel la veille, avis le lendemain, bon cadeau joint en PDF

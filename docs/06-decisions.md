@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, un seul mail par jour pour JB
+
+### D-255, Les tâches de Yoan arrivent dans le mail du soir
+
+Yoan : « mon père reçoit trop de mails ». Une tâche créée (`_taches.js`) n'envoie plus de mail à JB ; ses nouvelles tâches du jour sont listées dans le mail du soir (`resume-quotidien.js`, 18 h à Gémenos), avec le nombre de celles qui attendent encore et le rappel « écrivez : mes tâches ». Sur le site d'essai, Yoan reçoit encore un mail par tâche. Essayé avec des données fictives : deux tâches du jour listées, une ancienne comptée ; aucune tâche nouvelle et rien d'autre, aucun mail.
+
 ## 11 décembre 2026, réécriture des articles
 
 ### D-254, Une adresse par article, une nouvelle page d'article, un pilote

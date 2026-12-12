@@ -32,12 +32,13 @@ window.JBEMERIC_DATA = {
   /* ── RÉSEAUX SOCIAUX ──────────────────────────────────────────── */
   reseaux: {
     youtube:   { handle: '@jbemeric',               id: 'UCMTQjYff8llakx2twVNH2SA', abonnes: '~10 000' },
-    tiktok:    { handle: '@stagepilotagejbemeric',  abonnes: '~2 000' },
+    tiktok:    { handle: '@stagepilotagejbemeric',  url: 'https://www.tiktok.com/@stagepilotagejbemeric', abonnes: '~2 000' },
+    // Les deux pages Facebook de JB (docs/audit-plateformes.md, section 3).
     facebook:  [
       { nom: 'JB EMERIC Since 1989',              url: 'https://www.facebook.com/JBEMERIC.Since1989', abonnes: '~1 600' },
-      { nom: 'JB Emeric Stage de Pilotage',        url: 'https://www.facebook.com/pg/JBEMERIC.Since1989', abonnes: '~4 500' }
+      { nom: 'Stage pilotage JB Emeric | Gémenos', url: 'https://www.facebook.com/JBEmeric', abonnes: '~4 500' }
     ],
-    instagram: { handle: '@jbemeric.ecoledepilotage', abonnes: '~800' },
+    instagram: { handle: '@jbemeric.ecoledepilotage', url: 'https://www.instagram.com/jbemeric.ecoledepilotage/', abonnes: '~800' },
     linkedin:  { url: 'https://www.linkedin.com/in/jbemeric/', relations: '~1 500' },
     vimeo:     { url: 'https://vimeo.com/jbemeric' },
     tripadvisor: { url: 'https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html', id: 12031338 },
@@ -135,7 +136,7 @@ window.JBEMERIC_DATA = {
         'assets/images/palmares/presse/1987-salon-voit-course.jpg',
         'assets/images/palmares/presse/1987-1988-articles.jpg'
       ],
-      anecdote: 'Résultats remarqués par la presse régionale et nationale, sponsor La Marseillaise.'
+      anecdote: 'L\'Équipe annonce sa victoire au Volant Palmyr-Lédenon, dernier de la saison 1987.'
     },
     {
       annee: 1988,
@@ -169,7 +170,7 @@ window.JBEMERIC_DATA = {
         { texte: 'Un pilote à suivre', source: 'Presse nationale' },
         { texte: 'JB Emeric à l\'ombre des dieux', source: 'Échappement Magazine' }
       ],
-      anecdote: 'Presse compare JB à Alain Prost ("Prost roi du karting et JB Emeric dernier volant"). Diplôme Marlboro remis en fin de saison.'
+      anecdote: 'Diplôme Marlboro remis en fin de saison.'
     },
     {
       annee: 1989,

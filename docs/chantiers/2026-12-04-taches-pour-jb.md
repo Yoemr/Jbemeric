@@ -59,3 +59,9 @@ Accord de Yoan. Norme MCP Apps, d'après la documentation officielle d'OpenAI (`
 Yoan : « mes tâches », JB risque de ne jamais l'écrire ; ChatGPT doit vérifier la liste après le premier message. Deux outils séparés, comme le recommande OpenAI : `taches_en_attente` (vérification, rien d'affiché) et `afficher_taches` (la carte). Consigne : au premier message, vérifier ; s'il y a des tâches, le dire, afficher la carte, puis répondre. Filet de sécurité : tant qu'il reste une tâche à faire ou reportée, chaque réponse d'un autre outil porte une note qui rappelle à l'assistant de le dire une fois. Vérifié sur le site d'essai : note présente avec une tâche, absente sans (contrôle négatif). Risque : ChatGPT peut traiter cette note comme une instruction suspecte (vu le 3 décembre pour les descriptions d'outils) ; à observer.
 
 Couleurs : ChatGPT ne laisse pas changer l'apparence d'une conversation. Seule la carte des tâches est aux couleurs du site (bleu nuit, jaune, Bebas Neue et Outfit, logo), avec l'autorisation de charger le logo et les polices (`_meta.ui.csp.resourceDomains`).
+
+
+## 12 décembre 2026 : numérotation et mails
+
+- Numéro de liste 1 à n, recalculé quand une tâche est faite ; l'identifiant reste interne (`docs/07-acquis.md`).
+- Plus de mail à JB à chaque tâche : ses nouvelles tâches sont dans son mail du soir (D-255). Mails de suivi à Yoan : « [Tâche JB] faite : titre (il en reste N) ».

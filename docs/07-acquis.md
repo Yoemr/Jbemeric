@@ -469,3 +469,7 @@ Les trois derniers ont besoin du serveur local, `node outil-dev/dev-server.js`.
 ### Commentaires retirés à la construction (11 décembre 2026)
 
 Les commentaires du dépôt ne sont plus servis : `outil-dev/publication-propre.js` les retire pendant la construction Netlify. Conséquence : « Afficher le code source » sur jbemeric.com ne montre plus de commentaire, et un écart entre le dépôt et le site en ligne sur ce point est normal. Pour vérifier le nettoyage : copier le dépôt, lancer le script sur la copie, servir la copie (`PORT=3100 node outil-dev/dev-server.js` depuis la copie) et passer `JBE_BASE=http://localhost:3100 node outil-dev/parcours.js`. Le texte visible (noms dans les avis, palmarès) n'est pas concerné.
+
+### Tâches de JB : parler en numéro de liste, jamais en identifiant (12 décembre 2026)
+
+Demande de Yoan : les tâches de JB se désignent par leur rang dans la liste de ce qui reste à faire, 1 à n dans l'ordre d'arrivée, et ce rang bouge quand JB en termine une. L'identifiant de la table `taches_jb` (14, 17…) reste interne : il sert aux appels (`POST /taches/{id}`), il ne s'écrit jamais à Yoan ni à JB. Le rang est calculé par `enAttente()` dans `netlify/functions/_taches.js` (champ `numero`, servi par `GET /taches` de l'assistant). Une tâche se crée sans mail à JB : elle part dans son mail du soir (D-255).

@@ -83,7 +83,7 @@ function remplir(html, events, circuits) {
     var debutContenu = m.index + m[0].length
     morceaux.push(html.slice(dernier, debutContenu),
       '\n      <!-- Écrit par outil-dev/dates-html.js à la mise en ligne, redessiné par dates.js -->\n      ' +
-      choix.map(function (e) { return C.carte(e, circuits) }).join('\n      ') + '\n    ')
+      C.liste(choix, circuits, attr(m[0], 'data-dates-vue')) + '\n    ')
     dernier = fin
     re.lastIndex = fin
   }
@@ -98,7 +98,7 @@ function remplir(html, events, circuits) {
 
 var auj = new Date().toISOString().slice(0, 10)
 Promise.all([
-  lire('events?visible_site=eq.true&date_event=gte.' + auj + '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo'),
+  lire('events?visible_site=eq.true&or=(date_event.gte.' + auj + ',date_fin.gte.' + auj + ')&order=date_event.asc&limit=60&select=' + C.COLONNES),
   lire('circuits?select=id,nom,photo,photo_credit,region'),
 ]).then(function (res) {
   // Même tri que dates.js : une date annulée ou close n'est jamais montrée.

@@ -169,7 +169,7 @@
       })
     } else if (bouton) {
       // Le script n'a pas été chargé. Plutôt qu'un bouton mort, la liste.
-      bouton.addEventListener('click', function () { location.href = 'evenements.html#sessions' })
+      bouton.addEventListener('click', function () { location.href = 'evenements.html#une' })
     }
   }
 

@@ -987,6 +987,7 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Pages publiques karting : Académie (enfant `#enfant`, adulte `#adulte`), Compétition karting (`academie/competition-karting.html`, sur devis), Groupes (`groupes/karting-groupes.html`, `#entreprises`, `#colonies`). Fiche `docs/chantiers/2026-11-30-pages-karting-trois-parcours.md`.
 - Archivées dans `old/` : karting enfant, karting entreprise, karting colonie. Leurs adresses renvoient vers les ancres.
 - `PAGE_ALIASES` : `competition-karting` lit `karting`, `karting-groupes` lit `karting-entreprise`.
+- **12 décembre 2026 (D-257)** : Compétition karting refaite et réaffichée ; elle ne lit plus `karting` (alias retiré). `assets/css/karting.css` ne sert plus qu'à `courses-karting.html` (masquée) et aux pages de `old/`.
 
 **3 décembre 2026, menu agrandi** (demande de JB, mesure raisonnable selon Yoan) : onglets en 12 px et 80 % d'opacité (10 px et 55 % avant), 11 px entre 700 et 1199 px de large ; bouton de connexion en 11 px. Défaut antérieur relevé, non corrigé : entre 700 et 1000 px environ (tablette), le bouton « Se connecter » sort de l'écran à droite (mesuré avant et après le changement : 947 px pour un écran de 768).
 
@@ -1053,6 +1054,7 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Page Contact : cadre de devis de groupe pour les sujets Entreprise et Colonie (`contact-form.js`).
 - Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
 - FAQ : dix questions, tag `groupes` en base (éditables dans le tableau de bord), filet dans le HTML. Avis : bloc Google de l'Académie (règle karting).
+- Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.
 - Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.
 
 ## Mise à jour du 11 décembre 2026, référencement Google (D-249)

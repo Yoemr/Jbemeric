@@ -42,6 +42,7 @@ h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95
 .detail{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;padding:20px 18px 22px 94px}
 .detail p{margin:0;font-family:Barlow,sans-serif;font-size:17px;line-height:1.55;color:#cfcfd6}
 .detail .prix{font-family:'JetBrains Mono';font-weight:700;font-size:30px;text-align:right}
+.detail .prix .duo{display:flex;gap:26px;justify-content:flex-end}.detail .prix .duo>span{display:flex;flex-direction:column;align-items:flex-end}
 .detail .prix small{display:block;font-size:10px;font-weight:400;letter-spacing:1.5px;color:#8a8a93;margin-top:4px}
 .btn{display:inline-block;background:var(--y);color:var(--k);font-family:Unbounded;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:15px 26px;text-decoration:none;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);padding-right:36px}
 /* écran 2 */
@@ -112,7 +113,13 @@ h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95
 .pf-chiffres div{display:flex;flex-direction:column;gap:4px}
 .pf-chiffres b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:54px;line-height:.9;color:#FFCF00}
 .pf-chiffres span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.6);text-transform:uppercase}
-.pf-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pf-grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.pf-ecurie{position:relative;margin:0;border:1px solid rgba(255,207,0,.35);overflow:hidden;min-height:420px}
+.pf-ecurie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:contrast(1.05)}
+.pf-ecurie figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 18px;background:linear-gradient(transparent,rgba(4,6,15,.92));display:flex;flex-direction:column;gap:6px}
+.pf-ecurie b{font-family:'Bebas Neue';font-weight:400;font-size:30px;color:#fff;line-height:1}
+.pf-ecurie span{font-family:'DM Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#FFCF00}
+.arch-titre{margin:0;font-family:'DM Mono';font-size:13px;letter-spacing:1px;line-height:1.6;color:#FFCF00;border-top:1px solid rgba(255,207,0,.25);padding-top:14px}
 .pf-carte{background:#0a1128;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
 .pf-photo{position:relative;height:200px;background:#070b1a;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,.08)}
 .pf-photo:before{content:"";position:absolute;left:0;top:0;border-top:26px solid #FFCF00;border-right:26px solid transparent}
@@ -232,9 +239,9 @@ h1{font-size:40px}
 </div>
 <div class="tour mono" id="tour">
 <div class="tete"><span><i>●</i> PROGRAMMES</span><span>CLIQUEZ POUR LE DÉTAIL</span></div>
-<div class="ligne" data-i="0"><span class="pos" style="color:var(--y)">P1</span><span class="secteur" style="background:#a970ff"></span><span class="nom">Team et kart fournis</span><span class="etat" style="color:#a970ff">HAUT NIVEAU</span></div>
+<div class="ligne on" data-i="0"><span class="pos" style="color:var(--y)">P1</span><span class="secteur" style="background:#a970ff"></span><span class="nom">Team et kart fournis</span><span class="etat" style="color:#a970ff">HAUT NIVEAU</span></div>
 <div class="ligne" data-i="1"><span class="pos">P2</span><span class="secteur" style="background:#3ddc84"></span><span class="nom">Accompagnement en course</span><span class="etat" style="color:#3ddc84">AVEC SON KART</span></div>
-<div class="ligne on" data-i="2"><span class="pos">P3</span><span class="secteur" style="background:var(--y)"></span><span class="nom">Préparation à la compétition</span><span class="etat" style="color:var(--y)">1RE SAISON</span></div>
+<div class="ligne" data-i="2"><span class="pos">P3</span><span class="secteur" style="background:var(--y)"></span><span class="nom">Préparation à la compétition</span><span class="etat" style="color:var(--y)">1RE SAISON</span></div>
 <div class="ligne" data-i="3"><span class="pos">P4</span><span class="secteur" style="background:#fff"></span><span class="nom">Séance de coaching avec JB</span><span class="etat" style="color:#fff">COACHING</span></div>
 <div class="detail" id="detail"></div>
 </div>
@@ -247,6 +254,7 @@ h1{font-size:40px}
 <div class="arch-an">1986</div>
 <h2 class="pal-t">Tout a commencé <span style="color:#FFCF00">en kart</span></h2>
 <p class="pal-p">En 1986, Jean-Baptiste Emeric gagne en karting National 1. Il prend le départ du Grand Prix de Nice au milieu de 140 pilotes, et se bat à Ganges avec Sandrine Nahon, qu'il retrouvera en finale du Volant Palmyr. La même année, il obtient son diplôme de pilote à l'école AVIA de La Châtre.</p>
+<p class="arch-titre">Pilote automobile depuis 1986, stages depuis 1989, titulaire du BPJEPS Sport Automobile et Karting.</p>
 <div class="jb-cit"><p>« Jean-Baptiste, c'est l'amour de la course automobile qu'il sait communiquer à tous, la volonté de progresser. »</p><span>PRÉSENTATION OFFICIELLE JB EMERIC</span></div>
 </div>
 <div class="arch-col" aria-label="Archives de 1986">
@@ -274,6 +282,7 @@ h1{font-size:40px}
 <div class="route-in">
 <div class="pal-tete" style="border:0;padding:0;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:12px"><span class="pal-k">TRANSMISSION</span><h2 class="pal-t" style="font-size:50px">Ils ont été formés <span style="color:#FFCF00">par JB</span></h2></div><a class="lien-fort" href="#">Tous les pilotes, page Palmarès →</a></div>
 <div class="pf-grille">
+<figure class="pf-ecurie"><img src="ecurie-hommell.jpg" alt="Une monoplace de l'équipe devant le panneau J.B Emeric, agent Hommell, équipe de courses"><figcaption><b>L'écurie JB Emeric</b><span>Agent Hommell · équipe de courses</span></figcaption></figure>
 <article class="pf-carte">
 <div class="pf-photo"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
 <div class="pf-corps">
@@ -321,10 +330,10 @@ h1{font-size:40px}
 var D=[
  {t:"Vous voulez courir à haut niveau, sans avoir de kart ni d'équipe. JB vous trouve un team et un kart, et vous suit toute la saison.",p:"SUR DOSSIER",s:"CHAMPIONNATS À CONFIRMER PAR JB",b:"Présenter son dossier"},
  {t:"Vous avez déjà votre kart. JB vient avec vous le jour de la course : il regarde vos trajectoires, vous aide pour les réglages et fait le point après chaque session.",p:"SUR DEVIS",s:"JOURNÉE · WEEK-END · SAISON",b:"Demander un devis"},
- {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"1 500 €",s:"L'ANNÉE · À CONFIRMER PAR JB",b:"Demander un devis"},
- {t:"Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session. En kart 2 temps, la licence FFSA à la journée est en plus (32 €).",p:"290 €",s:"KART 4 TEMPS · 540 € EN 2 TEMPS",b:"Réserver une séance"}]
-function voir(i){document.querySelectorAll('.ligne').forEach(function(l){l.classList.toggle('on',+l.dataset.i===i)});var d=D[i];document.getElementById('detail').innerHTML='<p>'+d.t+'</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="prix">'+d.p+'<small>'+d.s+'</small></div><a class="btn" href="#">'+d.b+'</a></div>'}
-document.querySelectorAll('.ligne').forEach(function(l){l.onclick=function(){voir(+l.dataset.i)}});voir(2)
+ {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"SUR DEVIS",s:"PROGRAMME À L'ANNÉE",b:"Demander un devis"},
+ {t:"Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session.",p:'<span class="duo"><span>340 €<small>KART 4 TEMPS</small></span><span>540 €<small>KART 2 TEMPS · + LICENCE 32 €</small></span></span>',s:"",b:"Réserver une séance"}]
+function voir(i){document.querySelectorAll('.ligne').forEach(function(l){l.classList.toggle('on',+l.dataset.i===i)});var d=D[i];document.getElementById('detail').innerHTML='<p>'+d.t+'</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="prix">'+d.p+(d.s?'<small>'+d.s+'</small>':'')+'</div><a class="btn" href="#">'+d.b+'</a></div>'}
+document.querySelectorAll('.ligne').forEach(function(l){l.onclick=function(){voir(+l.dataset.i)}});voir(0)
 </script>
 </body>
 </html>

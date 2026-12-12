@@ -100,6 +100,8 @@
       <div id="une-cal-list">
         <div class="nl-cal-row" style="color:rgba(255,255,255,.3);font-family:'DM Mono';font-size:10px">Chargement...</div>
       </div>
+      <!-- La dernière publication, tous réseaux confondus (paddock-reseaux.js) -->
+      <div id="une-reseau" hidden></div>
       <a href="evenements.html" style="font-family:'DM Mono';font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,207,0,.5);text-decoration:none;margin-top:auto">Tous les événements →</a>
     </div>
 
@@ -109,6 +111,7 @@
   <div class="nl-anchors">
     <a class="nl-anchor" href="#forum">🔧 Forum technique</a>
     <a class="nl-anchor" href="#media">📹 Vidéos</a>
+    <a class="nl-anchor" href="#reseaux">📱 Réseaux</a>
     <a class="nl-anchor" href="evenements.html">📅 Événements</a>
     <a class="nl-anchor" href="#palmares">🏆 Palmarès</a>
     <a class="nl-anchor" href="#blog">📁 Bibliothèque</a>
@@ -256,6 +259,18 @@
   </div>
 </div>
 
+<!-- ═══ RÉSEAUX ══════════════════════════════════════════
+     Fiche docs/chantiers/2026-12-12-paddock-reseaux.md. Une carte par
+     compte (site-data.js), et ses dernières publications dès que le compte
+     est branché (fonction reseaux). -->
+<div class="section s-dark" id="reseaux">
+  <div class="sec-head">
+    <div><div class="kd">Réseaux sociaux</div><div class="td">Suivre <em>JB</em></div></div>
+  </div>
+  <div class="rs-grille" id="rs-grille"></div>
+  <div class="rs-fil" id="rs-fil" hidden></div>
+</div>
+
 <!-- ═══ CTA ══════════════════════════════════════════════ -->
 <div style="background:linear-gradient(135deg,#F5D061,#C8860A);padding:clamp(28px,4vw,48px) clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
   <div>
@@ -334,6 +349,7 @@
 <script src="assets/js/footer.js"></script>
 <script type="module" src="assets/js/paddock-une.js"></script>
 <script type="module" src="assets/js/paddock-modules.js"></script>
+<script src="assets/js/paddock-reseaux.js" defer></script>
 
 <script id="jbe-content-cache" type="application/json">{}</script>
 </body>

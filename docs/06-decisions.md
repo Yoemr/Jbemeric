@@ -6,6 +6,12 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 12 décembre 2026, Compétition karting refaite
+
+### D-257, La page Compétition karting est refaite et réaffichée, offres à confirmer par JB
+
+Yoan : « cette page peut passer en ligne, il restera à valider avec mon père les offres ». Nouvelle page `academie/competition-karting.html` tirée de l'aperçu validé : écran de départ avec la tour des programmes (P1 team et kart fournis, présélectionné ; P2 accompagnement en course ; P3 préparation, sur devis ; P4 séance de coaching, 340 € en 4 temps et 540 € en 2 temps plus licence 32 €), la section sur JB (karting 1986, BPJEPS, tracé jusqu'à la F3), « Ils ont été formés par JB » (trois pilotes et la photo de l'écurie Hommell), puis le devis. Styles dans `competition-karting.css`, rangés sous `.ck` ; tour dans `competition-karting.js`. L'alias `competition-karting` → `karting` est retiré du live-editor et de build-cache : les 18 anciens textes `karting__` de la base ne s'appliquent plus à cette page, qui n'a aucune ligne à son nom (vérifié dans Supabase). Plus de FAQ sur la page, le parcours qui la vérifiait est retiré. Prix et offres : tâche 11 de JB ; grille voulue par Yoan dans la fiche.
+
 ## 11 décembre 2026, tous les anciens articles réécrits
 
 ### D-256, Tout l'ancien contenu est réécrit ; JB garde, corrige ou cache avec son assistant

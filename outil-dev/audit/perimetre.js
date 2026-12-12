@@ -35,6 +35,7 @@ const PAGES = [
   'evenements.html',
   'evenement.html',
   'paddock.html',
+  'academie/competition-karting.html', // refaite et reaffichee le 12 decembre 2026 (Yoan)
 ]
 
 // Masquees le 9 octobre 2026 (theme.css section 5), donc sorties du
@@ -42,7 +43,6 @@ const PAGES = [
 const MASQUEES = [
   'academie/competition.html',
   'courses-karting.html',       // masquee le 5 novembre 2026 : JB ne fait plus de courses
-  'academie/competition-karting.html', // masquee le 30 novembre 2026, refaite dans une conversation a part (Yoan)
 ]
 
 // Volontairement dehors : le tableau de bord et les autres pages admin/, les

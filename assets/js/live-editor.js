@@ -32,7 +32,7 @@ var PAGE = (location.pathname.split('/').pop().replace('.html','')) || 'index'
 //
 // Une entree ne se retire d'ici que le jour ou la base a ete migree pour de
 // bon, et seulement ce jour-la.
-var PAGE_ALIASES = { 'competition-karting': 'karting', 'evenements': 'track', 'karting-groupes': 'karting-entreprise' }
+var PAGE_ALIASES = { 'evenements': 'track', 'karting-groupes': 'karting-entreprise' }
 
 function _reprendreAncienneCle() {
   var ancien = PAGE_ALIASES[PAGE]
@@ -511,6 +511,10 @@ function scanImages() {
     if (img.tagName === 'IMG' && (elSrc.indexOf('youtube.com') !== -1 || elSrc.indexOf('youtu.be') !== -1 || elSrc.indexOf('ytimg.com') !== -1)) continue
     if (img.closest('.ov-card-img')) continue
     if (img.closest('.sr-card'))     continue
+    // Les photos des cartes de dates viennent de la table events (date-carte.js),
+    // jamais du live-editor. Sans cette ligne, l'ancienne vidéo de la page
+    // Événements (track__img-1) tombait sur la première carte (12 décembre 2026).
+    if (img.closest('.date-carte'))  continue
     if (img.closest('[data-dashboard]')) continue
     var legacyId
     if (img.id) {

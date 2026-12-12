@@ -187,12 +187,12 @@ const LISTE_HTML = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
   function dessiner(){
     var t=donnees(); if(!t){l.innerHTML='<div class="v">Chargement…</div>';return}
     if(!t.length){l.innerHTML='<div class="v">Aucune tâche en attente.</div>';return}
-    l.innerHTML=t.map(function(x){return '<div class="t"><div class="x"><div class="n">'+ech(x.titre)+'</div><div class="d">'+ech([x.duree,x.pourquoi].filter(Boolean).join(' · '))+'</div></div><button data-id="'+ech(x.id)+'" data-titre="'+ech(x.titre)+'">Faire</button></div>'}).join('')
+    l.innerHTML=t.map(function(x){return '<div class="t"><div class="x"><div class="n">'+(x.numero?ech(x.numero)+'. ':'')+ech(x.titre)+'</div><div class="d">'+ech([x.duree,x.pourquoi].filter(Boolean).join(' · '))+'</div></div><button data-id="'+ech(x.id)+'" data-titre="'+ech(x.titre)+'">Faire</button></div>'}).join('')
   }
   l.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b||parti)return
     parti=true; [].forEach.call(l.querySelectorAll('button'),function(x){x.disabled=true}); b.textContent='C’est parti'
-    P.message('Je choisis la tâche n° '+b.dataset.id+' : « '+b.dataset.titre+' ». Faites-la pour moi.')
+    P.message('Je choisis la tâche « '+b.dataset.titre+' » (identifiant '+b.dataset.id+'). Faites-la pour moi.')
   })
   window.addEventListener('openai:set_globals',dessiner)
   P.surResultat=dessiner
@@ -293,7 +293,7 @@ async function appeler(outil, args) {
     // dans le texte ci-dessus).
     try {
       const d = JSON.parse(r.body)
-      res.structuredContent = { taches: (d.taches || []).map(t => ({ id: t.id, titre: t.titre, duree: t.duree, pourquoi: t.pourquoi })) }
+      res.structuredContent = { taches: (d.taches || []).map(t => ({ id: t.id, numero: t.numero, titre: t.titre, duree: t.duree, pourquoi: t.pourquoi })) }
     } catch (e) { /* le texte suffit */ }
   }
   if (outil.interface === 'ecran' || outil.app) {

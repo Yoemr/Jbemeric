@@ -10,6 +10,13 @@ const E = require('./_emails')
 
 const ETATS = { a_faire: 'à faire', acceptee: 'acceptée', reportee: 'reportée', faite: 'faite', bloquee: 'bloquée', refusee: 'refusée', annulee: 'annulée' }
 
+// Les tâches encore à faire, dans l'ordre d'arrivée, numérotées de 1 à n :
+// le numéro bouge à mesure que JB les fait. L'identifiant (id) reste interne.
+async function enAttente() {
+  const l = await B.sb('taches_jb?essai=eq.' + (B.config().essai ? 'true' : 'false') + '&statut=in.(a_faire,reportee,acceptee)&order=cree_le.asc&select=id,cree_le,titre,pourquoi,duree,mode,consignes,statut') || []
+  return l.map((t, i) => Object.assign({ numero: i + 1 }, t))
+}
+
 async function lire(id) {
   return (await B.sb('taches_jb?id=eq.' + Number(id) + '&essai=eq.' + (B.config().essai ? 'true' : 'false') + '&select=*'))[0] || null
 }
@@ -42,9 +49,12 @@ async function changer(id, statut, compteRendu) {
   const maj = { statut, compte_rendu: cr || avant.compte_rendu, maj_le: new Date().toISOString() }
   if (statut === 'faite' || statut === 'bloquee') maj.rendue_le = maj.maj_le
   await B.sb('taches_jb?id=eq.' + avant.id, { methode: 'PATCH', corps: maj })
-  await E.sansRisque(() => E.pourYoan('[Tâche JB] n° ' + avant.id + ' ' + ETATS[statut] + ' : ' + avant.titre.slice(0, 60),
-    'Tâche n° ' + avant.id + ' : ' + avant.titre + '\nÉtat : ' + ETATS[statut] + ' (avant : ' + ETATS[avant.statut] + ')\n\nCOMPTE RENDU\n' + (cr || '(aucun)')))
+  // Yoan suit les tâches par ce qu'il reste à faire, numérotées de 1 à n dans
+  // l'ordre d'arrivée, et non par leur identifiant (Yoan, 12 décembre 2026).
+  const reste = (await enAttente().catch(() => [])).length
+  await E.sansRisque(() => E.pourYoan('[Tâche JB] ' + ETATS[statut] + ' : ' + avant.titre.slice(0, 60) + ' (il en reste ' + reste + ')',
+    'Tâche : ' + avant.titre + '\nÉtat : ' + ETATS[statut] + ' (avant : ' + ETATS[avant.statut] + ')\nTâches encore à faire : ' + reste + '\n\nCOMPTE RENDU\n' + (cr || '(aucun)')))
   return { ok: true, titre: avant.titre, statut: ETATS[statut] }
 }
 
-module.exports = { ETATS, lire, creer, changer }
+module.exports = { ETATS, lire, creer, changer, enAttente }

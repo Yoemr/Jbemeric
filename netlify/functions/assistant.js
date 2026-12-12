@@ -633,7 +633,7 @@ async function ecranDonnees(ecran, q) {
       messages: (msgs || []).map(m => ({ id: m.id, nom: (m.prenom + ' ' + m.nom).trim(), quand: m.created_at })),
       reservations: (resas || []).map(r => ({ nom: (r.prenom + ' ' + r.nom).trim(), stage: r.event_id, jour: r.events ? r.events.date_event : null })),
       stages: (stages || []).map(e => stageCourt(e, c)),
-      taches: (taches || []).map(t => ({ id: t.id, titre: t.titre, duree: t.duree })) }
+      taches: (taches || []).map((t, i) => ({ id: t.id, numero: i + 1, titre: t.titre, duree: t.duree })) }
   }
   if (ecran === 'agenda') {
     const mois = /^\d{4}-\d{2}$/.test(q.mois || '') ? q.mois : auj.slice(0, 7)
@@ -904,11 +904,11 @@ async function paypalTransactions(q) {
 const essaiFiltre = () => 'essai=eq.' + (B.config().essai ? 'true' : 'false')
 
 async function tachesEnAttente() {
-  const l = await B.sb('taches_jb?' + essaiFiltre() + '&statut=in.(a_faire,reportee,acceptee)&order=cree_le.asc&select=id,cree_le,titre,pourquoi,duree,mode,consignes,statut')
+  const l = await Tch.enAttente()
   return rep(200, {
-    taches: l || [],
-    consigne: (l && l.length)
-      ? 'Montrez à JB la liste numérotée (titre et durée), et demandez-lui le numéro de celle qu\'il veut faire maintenant. Suivez ensuite les consignes générales sur les tâches.'
+    taches: l,
+    consigne: l.length
+      ? 'Montrez à JB la liste avec le champ numero (1, 2, 3…, jamais l\'id), titre et durée, et demandez-lui le numéro de celle qu\'il veut faire maintenant. Pour changer l\'état d\'une tâche, utilisez son id. Suivez ensuite les consignes générales sur les tâches.'
       : 'Aucune tâche en attente : ne parlez pas de tâches à JB.',
   })
 }

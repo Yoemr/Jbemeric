@@ -42,6 +42,7 @@ h1{margin:0;font-family:Unbounded;font-weight:900;font-size:76px;line-height:.95
 .detail{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;padding:20px 18px 22px 94px}
 .detail p{margin:0;font-family:Barlow,sans-serif;font-size:17px;line-height:1.55;color:#cfcfd6}
 .detail .prix{font-family:'JetBrains Mono';font-weight:700;font-size:30px;text-align:right}
+.detail .prix .duo{display:flex;gap:26px;justify-content:flex-end}.detail .prix .duo>span{display:flex;flex-direction:column;align-items:flex-end}
 .detail .prix small{display:block;font-size:10px;font-weight:400;letter-spacing:1.5px;color:#8a8a93;margin-top:4px}
 .btn{display:inline-block;background:var(--y);color:var(--k);font-family:Unbounded;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:15px 26px;text-decoration:none;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);padding-right:36px}
 /* écran 2 */
@@ -238,9 +239,9 @@ h1{font-size:40px}
 </div>
 <div class="tour mono" id="tour">
 <div class="tete"><span><i>●</i> PROGRAMMES</span><span>CLIQUEZ POUR LE DÉTAIL</span></div>
-<div class="ligne" data-i="0"><span class="pos" style="color:var(--y)">P1</span><span class="secteur" style="background:#a970ff"></span><span class="nom">Team et kart fournis</span><span class="etat" style="color:#a970ff">HAUT NIVEAU</span></div>
+<div class="ligne on" data-i="0"><span class="pos" style="color:var(--y)">P1</span><span class="secteur" style="background:#a970ff"></span><span class="nom">Team et kart fournis</span><span class="etat" style="color:#a970ff">HAUT NIVEAU</span></div>
 <div class="ligne" data-i="1"><span class="pos">P2</span><span class="secteur" style="background:#3ddc84"></span><span class="nom">Accompagnement en course</span><span class="etat" style="color:#3ddc84">AVEC SON KART</span></div>
-<div class="ligne on" data-i="2"><span class="pos">P3</span><span class="secteur" style="background:var(--y)"></span><span class="nom">Préparation à la compétition</span><span class="etat" style="color:var(--y)">1RE SAISON</span></div>
+<div class="ligne" data-i="2"><span class="pos">P3</span><span class="secteur" style="background:var(--y)"></span><span class="nom">Préparation à la compétition</span><span class="etat" style="color:var(--y)">1RE SAISON</span></div>
 <div class="ligne" data-i="3"><span class="pos">P4</span><span class="secteur" style="background:#fff"></span><span class="nom">Séance de coaching avec JB</span><span class="etat" style="color:#fff">COACHING</span></div>
 <div class="detail" id="detail"></div>
 </div>
@@ -329,10 +330,10 @@ h1{font-size:40px}
 var D=[
  {t:"Vous voulez courir à haut niveau, sans avoir de kart ni d'équipe. JB vous trouve un team et un kart, et vous suit toute la saison.",p:"SUR DOSSIER",s:"CHAMPIONNATS À CONFIRMER PAR JB",b:"Présenter son dossier"},
  {t:"Vous avez déjà votre kart. JB vient avec vous le jour de la course : il regarde vos trajectoires, vous aide pour les réglages et fait le point après chaque session.",p:"SUR DEVIS",s:"JOURNÉE · WEEK-END · SAISON",b:"Demander un devis"},
- {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"1 500 €",s:"L'ANNÉE · À CONFIRMER PAR JB",b:"Demander un devis"},
- {t:"Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session. En kart 2 temps, la licence FFSA à la journée est en plus (32 €).",p:"290 €",s:"KART 4 TEMPS · 540 € EN 2 TEMPS",b:"Réserver une séance"}]
-function voir(i){document.querySelectorAll('.ligne').forEach(function(l){l.classList.toggle('on',+l.dataset.i===i)});var d=D[i];document.getElementById('detail').innerHTML='<p>'+d.t+'</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="prix">'+d.p+'<small>'+d.s+'</small></div><a class="btn" href="#">'+d.b+'</a></div>'}
-document.querySelectorAll('.ligne').forEach(function(l){l.onclick=function(){voir(+l.dataset.i)}});voir(2)
+ {t:"Vous sortez de l'Académie et vous voulez passer à la course. On travaille ensemble toute l'année : 12 stages, d'abord en 4 temps, puis en 2 temps.",p:"SUR DEVIS",s:"PROGRAMME À L'ANNÉE",b:"Demander un devis"},
+ {t:"Un briefing, puis cinq sessions chronométrées. JB se place dans les virages et vous corrige entre chaque session.",p:'<span class="duo"><span>340 €<small>KART 4 TEMPS</small></span><span>540 €<small>KART 2 TEMPS · + LICENCE 32 €</small></span></span>',s:"",b:"Réserver une séance"}]
+function voir(i){document.querySelectorAll('.ligne').forEach(function(l){l.classList.toggle('on',+l.dataset.i===i)});var d=D[i];document.getElementById('detail').innerHTML='<p>'+d.t+'</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="prix">'+d.p+(d.s?'<small>'+d.s+'</small>':'')+'</div><a class="btn" href="#">'+d.b+'</a></div>'}
+document.querySelectorAll('.ligne').forEach(function(l){l.onclick=function(){voir(+l.dataset.i)}});voir(0)
 </script>
 </body>
 </html>

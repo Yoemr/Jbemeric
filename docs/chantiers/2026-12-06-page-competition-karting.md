@@ -76,3 +76,6 @@ Le formateur et ses photos, la grille des cinq niveaux, les chiffres (tous sur l
 Les autres pages. La sortie du masquage (route, périmètre, 301) se fait en fin de chantier, sur accord de Yoan.
 
 **10 décembre, tâche n° 11** dans l'assistant de JB : « La page Compétition karting et vos offres de compétition ». Il parcourt la page d'essai, explique les quatre offres (P1 à P4), et répond au problème du prix unique de 290 € (enfant, adulte et compétition) : la séance compétition doit être une offre distincte, avec son propre contenu et son propre prix.
+
+**12 décembre, décisions de Yoan sur la tour des programmes** : P1 présélectionné au chargement. P3 affiché « sur devis » tant que JB n'a pas validé les 1 500 €. P4 « Séance de coaching avec JB » montre les deux prix côte à côte : 340 € en kart 4 temps (290 € auparavant, à confirmer par JB) et 540 € en kart 2 temps, plus licence 32 €.
+Grille voulue par Yoan, à faire confirmer et développer par JB : une journée pour progresser (Académie, 290 €), un tarif enfant légèrement différent (matériel différent), un tarif de préparation à la compétition, et une offre de haut niveau plus prestigieuse, à construire par JB.

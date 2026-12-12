@@ -27,6 +27,7 @@ window.JBE_VOCABULAIRE = {
     { valeur: 'academie',   titre: 'Académie' },
     { valeur: 'coaching',   titre: 'Coaching' },
     { valeur: 'evenements', titre: 'Événements' },
+    { valeur: 'groupes',    titre: 'Groupes' },   // 10 décembre 2026, page Groupes (D-243)
   ],
 
   // Ce que JB loue ce jour-là. C'est ce qui décide de ce que la page

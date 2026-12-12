@@ -61,19 +61,6 @@
 .grp-jb-liens { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 8px }
 .grp-jb .ac-vid-chan { color: #FFCF00; border-color: #FFCF00; font-size: 11px }
 
-/* ─── Le devis, en pied de page ─── */
-.grp-devis {
-  background: #0A3D91; color: #fff; font-family: 'Outfit', sans-serif;
-  padding: clamp(56px,7vw,88px) clamp(20px,5vw,72px);
-  display: flex; flex-direction: column; gap: 14px;
-}
-.grp-devis-titre {
-  margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400;
-  font-size: clamp(44px,5.5vw,72px); line-height: .9;
-}
-.grp-devis-titre em { font-style: normal; color: #FFCF00 }
-.grp-devis-texte { margin: 0; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.85) }
-.grp-devis .hero-btns { margin-top: 10px }
 
 /* ─── Les formules (entreprises) et l'organisation (colonies) : une rangée sous la section ─── */
 .grp-formats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px }

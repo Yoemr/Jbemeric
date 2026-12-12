@@ -34,5 +34,13 @@ Ce que Yoan verra à la fin de l'étape 2 (site d'essai) : une section Réseaux 
 
 ## 4. À valider
 
-- Ce plan.
+- Ce plan : validé par Yoan le 12 décembre.
 - Le prompt pour Claude Bureau.
+
+## 5. Fait le 12 décembre (étape 2)
+
+- Paddock : section « Réseaux » (`#reseaux`, sous les vidéos), une carte par compte avec « Suivre » (`assets/js/paddock-reseaux.js`, comptes dans `site-data.js`, adresse de la seconde page Facebook corrigée) ; dès qu'un compte est branché, ses dernières publications, et la plus récente dans « À la une » (colonne « À venir »). Raccourci « Réseaux » dans la navigation de la une.
+- Fonction `netlify/functions/reseaux.js` (`/api/reseaux`) : lecture Facebook, Instagram, TikTok (jeton TikTok renouvelé seul), connexion Meta et TikTok avec état signé, retour vers le tableau de bord. Table `reseaux_comptes`, sans aucune lecture publique.
+- Tableau de bord : onglet « Réseaux » (Réglages) avec les boutons « Connecter » (`assets/js/gestion-reseaux.js`).
+- Essayé : section sur le serveur local avec publications simulées (texte échappé, lien non https écarté ; contrôle négatif : sans échappement, la balise passe) ; sans réponse, les cartes restent. Fonction sur base et réseaux simulés : connexion refusée sans session, état faux refusé, deux pages et l'Instagram enregistrés, une page en erreur n'empêche pas les autres.
+- Non essayé contre les vrais réseaux : il faut les applications (étape 1).

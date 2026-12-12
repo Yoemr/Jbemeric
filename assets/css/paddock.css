@@ -301,6 +301,33 @@ body { background: var(--night) }
 .yt-feat .yt-thumb { padding-bottom:40% }
 .yt-feat .yt-title { font-size:16px }
 
+/* ════════════════════════════════════════════
+   RÉSEAUX (paddock-reseaux.js)
+   ════════════════════════════════════════════ */
+.rs-grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px }
+.rs-carte { display:flex; flex-direction:column; gap:6px; padding:18px; border:1px solid rgba(255,255,255,.09); border-top:3px solid var(--rs,var(--gd)); border-radius:6px; background:rgba(255,255,255,.03); text-decoration:none; transition:border-color .2s, transform .2s }
+.rs-carte:hover { border-color:var(--rs,var(--gd)); transform:translateY(-2px) }
+.rs-reseau { font-family:'Bebas Neue'; font-size:24px; color:#fff; line-height:1 }
+.rs-nom { font-size:13px; color:rgba(255,255,255,.6); overflow-wrap:anywhere }
+.rs-suivre { font-family:'DM Mono'; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--gd); margin-top:auto; padding-top:8px }
+.rs-instagram { --rs:#d6297a }
+.rs-facebook  { --rs:#1877f2 }
+.rs-tiktok    { --rs:#25f4ee }
+.rs-linkedin  { --rs:#0a66c2 }
+.rs-fil { align-items:start; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-top:28px }
+.rs-post { display:flex; flex-direction:column; border:1px solid rgba(255,255,255,.08); border-radius:6px; overflow:hidden; background:rgba(255,255,255,.03); text-decoration:none; transition:border-color .2s }
+.rs-post:hover { border-color:var(--rs,var(--gd)) }
+.rs-post-img { position:relative; display:block; aspect-ratio:1; background:#000 }
+.rs-post-img img { width:100%; height:100%; object-fit:cover; display:block }
+.rs-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.6) }
+.rs-post-corps { display:flex; flex-direction:column; gap:6px; padding:12px 14px }
+.rs-post-meta { font-family:'DM Mono'; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:var(--rs,var(--gd)) }
+.rs-post-texte { font-size:13px; color:rgba(255,255,255,.75); line-height:1.45; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden }
+#une-reseau { margin:10px 0 12px }
+#une-reseau .rs-post { flex-direction:row; align-items:stretch }
+#une-reseau .rs-post-img { width:64px; flex:none; aspect-ratio:auto }
+#une-reseau .rs-post-texte { -webkit-line-clamp:2; font-size:12px }
+
 /* ── Footer ── */
 
 /* ════════════════════════════════════════════

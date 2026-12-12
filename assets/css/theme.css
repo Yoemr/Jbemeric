@@ -219,11 +219,9 @@
 [data-route="articles"],
 [data-route="signup"],
 [data-route="boutique"],
-[data-route="courses"],
-/* 30 novembre 2026, Yoan : Compétition karting se refait dans une
-   conversation à part ; masquée en attendant. Groupes réaffichée le
-   10 décembre 2026 (accord de Yoan). */
-[data-route="competitionKarting"] {
+/* Groupes réaffichée le 10 décembre 2026, Compétition karting le
+   12 décembre 2026 (accords de Yoan). */
+[data-route="courses"] {
   display: none !important;
 }
 

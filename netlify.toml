@@ -73,10 +73,6 @@
 # Pour réafficher une page : retirer son bloc ici, sa ligne dans theme.css,
 # et la remettre dans sitemap.xml.
 [[headers]]
-  for = "/academie/competition-karting.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
   for = "/coaching.html"
   [headers.values]
     X-Robots-Tag = "noindex"
@@ -127,10 +123,6 @@
 # Les memes pages sous leur adresse courte, que Netlify sert aussi sans
 # le .html (11 decembre 2026, fiche referencement point 10). Sans ces
 # blocs, /coaching ou /paddock repondaient sans noindex.
-[[headers]]
-  for = "/academie/competition-karting"
-  [headers.values]
-    X-Robots-Tag = "noindex"
 [[headers]]
   for = "/coaching"
   [headers.values]

@@ -7,17 +7,17 @@
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/nav.css">
   <link rel="stylesheet" href="assets/css/paddock.css">
-<title>Le Paddock JB EMERIC · Espace Membres · Forum · Bibliothèque</title>
-  <meta name="description" content="Espace privé pilotes JB EMERIC. Forum technique, bibliothèque de documents, vidéos embarquées, calendrier des événements. Réservé aux membres.">
-  <meta property="og:title" content="Le Paddock JB EMERIC · Espace Membres · Forum · Bibliothèque">
-  <meta property="og:description" content="Espace privé pilotes JB EMERIC. Forum technique, bibliothèque de documents, vidéos embarquées, calendrier des événements. Réservé aux membres.">
+<title>Le Paddock JB EMERIC · Événements · Forum · Vidéos</title>
+  <meta name="description" content="Le Paddock de JB EMERIC : les prochains événements, un forum ouvert à tous, les articles techniques et les dernières vidéos de la chaîne.">
+  <meta property="og:title" content="Le Paddock JB EMERIC · Événements · Forum · Vidéos">
+  <meta property="og:description" content="Le Paddock de JB EMERIC : les prochains événements, un forum ouvert à tous, les articles techniques et les dernières vidéos de la chaîne.">
   <meta property="og:image" content="https://jbemeric.com/assets/images/karting-enfant-circuit.jpg">
   <meta property="og:url" content="https://jbemeric.com/paddock.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JB EMERIC École de Pilotage">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Le Paddock JB EMERIC · Espace Membres · Forum · Bibliothèque">
-  <meta name="twitter:description" content="Espace privé pilotes JB EMERIC. Forum technique, bibliothèque de documents, vidéos embarquées, calendrier des événements. Réservé aux membres.">
+  <meta name="twitter:title" content="Le Paddock JB EMERIC · Événements · Forum · Vidéos">
+  <meta name="twitter:description" content="Le Paddock de JB EMERIC : les prochains événements, un forum ouvert à tous, les articles techniques et les dernières vidéos de la chaîne.">
   <meta name="twitter:image" content="https://jbemeric.com/assets/images/karting-enfant-circuit.jpg">
   <link rel="canonical" href="https://jbemeric.com/paddock.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@
     <!-- ① PROCHAIN ÉVÉNEMENT : grande colonne gauche -->
     <div class="nl-cell-event nl-cell">
       <div class="nl-event-bg">
-        <img src="assets/images/bmw-325i-htcc.jpg" alt="BMW 325i HTCC JB EMERIC">
+        <img id="une-photo" src="assets/images/karting-adulte-depart.jpg" alt="Départ d'une course de karting">
         <div class="nl-event-ov"></div>
       </div>
       <div class="nl-event-body">
@@ -54,7 +54,7 @@
         <div class="nl-event-date" id="une-day">…<span id="une-month"></span></div>
         <div class="nl-event-title" id="une-title">Chargement...</div>
         <div class="nl-event-sub" id="une-sub"></div>
-        <a class="nl-event-cta" href="evenements.html">S'inscrire →</a>
+        <a class="nl-event-cta" id="une-lien" href="evenements.html">Voir l'événement →</a>
       </div>
     </div>
 
@@ -70,6 +70,7 @@
     <!-- ③ YOUTUBE : col 2, row 2 -->
     <div class="nl-cell nl-cell-yt">
       <div class="nl-cell-label">Chaîne YouTube</div>
+      <div id="une-yt-list" data-videos-max="2">
       <a class="nl-yt-row" href="https://www.youtube.com/@jbemeric" target="_blank" rel="noopener">
         <div class="nl-yt-thumb">
           <img src="https://img.youtube.com/vi/m8SPHXnn16g/mqdefault.jpg" alt="JB EMERIC YouTube">
@@ -90,36 +91,18 @@
           <div class="nl-yt-sub">@jbemeric · Stages &amp; Track-Days</div>
         </div>
       </a>
+      </div>
     </div>
 
     <!-- ④ CALENDRIER : col 3, row 1 -->
     <div class="nl-cell nl-cell-cal">
-      <div class="nl-cell-label">Calendrier 2026</div>
+      <div class="nl-cell-label">À venir</div>
       <div id="une-cal-list">
         <div class="nl-cal-row" style="color:rgba(255,255,255,.3);font-family:'DM Mono';font-size:10px">Chargement...</div>
       </div>
-      <a href="#events" style="font-family:'DM Mono';font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,207,0,.5);text-decoration:none;margin-top:auto">Tout le calendrier →</a>
-    </div>
-
-    <!-- ⑤ STATS : col 3, row 2 -->
-    <div class="nl-cell nl-cell-stats">
-      <div class="nl-cell-label">En chiffres</div>
-      <div class="nl-stat-row">
-        <div class="nl-stat-label">Depuis</div>
-        <div class="nl-stat-val">1986</div>
-      </div>
-      <div class="nl-stat-row">
-        <div class="nl-stat-label">YouTube</div>
-        <div class="nl-stat-val">10K+</div>
-      </div>
-      <div class="nl-stat-row">
-        <div class="nl-stat-label">Circuits</div>
-        <div class="nl-stat-val">15</div>
-      </div>
-      <div class="nl-stat-row">
-        <div class="nl-stat-label">Threads</div>
-        <div class="nl-stat-val" id="une-threads">…</div>
-      </div>
+      <!-- La dernière publication, tous réseaux confondus (paddock-reseaux.js) -->
+      <div id="une-reseau" hidden></div>
+      <a href="evenements.html" style="font-family:'DM Mono';font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,207,0,.5);text-decoration:none;margin-top:auto">Tous les événements →</a>
     </div>
 
   </div><!-- /nl-grid -->
@@ -128,33 +111,14 @@
   <div class="nl-anchors">
     <a class="nl-anchor" href="#forum">🔧 Forum technique</a>
     <a class="nl-anchor" href="#media">📹 Vidéos</a>
-    <a class="nl-anchor" href="#events">📅 Calendrier</a>
+    <a class="nl-anchor" href="#reseaux">📱 Réseaux</a>
+    <a class="nl-anchor" href="evenements.html">📅 Événements</a>
     <a class="nl-anchor" href="#palmares">🏆 Palmarès</a>
     <a class="nl-anchor" href="#blog">📁 Bibliothèque</a>
-    <a class="nl-anchor" href="evenements.html">S'inscrire →</a>
   </div>
 
 </div><!-- /nl-wrap -->
 </section>
-
-<!-- ═══ ÉVÉNEMENTS ════════════════════════════════════════ -->
-<div class="section s-dark" id="events">
-  <div class="sec-head">
-    <div><div class="kd">Agenda 2026</div><div class="td">Prochains <em>événements</em></div></div>
-  </div>
-  <div class="ev-list">
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">3</div><div class="ev-mo">Avr</div></div><div class="ev-body"><div class="ev-title">Stage Karting Enfant · Vacances Pâques</div><div class="ev-circuit">Circuit de Brignoles · Var (83)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">17</div><div class="ev-mo">Avr</div></div><div class="ev-body"><div class="ev-title">Roulage circuit · Caterham & voiture perso</div><div class="ev-circuit">Circuit de Brignoles · Var (83)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">9</div><div class="ev-mo">Mai</div></div><div class="ev-body"><div class="ev-title">Track-Day Lédenon · GT & Tourisme</div><div class="ev-circuit">Circuit de Lédenon · Gard (30)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">13</div><div class="ev-mo">Mai</div></div><div class="ev-body"><div class="ev-title">Roulage circuit · Caterham & voiture perso</div><div class="ev-circuit">Circuit de Brignoles · Var (83)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">5</div><div class="ev-mo">Juil</div></div><div class="ev-body"><div class="ev-title">Stage Peugeot 206 S16 · Grand Sambuc</div><div class="ev-circuit">Circuit du Grand Sambuc · BdR (13)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">19</div><div class="ev-mo">Juin</div></div><div class="ev-body"><div class="ev-title">Roulage circuit · Caterham & voiture perso</div><div class="ev-circuit">Circuit de Brignoles · Var (83)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">29</div><div class="ev-mo">Août</div></div><div class="ev-body"><div class="ev-title">Track-Day Lédenon · GT & Tourisme</div><div class="ev-circuit">Circuit de Lédenon · Gard (30)</div></div><div class="ev-type"><span class="ev-badge vote">Vote</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">16</div><div class="ev-mo">Oct</div></div><div class="ev-body"><div class="ev-title">Roulage circuit · Caterham & voiture perso</div><div class="ev-circuit">Circuit de Brignoles · Var (83)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">15</div><div class="ev-mo">Nov</div></div><div class="ev-body"><div class="ev-title">Stage Peugeot 206 S16 · Grand Sambuc</div><div class="ev-circuit">Circuit du Grand Sambuc · BdR (13)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-    <div class="ev-row"><div class="ev-date"><div class="ev-day">12</div><div class="ev-mo">Déc</div></div><div class="ev-body"><div class="ev-title">Roulage circuit · Fin de saison</div><div class="ev-circuit">Circuit de Brignoles · Var (83)</div></div><div class="ev-type"><span class="ev-badge open">Inscriptions</span></div></div>
-  </div>
-</div>
 
 <!-- ═══ ARTICLES TECHNIQUES ══════════════════════════════ -->
 <div class="lib-root" id="blog">
@@ -208,6 +172,25 @@
     </button>
   </div>
 
+  <form class="card forum-reply" id="forum-nouveau" hidden onsubmit="event.preventDefault();envoyerSujet()">
+    <div class="forum-ecrire">
+      <input id="nt-nom" maxlength="60" placeholder="Votre prénom" autocomplete="given-name" required>
+      <input id="nt-titre" maxlength="140" placeholder="Le titre du sujet" required>
+      <select id="nt-tag">
+        <option value="meca">Mécanique</option><option value="elec">Électronique</option>
+        <option value="chas">Châssis</option><option value="data">Data</option>
+        <option value="regl">Réglages</option><option value="coaching">Coaching</option>
+      </select>
+      <textarea class="forum-reply-input" id="nt-texte" maxlength="4000" placeholder="Votre question ou votre expérience" required></textarea>
+      <label class="forum-piege" aria-hidden="true">Site web <input id="nt-site" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div class="forum-reply-actions">
+      <button type="button" class="lib-btn lib-btn-view" onclick="fermerSujet()">Annuler</button>
+      <button type="submit" class="lib-btn lib-btn-dl">Publier →</button>
+    </div>
+    <div class="forum-dit" id="nt-dit" role="status"></div>
+  </form>
+
   <div class="forum-tag-filters">
     <button class="ftag on" onclick="filterForum(this,'all')">Tout</button>
     <button class="ftag ftag-meca" onclick="filterForum(this,'meca')">🔧 Mécanique</button>
@@ -227,10 +210,6 @@
       </div>
     </div>
 
-    <div class="legacy-banner">
-      Archives legacy : sujets importés depuis l'ancien forum
-    </div>
-
     <div class="forum-loadmore" id="forum-loadmore" style="display:none">
       <button class="lib-btn lib-btn-view" onclick="loadMorePosts()">Charger plus →</button>
     </div>
@@ -243,11 +222,14 @@
       <div style="font-family:'DM Mono';font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px">
         Votre réponse
       </div>
-      <textarea class="forum-reply-input" id="reply-input" placeholder="Partagez votre expérience…"></textarea>
+      <div class="forum-ecrire"><input id="reply-nom" maxlength="60" placeholder="Votre prénom" autocomplete="given-name"></div>
+      <textarea class="forum-reply-input" id="reply-input" maxlength="4000" placeholder="Partagez votre expérience…"></textarea>
+      <label class="forum-piege" aria-hidden="true">Site web <input id="reply-site" tabindex="-1" autocomplete="off"></label>
       <div class="forum-reply-actions">
         <button class="lib-btn lib-btn-view" onclick="closeDiscussion()">← Retour</button>
         <button class="lib-btn lib-btn-dl" onclick="submitReply()">Envoyer →</button>
       </div>
+      <div class="forum-dit" id="reply-dit" role="status"></div>
     </div>
   </div>
 </div>
@@ -257,7 +239,7 @@
     <div><div class="kd">Chaîne YouTube</div><div class="td">Dernières <em>vidéos</em></div></div>
     <a class="lk-d" href="https://www.youtube.com/@jbemeric" target="_blank">Voir la chaîne →</a>
   </div>
-  <div class="yt-grid">
+  <div class="yt-grid" id="yt-grille">
     <div class="yt-card yt-feat">
       <div class="yt-thumb"><iframe src="https://www.youtube.com/embed/m8SPHXnn16g" title="Présentation circuits JB EMERIC" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div class="yt-info"><div class="yt-title">Présentation circuits · Trajectoires embarquées</div><div class="yt-meta"><span>JB EMERIC</span><span>Trajectoires circuit</span></div></div>
@@ -275,6 +257,18 @@
       <div class="yt-info"><div class="yt-title">JB EMERIC sur BFM TV · Janvier 2026</div><div class="yt-meta"><span>BFM Marseille</span><span>Reportage · Sponsoring 2026</span></div></div>
     </div>
   </div>
+</div>
+
+<!-- ═══ RÉSEAUX ══════════════════════════════════════════
+     Fiche docs/chantiers/2026-12-12-paddock-reseaux.md. Une carte par
+     compte (site-data.js), et ses dernières publications dès que le compte
+     est branché (fonction reseaux). -->
+<div class="section s-dark" id="reseaux">
+  <div class="sec-head">
+    <div><div class="kd">Réseaux sociaux</div><div class="td">Suivre <em>JB</em></div></div>
+  </div>
+  <div class="rs-grille" id="rs-grille"></div>
+  <div class="rs-fil" id="rs-fil" hidden></div>
 </div>
 
 <!-- ═══ CTA ══════════════════════════════════════════════ -->
@@ -355,6 +349,7 @@
 <script src="assets/js/footer.js"></script>
 <script type="module" src="assets/js/paddock-une.js"></script>
 <script type="module" src="assets/js/paddock-modules.js"></script>
+<script src="assets/js/paddock-reseaux.js" defer></script>
 
 <script id="jbe-content-cache" type="application/json">{}</script>
 </body>

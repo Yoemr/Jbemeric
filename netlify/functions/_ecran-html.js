@@ -133,7 +133,7 @@ h3{margin:16px 0 6px;font-size:18px}
   // ── Les écrans ──────────────────────────────────────────────────────────
   function accueil(){
     var h=new Date().getHours()
-    var m=d.messages||[], s=d.stages||[], r=d.reservations||[], t=d.taches||[]
+    var m=d.messages||[], s=d.stages||[], r=d.reservations||[], t=d.taches||[], k=d.a_cloturer||[]
     return '<h2>'+(h<18?'Bonjour':'Bonsoir')+'</h2><p class="sous">'+(m.length||r.length||t.length?'Voici ce qui vous attend.':'Rien ne vous attend aujourd\\'hui.')+'</p><div class="cartes">'+
       '<div class="carte"><h3><span class="n'+(m.length?'':' n0')+'">'+m.length+'</span>message'+(m.length>1?'s':'')+' sans réponse</h3>'+
         m.map(function(x){return '<button class="ligne" data-aller="messages"><b>'+ech(x.nom)+'</b> <small>'+ech(court(x.quand))+'</small></button>'}).join('')+
@@ -144,6 +144,9 @@ h3{margin:16px 0 6px;font-size:18px}
       '<div class="carte"><h3><span class="n'+(r.length?'':' n0')+'">'+r.length+'</span>réservation'+(r.length>1?'s':'')+' cette semaine</h3>'+
         r.map(function(x){return '<button class="ligne" data-stage="'+ech(x.stage)+'"><b>'+ech(x.nom)+'</b> <small>'+(x.jour?ech(lettres(x.jour)):'')+'</small></button>'}).join('')+
         (r.length?'':'<p class="calme">Pas de nouvelle réservation.</p>')+'</div>'+
+      (k.length?'<div class="carte"><h3><span class="n">'+k.length+'</span>stage'+(k.length>1?'s':'')+' à clôturer</h3>'+
+        k.map(function(x){return '<p class="calme" style="color:var(--txt)"><b>'+ech(lettres(x.jour))+'</b> <small style="color:var(--gr)">'+ech(enfants(x.enfants))+'</small></p>'+
+          '<button class="act or" style="width:100%" data-demander="Clôture le stage du '+ech(lettres(x.jour))+' (stage n° '+ech(x.id)+') et montre-moi les avoirs.">Clôturer et faire les avoirs</button>'}).join('')+'</div>':'')+
       (t.length?'<div class="carte"><h3><span class="n">'+t.length+'</span>tâche'+(t.length>1?'s':'')+' de Yoan</h3>'+
         t.map(function(x){return '<p class="calme" style="color:var(--txt)">'+ech(x.titre)+(x.duree?' <small style="color:var(--gr)">'+ech(x.duree)+'</small>':'')+'</p>'}).join('')+
         '<button class="act or" style="width:100%" data-demander="Montrez-moi mes tâches.">Voir mes tâches</button></div>':'')+

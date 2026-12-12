@@ -140,6 +140,27 @@ window.JBE = (function () {
   // Un seul écouteur pour tous les formulaires, ceux d'aujourd'hui et ceux
   // qu'un onglet ajoutera : les champs sont fabriqués en texte.
   var STOCKAGE = 'https://fyaybxamuabawerqzuud.supabase.co/storage/v1/object/'
+  // La photo est réduite avant l'envoi (11 décembre 2026, référencement
+  // point 7) : une photo de téléphone de 1240 × 1753 et 274 Ko servait une
+  // carte de quelques centaines de pixels, et pesait la moitié de l'accueil.
+  // Côté le plus long : 1200 px au plus, en JPEG. Une image déjà petite, un
+  // GIF, un SVG, ou un navigateur qui ne sait pas faire, part telle quelle.
+  var PHOTO_MAX = 1200
+  function reduirePhoto(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type) || !window.createImageBitmap) return Promise.resolve(f)
+    return createImageBitmap(f).then(function (bmp) {
+      var k = Math.min(1, PHOTO_MAX / Math.max(bmp.width, bmp.height))
+      if (k === 1 && f.size < 300 * 1024) return f
+      var c = document.createElement('canvas')
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k)
+      var ctx = c.getContext('2d')
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height)
+      ctx.drawImage(bmp, 0, 0, c.width, c.height)
+      return new Promise(function (ok) {
+        c.toBlob(function (b) { ok(b && b.size < f.size ? b : f) }, 'image/jpeg', 0.82)
+      })
+    }).catch(function () { return f })
+  }
   function majImage(boite, url) {
     boite.querySelector('.g-champ').value = url || ''
     var img = boite.querySelector('.g-image-apercu')
@@ -151,13 +172,20 @@ window.JBE = (function () {
     if (!entree.matches || !entree.matches('[data-envoi-image]') || !entree.files || !entree.files[0]) return
     var boite = entree.closest('.g-image'), etat = boite.querySelector('.g-image-etat')
     var f = entree.files[0]
-    var chemin = 'evenements/' + Date.now() + '-' + f.name.replace(/[^a-zA-Z0-9.\-_]/g, '-')
     etat.textContent = 'Envoi en cours…'
-    fetch(STOCKAGE + 'media/' + chemin, {
-      method: 'POST',
-      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + (jeton || SB_KEY), 'Content-Type': f.type || 'application/octet-stream' },
-      body: f,
-    }).then(function (r) {
+    reduirePhoto(f).then(function (p) {
+      var nom = f.name.replace(/[^a-zA-Z0-9.\-_]/g, '-')
+      if (p !== f) nom = nom.replace(/\.[a-zA-Z0-9]+$/, '') + '.jpg'
+      var chemin = 'evenements/' + Date.now() + '-' + nom
+      return fetch(STOCKAGE + 'media/' + chemin, {
+        method: 'POST',
+        // Un an en cache : une photo envoyée ne change jamais, son adresse
+        // porte l'heure d'envoi.
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + (jeton || SB_KEY), 'Content-Type': p.type || 'application/octet-stream', 'cache-control': 'max-age=31536000' },
+        body: p,
+      }).then(function (r) { return { r: r, chemin: chemin } })
+    }).then(function (envoi) {
+      var r = envoi.r, chemin = envoi.chemin
       if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('HTTP ' + r.status)) })
       majImage(boite, STOCKAGE + 'public/media/' + chemin)
       etat.textContent = 'Photo prête. Pensez à enregistrer.'

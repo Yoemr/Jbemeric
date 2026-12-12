@@ -188,3 +188,8 @@ Reste : JB a demandé à recevoir les mails de `marie@` ; ils sont dans la sauve
 ## 18. marie@ revient en alias, 7 décembre 2026
 
 Le contrôle du 3 décembre (« PayPal n'utilise pas marie@ ») était faux : le compte PayPal Promotion Sport Auto utilise bien `marie@jbemeric.com`, comme JB l'avait écrit. Boîte supprimée, ni JB ni Yoan ne pouvaient plus se connecter ni recevoir la réinitialisation. Choix de Yoan : `marie` devient un alias de `jbemeric@jbemeric.com` (Plesk, `mail --update jbemeric@jbemeric.com -aliases add:marie`, par l'API), sans boîte propre. La tâche PayPal de JB (n° 2) le fait se connecter avec marie@, puis fait passer l'adresse principale du compte PayPal à jbemeric@jbemeric.com. JB prévenu par mail (Gmail de Yoan, 7 décembre).
+
+## 10 décembre 2026 : coût du serveur et clés Plesk
+
+- JB, mail du 8 décembre : il ne paie rien pour le serveur IONOS (ancien site et boîtes mail), ni à son informaticien, qu'il n'appelle qu'en cas de panne. Pas d'économie à chercher de ce côté.
+- Darius Computer n'a pas répondu au mail du 4 décembre sur les clés d'API Plesk (« For Plesk Migrator extension »). JB demande d'être tenu au courant, et qu'aucune clé ne soit supprimée sans vérifier qu'elle ne sert plus.

@@ -54,6 +54,8 @@ const SITE = 'https://jbemeric.com/'
         nature: NATURE[el.tagName] || 'texte',
         section: section(el),
         texte: el.textContent.trim().replace(/\s+/g, ' '),
+        // Verrouillé pour le référencement : l'assistant refuse d'y toucher.
+        verrou: !!el.closest('[data-jbe-verrou]') || undefined,
       }))
       const images = releves.filter(el => /^(IMG|VIDEO)$/.test(el.tagName)).filter(visible).map(img => ({
         cle: PAGE + '__' + img.id,

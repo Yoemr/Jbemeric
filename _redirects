@@ -18,10 +18,37 @@
 /api/mcp/*        /.netlify/functions/mcp/:splat        200
 /api/ovh/*        /.netlify/functions/ovh/:splat        200
 /api/brevo/*      /.netlify/functions/brevo/:splat      200
+/api/reseaux      /.netlify/functions/reseaux           200
+/api/reseaux/*    /.netlify/functions/reseaux/:splat    200
 
 /evenements      /evenements.html                     200
 /evenements/     /evenements.html                     200
 /evenements/*    /evenement.html                      200
+
+# ── Les articles du Paddock (11 decembre 2026) ──────────────────
+# Une adresse par article, pour Google : /paddock/articles/<adresse>.
+# Meme principe que les evenements : article.js lit l'adresse dans le
+# chemin. Les anciens liens paddock/article.html#<adresse> marchent encore.
+/paddock/articles/   /paddock/articles.html               200
+# Articles fusionnes (fiche reecriture-articles) : l'ancienne adresse
+# renvoie vers l'article qui reprend son sujet. Avant le joker.
+/paddock/articles/le-rallye-de-la-sainte-baume  /paddock/articles/le-rallycircuit  301
+/paddock/articles/archives-2012-telethon-2012-circuit-du-var-jb-emeric-9-decembre-2012  /paddock/articles/telethon-circuit-du-luc  301
+/paddock/articles/archives-2013-telethon-et-sorties-circuit-et-la-competition-en-2-013  /paddock/articles/telethon-circuit-du-luc  301
+/paddock/articles/archives-2015-telethon-2015-sur-le-circuit-du-var-le-dimanche-6-decembre  /paddock/articles/telethon-circuit-du-luc  301
+/paddock/articles/archives-2013-serie-ffsa-v-h-2-013-les-5-6-et-7-avril-circuit-de-dijon  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-historacing-festival-dijon-05-07-avril-2013  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-spa-francorchamp-les-14-15-et-16-juin  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-circuit-du-mans-pour-la-serie-ffsa-v-h-les-5-6-et-7-juillet-le-l-m-sto  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2013-circuit-paul-ricard-serie-ffsa-v-h-2-013-les-30-31-aout-et-1er-septemb  /paddock/articles/saison-2013-formule-renault-classic  301
+/paddock/articles/archives-2014-nouveau-challenge-pour-jb-emeric  /paddock/articles/mitjet-supertourisme-gt-tour-2014  301
+/paddock/articles/archives-2015-journee-circuit-ladies-driver-09-08-15-le-luc  /paddock/articles/ladies-drivers-day-circuit-du-luc  301
+/paddock/articles/archives-2017-le-salaire-des-moniteurs-de-pilotage-automobile  /paddock/articles/salaire-moniteur-de-pilotage-automobile  301
+/paddock/articles/archives-2018-le-club-promotion-sport-auto  /paddock/articles/club-promotion-sport-auto  301
+/paddock/articles/sorties-circuits-du-mois-de-juin-et-juillet-2-018  /paddock/articles/voiture-personnelle-coaching-sur-le-circuit-de-ledenon  301
+/paddock/articles/du-simulateur-a-lauto  /paddock/articles/du-kart-ou-simulateur-a-lauto  301
+/paddock/articles/du-kart-a-lauto-et-du-simulateur-a-lauto-comment-devenir-pilote-auto  /paddock/articles/du-kart-ou-simulateur-a-lauto  301
+/paddock/articles/*  /paddock/article.html                200
 
 # track.html a ete renomme le 9 aout 2026. Le nom ne voulait plus rien
 # dire : les track-days ne sont qu'une section parmi celles a venir.
@@ -43,7 +70,7 @@
 /groupes/karting-entreprise.html  /groupes/karting-groupes.html#entreprises  301!
 /groupes/karting-colonie.html     /groupes/karting-groupes.html#colonies     301!
 /courses         /courses-karting.html                301
-/inscription     /admin/signup.html                   301
+/inscription     /compte.html                         301
 /connexion       /admin/login.html                    301
 /academie-pilotage /academie.html                     301
 
@@ -54,7 +81,8 @@
 /articles.html              /paddock/articles.html           301
 /article.html               /paddock/article.html            301
 /login.html                 /admin/login.html                301
-/signup.html                /admin/signup.html               301
+/signup.html                /compte.html                     301
+/admin/signup.html          /compte.html                     301
 /admin.html                 /admin/dashboard.html            301
 /mot-de-passe-oublie.html   /admin/mot-de-passe-oublie.html  301
 /contact.html               /admin/legal/contact.html        301
@@ -101,6 +129,36 @@
 # Deja repris plus haut : /palmares, /contact.
 /mentions-legales               /admin/legal/mentions-legales.html  301
 /nos-voitures/karting-enfant    /academie.html#enfant               301
+
+# 11 decembre 2026 (accord de Yoan, docs/chantiers/2026-12-11-referencement-google.md
+# point 1) : les anciennes pages karting et generales encore dans Google.
+# Ce qu'elles contenaient et que le nouveau site n'a pas est note dans la
+# fiche, section « Ce que les anciennes pages avaient ».
+/kart-enfant                    /academie.html#enfant               301
+/produit/karting-enfant         /academie.html#enfant               301
+/calendrier                     /academie.html#dates                301
+/nos-videos                     /academie.html#videos               301
+/http-www-jbememeric-livre-dor-php-le-livre-dor  /academie.html#avis  301
+/cadeau                         /academie.html                      301
+/blog                           /academie.html                      301
+/nos-circuits                   /academie.html                      301
+/du-kart-a-lauto-et-du-simulateur-a-lauto-comment-devenir-pilote-auto  /academie.html  301
+/challenge-jb-emeric            /academie.html                      301
+/sessions-circuit-de-brignoles-karting-loisir  /academie.html       301
+/produit/session-qualificative-le-rove          /academie.html      301
+/produit/session-qualificative-trets            /academie.html      301
+/produit/session-qualificative-brignoles-karting-loisir  /academie.html  301
+/produit/finale-trets-inscription               /academie.html      301
+/produit/finale-brignoles-karting-loisir-inscription  /academie.html  301
+/produit/linscription-du-kart-a-l-auto          /academie.html      301
+/produit/soiree-karting         /groupes/karting-groupes.html       301
+/la-presse-en-parle             /paddock/palmares.html              301
+/nos-partenaires-nos-amis       /paddock/palmares.html              301
+/liens                          /paddock/palmares.html              301
+/coaching-video-2               /                                   301
+/newsletter-lettre-actualite-jb-emeric  /                           301
+/nouveau-site-jb-emeric         /                                   301
+/author/jbemeric                /                                   301
 
 # La regle finale, toujours en dernier. Netlify sert d'abord les fichiers
 # qui existent : elle ne prend que ce que le nouveau site n'a pas.

@@ -329,7 +329,10 @@ const PARCOURS = [
     page: 'index.html',
     largeur: 1300,
     action: `null`,
-    attendu: `document.querySelectorAll('#nav-root a[href*="karting"]').length >= 2 || 'les entrees karting du menu sont absentes'`,
+    // Les entrees Karting enfant et Karting adulte, par leur libelle : depuis
+    // le 11 decembre 2026 le menu n'ecrit plus les pages masquees, et l'ancien
+    // compte par adresse tombait sur Competition karting et Groupes, caches.
+    attendu: `[...document.querySelectorAll('#nav-root .nav-sub a')].filter(a => /karting (enfant|adulte)/i.test(a.textContent)).length >= 2 || 'les entrees karting du menu sont absentes'`,
   },
   {
     // Depuis D-208 : une miniature par video, le lecteur n'est pose qu'au clic.
@@ -1626,7 +1629,11 @@ const PARCOURS = [
               clic('[data-enregistrer]')
               setTimeout(function () {
                 window.__code = (document.querySelector('.g-code-grand') || {}).textContent || ''
-                fini()
+                // « Imprimer le bon » (11 decembre 2026) : visible, et demande le PDF du code.
+                var imp = document.querySelector('[data-imprimer-bon]')
+                window.__imprimerVisible = !!(imp && imp.offsetParent)
+                if (imp) imp.click()
+                setTimeout(fini, 300)
               }, 500)
             }, 500)
           }, 900)
@@ -1637,10 +1644,12 @@ const PARCOURS = [
     attendu: `(function () {
       if (!window.__bouton) return 'pas de bouton Creer un code'
       var a = (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) })
-      if (a.length !== 1) return 'attendu une demande, trouve ' + a.length
+      if (a.length !== 2) return 'attendu deux demandes (creer, imprimer), trouve ' + a.length
       var d = a[0]
       if (d.action !== 'creer-code' || Number(d.montant) !== 100 || d.pour !== 'Paul Durand' || d.nature !== 'offert') return 'demande mal formee : ' + JSON.stringify(d)
       if (window.__code !== 'JB-EEEE-FFFF') return 'le code n est pas affiche en grand : ' + window.__code
+      if (!window.__imprimerVisible) return 'pas de bouton Imprimer le bon visible'
+      if (a[1].action !== 'pdf' || a[1].code !== 'JB-EEEE-FFFF') return 'Imprimer le bon ne demande pas le PDF du code : ' + JSON.stringify(a[1])
       return true
     })()`,
   },

@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="/assets/css/nav.css">
 <link rel="stylesheet" href="/assets/css/academie.css">
 <link rel="stylesheet" href="/assets/css/videos.css">
+<link rel="stylesheet" href="/assets/css/faq.css">
+<link rel="stylesheet" href="/assets/css/avis.css">
 <link rel="stylesheet" href="/assets/css/groupes.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -51,8 +53,8 @@
       <span class="chip" id="grp-chip-3">Sur devis</span>
     </div>
     <div class="hero-btns">
-      <a class="hero-btn hero-btn--y" href="#entreprises" id="grp-hero-entreprises">Entreprises et CE</a>
-      <a class="hero-btn hero-btn--w" href="#colonies" id="grp-hero-colonies">Colonies et centres</a>
+      <a class="hero-btn hero-btn--y" href="groupes/karting-groupes.html#entreprises" id="grp-hero-entreprises">Entreprises et CE</a>
+      <a class="hero-btn hero-btn--w" href="groupes/karting-groupes.html#colonies" id="grp-hero-colonies">Colonies et centres</a>
     </div>
   </div>
 </section>
@@ -68,20 +70,38 @@
           <span class="yt-play" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="yt-info"><div class="yt-title">Soirée karting organisée par JB</div></div>
+      <div class="yt-info"><div class="yt-title" id="ent-video-legende">Soirée JB EMERIC : 25 invités pour remercier les sponsors de la saison, un orchestre pendant le buffet.</div></div>
     </div>
   <div class="grp-offre-corps">
     <div class="rubrik" id="ent-badge">Entreprises et CE</div>
     <h2 class="sh" id="ent-titre">Une sortie <em>d’équipe</em></h2>
-    <p class="grp-offre-texte" id="ent-texte">Découverte, course entre collègues, endurance par équipes ou animation, à la demi-journée ou à la journée. Le format, le circuit et le prix se fixent avec JB selon votre groupe.</p>
+    <p class="grp-offre-texte" id="ent-texte">De quelques heures à la journée, ou en soirée. Un événement sur mesure, préparé par une école de pilotage : une approche technique, pédagogique et sportive.</p>
     <ul class="grp-points">
-      <li id="ent-point-1">Exemple : une endurance de 2 heures, par équipes de 2 à 4 pilotes, tarif par équipe</li>
-      <li id="ent-point-2">Circuit de Brignoles, ou KIP de La Penne pour certaines animations</li>
-      <li id="ent-point-3">JB encadre lui-même, du briefing au podium</li>
+      <li id="ent-point-1">À partir de 6 personnes. JB a déjà animé un événement de 350 personnes</li>
+      <li id="ent-point-2">Brignoles en plein air ; le KIP à La Penne-sur-Huveaune, couvert, idéal en soirée ; d’autres circuits pour se rapprocher de vous</li>
+      <li id="ent-point-3">Selon le devis : chronométrage, podium et coupes, photos et vidéos, apéritif, buffet ou repas, salle de réception</li>
+      <li id="ent-point-4">En semaine, le week-end ou en soirée. Au-delà de 50 personnes, réservez trois mois à l’avance</li>
     </ul>
     <div class="grp-offre-btns">
-      <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=entreprise" id="ent-devis">Demander un devis</a>
+      <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=entreprise" id="ent-devis">Demandez votre devis personnalisé</a>
     </div>
+  </div>
+  <div class="grp-formats">
+    <div class="grp-format"><div class="grp-format-nom" id="ent-format-1-nom">Découverte</div><p id="ent-format-1-txt">Initiation au pilotage : briefing, conseils techniques, roulages chronométrés.</p></div>
+    <div class="grp-format"><div class="grp-format-nom" id="ent-format-2-nom">Course</div><p id="ent-format-2-txt">Essais libres et chronométrés, grille de départ, course et classement.</p></div>
+    <div class="grp-format"><div class="grp-format-nom" id="ent-format-3-nom">Endurance</div><p id="ent-format-3-txt">Par équipes : relais, stratégie et classement général.</p></div>
+    <div class="grp-format"><div class="grp-format-nom" id="ent-format-4-nom">Animation</div><p id="ent-format-4-txt">Un événement à votre image, pour la convivialité, la cohésion et le dépassement de soi.</p></div>
+  </div>
+  <div class="grp-refs">
+    <div class="grp-refs-corps">
+      <div class="rubrik" id="ent-refs-kicker">Ils ont fait confiance à JB</div>
+      <ul class="grp-refs-liste" id="ent-refs-liste">
+        <li>BMW</li><li>Société des Eaux de Marseille</li><li>Gemalto</li><li>Sermap</li><li>Alinéa</li><li>Eurocopter</li>
+      </ul>
+      <p class="grp-refs-legende" id="ent-refs-legende">Archives : une journée de pilotage pour Eurocopter, lecture des chronos et installation dans la monoplace.</p>
+    </div>
+    <img class="grp-refs-photo" id="ent-photo-eurocopter-1" src="assets/images/groupe-eurocopter-chronos.webp" alt="Un groupe de salariés d’Eurocopter autour d’un ordinateur, devant les chronos de la journée" loading="lazy">
+    <img class="grp-refs-photo grp-refs-photo--haute" id="ent-photo-eurocopter-2" src="assets/images/groupe-eurocopter-monoplace.webp" alt="Un participant assis dans une monoplace écoute les conseils du moniteur, devant le panneau J.B EMERIC" loading="lazy">
   </div>
 </section>
 
@@ -93,20 +113,26 @@
           <span class="yt-play" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="yt-info"><div class="yt-title">Une piste pour votre colonie</div></div>
+      <div class="yt-info"><div class="yt-title" id="col-video-legende">Présentation de la piste de Poullaouen, en Bretagne. JB s’est déplacé en Bretagne avec des colonies aux étés 2023 et 2026.</div></div>
     </div>
   <div class="grp-offre-corps">
     <div class="rubrik" id="col-badge">Colonies et centres de loisirs</div>
     <h2 class="sh" id="col-titre">Une journée <em>pour vos jeunes</em></h2>
-    <p class="grp-offre-texte" id="col-texte">Indiquez le nombre d’enfants, leurs âges et la période. JB prépare la journée avec le circuit.</p>
+    <p class="grp-offre-texte" id="col-texte">Une activité pédagogique, encadrée par un moniteur diplômé d’État. Les enfants alternent roulage et théorie : position de conduite, commandes, trajectoires, freinage, regard, anticipation, respect des consignes et lecture des chronos.</p>
     <ul class="grp-points">
-      <li id="col-point-1">À partir de 7 ans et 1,30 m</li>
-      <li id="col-point-2">Les enfants roulent entre eux, karts bridés, nombre limité en piste</li>
-      <li id="col-point-3">Pour le directeur : programme, attestation d’assurance et diplôme de JB</li>
+      <li id="col-point-1">À partir de 4 ans : kart électrique de 4 à 6 ans, puis kart 4 temps dès 7 ans et 1,30 m</li>
+      <li id="col-point-2">Six enfants par session, en groupes selon l’âge, la taille et le niveau</li>
+      <li id="col-point-3">Toute l’année : été, Toussaint, Noël, février, printemps, et les mercredis pour les centres de loisirs. Circuits couverts possibles</li>
+      <li id="col-point-4">En Provence (Brignoles, Aubagne, Le Rove, Trets, Cuges-les-Pins, Hyères, Monteux) et dans toute la France</li>
     </ul>
     <div class="grp-offre-btns">
-      <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=colonie" id="col-devis">Demander un devis</a>
+      <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=colonie" id="col-devis">Demandez votre devis personnalisé</a>
     </div>
+  </div>
+  <div class="grp-formats grp-formats--3">
+    <div class="grp-format"><div class="grp-format-nom" id="col-bloc-1-nom">Qui fait quoi</div><p id="col-bloc-1-txt">JB assure l’enseignement, les briefings et l’encadrement sportif, avec les intervenants nécessaires selon l’effectif. Vos animateurs gardent l’encadrement général et la surveillance hors piste.</p></div>
+    <div class="grp-format"><div class="grp-format-nom" id="col-bloc-2-nom">Pour le directeur</div><p id="col-bloc-2-txt">Programme détaillé, devis, diplôme de JB, attestation de responsabilité civile professionnelle, conditions de participation et consignes de sécurité.</p></div>
+    <div class="grp-format"><div class="grp-format-nom" id="col-bloc-3-nom">Ce que JB vous demande</div><p id="col-bloc-3-txt">Les effectifs, les âges, les tailles et les éventuelles restrictions. Autorisations parentales et documents sanitaires se règlent avec le directeur.</p></div>
   </div>
 </section>
 
@@ -116,7 +142,7 @@
   <div class="grp-jb-corps">
     <span class="jb-kicker" id="grp-jb-kicker">Qui vous encadre</span>
     <div class="jb-name" id="grp-jb-nom">Jean-Baptiste Emeric</div>
-    <div class="jb-sub" id="grp-jb-sub">Pilote depuis 1986 · Formateur depuis 1989 · Diplômé d’État</div>
+    <div class="jb-sub" id="grp-jb-sub">Pilote depuis 1986 · Stages depuis 1989 · BPJEPS Sport automobile et karting</div>
     <!-- Texte partagé avec l'Académie (data-jbe-cle) : JB le corrige une fois, les pages suivent. -->
     <p class="fm-recit" id="formateur-recit" data-jbe-cle="formateur-recit">Depuis 1989, l'Académie a formé plusieurs centaines de pilotes, du gamin de sept ans qui découvre le Karting, jusqu'au coureur licencié FFSA qui défend ses chronos en compétition. La méthode n'a pas changé depuis le premier jour : on évalue, on corrige, on valide.</p>
     <div class="grp-jb-liens">
@@ -140,24 +166,113 @@
   </div>
 </section>
 
-<!-- ═══ LE DEVIS ═══ -->
-<section class="grp-devis" id="devis">
-  <h2 class="grp-devis-titre" id="grp-devis-titre">Dites-nous <em>combien vous êtes</em></h2>
-  <p class="grp-devis-texte" id="grp-devis-texte">JB vous répond avec une proposition pour votre groupe.</p>
-  <div class="hero-btns">
-    <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=entreprise" id="grp-devis-entreprise">Devis entreprise</a>
-    <a class="hero-btn hero-btn--y" href="/admin/legal/contact.html?sujet=colonie" id="grp-devis-colonie">Devis colonie</a>
-    <a class="hero-btn hero-btn--w" href="tel:+33660188787" id="grp-devis-telephone">06 60 18 87 87</a>
+
+
+<!-- ═══ AVIS : les vrais avis Google en direct (avis.js, fonction avis-google),
+     règle du 9 décembre : 4 ou 5 étoiles, sans les stages en voiture. Six à
+     l'écran, flèches pour les suivants. ═══ -->
+<div class="jbe-avis" id="avis" data-avis="groupes" data-avis-tague data-gestion="avis" data-avis-direct="google" data-avis-regle="karting" data-avis-defile="6" data-avis-fond="clair">
+  <div class="jbe-avis-in">
+    <div class="av-cote">
+      <div class="av-tete">
+        <div class="rubrik">Ce qu'ils disent</div>
+        <h2 class="sh">Avis <em>clients</em></h2>
+      </div>
+      <div class="av-score" data-avis-score hidden>
+        <span class="av-score-note"></span>
+        <span class="av-score-etoiles" aria-hidden="true">★★★★★</span>
+        <span class="av-score-nb"></span>
+      </div>
+      <a class="av-ta" href="https://www.tripadvisor.fr/Attraction_Review-g644128-d12031338-Reviews-Jb_Emeric-Aubagne_Bouches_du_Rhone_Provence_Alpes_Cote_d_Azur.html" target="_blank" rel="noopener">
+        <span class="av-ta-k">Classement Tripadvisor</span>
+        <span class="av-ta-v">N°1 sur 8 Activités de plein air sur Aubagne</span>
+      </a>
+      <div class="av-actions">
+        <a class="voie-btn voie-btn--y" href="https://search.google.com/local/writereview?placeid=ChIJz4t8wJKjyRIR321_MPrnG7k" target="_blank" rel="noopener">Laisser un avis sur Google →</a>
+        <a class="av-tous" data-avis-tous href="https://www.google.com/maps?cid=13338509783129353695" target="_blank" rel="noopener">Tous les avis</a>
+      </div>
+    </div>
+    <div class="av-defile">
+      <div class="avis-list"></div>
+      <div class="av-nav" hidden>
+        <span class="av-pages"><span class="av-points"></span><span class="av-compte"></span></span>
+        <span class="av-fleches"><button type="button" class="av-prec" aria-label="Avis précédents">‹</button><button type="button" class="av-suiv" aria-label="Avis suivants">›</button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FAQ : les questions des groupes, tag « groupes » de la table faq (faq.js).
+     Les questions écrites ici servent de filet si la base ne répond pas. ═══ -->
+<section class="jbe-faq" id="faq" data-faq="groupes" data-gestion="faq" data-faq-fond="sombre" data-faq-colonnes="3">
+  <div class="faq-tete">
+    <div class="faq-kicker" id="grp-faq-kicker">Questions fréquentes</div>
+    <h2 class="faq-titre" id="grp-faq-titre">Karting <em>en groupe</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="fq">
+      <div class="fq-q">À partir de combien de personnes ?</div>
+      <div class="fq-a">À partir de 6 personnes. JB a déjà animé un événement de 350 personnes : pour les grands groupes, il organise des rotations ou une endurance par équipes.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Combien de temps dure une sortie ?</div>
+      <div class="fq-a">De quelques heures à la journée, en demi-journée ou en soirée. Le temps de roulage de chacun dépend de la formule, du circuit, du nombre de participants et du budget.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Qu'est-ce qui est compris ?</div>
+      <div class="fq-a">Les karts, les casques et l'équipement de sécurité, le briefing et l'encadrement par un moniteur diplômé d'État. Selon le devis : cours de pilotage, chronométrage, classement, courses, podium, coupes ou médailles, photos et vidéos, apéritif, cocktail, buffet ou repas, salle de réunion ou de réception, privatisation selon les possibilités du circuit.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Combien de temps à l'avance faut-il réserver ?</div>
+      <div class="fq-a">Selon les disponibilités des circuits, en semaine, le week-end ou en soirée. Au-delà de 50 personnes, prévoyez trois mois à l'avance.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Sur quel circuit ?</div>
+      <div class="fq-a">Brignoles pour les journées en plein air, les courses et l'endurance. Le KIP, à La Penne-sur-Huveaune, est couvert : la journée ne dépend pas de la météo, et il se prête bien aux soirées. JB peut aussi choisir un autre circuit pour se rapprocher de vous, en Provence comme ailleurs en France.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Dès quel âge pour une colonie ou un centre de loisirs ?</div>
+      <div class="fq-a">À partir de 4 ans en kart électrique, et dès 7 ans et 1,30 m en kart 4 temps. Les enfants sont répartis en groupes selon l'âge, la taille et le niveau, six par session.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Que font les enfants qui ne roulent pas ?</div>
+      <div class="fq-a">Pendant les rotations, ils suivent des activités pédagogiques ou observent la piste, sous la surveillance des adultes chargés de leur encadrement.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Qui encadre les enfants ?</div>
+      <div class="fq-a">JB assure l'enseignement, les briefings et l'encadrement sportif, avec les intervenants nécessaires selon l'effectif. Les animateurs de la colonie gardent l'encadrement général et la surveillance hors activité sportive, selon l'organisation convenue avec le directeur.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Quels documents pour le directeur ?</div>
+      <div class="fq-a">JB fournit le programme détaillé, le devis, ses justificatifs de qualification, une attestation de responsabilité civile professionnelle, les conditions de participation et les consignes de sécurité. L'organisme lui communique les effectifs, les âges, les tailles et les éventuelles restrictions. Autorisations parentales et documents sanitaires se règlent avec le directeur.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Quel est le prix ?</div>
+      <div class="fq-a">Un devis personnalisé, selon le nombre de participants, de journées, le temps de roulage, le circuit, l'encadrement et le déplacement. Prix par enfant ou forfait pour le groupe ; un forfait peut aussi comprendre le déplacement et les activités en toute autonomie.</div>
+    </div>
   </div>
 </section>
+
+<!-- ═══ BARRE DE DEVIS, collée en bas de l'écran (composant de l'Académie, academie.css).
+     Remplace le bloc « Dites-nous combien vous êtes » (Yoan, 11 décembre 2026). ═══ -->
+<div class="resa-barre" id="resa-barre">
+  <span class="resa-txt" id="grp-barre-texte">Entreprises, CE, colonies : <strong>un devis pour votre groupe</strong></span>
+  <span class="resa-btns">
+    <a class="resa-btn resa-btn--y" href="/admin/legal/contact.html" id="grp-barre-devis">Demander un devis</a>
+    <a class="resa-btn resa-btn--contour" href="tel:+33660188787" id="grp-barre-appeler">Appeler</a>
+  </span>
+</div>
 
 <div id="footer-root"></div>
 <script src="assets/js/routes.js"></script>
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/site-data.js"></script>
+<script src="assets/js/donnees-structurees.js"></script>
 <script src="assets/js/videos.js"></script>
 <script src="assets/js/palmares-une.js"></script>
+<script src="assets/js/faq.js"></script>
+<script src="assets/js/avis.js"></script>
 <script type="module" src="assets/js/live-editor.js"></script>
 <script id="jbe-content-cache" type="application/json">{}</script>
 </body>

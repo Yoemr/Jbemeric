@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">En virage</title><desc id="d">Dans un virage à gauche, le poids part vers l’extérieur : les roues de droite sont chargées, celles de gauche délestées.</desc>
+<rect width="640" height="330" rx="14" fill="#0b1120"/>
+<text x="32" y="44" fill="#FFCF00" font-family="DM Mono,monospace" font-size="15" letter-spacing="3">EN VIRAGE, VU DE DESSUS</text>
+<path d="M40 300 Q40 110 300 90 L600 80" fill="none" stroke="#8b93a7" stroke-width="2" stroke-dasharray="6 8"/>
+<text x="560" y="70" text-anchor="end" fill="#8b93a7" font-family="Outfit,sans-serif" font-size="13">virage à gauche</text>
+<g transform="translate(250 130)">
+<rect x="0" y="0" width="200" height="110" rx="26" fill="none" stroke="#e8ecf4" stroke-width="3"/>
+<rect x="30" y="-12" width="44" height="18" rx="5" fill="#8b93a7"/><rect x="130" y="-12" width="44" height="18" rx="5" fill="#8b93a7"/>
+<rect x="30" y="104" width="44" height="22" rx="5" fill="#FFCF00"/><rect x="130" y="104" width="44" height="22" rx="5" fill="#FFCF00"/>
+<text x="100" y="62" text-anchor="middle" fill="#e8ecf4" font-family="Outfit,sans-serif" font-size="14">avant →</text>
+</g>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFCF00"/></marker></defs>
+<line x1="350" y1="200" x2="350" y2="292" stroke="#FFCF00" stroke-width="4" marker-end="url(#m)"/>
+<text x="372" y="290" fill="#FFCF00" font-family="Outfit,sans-serif" font-size="14">le poids part vers l’extérieur</text>
+<text x="250" y="110" fill="#8b93a7" font-family="DM Mono,monospace" font-size="11">ROUES INTÉRIEURES DÉLESTÉES</text>
+</svg>

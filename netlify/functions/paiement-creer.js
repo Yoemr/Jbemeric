@@ -21,7 +21,10 @@ async function journee(d, event) {
   const aujourdhui = new Date().toISOString().slice(0, 10)
   const essai = B.config().essai
   // Le site réel ne vend que des dates réelles, le site d'essai que des dates d'essai.
-  if (!ev || ev.essai !== essai || !ev.visible_site || ev.status !== 'Open' || ev.date_event < aujourdhui) return B.reponse(409, { erreur: 'Cette date n\'est plus ouverte aux réservations.' })
+  // Une date retirée du site ne se vend qu'à JB connecté : c'est ainsi qu'il
+  // essaie un vrai paiement (date à 2 €, 11 décembre 2026) sans l'ouvrir au public.
+  const cachee = ev && !ev.visible_site && !(await B.estAdmin((event.headers || {}).authorization || (event.headers || {}).Authorization))
+  if (!ev || ev.essai !== essai || cachee || ev.status !== 'Open' || ev.date_event < aujourdhui) return B.reponse(409, { erreur: 'Cette date n\'est plus ouverte aux réservations.' })
   if (ev.nb_places > 0 && (ev.nb_inscrits || 0) >= ev.nb_places) return B.reponse(409, { erreur: 'Cette date est complète.' })
   if (!(ev.prix > 0)) return B.reponse(409, { erreur: 'Le prix de cette date n\'est pas fixé, appelez JB.' })
 

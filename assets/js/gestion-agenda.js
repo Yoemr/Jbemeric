@@ -24,6 +24,7 @@
   function local(d) { return cle(d.getFullYear(), d.getMonth(), d.getDate()) }
   function lettres(iso) { var d = new Date(iso + 'T12:00:00'); return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] }
   function court(iso) { var d = new Date(iso + 'T12:00:00'); return JOURS[d.getDay()].replace(/^./, function (c) { return c.toUpperCase() }) + ' ' + d.getDate() }
+  function heure(h) { var m = /^(\d{1,2}):(\d{2})/.exec(String(h || '')); return m ? Number(m[1]) + ' h' + (m[2] !== '00' ? ' ' + m[2] : '') : '' }
   function enfants(n) { return n + ' enfant' + (n > 1 ? 's' : '') }
   function lieu(ev) { var c = V.PAR_CIRCUIT[ev.circuit_id]; return c ? c.nom.replace(/^Circuit (de |du |d')?/, '') : 'circuit non précisé' }
   function plein(ev) { return ev.status === 'Full' || (ev.nb_places && (ev.nb_inscrits || 0) >= ev.nb_places) }
@@ -62,7 +63,7 @@
     var debut = local(new Date(etat.a, etat.m, 1)), fin = local(new Date(etat.a, etat.m + 1, 0))
     return Promise.all([
       JBE.requete('events?formule_id=not.is.null&date_event=gte.' + debut + '&date_event=lte.' + fin +
-        '&select=id,date_event,type,prix,nb_places,nb_inscrits,status,visible_site,circuit_id,formule_id,photo,resume,description,cloture_le,cloture_nb&order=date_event.asc'),
+        '&select=id,date_event,type,prix,nb_places,nb_inscrits,status,visible_site,circuit_id,formule_id,photo,resume,description,cloture_le,cloture_nb,heure_rdv&order=date_event.asc'),
       JBE.requete('modeles_dates?select=*&actif=eq.true&order=ordre.asc'),
       V.pret,
     ]).then(function (r) {
@@ -160,7 +161,7 @@
     var passe = etat.choisi <= local(new Date())
     var encaisse = payes.reduce(function (s, i) { return s + Number(i.montant || 0) }, 0)
     return retour + '<h2>' + e(lettres(etat.choisi)) + '</h2>' +
-      '<p class="g-ag-lieu">' + e(ev.type || '') + ', ' + e(lieu(ev)) + (ev.visible_site ? '' : ' · <b class="g-ag-rouge">retiré du site</b>') + (plein(ev) ? ' · <b class="g-ag-vert">complet</b>' : '') + '</p>' +
+      '<p class="g-ag-lieu">' + e(ev.type || '') + ', ' + e(lieu(ev)) + (ev.heure_rdv ? ', rendez-vous à ' + e(heure(ev.heure_rdv)) : '') + (ev.visible_site ? '' : ' · <b class="g-ag-rouge">retiré du site</b>') + (plein(ev) ? ' · <b class="g-ag-vert">complet</b>' : '') + '</p>' +
       '<div class="g-ag-chiffres"><div><b>' + n + (ev.nb_places ? ' / ' + e(ev.nb_places) : '') + '</b><span>enfants</span></div>' +
       '<div><b>' + (ev.prix == null ? '·' : e(Math.round(ev.prix)) + ' €') + '</b><span>par enfant</span></div>' +
       '<div><b>' + e(Math.round(encaisse)) + ' €</b><span>déjà payés</span></div></div>' +
@@ -281,7 +282,7 @@
       return JBE.requete('events?formule_id=not.is.null&date_event=eq.' + jour + '&select=id').then(function (deja) {
         if (deja.length) return bandeau('Il y a déjà un stage le ' + lettres(jour) + '.')
         var copie = {}
-        ;['formule_id', 'circuit_id', 'type', 'prix', 'nb_places', 'visible_site', 'photo', 'resume', 'description'].forEach(function (k) { copie[k] = evt[k] })
+        ;['formule_id', 'circuit_id', 'type', 'prix', 'nb_places', 'visible_site', 'photo', 'resume', 'description', 'heure_rdv'].forEach(function (k) { copie[k] = evt[k] })
         copie.date_event = jour; copie.status = 'Open'
         return creer(copie, 'Stage créé : ' + lettres(jour) + ', ' + lieu(evt) + '.')
       })

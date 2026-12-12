@@ -1586,3 +1586,13 @@ html, body {
   .pal-badge { font-size: 9px; padding: 4px 8px; }
   html, body { scroll-snap-type: none; } /* mobile : scroll libre, trop contraint sinon */
 }
+
+/* Vers l'Académie, en bas de page (11 décembre 2026, référencement). */
+.pal-vers-stages { text-align: center; margin-top: 48px }
+.pal-cta {
+  display: inline-block; background: var(--pal-gold); color: #040a1e;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+  padding: 17px 26px; border-radius: 4px; transition: transform .2s;
+}
+.pal-cta:hover { transform: translateY(-2px) }

@@ -93,6 +93,8 @@ Fiche `docs/chantiers/2026-12-10-page-groupes.md`. Yoan : « cette page n'a pas 
 
 Devis de groupe : sur la page Contact, un cadre « Votre devis personnalisé » (organisme, participants, période, lieu, budget ; organisme, participants et téléphone obligatoires) n'apparaît que pour les sujets Entreprise et Colonie. Mécanisme général de `contact-form.js` (`data-sujets`, `data-requis`, `data-requis-sujets`, `data-libelle`) : les réponses partent en tête du message, sans changement côté serveur ni base.
 
+FAQ et avis ajoutés le soir même (demande de Yoan) : dix questions tirées des réponses de JB, rangées en base sous le tag `groupes` (contraintes `faq_tags_connus` et `avis_tags_connus` élargies, migration `outil-dev/migrations/2026-12-10-tag-groupes.sql` ; « Groupes » ajouté à `JBE_VOCABULAIRE.PAGES` pour le tableau de bord), et le bloc d'avis Google de l'Académie, même règle karting. Aucun avis Google ne parle d'entreprise ni de colonie : le mot de l'animatrice viendra quand Yoan l'aura.
+
 Publiée depuis une copie de `main`, et non depuis la branche `claude/page-groupes`, qui portait par la branche d'essai le travail non validé d'autres conversations.
 
 ## 11 décembre 2026, passe SEO

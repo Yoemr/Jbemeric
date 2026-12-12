@@ -192,4 +192,4 @@ function messageDe(adresse) {
   return a.length === b.length && crypto.timingSafeEqual(a, b) ? m[1].toLowerCase() : null
 }
 
-module.exports = { conversation, repondre, ecrireAuxFamilles, mettreEnForme, adresseSuivi, messageDe }
+module.exports = { conversation, repondre, ecrireAuxFamilles, famillesDe, mettreEnForme, adresseSuivi, messageDe }

@@ -7,6 +7,7 @@
 //   POST { action: 'bilan', stage }       -> ce que la clôture créerait, sans rien écrire
 //   POST { action: 'cloturer', stage }    -> clôture, avoirs créés et envoyés
 //   POST { action: 'creer-code', montant, nature: 'offert'|'achete', pour, email?, message? }
+//   POST { action: 'pdf', code }          -> le bon à imprimer (PDF en base64), sauf un avoir
 const B = require('./_boutique')
 const A = require('./_avoirs')
 
@@ -29,6 +30,12 @@ exports.handler = async function (event) {
     if (d.action === 'creer-code') {
       const r = await A.creerCode(d, B.config().essai)
       return B.reponse(r.erreur ? 400 : 200, r)
+    }
+    if (d.action === 'pdf') {
+      const bon = (await B.sb('bons_cadeaux?code=eq.' + encodeURIComponent(B.texte(d.code, 20)) + '&essai=eq.' + B.config().essai + '&select=code,libelle,montant,nature,beneficiaire,acheteur_nom,message,valable_jusqu'))[0]
+      if (!bon) return B.reponse(404, { erreur: 'Code introuvable.' })
+      if (bon.nature === 'avoir') return B.reponse(400, { erreur: 'Un avoir n\'a pas de bon à imprimer.' })
+      return B.reponse(200, { nom: 'Bon cadeau JB EMERIC ' + bon.code + '.pdf', pdf: require('./_bon-pdf').bonPdf(bon).toString('base64') })
     }
     return B.reponse(400, { erreur: 'Action inconnue.' })
   } catch (e) {

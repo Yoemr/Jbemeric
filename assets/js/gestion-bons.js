@@ -6,6 +6,7 @@
 // réservation ; ce qui n'est pas employé reste sur le code (solde).
 // « + Créer un code » : JB tape un montant et un nom, le site donne le code à
 // recopier sur un bon papier, et l'envoie par mail s'il a l'adresse.
+// « Imprimer le bon » (Yoan, 11 décembre 2026) : la carte à plier en PDF.
 
 ;(function () {
   var STATUTS = [
@@ -18,6 +19,21 @@
   var NATURE = { achete: 'Bon payé', offert: 'Bon offert', avoir: 'Avoir' }
   function euros(n) { return n == null ? '' : (Math.round(Number(n) * 100) / 100) + ' €' }
   function jour(iso) { if (!iso) return ''; var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) }
+
+  // Le bon à imprimer : le même PDF que celui joint aux mails (avoirs.js,
+  // action « pdf »), ouvert par le navigateur pour être imprimé.
+  function imprimer(code) {
+    JBE.dire('Préparation du bon…')
+    return JBE.fonction('avoirs', { action: 'pdf', code: code }).then(function (r) {
+      var octets = atob(r.pdf), t = new Uint8Array(octets.length)
+      for (var i = 0; i < octets.length; i++) t[i] = octets.charCodeAt(i)
+      var url = URL.createObjectURL(new Blob([t], { type: 'application/pdf' }))
+      var a = document.createElement('a')
+      a.href = url; a.download = r.nom; document.body.appendChild(a); a.click(); a.remove()
+      setTimeout(function () { URL.revokeObjectURL(url) }, 60000)
+      JBE.dire('Le bon est téléchargé : ouvrez-le et imprimez-le.', 'ok')
+    }).catch(function (e) { JBE.dire(e.message, 'err') })
+  }
 
   function creer() {
     JBE.formulaire({
@@ -41,8 +57,9 @@
             JBE.formulaire({
               titre: 'Le code de ' + r.bon.acheteur_nom,
               sous: '<p class="g-code-grand">' + JBE.ech(r.bon.code) + '</p>' +
-                '<p>' + JBE.ech(euros(r.bon.montant)) + ', ' + (r.bon.nature === 'offert' ? 'offert' : 'payé') + '. Recopiez-le sur le bon papier.</p>' +
-                (r.mail ? '<p>Il est aussi parti par mail.</p>' : ''),
+                '<p>' + JBE.ech(euros(r.bon.montant)) + ', ' + (r.bon.nature === 'offert' ? 'offert' : 'payé') + '. Imprimez le bon, ou recopiez le code sur un bon papier.</p>' +
+                (r.mail ? '<p>Il est aussi parti par mail, avec le bon à imprimer.</p>' : '') +
+                '<p><button type="button" class="g-btn g-btn-or" data-imprimer-bon="' + JBE.ech(r.bon.code) + '">Imprimer le bon</button></p>',
               champs: [],
               valider: 'C\'est noté',
               surValider: function () { JBE.fermer(); JBE.rafraichir() },
@@ -52,6 +69,11 @@
       },
     })
   }
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-imprimer-bon]')
+    if (b) imprimer(b.getAttribute('data-imprimer-bon'))
+  })
 
   JBE.onglet({
     cle:   'bons',
@@ -76,6 +98,13 @@
           var c = l.statut === 'paye' ? 'g-oui' : 'g-non'
           return '<span class="' + c + '">' + JBE.ech(NOM[l.statut] || l.statut) + '</span>'
         } },
+    ],
+
+    actions: [
+      { cle: 'modifier', titre: 'Modifier', faire: function (def, id, l) { JBE.editer(def, l) } },
+      { cle: 'imprimer', titre: 'Imprimer le bon', quand: function (l) { return l.nature !== 'avoir' && l.statut !== 'annule' && l.statut !== 'attente_paiement' },
+        faire: function (def, id, l) { imprimer(l.code) } },
+      { cle: 'supprimer', titre: 'Supprimer', classe: 'g-btn-rouge', faire: function (def, id, l) { JBE.supprimer(def, id, def.nommer(l)) } },
     ],
 
     champs: [

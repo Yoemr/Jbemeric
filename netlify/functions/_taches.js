@@ -21,8 +21,11 @@ async function creer(corps) {
   }
   if (!t.titre || !t.consignes) return { erreur: 'Il faut un titre et des consignes.' }
   const l = (await B.sb('taches_jb', { methode: 'POST', corps: t }))[0]
-  // JB est prévenu sur son Gmail, avec le bouton ; sur le site d'essai, Yoan.
-  const a = t.essai ? process.env.EMAIL_YOAN : process.env.EMAIL_JB_RAPPEL
+  // JB n'est plus prévenu tâche par tâche : ses nouvelles tâches sont dans le
+  // mail du soir (resume-quotidien.js), un seul par jour (Yoan, 11 décembre
+  // 2026). Sur le site d'essai, Yoan reçoit encore le mail, pour essayer.
+  if (!t.essai) return { ok: true, id: l.id, mail: 'dans le résumé du soir de JB' }
+  const a = process.env.EMAIL_YOAN
   const p = x => '<p style="font-size:15px;line-height:1.6">' + x + '</p>'
   const corpsMail = p('Bonjour,') +
     p('Yoan a besoin de vous pour une petite chose' + (t.duree ? ' (' + E.ech(t.duree) + ')' : '') + ' : <b>' + E.ech(t.titre) + '</b>.' + (t.pourquoi ? ' ' + E.ech(t.pourquoi) : '')) +

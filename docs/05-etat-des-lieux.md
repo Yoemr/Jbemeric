@@ -1025,6 +1025,25 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Parcours et audit : tout passe.
 - Reste dans la page palmarès le texte visible « Champion de France Formule Ford 1988 », à faire confirmer par JB.
 
+## Mise à jour du 11 décembre 2026, mails aux familles et bon en PDF (D-246)
+
+- Fonctions : `mails-familles` (planifiée, 16 h UTC), `mails-familles-essai`, `_bon-pdf.js`, `_bon-pdf-donnees.js` ; `_emails.js` (rappel, avis, pièce jointe), `resume-quotidien.js` (ligne des rappels), `_messages.js` (exporte `famillesDe`).
+- Base : `events.heure_rdv`, `rappel_le`, `avis_le`, appliquée.
+- Tableau de bord : « Heure de rendez-vous » sur une date ; « Imprimer le bon » dans Bons et avoirs.
+- **En attente de JB** : le texte « À apporter » et « Fourni » du rappel (casque, combinaison et gants fournis ?), dans `_emails.js`.
+- Vérifié en local : deux mails sur trois inscriptions (deux enfants d'une même famille, un mail), marque posée en production et pas en essai ; PDF rendu et relu en image ; pièce jointe sur le bon acheté et le bon de JB, aucune sur l'avoir.
+- **Banc `outil-dev/boutique.js` : 10 scénarios en échec, avant comme après ce chantier** (même nombre avec le travail mis de côté). La fausse base répond « date plus ouverte » : le banc n'a pas suivi les changements de la boutique (codes, statuts). À reprendre.
+- Pas encore sur jbemeric.com.
+
+## Mise à jour du 11 décembre 2026, Paddock (D-247)
+
+- `paddock.html` : une lue dans la base (événements, forum, vidéos de la chaîne), agenda écrit à la main et pavé « En chiffres » retirés, description Google corrigée. Toujours masquée.
+- Forum : fonction `forum.js`, fenêtre « Nouveau sujet », réponses, tout texte de visiteur échappé. Les discussions ne s'ouvraient pas (guillemets cassés dans le clic) : corrigé.
+- Base : `forum_replies.visible`, lecture publique des réponses visibles, droits de JB (lire, masquer, effacer), écriture directe retirée. Appliqué.
+- Gestion : onglets Forum et Réponses (`gestion-forum.js`).
+- Vérifié : fonction sur fausse base (piège, lien, nom réservé, sujet absent, JB connecté) ; page dans un navigateur (une, forum, envoi, réponse) ; contrôle négatif de l'échappement fait. Audit : 5 fautes, toutes antérieures (`track-render.js`, `track.css`, images). Parcours : 7 échecs, antérieurs (accueil, page Événements).
+- Forum : 6 sujets d'avril cachés (Challenge, BMW HTCC), 23 visibles sans tiret cadratin. Le mail du soir de JB compte les messages du forum (testé sur fausse base, contrôle négatif : rien posté, pas de mail).
+
 
 ## Page Groupes, 10 décembre 2026 (D-243)
 
@@ -1035,3 +1054,35 @@ Le reste, trié selon `CLAUDE.md` : les améliorations et les décisions qui rev
 - Base : aucune clé `karting-groupes__` ; les deux lignes `karting-entreprise__` (diplôme, texte sur les stages enfants) ne s'affichent plus, faute d'élément.
 - FAQ : dix questions, tag `groupes` en base (éditables dans le tableau de bord), filet dans le HTML. Avis : bloc Google de l'Académie (règle karting).
 - Attend : le mot d'une animatrice de colonie (chez Yoan), l'avis de JB sur la page publiée.
+
+## Mise à jour du 11 décembre 2026, référencement Google (D-249)
+
+- 26 anciennes adresses du WordPress partent en 301 vers l'Académie, le Palmarès, Groupes ou l'accueil. Les pages de voitures et les articles de pilotage restent en 302 vers l'ancien site, intacts.
+- Grands titres : « JB Emeric / École de karting, enfants et adultes » et « L'Académie JB EMERIC / Stages de karting dès 7 ans », verrouillés (`data-jbe-verrou`).
+- `netlify.toml` : `pretty_urls = false`, noindex sur 16 adresses courtes, `dates-html.js` dans la construction de production. **À vérifier en ligne après la mise en ligne** : liens des pages en `.html`, en-tête noindex sur `/coaching`, cartes de dates présentes dans le HTML servi.
+- Menu et pied de page : plus aucun lien vers une page masquée (12 par page avant).
+- Saut de l'Académie au chargement sur téléphone lent : 0,097 ramené à 0,022.
+- Photos des dates déjà en ligne : lourdes (1240 × 1753), seules les nouvelles sont réduites.
+- En attente de JB : circuits karting et prix (Trets ?), réponses FAQ (licence, pluie, âge adulte, combinaison).
+
+## Mise à jour du 11 décembre 2026, anciens contenus (D-251)
+
+- Table `docs` : 47 articles de l'ancien blog unblog, rubrique `archives`, 18 visibles. Filtre « Archives » sur le Paddock et la page de tous les articles ; étiquette sur la page d'un article.
+- Forum : les 29 sujets d'avril 2026 cachés, forum vide.
+- Vérifié avec la vraie base dans un navigateur : article affiché (titre, date de 2016, étiquette, paragraphes), filtre Archives (18).
+
+## Mise à jour du 11 décembre 2026, page d'article (D-254)
+
+- Articles à leur propre adresse `/paddock/articles/<adresse>` ; page `paddock/article.html` refaite avec `assets/css/article.css` et `assets/js/article.js` ; cartes du Paddock et de la page de tous les articles pointent vers ces adresses.
+- Vérifié dans un navigateur (réécriture simulée, le serveur local ne lit pas `_redirects`) : article lu dans le chemin, adresse canonique, sommaire, vidéo, « À lire aussi », données Google, ancienne forme en `#`. Contrôle négatif fait : sans la lecture du chemin, pas d'article.
+- L'audit range les classes de mise en forme des articles (`.art-retenir`, `.art-cta`…) en sélecteurs morts : elles vivent dans les textes en base, qu'il ne lit pas (docs/07, 2.3).
+- Base : « Le rallye de Monte Carlo » (caché) ; paragraphes rétablis dans trois anciens articles ; pilote caché.
+
+## Mise à jour du 11 décembre 2026 au soir, articles réécrits (D-256)
+
+- Table `docs`, articles : 27 visibles, tous dans la nouvelle mise en forme sauf « Sessions à Brignoles » (deux lignes, attend JB). 7 réécrits cachés pour la relecture de JB (circuits automobiles, le sport auto pour tous, Nogaro 2024, perfectionnement au Paul Ricard, drift, Isola 2000, Monte-Carlo). Anciennes versions gardées cachées sous `<adresse>-version-2018`. Les 47 archives unblog sont cachées ; le filtre « Archives » est retiré.
+- `_redirects` : 301 des sources fusionnées (Sainte-Baume, douze archives, sorties circuits 2018, du simulateur à l'auto, du kart à l'auto).
+- Assistant de JB : table `articles` et outil `lire_ligne`, testés sur base simulée ; **en ligne seulement après la prochaine mise en ligne sur main**.
+- Vérifié en ligne sur le site d'essai : les articles des lots 1 à 5 (titre, images, bloc des offres, redirections). Les miniatures YouTube ne se chargent pas depuis le conteneur (hôte refusé), pas une panne.
+- Reste : plan du site (`outil-dev/plan-du-site.js`) sans les articles ; anciennes adresses du WordPress (`jbemeric.com/<article>/`, 302 vers l'ancien site) à renvoyer vers les nouvelles.
+

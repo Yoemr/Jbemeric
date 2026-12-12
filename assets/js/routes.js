@@ -22,7 +22,7 @@
 (function() {
   var ROUTES = {
     // ── Hubs principaux (restent à la racine) ──────────────────────
-    index:      '/index.html',
+    index:      '/',              // l'adresse canonique de l'accueil (11 decembre 2026)
     academie:   '/academie.html',
     coaching:   '/coaching.html',
     evenements: '/evenements.html',
@@ -50,7 +50,6 @@
     // ── Admin ──────────────────────────────────────────────────────
     compte:     '/compte.html',     // Mon compte des familles (10 décembre 2026)
     login:      '/admin/login.html',
-    signup:     '/admin/signup.html',
     dashboard:  '/admin/dashboard.html',
     gestion:    '/admin/gestion.html',
     motDePasse: '/admin/mot-de-passe-oublie.html',
@@ -86,6 +85,22 @@
     'evenements': '/calendrier/',
     'paddock':    '/blog/',
   }
+  // Une page masquée par la section 5 de theme.css : le menu et le pied de
+  // page n'écrivent plus ses liens (11 décembre 2026, référencement point 9).
+  // Cachés par le style, ils restaient lus par Google, une vingtaine par page,
+  // vers des pages en noindex. La décision reste dans theme.css, seul endroit :
+  // on demande au navigateur si un lien de cette clé y serait caché.
+  var _masquees = {}
+  ROUTES.masquee = function (k) {
+    if (!k || !document.body || !window.getComputedStyle) return false
+    if (k in _masquees) return _masquees[k]
+    var t = document.createElement('a')
+    t.setAttribute('data-route', k)
+    document.body.appendChild(t)
+    var m = getComputedStyle(t).display === 'none'
+    document.body.removeChild(t)
+    return (_masquees[k] = m)
+  }
   ROUTES.ancien = function (k) { return ANCIEN[k] ? ROUTES.ANCIEN_SITE + ANCIEN[k] : null }
   // Le lien d'une clé : la page neuve, ou l'ancien site avec sa flèche.
   // attr remplace data-route : une entrée qui mène à l'ancien site ne doit
@@ -105,7 +120,7 @@
   // Le repli sur le nom de fichier ne sert que si le chemin exact échoue.
   ROUTES.matchCurrent = function() {
     var path = window.location.pathname || '/'
-    if (path === '/') path = ROUTES.index
+    if (path === '/index.html') path = ROUTES.index
 
     function internes(cb) {
       for (var k in ROUTES) {
@@ -160,11 +175,24 @@
 
   // ── Fix <base href="/"> : les liens fragment-only (#anchor) doivent
   //    scroller dans la page courante, pas naviguer vers la racine.
+  //    Depuis le 11 décembre 2026 (référencement point 14), une ancre peut
+  //    aussi s'écrire avec le chemin de sa page (« academie.html#dates ») :
+  //    c'est la forme qu'un robot lit juste. Un lien vers la page courante
+  //    défile de la même façon, quelle que soit la forme de l'adresse
+  //    (avec ou sans .html).
+  function memePage(p) { return p.replace(/\.html$/, '').replace(/\/index$/, '/') }
   document.addEventListener('click', function(e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]')
+    var a = e.target && e.target.closest && e.target.closest('a[href*="#"]')
     if (!a) return
     var href = a.getAttribute('href')
-    if (!href || href.length < 2) return
+    if (!href) return
+    if (href.charAt(0) !== '#') {
+      var u
+      try { u = new URL(a.href) } catch (err) { return }
+      if (u.origin !== location.origin || memePage(u.pathname) !== memePage(location.pathname) || u.search !== location.search) return
+      href = decodeURIComponent(u.hash)
+    }
+    if (href.length < 2) return
     var el = document.getElementById(href.slice(1))
     if (el) {
       e.preventDefault()

@@ -18,18 +18,14 @@
   // ── Items de navigation ─────────────────────────────────────────
   var NAV_ITEMS = [
     { type:'link', href:R.index,    key:'index',    label:'Accueil' },
-    { type:'sub',  href:R.academie, key:'academie', label:'Acad&eacute;mie',
+    // « Académie karting » et les groupes dedans, 11 décembre 2026 (Yoan) :
+    // le menu Groupes disparaît, la compétition en voiture part avec les
+    // chantiers voiture.
+    { type:'sub',  href:R.academie, key:'academie', label:'Acad&eacute;mie karting',
       subs:[
         { href:R.academie + '#enfant', route:'academie', label:'Karting enfant' },
         { href:R.academie + '#adulte', route:'academie', label:'Karting adulte' },
         { href:R.competitionKarting, route:'competitionKarting', label:'Comp&eacute;tition karting' },
-        { href:R.competition,   route:'competition',   label:'Vers la Comp&eacute;tition' },
-      ]
-    },
-    // Les offres de groupe et les courses, 13 octobre 2026 (D-209). Groupes
-    // n'a pas de page à lui : un clic sur ordinateur mène à la première.
-    { type:'sub',  href:R.groupes, key:'groupes', label:'Groupes',
-      subs:[
         { href:R.groupes + '#entreprises', route:'groupes', label:'Entreprises et CE' },
         { href:R.groupes + '#colonies',    route:'groupes', label:'Colonies et centres de loisirs' },
       ]
@@ -49,7 +45,7 @@
         { href:R.paddock + '#blog',   route:'paddock',  label:'Biblioth&egrave;que tech.' },
         { href:R.paddock + '#forum',  route:'paddock',  label:'Forum pilotes' },
         { href:R.paddock + '#media',  route:'paddock',  label:'Cha&icirc;ne YouTube' },
-        { href:R.paddock + '#events', route:'paddock',  label:'Calendrier 2026' },
+        { href:R.paddock + '#une',    route:'paddock',  label:'&Agrave; la une' },
       ]
     },
   ]
@@ -66,6 +62,16 @@
     delete item.subs
   })
 
+  // ── Les pages masquées ne sont plus écrites (11 décembre 2026) ────
+  // theme.css décide toujours ; ROUTES.masquee() le lui demande. Une entrée
+  // qui mène à l'ancien site reste.
+  if (R.masquee) {
+    NAV_ITEMS = NAV_ITEMS.filter(function (item) { return item.ancien || !R.masquee(item.key) })
+    NAV_ITEMS.forEach(function (item) {
+      if (item.subs) item.subs = item.subs.filter(function (s) { return !R.masquee(s.route) })
+    })
+  }
+
   // ── Clé de route : c'est elle qui masque une entrée ──────────────
   // Une entrée dont la page est masquée disparaît par la règle de la
   // section 5 de theme.css. Rien n'est filtré ici, pour qu'il n'existe
@@ -79,8 +85,7 @@
   // ── Détecter la page active via ROUTES.matchCurrent ─────────────
   var current = R.matchCurrent && R.matchCurrent()
   // Les sous-pages académie mappent vers la clé parente 'academie'
-  var activeKey = (current === 'competitionKarting' || current === 'competition') ? 'academie'
-                : (current === 'groupes') ? 'groupes'
+  var activeKey = (current === 'competitionKarting' || current === 'groupes') ? 'academie'
                 : (current || '')
 
   // ── Construire les items desktop ────────────────────────────────

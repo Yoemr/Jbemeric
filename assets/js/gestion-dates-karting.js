@@ -182,6 +182,8 @@
       { cle: 'formule_id', titre: 'Formule', type: 'choix', options: V.FORMULES, obligatoire: true },
       { cle: 'date_event', titre: 'Date', type: 'date', obligatoire: true },
       { cle: 'circuit_id', titre: 'Circuit', type: 'choix', options: V.CIRCUITS, defaut: 1 },
+      { cle: 'heure_rdv', titre: 'Heure de rendez-vous', type: 'time', defaut: '10:00',
+        aide: 'Elle part dans le mail de rappel envoyé aux familles la veille.' },
       { cle: 'prix', titre: 'Prix par personne', type: 'number', pas: '5',
         aide: 'Vide : le prix de la formule.' },
       { cle: 'nb_places', titre: 'Places', type: 'number',

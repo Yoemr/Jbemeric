@@ -88,6 +88,9 @@ body { background: var(--bg-base) }
   line-height: .82; letter-spacing: .5px; color: #fff; margin-bottom: 20px;
 }
 .hero-title em { font-style: normal; color: #FFCF00; display: inline }
+/* 11 decembre 2026 (referencement) : le mot karting entre dans le titre,
+   en sous-titre jaune sous le nom de l'Academie. */
+#hero-academie .hero-title em { display: block; font-size: .5em; line-height: 1; margin-top: .2em }
 .hero-rule { width: 64px; height: 3px; background: linear-gradient(135deg,#F5D061,#C8860A); margin-bottom: 20px }
 .hero-lead {
   font-size: clamp(14px,1.8vw,17px); line-height: 1.75;

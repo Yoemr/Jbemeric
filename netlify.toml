@@ -5,16 +5,26 @@
   # contenu saisi par JB des que Supabase ne repond pas.
   # Le script sort toujours en code 0 : une publication ne doit jamais etre
   # bloquee par une indisponibilite de Supabase.
-  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js"
+  # dates-html.js : les prochaines dates écrites dans le HTML pour les robots
+  # (11 décembre 2026, fiche référencement point 8). publication-propre.js en
+  # dernier : retire les commentaires des fichiers servis (D-250).
+  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && node outil-dev/plan-du-site.js && node outil-dev/dates-html.js && node outil-dev/publication-propre.js"
+
+# Une seule adresse par page (11 decembre 2026, fiche referencement point 6).
+# Les « Pretty URLs » de Netlify reecrivaient les liens des pages en
+# /academie alors que la canonique, le plan du site et le menu disent
+# /academie.html : Google voyait deux adresses pour chaque page.
+[build.processing.html]
+  pretty_urls = false
 
 # Les versions d'essai (branche essai, aperçus) ne doivent pas être lues par
 # les moteurs de recherche : Netlify n'envoie aucun « noindex » sur une
 # branche. Leur robots.txt interdit tout (fiche
 # 2026-12-03-reservation-essai-et-reel). La production garde le sien.
 [context.branch-deploy]
-  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && printf 'User-agent: *\\nDisallow: /\\n' > robots.txt"
+  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && printf 'User-agent: *\\nDisallow: /\\n' > robots.txt && node outil-dev/publication-propre.js"
 [context.deploy-preview]
-  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && printf 'User-agent: *\\nDisallow: /\\n' > robots.txt"
+  command = "node outil-dev/build-cache.js && node outil-dev/contexte.js && printf 'User-agent: *\\nDisallow: /\\n' > robots.txt && node outil-dev/publication-propre.js"
 
 [[headers]]
   for = "/*"
@@ -111,11 +121,74 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]
-  for = "/admin/signup.html"
+  for = "/maquettes.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+# Les memes pages sous leur adresse courte, que Netlify sert aussi sans
+# le .html (11 decembre 2026, fiche referencement point 10). Sans ces
+# blocs, /coaching ou /paddock repondaient sans noindex.
+[[headers]]
+  for = "/academie/competition-karting"
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]
-  for = "/maquettes.html"
+  for = "/coaching"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/evenement"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/events"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/paddock"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/paddock/articles"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/paddock/article"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/courses-karting"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/academie/competition"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/maquettes"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/login"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/dashboard"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/gestion"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/mot-de-passe-oublie"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/admin/signup"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/compte"
   [headers.values]
     X-Robots-Tag = "noindex"
 
@@ -144,19 +217,31 @@
 [functions."resume-quotidien"]
   schedule = "0 17 * * *"
 
+# Les mails automatiques aux familles (mails-familles.js) : rappel des stages
+# du lendemain, demande d'avis des stages de la veille. 16 h UTC, 17 h à
+# Gémenos en hiver, avant le mail du soir de JB.
+[functions."mails-familles"]
+  schedule = "0 16 * * *"
+
 # Une photo libre de droits pour les circuits qui n'en ont pas (photo-circuits.js),
 # chaque nuit à 3 h UTC.
 [functions."photo-circuits"]
   schedule = "0 3 * * *"
 
+# Les dimanches de stage ouverts sur la fiche Google (horaires-google.js),
+# chaque nuit à 4 h UTC.
+[functions."horaires-google"]
+  schedule = "0 4 * * *"
+
+# Une publication « Événement » par date de stage karting ouverte sur la fiche
+# Google (_publications.js), chaque nuit à 4 h 20 UTC.
+[functions."publications-google"]
+  schedule = "20 4 * * *"
+
 # Pages privées : jamais dans les moteurs de recherche (passe SEO du
 # 11 décembre 2026). robots.txt les laisse lisibles pour que ce noindex soit vu.
 [[headers]]
   for = "/admin/login.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
-  for = "/admin/signup.html"
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]

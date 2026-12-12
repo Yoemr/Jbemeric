@@ -1,4 +1,6 @@
-#nav-root { position: sticky; top: 0; z-index: 1000; background: rgba(4,10,30,.97) }
+/* min-height : la place du menu est gardée avant que nav.js l'écrive, la page
+   ne descend plus de 56 px à son arrivée (11 décembre 2026, CLS). */
+#nav-root { position: sticky; top: 0; z-index: 1000; background: rgba(4,10,30,.97); min-height: 56px }
 /* ══════════════════════════════════════════════════════
    nav.css : JB EMERIC, Navigation unifiée
    Inclus dans toutes les pages. Ne pas modifier inline.

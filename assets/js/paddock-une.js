@@ -1,74 +1,119 @@
-// paddock-une.js : JB EMERIC
-// Alimentation de la grille newsletter "À la Une" depuis Supabase
-// Chargé dans paddock.html
+// paddock-une.js : la une du Paddock, lue dans la base et sur la chaîne.
+//
+// Le prochain événement en grand, les trois suivants, les derniers sujets du
+// forum, les dernières vidéos de la chaîne. Rien d'écrit à la main : une date
+// passée disparaît d'elle-même.
+//
+// Transitoire pour les événements : la fiche docs/chantiers/2026-12-11-paddock.md
+// prévoit un seul module « À la une », écrit par le chantier Événements, que
+// cette page reprendra avec son habillage de journal.
+(function () {
+  var SB = 'https://fyaybxamuabawerqzuud.supabase.co/rest/v1/'
+  var KEY = 'sb_publishable_9XPoYkZmVACEtI6UfPRhYg_3RAfWXFD'
+  var H = { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }
+  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+  var MOIS_LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+  var TAGS = { meca: 'Mécanique', elec: 'Électronique', chas: 'Châssis', data: 'Data', regl: 'Réglages', coaching: 'Coaching' }
 
-// ── Newsletter "À la Une" : données Supabase ────────────────────
-(async function() {
-  var SB_URL = 'https://fyaybxamuabawerqzuud.supabase.co/rest/v1/'
-  var SB_KEY = 'sb_publishable_9XPoYkZmVACEtI6UfPRhYg_3RAfWXFD'
-  var H = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-  var MONTHS = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc']
-  var MONTHS_LONG = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']
-
-  // Date du jour dans le masthead
-  var now = new Date()
-  var dateEl = document.getElementById('nl-date')
-  if (dateEl) {
-    dateEl.textContent = now.getDate() + ' ' + MONTHS_LONG[now.getMonth()] + ' ' + now.getFullYear()
+  function ech(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
   }
+  function lire(url, opts) {
+    return fetch(url, opts).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() })
+  }
+  function el(id) { return document.getElementById(id) }
+  // date_event est une date sans heure : la lire en heure locale.
+  function jour(iso) { var p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]) }
 
-  try {
-    // ① Prochain événement
-    var r1 = await fetch(SB_URL + 'events?status=eq.Open&visible_site=eq.true&order=date_event.asc&limit=1&select=date_event,type,circuit_id,circuits(nom)', { headers: H })
-    var evts = await r1.json()
-    if (evts && evts[0]) {
-      var ev = evts[0]
-      var d = new Date(ev.date_event)
-      var dayEl   = document.getElementById('une-day')
-      var monEl   = document.getElementById('une-month')
-      var titleEl = document.getElementById('une-title')
-      var subEl   = document.getElementById('une-sub')
-      if (dayEl)   dayEl.childNodes[0].textContent = d.getDate()
-      if (monEl)   monEl.textContent = MONTHS[d.getMonth()] + ' ' + d.getFullYear()
-      if (titleEl) titleEl.textContent = ev.type
-      if (subEl)   subEl.textContent = ev.circuits ? ev.circuits.nom : ''
+  var auj = new Date()
+  if (el('nl-date')) el('nl-date').textContent = auj.getDate() + ' ' + MOIS_LONG[auj.getMonth()] + ' ' + auj.getFullYear()
+  var iso = auj.getFullYear() + '-' + String(auj.getMonth() + 1).padStart(2, '0') + '-' + String(auj.getDate()).padStart(2, '0')
+
+  // ── Les événements ──────────────────────────────────────────────────────
+  // Mêmes règles que dates.js : visibles, à venir, ni annulés ni clos. Les
+  // circuits à part, la jointure renvoie une erreur 400.
+  Promise.all([
+    lire(SB + 'events?visible_site=eq.true&date_event=gte.' + iso +
+      '&order=date_event.asc&limit=20&select=date_event,type,status,circuit_id,photo,slug', H),
+    lire(SB + 'circuits?select=id,nom,photo', H).catch(function () { return [] })
+  ]).then(function (res) {
+    var evs = res[0].filter(function (e) { return !/annul|cancel|clos/i.test(e.status || '') })
+    var circuits = {}
+    res[1].forEach(function (c) { circuits[c.id] = c })
+    var lieu = function (e) { return (circuits[e.circuit_id] || {}).nom || '' }
+    var lien = function (e) { return e.slug ? '/evenements/' + encodeURIComponent(e.slug) : 'evenements.html' }
+
+    var cal = el('une-cal-list')
+    if (!evs.length) {
+      if (el('une-title')) el('une-title').textContent = 'Les prochaines dates arrivent'
+      if (el('une-day')) el('une-day').style.display = 'none'
+      if (el('une-badge')) el('une-badge').textContent = 'Événements'
+      if (el('une-lien')) el('une-lien').textContent = 'Voir les événements →'
+      if (cal) cal.innerHTML = '<div class="nl-cal-sub">Aucune date publiée pour le moment.</div>'
+      return
     }
 
-    // ② Forum threads
-    var r2 = await fetch(SB_URL + 'forum_threads?visible=eq.true&order=pinned.desc,created_at.desc&limit=4&select=id,title,tag,author_name,reply_count', { headers: H })
-    var threads = await r2.json()
-    var forumList = document.getElementById('une-forum-list')
-    if (forumList && threads && threads.length) {
-      var TAG_MAP = { meca:'meca', regl:'regl', chas:'chas', data:'data', elec:'elec' }
-      forumList.innerHTML = threads.map(function(t) {
-        var tag = TAG_MAP[t.tag] || 'meca'
+    var e = evs[0], d = jour(e.date_event)
+    if (el('une-day')) el('une-day').innerHTML = d.getDate() + '<span id="une-month">' + MOIS[d.getMonth()] + ' ' + d.getFullYear() + '</span>'
+    if (el('une-title')) el('une-title').textContent = e.type || ''
+    if (el('une-sub')) el('une-sub').textContent = lieu(e)
+    if (el('une-lien')) el('une-lien').href = lien(e)
+    var photo = e.photo || (circuits[e.circuit_id] || {}).photo
+    if (photo && el('une-photo')) { el('une-photo').src = photo; el('une-photo').alt = (e.type || '') + ', ' + lieu(e) }
+
+    if (cal) {
+      var suite = evs.slice(1, 5)
+      cal.innerHTML = suite.length ? suite.map(function (x) {
+        var dx = jour(x.date_event)
+        return '<a class="nl-cal-row" href="' + ech(lien(x)) + '" style="text-decoration:none">' +
+          '<div class="nl-cal-date">' + dx.getDate() + '<span>' + MOIS[dx.getMonth()] + '</span></div>' +
+          '<div class="nl-cal-info"><div class="nl-cal-title">' + ech(x.type) + '</div>' +
+          '<div class="nl-cal-sub">' + ech(lieu(x)) + '</div></div></a>'
+      }).join('') : '<div class="nl-cal-sub">Pas d\'autre date publiée pour le moment.</div>'
+    }
+  }).catch(function (err) {
+    console.log('[Paddock une] événements', err.message)
+    if (el('une-title')) el('une-title').textContent = 'Voir les événements'
+    if (el('une-cal-list')) el('une-cal-list').innerHTML = ''
+  })
+
+  // ── Les derniers sujets du forum ────────────────────────────────────────
+  lire(SB + 'forum_threads?visible=eq.true&order=updated_at.desc&limit=4&select=id,title,tag,author_name,reply_count', H)
+    .then(function (sujets) {
+      var liste = el('une-forum-list')
+      if (!liste) return
+      liste.innerHTML = sujets.length ? sujets.map(function (t) {
+        var n = t.reply_count || 0
         return '<a class="nl-forum-row" href="#forum">' +
-          '<span class="nl-forum-tag ' + tag + '">' + t.tag + '</span>' +
-          '<div class="nl-forum-title">' + t.title + '</div>' +
-          '<div class="nl-forum-meta">' + (t.author_name||'Anonyme') + ' · ' + (t.reply_count||0) + ' réponse' + (t.reply_count!==1?'s':'') + '</div>' +
+          '<span class="nl-forum-tag ' + ech(t.tag) + '">' + ech(TAGS[t.tag] || t.tag) + '</span>' +
+          '<div class="nl-forum-title">' + ech(t.title) + '</div>' +
+          '<div class="nl-forum-meta">' + ech(t.author_name || 'Anonyme') + ' · ' + n + ' réponse' + (n > 1 ? 's' : '') + '</div>' +
           '</a>'
-      }).join('')
-      // Compteur threads dans stats
-      var threadsEl = document.getElementById('une-threads')
-      if (threadsEl) threadsEl.textContent = threads.length
-    }
+      }).join('') : '<div class="nl-forum-meta">Aucun sujet. Lancez le premier.</div>'
+    })
+    .catch(function (err) { console.log('[Paddock une] forum', err.message) })
 
-    // ③ Calendrier : 4 prochaines dates
-    var r3 = await fetch(SB_URL + 'events?visible_site=eq.true&order=date_event.asc&limit=4&select=date_event,type,circuits(nom)', { headers: H })
-    var evtsCal = await r3.json()
-    var calList = document.getElementById('une-cal-list')
-    if (calList && evtsCal && evtsCal.length) {
-      calList.innerHTML = evtsCal.map(function(ev) {
-        var d = new Date(ev.date_event)
-        return '<div class="nl-cal-row">' +
-          '<div class="nl-cal-date">' + d.getDate() + '<span>' + MONTHS[d.getMonth()] + '</span></div>' +
-          '<div class="nl-cal-info">' +
-            '<div class="nl-cal-title">' + ev.type + '</div>' +
-            '<div class="nl-cal-sub">' + (ev.circuits ? ev.circuits.nom : '') + '</div>' +
-          '</div>' +
-        '</div>'
+  // ── Les dernières vidéos de la chaîne ───────────────────────────────────
+  // Sans réponse de la fonction, les vidéos écrites dans la page restent.
+  lire('/.netlify/functions/videos-youtube?tout=1').then(function (d) {
+    var v = (d && d.active && d.videos) || []
+    if (!v.length) return
+    var une = el('une-yt-list')
+    if (une) {
+      une.innerHTML = v.slice(0, parseInt(une.getAttribute('data-videos-max'), 10) || 2).map(function (x, i) {
+        return '<a class="nl-yt-row" href="https://www.youtube.com/watch?v=' + ech(x.id) + '" target="_blank" rel="noopener"' + (i ? ' style="margin-top:6px"' : '') + '>' +
+          '<div class="nl-yt-thumb"><img src="https://img.youtube.com/vi/' + ech(x.id) + '/mqdefault.jpg" alt="" loading="lazy"><div class="nl-yt-play">▶</div></div>' +
+          '<div class="nl-yt-info"><div class="nl-yt-title">' + ech(x.titre) + '</div><div class="nl-yt-sub">@jbemeric</div></div></a>'
       }).join('')
     }
-
-  } catch(e) { console.log('[Paddock UNE]', e.message) }
+    var grille = el('yt-grille')
+    if (grille) {
+      grille.innerHTML = v.slice(0, 4).map(function (x, i) {
+        return '<div class="yt-card' + (i ? '' : ' yt-feat') + '">' +
+          '<div class="yt-thumb"><iframe src="https://www.youtube.com/embed/' + ech(x.id) + '" title="' + ech(x.titre) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' +
+          '<div class="yt-info"><div class="yt-title">' + ech(x.titre) + '</div><div class="yt-meta"><span>JB EMERIC</span></div></div></div>'
+      }).join('')
+    }
+  }).catch(function (err) { console.log('[Paddock une] vidéos', err.message) })
 })()

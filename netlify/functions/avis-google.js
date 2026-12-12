@@ -24,7 +24,6 @@
 
 // La fiche Google de JB (docs/chantiers/2026-11-29-avis-google-tripadvisor.md)
 const FICHE = 'https://www.google.com/maps?cid=13338509783129353695'
-const NOM_FICHE = /jb\s*emeric/i
 const ETOILES = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 }
 
 // L'étape en cours, rendue en cas d'échec (1er décembre 2026) : « jeton » dit
@@ -32,12 +31,9 @@ const ETOILES = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 }
 // l'API n'est pas encore accordé. Aucun secret n'y figure.
 let etape = ''
 
-async function json(url, options) {
-  const r = await fetch(url, options)
-  const j = await r.json().catch(() => ({}))
-  if (!r.ok) { const e = new Error((j.error && (j.error.message || j.error)) || j.error_description || 'HTTP ' + r.status); e.statut = r.status; throw e }
-  return j
-}
+// L'accès à la fiche (jeton, nom de la fiche) est commun : _google.js.
+const G = require('./_google')
+const json = G.json
 
 // « il y a 3 mois », comme l'écrit Google sur la fiche
 function depuis(iso) {
@@ -62,30 +58,9 @@ function texteOriginal(c) {
 
 async function parBusinessProfile() {
   etape = 'jeton'
-  const jeton = await json('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: process.env.GOOGLE_CLIENT_ID,
-      client_secret: process.env.GOOGLE_CLIENT_SECRET,
-      refresh_token: process.env.GOOGLE_REFRESH_TOKEN,
-      grant_type: 'refresh_token',
-    }),
-  })
-  const auth = { headers: { Authorization: 'Bearer ' + jeton.access_token } }
-
+  const auth = await G.auth()
   etape = 'comptes'
-  let lieu = process.env.GOOGLE_LOCATION
-  if (!lieu) {
-    const comptes = (await json('https://mybusinessaccountmanagement.googleapis.com/v1/accounts', auth)).accounts || []
-    for (const c of comptes) {
-      const fiches = (await json('https://mybusinessbusinessinformation.googleapis.com/v1/' + c.name +
-        '/locations?readMask=name,title&pageSize=100', auth)).locations || []
-      const f = fiches.find(x => NOM_FICHE.test(x.title || '')) || (comptes.length === 1 && fiches.length === 1 && fiches[0])
-      if (f) { lieu = c.name + '/' + f.name; break }
-    }
-    if (!lieu) throw new Error('fiche JB EMERIC introuvable dans les comptes de ce jeton')
-  }
+  const lieu = await G.fiche(auth)
 
   etape = 'avis'
   let avis = [], page = '', note = null, nombre = 0

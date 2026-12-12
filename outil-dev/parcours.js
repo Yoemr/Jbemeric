@@ -84,6 +84,26 @@ const PRELUDE_EVENEMENTS = `(function () {
   }
 })()`
 
+// Les evenements du hub, tels que la base les rend : sans tri, sans filtre
+// (piege 2.8bis). Une date voiture passee n'arrive pas, la requete ne demande
+// que l'a venir : la section Voiture doit donc rester masquee.
+const PRELUDE_HUB = `(function () {
+  var tout = [
+    { id:'h3', date_event:'2099-03-01', type:'Course entre eleves', status:'Open', prix:90, nb_places:12, nb_inscrits:0, circuit_id:null, rubrique:'autre', aussi_sur:['karting'], lieu:'Circuit de test', resume:'Deux manches.' },
+    { id:'h1', date_event:'2099-01-10', type:'Karting enfant, la journee', status:'Open', prix:195, nb_places:6, nb_inscrits:0, circuit_id:null, rubrique:'karting', aussi_sur:[] },
+    { id:'h4', date_event:'2099-04-02', date_fin:'2099-04-03', type:'Salon', status:'Open', prix:null, nb_places:10, nb_inscrits:0, circuit_id:null, rubrique:'autre', aussi_sur:[], lieu:'Parc des expositions', lien_organisateur:'https://exemple.test/salon', resume:'JB sur le stand.' },
+    { id:'h2', date_event:'2099-02-05', type:'Karting adulte, la journee', status:'Open', prix:195, nb_places:6, nb_inscrits:0, circuit_id:null, rubrique:'karting', aussi_sur:[] },
+    { id:'h0', date_event:'2099-02-01', date_fin:'2099-02-28', type:'Offre du mois', status:'Open', prix:null, circuit_id:null, rubrique:'autre', aussi_sur:[], lieu:'En ligne' }
+  ]
+  var vrai = window.fetch
+  window.fetch = function (url) {
+    var u = String(url)
+    if (u.indexOf('/events?') !== -1 || u.indexOf('dates-essai') !== -1)
+      return Promise.resolve({ ok:true, status:200, json:function () { return Promise.resolve(tout.slice()) } })
+    return vrai.apply(this, arguments)
+  }
+})()`
+
 // Trois questions servies a la place de la table faq. Une par tag, plus une
 // portant les deux : c'est elle qui prouve qu'une question s'ecrit une fois et
 // s'affiche partout ou elle sert.
@@ -371,133 +391,33 @@ const PARCOURS = [
     attendu: `(location.pathname.includes('coaching') && !!document.getElementById('amateur')) || 'arrive sur ' + location.pathname + location.hash + ', ancre presente : ' + !!document.getElementById('amateur')`,
   },
   {
-    nom: 'calendrier Evenements, les dates arrivent de Supabase',
+    nom: 'Evenements, chaque section recoit les evenements de sa rubrique',
     page: 'evenements.html',
     largeur: 1300,
-    // La grille est vide dans le HTML : elle ne contient qu'un « Chargement… »
-    // que track-render.js remplace. Si la requete echoue, le visiteur reste
-    // devant ce mot sans que rien ne signale une panne. L'audit de fichiers ne
-    // peut pas voir ca, il ne lit pas la base.
-    besoinBase: true,
-    action: `null`,
-    attente: 2500,
-    attendu: `document.querySelectorAll('#sr-grid .sr-card').length > 0 || 'aucune date affichee, la grille est restee sur ' + document.getElementById('sr-grid').textContent.trim().slice(0, 40)`,
-  },
-  {
-    nom: 'onglets Evenements, chaque filtre laisse quelque chose a voir',
-    page: 'evenements.html',
-    largeur: 1300,
-    // L'onglet « Vote en cours » vidait la grille sans un mot d'explication :
-    // aucune carte ne portait ce statut, le filtre ne pouvait qu'echouer. Il a
-    // ete retire. Ce parcours verifie qu'aucun onglet survivant ne refait ca.
-    besoinBase: true,
+    // Le hub des evenements (fiche 2026-12-10-hub-evenements). Le prelude rend
+    // tous les evenements sans filtrer : c'est la page qui doit les ranger. Une
+    // course hors categorie marquee karting sort aussi en karting ; un salon
+    // sans prix n'a pas de bouton Reserver ; une rubrique sans date se masque.
+    prelude: PRELUDE_HUB,
     action: `null`,
     attente: 2500,
     attendu: `(function () {
-      var statuts = {}
-      document.querySelectorAll('#sr-grid .sr-card').forEach(function (c) { statuts[c.dataset.status] = 1 })
-      var morts = []
-      document.querySelectorAll('.sr-tab').forEach(function (t) {
-        var m = (t.getAttribute('onclick') || '').match(/filterCards\\(this,'([a-z]+)'\\)/)
-        if (m && m[1] !== 'all' && !statuts[m[1]]) morts.push(t.textContent.trim())
-      })
-      return morts.length === 0 || 'onglet(s) sans aucune carte : ' + morts.join(', ')
-    })()`,
-  },
-  {
-    nom: 'inscription, le corps envoye est celui que la base accepte',
-    page: 'evenements.html',
-    largeur: 1300,
-    // ── Comment ce parcours evite d'ecrire en production ────────────────────
-    // Il remplace fetch le temps du clic. La requete est capturee au lieu de
-    // partir, et la reponse est simulee reussie. Rien n'atteint Supabase, donc
-    // ce parcours est jouable partout, y compris sur le poste de Yoan.
-    //
-    // Ce qu'il verifie, et qui a coute cher : la cle etrangere de
-    // inscriptions.event_id visait track_days alors que le site envoie un
-    // identifiant venu de events. La base refusait chaque inscription depuis
-    // toujours, et personne ne pouvait le voir. Ce parcours fige le contrat
-    // entre ce que la page envoie et ce que la base attend.
-    action: `(function () {
-      var vrai = window.fetch
-      window.__capture = null
-      window.fetch = function (url, options) {
-        if (String(url).indexOf('/inscriptions') !== -1) {
-          window.__capture = { url: String(url), corps: JSON.parse(options.body) }
-          return Promise.resolve({ ok: true, status: 201, json: function () { return Promise.resolve({}) } })
-        }
-        return vrai.apply(this, arguments)
-      }
-      window.openModal('Essai', 195, 'Circuit de Brignoles', '00000000-1111-2222-3333-444444444444')
-      document.getElementById('sr-prenom').value = 'Jean'
-      document.getElementById('sr-nom').value    = 'Dupont'
-      document.getElementById('sr-email').value  = 'jean.dupont@exemple.fr'
-      document.getElementById('sr-tel').value    = '0612345678'
-      window.confirmInscription()
-    })()`,
-    attente: 800,
-    attendu: `(function () {
-      var c = window.__capture
-      if (!c) return 'aucune requete d inscription n a ete construite'
-
-      // Les colonnes obligatoires de la table. user_name et email sont NOT NULL :
-      // les oublier fait echouer l insertion sans que la page le sache.
-      var obligatoires = ['user_name', 'email']
-      var manquants = obligatoires.filter(function (k) { return !c.corps[k] })
-      if (manquants.length) return 'champs obligatoires absents du corps : ' + manquants.join(', ')
-
-      if (c.corps.event_id !== '00000000-1111-2222-3333-444444444444')
-        return 'l identifiant de l evenement ne suit pas, recu : ' + c.corps.event_id
-
-      if (c.corps.user_name !== 'Jean Dupont') return 'user_name mal compose : ' + c.corps.user_name
-      if (c.corps.email !== 'jean.dupont@exemple.fr') return 'email mal transmis : ' + c.corps.email
-
-      // Et la confirmation ne doit s afficher qu apres une reponse favorable.
-      var conf = document.getElementById('sr-confirm-view')
-      if (!conf || getComputedStyle(conf).display === 'none')
-        return 'la base a repondu oui mais la confirmation ne s affiche pas'
-      var rappel = document.getElementById('confirm-email')
-      if (!rappel || rappel.textContent !== 'jean.dupont@exemple.fr')
-        return 'la confirmation ne rappelle pas l adresse saisie, le visiteur ne peut pas voir sa faute de frappe'
-
-      return true
-    })()`,
-  },
-  {
-    nom: 'inscription, un echec ne se deguise jamais en confirmation',
-    page: 'evenements.html',
-    largeur: 1300,
-    // Le defaut le plus grave possible sur un formulaire, corrige le 8 aout :
-    // l ecran de confirmation s affichait quoi qu il arrive. Le visiteur
-    // repartait en croyant sa place reservee. Ni lui ni JB ne pouvaient le voir.
-    action: `(function () {
-      var vrai = window.fetch
-      window.fetch = function (url) {
-        if (String(url).indexOf('/inscriptions') !== -1) {
-          return Promise.resolve({ ok: false, status: 500 })
-        }
-        return vrai.apply(this, arguments)
-      }
-      window.openModal('Essai', 195, 'Circuit de Brignoles', '00000000-1111-2222-3333-444444444444')
-      document.getElementById('sr-prenom').value = 'Jean'
-      document.getElementById('sr-nom').value    = 'Dupont'
-      document.getElementById('sr-email').value  = 'jean.dupont@exemple.fr'
-      window.confirmInscription()
-    })()`,
-    attente: 800,
-    attendu: `(function () {
-      var conf = document.getElementById('sr-confirm-view')
-      if (conf && getComputedStyle(conf).display !== 'none')
-        return 'la base a refuse et la page affiche pourtant une confirmation'
-
-      var err = document.getElementById('sr-erreur')
-      if (!err) return 'aucun message d erreur, le visiteur ne sait pas que rien n est enregistre'
-
-      var tel = err.querySelector('a[href^="tel:"]')
-      if (!tel) return 'le message d erreur ne donne aucun numero a appeler'
-      if (tel.getAttribute('href') !== 'tel:+33660188787')
-        return 'numero inattendu dans le message d erreur : ' + tel.getAttribute('href')
-
+      function titres(sel) { return [].map.call(document.querySelectorAll(sel + ' .date-type'), function (e) { return e.textContent }) }
+      var une = titres('#une'), kart = titres('#karting'), hors = titres('#hors-categorie')
+      if (une.length !== 4) return 'A la une : attendu 4 evenements, trouve ' + une.length
+      if (une[0] !== 'Karting enfant, la journee') return 'A la une ne commence pas par le plus proche : ' + une[0]
+      if (!document.querySelector('#une .une-grande .date-carte')) return 'A la une sans grande carte'
+      if (kart.join('|') !== 'Karting enfant, la journee|Karting adulte, la journee|Course entre eleves') return 'Karting : ' + kart.join(', ')
+      if (hors.join('|') !== 'Offre du mois|Course entre eleves|Salon') return 'Hors categorie : ' + hors.join(', ')
+      if (!document.getElementById('voiture').hidden) return 'la section Voiture s affiche sans date a venir'
+      var salon = document.querySelectorAll('#hors-categorie .date-carte')[2]
+      if (salon.querySelector('[data-reserver]')) return 'le salon sans prix porte un bouton Reserver'
+      if (salon.querySelector('.date-places')) return 'le salon sans prix affiche une jauge de places'
+      var lien = salon.querySelector('.date-cta')
+      if (!lien || lien.getAttribute('href') !== 'https://exemple.test/salon') return 'le salon ne mene pas a son lien'
+      if (salon.querySelector('.date-lieu').textContent !== 'Parc des expositions') return 'le lieu libre du salon manque'
+      var visible = document.querySelector('#une .date-rubrique')
+      if (!visible || !visible.offsetParent) return 'l etiquette de rubrique ne s affiche pas dans A la une'
       return true
     })()`,
   },
@@ -546,40 +466,6 @@ const PARCOURS = [
       if (tel.getAttribute('href') !== 'tel:+33660188787')
         return 'numero inattendu : ' + tel.getAttribute('href')
 
-      return true
-    })()`,
-  },
-  {
-    nom: 'carte d evenement, une photo, une date, un seul bouton',
-    page: 'evenements.html',
-    largeur: 1300,
-    // Une carte ne decide plus rien. Elle montre, et elle mene a la page de
-    // l'evenement. Empiler le prix, le mode et deux boutons dessus donnait une
-    // grille illisible et forcait a choisir avant d'avoir lu.
-    prelude: PRELUDE_EVENEMENTS,
-    action: `null`,
-    attente: 2500,
-    attendu: `(function () {
-      var cartes = document.querySelectorAll('#sr-grid .sr-card')
-      if (cartes.length !== 3) return 'attendu 3 cartes, trouve ' + cartes.length
-
-      for (var i = 0; i < cartes.length; i++) {
-        var c = cartes[i]
-        if (!c.querySelector('.sr-card-img img')) return 'carte ' + (i+1) + ' sans photo'
-        if (!c.querySelector('.sr-card-date'))    return 'carte ' + (i+1) + ' sans date'
-        if (!c.querySelector('.sr-card-resume'))  return 'carte ' + (i+1) + ' sans resume'
-
-        var boutons = c.querySelectorAll('.sr-btn-savoir')
-        if (boutons.length !== 1) return 'carte ' + (i+1) + ' porte ' + boutons.length + ' bouton(s), il en faut un'
-
-        var lien = c.querySelector('.sr-card-lien')
-        if (!lien) return 'carte ' + (i+1) + ' n est pas cliquable en entier'
-        // Pas d'expression reguliere ici : dans un gabarit de chaine, le \/
-        // d'une regex est avale a l'ecriture et le navigateur recoit une
-        // division. indexOf ne pose pas ce probleme.
-        if (String(lien.getAttribute('href')).indexOf('evenements/') !== 0)
-          return 'carte ' + (i+1) + ' ne mene pas a la page de l evenement, mais a ' + lien.getAttribute('href')
-      }
       return true
     })()`,
   },
@@ -1271,29 +1157,6 @@ const PARCOURS = [
       var lignes = document.querySelectorAll('.g-table tbody tr')
       if (lignes.length !== 4) return 'attendu les 4 candidats, trouve ' + lignes.length
       if (document.querySelector('.g-liste.pris')) return 'une categorie reste marquee comme prise'
-      return true
-    })()`,
-  },
-  {
-    nom: 'inscription, Echap ferme vraiment la fiche',
-    page: 'evenements.html',
-    largeur: 1300,
-    // La fiche s'ouvre par-dessus la page. Echap est le geste attendu pour la
-    // fermer, et il doit fermer le voile en meme temps que la boite : sinon le
-    // visiteur reste devant un ecran sombre et vide, sans rien a cliquer.
-    action: `(function () {
-      window.openModal('Essai', 195, 'Circuit de Brignoles', '00000000-1111-2222-3333-444444444444')
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-    })()`,
-    attente: 500,
-    attendu: `(function () {
-      var voile = document.getElementById('sr-modal-overlay')
-      if (!voile) return 'le voile de la fiche est introuvable'
-      var vu = getComputedStyle(voile)
-      if (vu.display !== 'none' && vu.visibility !== 'hidden' && vu.opacity !== '0')
-        return 'Echap laisse le voile affiche : display ' + vu.display + ', opacity ' + vu.opacity
-      if (document.body.style.overflow === 'hidden')
-        return 'Echap laisse la page bloquee au defilement'
       return true
     })()`,
   },

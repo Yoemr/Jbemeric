@@ -66,3 +66,38 @@
   background: transparent; color: #0a1a4a; border: 1px solid #c9cfe0;
 }
 .dates-filtre.actif { background: #0a1a4a; color: #fff; border-color: #0a1a4a }
+
+/* ── Rubriques et vue « À la une » (fiche hub-evenements, 12 décembre 2026) ──
+   L'étiquette de rubrique et le résumé sont posés sur chaque carte, mais ne
+   s'affichent que là où ils servent : la vue « À la une », où les rubriques
+   se mêlent, et les listes .dates-liste--resume (hors catégorie). */
+.date-rubrique, .date-resume { display: none }
+.date-carte { --rub: #1252C0 }
+.date-carte[data-rubrique="voiture"] { --rub: #c0392b }
+.date-carte[data-rubrique="autre"] { --rub: #7b3fa0 }
+.dates-une .date-rubrique {
+  display: inline-block; position: absolute; left: 12px; top: 12px; z-index: 1;
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+  color: #fff; background: var(--rub); padding: 4px 10px; border-radius: 999px;
+}
+.dates-une .date-resume, .dates-liste--resume .date-resume { display: block; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82); margin-top: 4px }
+
+.dates-liste.dates-une { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch }
+.une-grande, .une-grande .date-carte { height: 100% }
+.une-grande .date-visuel { aspect-ratio: 16 / 9 }
+.une-grande .date-type { font-size: 21px }
+.une-suite { display: flex; flex-direction: column; gap: 14px }
+.une-suite .date-carte { display: grid; grid-template-columns: 36% minmax(0, 1fr); grid-template-rows: auto 1fr; flex: 1 }
+.une-suite .date-visuel { grid-row: 1 / 3; aspect-ratio: auto; min-height: 150px }
+.une-suite .date-jour { bottom: 10px; left: 10px; width: 60px }
+.une-suite .date-num { font-size: 32px }
+.une-suite .date-info { padding: 14px 16px 4px }
+.une-suite .date-pied { padding: 6px 16px 14px }
+.une-suite .date-places, .une-suite .date-resume, .une-suite .date-credit { display: none }
+@media (max-width: 900px) {
+  .dates-liste.dates-une { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 520px) {
+  .une-suite .date-carte { grid-template-columns: 32% minmax(0, 1fr) }
+  .une-suite .date-cta { padding: 11px 14px }
+}

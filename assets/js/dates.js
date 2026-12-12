@@ -13,10 +13,13 @@
 //       <div class="dates-liste" data-dates="karting" data-dates-max="6"></div>
 //     </section>
 //
-//   data-dates      un mot cherché dans le type de l'événement (« karting »
-//                   prend « Karting Enfant » comme « Karting adulte »).
-//                   Vide : toutes les activités.
+//   data-dates      une rubrique (karting, voiture, autre), qui prend aussi
+//                   les événements affichés en plus dans cette rubrique
+//                   (aussi_sur). Un autre mot est cherché dans le type.
+//                   Vide : toutes les rubriques.
 //   data-dates-max  nombre de dates au plus. 6 par défaut.
+//   data-dates-vue  « une » : la première date en grand (page Événements).
+//                   Rien : les cartes côte à côte.
 //
 // Sans date à venir, la liste garde ce que le HTML y a mis : des cartes
 // d'exemple « Événement à venir », demande de Yoan du 6 novembre 2026, le
@@ -60,6 +63,9 @@
   if (!listes.length) return
   var auj = new Date()
   var iso = auj.getFullYear() + '-' + ('0' + (auj.getMonth() + 1)).slice(-2) + '-' + ('0' + auj.getDate()).slice(-2)
+  // À venir : pas encore commencé, ou pas encore fini pour un événement de
+  // plusieurs jours (date_fin, fiche hub-evenements).
+  var aVenir = 'or=(date_event.gte.' + iso + ',date_fin.gte.' + iso + ')'
 
   // Le site d'essai (branche « essai » de Netlify) montre les dates d'essai,
   // que le public ne peut pas lire : il les demande à la fonction dates-essai
@@ -76,15 +82,15 @@
     } catch (e) { return null }
   })()
   var cachees = (admin && !essai)
-    ? fetch(SB + 'events?visible_site=eq.false&essai=eq.false&date_event=gte.' + iso +
-        '&order=date_event.asc&limit=20&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo',
+    ? fetch(SB + 'events?visible_site=eq.false&essai=eq.false&' + aVenir +
+        '&order=date_event.asc&limit=20&select=' + C.COLONNES,
         { headers: { apikey: H.headers.apikey, Authorization: 'Bearer ' + admin } })
         .then(function (r) { return r.ok ? r.json() : [] }).catch(function () { return [] })
     : Promise.resolve([])
   Promise.all([
     fetch(essai ? '/.netlify/functions/dates-essai'
-                : SB + 'events?visible_site=eq.true&date_event=gte.' + iso +
-          '&order=date_event.asc&limit=60&select=id,date_event,type,status,prix,nb_places,nb_inscrits,circuit_id,photo', essai ? {} : H)
+                : SB + 'events?visible_site=eq.true&' + aVenir +
+          '&order=date_event.asc&limit=60&select=' + C.COLONNES, essai ? {} : H)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() }),
     // Les circuits à part : une jointure renvoyait une erreur 400 (index-sb.js).
     fetch(SB + 'circuits?select=id,nom,photo,photo_credit,region', H)
@@ -117,7 +123,7 @@
         continue
       }
       pour.forEach(function (e) { if (!e._cachee) affichees.push(e) })
-      el.innerHTML = pour.map(function (e) { return C.carte(e, circuits) }).join('')
+      el.innerHTML = C.liste(pour, circuits, el.getAttribute('data-dates-vue'))
       var bloc = el.closest('[data-dates-bloc]')
       if (bloc) bloc.hidden = false
       poserFiltres(bloc, el)

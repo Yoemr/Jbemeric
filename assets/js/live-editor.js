@@ -323,7 +323,11 @@ document.head.appendChild(_hs)
 // laissait la page vide pendant des secondes, ou indéfiniment si elle ne
 // répondait pas (audit du 9 octobre 2026). Au pire, le visiteur voit le
 // texte du HTML, puis celui de la base le remplacer.
-setTimeout(function () { showPage() }, 1200)
+// Passe SEO du 11 décembre 2026 : 1,2 seconde comptait dans le temps
+// d'affichage que mesure Google. 0,4 seconde suffit : le contenu de la base est
+// déjà recopié dans la page à chaque mise en ligne (build-cache.js), donc le
+// texte qui apparaît est presque toujours le bon.
+setTimeout(function () { showPage() }, 400)
 function showPage() {
   document.body.style.opacity    = '1'
   document.body.style.transition = 'opacity .18s'
@@ -595,9 +599,17 @@ function autoCapitalizeSentences(text) {
   })
 }
 
+// Les textes verrouillés (11 décembre 2026, demande de Yoan) : un élément
+// placé dans [data-jbe-verrou] sert au référencement Google. Il reste relevé
+// (la numérotation des autres textes ne bouge pas), mais la base ne le
+// remplace jamais et JB ne peut pas l'ouvrir : le HTML fait foi.
+var MSG_VERROU = 'Ce texte sert au référencement Google : il ne se modifie pas ici. Demandez à Yoan.'
+function _verrou(el) { return !!(el.closest && el.closest('[data-jbe-verrou]')) }
+
 function applyTexts() {
   for (var i = 0; i < _els.length; i++) {
     var el        = _els[i]
+    if (_verrou(el)) continue
     var stableKey = cle(el)
     var legacyId  = el.getAttribute('data-legacy-id') || el.id
     var legacyKey = PAGE + '__' + legacyId
@@ -903,7 +915,9 @@ function applyImages() {
 
 // ─── NAV ─────────────────────────────────────
 function updateNav(user, isAdmin) {
-  if (!user) return
+  // Une famille connectée (espace Mon compte) garde le lien « Mon compte » ;
+  // seul JB, administrateur, voit son prénom et « Déconnexion ».
+  if (!user || !isAdmin) return
   var prenom = (user.user_metadata && user.user_metadata.prenom)
                ? user.user_metadata.prenom
                : (user.email ? user.email.split('@')[0] : 'Admin')
@@ -1023,6 +1037,11 @@ function activateEditing() {
 }
 
 function bindElement(el, showPencil, hidePencil) {
+  if (_verrou(el)) {
+    el.title = MSG_VERROU
+    el.style.cursor = 'not-allowed'
+    return
+  }
   el.addEventListener('mouseenter', function (e) {
     if (_active === el) return
     el.classList.add('jbe-hover')
@@ -1036,6 +1055,7 @@ function bindElement(el, showPencil, hidePencil) {
 }
 
 function startEdit(el) {
+  if (_verrou(el)) return
   if (_active && _active !== el) stopEdit(_active, true)
   if (_active === el) return
   _active = el

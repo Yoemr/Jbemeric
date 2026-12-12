@@ -52,7 +52,8 @@ async function debiter(bonId, montant, inscriptionId) {
 // Ce qu'une famille a vraiment payé pour sa place : le prix, moins la part
 // réglée par un code offert.
 function payeReel(ins) {
-  return arrondi(Number(ins.montant || 0) - (ins.code_nature === 'offert' ? Number(ins.code_montant || 0) : 0))
+  const offert = Number(ins.code_offert || 0) || (ins.code_nature === 'offert' ? Number(ins.code_montant || 0) : 0)
+  return arrondi(Number(ins.montant || 0) - offert)
 }
 
 // ── Le bilan d'un stage, avant et après clôture ────────────────────────────
@@ -64,7 +65,7 @@ async function bilan(eventId) {
   const t = ev.formule_id ? (await B.sb('tarifs_formules?formule_id=eq.' + ev.formule_id + '&select=bareme_valide'))[0] : null
   const bareme = t && t.bareme_valide
   const ins = await B.sb('inscriptions?event_id=eq.' + encodeURIComponent(ev.id) + '&statut=in.(payee,confirmee)' +
-    '&select=id,prenom,nom,email,montant,code_montant,code_nature&order=created_at.asc') || []
+    '&select=id,prenom,nom,email,montant,code_montant,code_nature,code_offert&order=created_at.asc') || []
   const deja = ins.length ? await B.sb('bons_cadeaux?nature=eq.avoir&source_inscription_id=in.(' + ins.map(i => i.id).join(',') + ')&select=code,montant,source_inscription_id') || [] : []
   const n = ins.length
   const prixFinal = bareme && n ? Tarifs.prixDans(bareme, n) : null
@@ -82,6 +83,11 @@ async function bilan(eventId) {
   let raison = null
   if (ev.cloture_le) raison = 'Ce stage est déjà clôturé.'
   else if (!bareme) raison = 'Ce stage n\'a pas de barème validé : pas d\'avoir.'
+  // Le barème part du prix pour un enfant seul (290 €). Un stage à un autre prix
+  // de la même formule (les journées à 195 € du Rove et de Brignoles) ne donne
+  // pas d'avoir : mail de JB du 9 décembre 2026, en attendant que ses offres
+  // soient séparées (tâche n° 8).
+  else if (Number(ev.prix) !== Number(bareme['1'])) raison = 'Ce stage est à ' + Number(ev.prix) + ' €, pas au prix du barème (' + Number(bareme['1']) + ' €) : pas d\'avoir.'
   else if (ev.date_event > jourIso(new Date())) raison = 'Le stage n\'a pas encore eu lieu : il se clôture après.'
   else if (!n) raison = 'Aucun inscrit confirmé sur ce stage.'
   return {
@@ -129,6 +135,27 @@ async function cloturer(eventId) {
   return { ok: true, bilan: b, crees, sans_mail: sansMail }
 }
 
+// ── Les stages à clôturer ───────────────────────────────────────────────────
+// Yoan, 11 décembre 2026 : JB clôture lui-même ; le site le lui rappelle. Un
+// stage passé (60 derniers jours), pas encore clôturé, avec au moins un inscrit
+// confirmé, au prix du barème de sa formule. Rend [{ id, date_event, type, n }].
+async function aCloturer() {
+  const auj = jourIso(new Date())
+  const depuis = jourIso(new Date(Date.now() - 60 * 864e5))
+  const evs = await B.sb('events?essai=eq.false&cloture_le=is.null&date_event=lt.' + auj + '&date_event=gte.' + depuis +
+    '&formule_id=not.is.null&select=id,date_event,type,prix,formule_id&order=date_event.asc') || []
+  if (!evs.length) return []
+  const tarifs = await B.sb('tarifs_formules?bareme_valide=not.is.null&select=formule_id,bareme_valide') || []
+  const l = []
+  for (const ev of evs) {
+    const t = tarifs.find(x => x.formule_id === ev.formule_id)
+    if (!t || Number(ev.prix) !== Number(t.bareme_valide['1'])) continue
+    const ins = await B.sb('inscriptions?event_id=eq.' + ev.id + '&statut=in.(payee,confirmee)&select=id') || []
+    if (ins.length) l.push({ id: ev.id, date_event: ev.date_event, type: ev.type, n: ins.length })
+  }
+  return l
+}
+
 // ── Un code créé à la main par JB ──────────────────────────────────────────
 // nature : offert (cadeau de JB) ou achete (payé à JB en main propre).
 async function creerCode(d, essai) {
@@ -151,4 +178,4 @@ async function creerCode(d, essai) {
   return { ok: true, bon, mail }
 }
 
-module.exports = { lireCode, partage, debiter, payeReel, bilan, bilanEnClair, cloturer, creerCode, NATURES, NATURE_EN_CLAIR, ADRESSE_PROVISOIRE }
+module.exports = { lireCode, partage, debiter, payeReel, bilan, bilanEnClair, cloturer, creerCode, aCloturer, NATURES, NATURE_EN_CLAIR, ADRESSE_PROVISOIRE }

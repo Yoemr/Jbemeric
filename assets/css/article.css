@@ -1,0 +1,115 @@
+/* article.css : la page d'un article du Paddock (paddock/article.html).
+   Fiche docs/chantiers/2026-12-11-reecriture-articles.md. Le contenu vient de
+   la table docs ; ces règles habillent aussi les anciens articles importés. */
+
+body { background:#07080f; color:#fff; margin:0 }
+
+/* ── Tête : photo, fil d'Ariane, titre ── */
+.art-tete { position:relative; min-height:clamp(340px,58vh,560px); display:flex; align-items:flex-end; overflow:hidden; background:#0a0f1e }
+.art-tete-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.art-tete::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,8,15,.15) 0%,rgba(7,8,15,.55) 55%,#07080f 100%) }
+.art-tete--sans-photo { min-height:260px; background:linear-gradient(135deg,#040a1e,#0a1a3a) }
+.art-tete-txt { position:relative; z-index:1; width:100%; max-width:1080px; margin:0 auto; padding:0 clamp(16px,5vw,48px) clamp(28px,4vw,44px); box-sizing:border-box }
+.art-ariane { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.6); margin-bottom:18px; display:flex; flex-wrap:wrap; gap:8px }
+.art-ariane a { color:rgba(255,207,0,.85); text-decoration:none }
+.art-ariane a:hover { color:#FFCF00 }
+.art-badge { display:inline-block; padding:5px 12px; border-radius:20px; background:rgba(255,207,0,.14); border:1px solid rgba(255,207,0,.35); color:#FFCF00; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px }
+.art-titre { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(38px,6.5vw,72px); line-height:.95; letter-spacing:.5px; margin:0 0 16px; max-width:900px; text-wrap:balance }
+.art-meta { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:1px; color:rgba(255,255,255,.65); display:flex; flex-wrap:wrap; gap:6px 16px }
+.art-meta strong { color:#fff; font-weight:500 }
+
+/* ── Corps : texte et colonne latérale ── */
+.art-corps { max-width:1080px; margin:0 auto; padding:clamp(28px,4vw,48px) clamp(16px,5vw,48px) clamp(48px,7vw,88px); display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:56px; box-sizing:border-box }
+.art-texte { min-width:0; max-width:720px }
+.art-chapeau { font-family:'Outfit',sans-serif; font-size:clamp(18px,2vw,20px); line-height:1.65; color:rgba(255,255,255,.88); margin:0 0 28px; font-weight:400 }
+
+.art-cote { position:relative }
+.art-cote-colle { position:sticky; top:84px; display:grid; gap:20px }
+.art-sommaire { border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:18px 18px 12px; background:rgba(255,255,255,.02) }
+.art-sommaire summary { list-style:none; cursor:pointer; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#FFCF00; margin-bottom:10px }
+.art-sommaire summary::-webkit-details-marker { display:none }
+.art-sommaire ol { margin:0; padding:0; list-style:none; counter-reset:s }
+.art-sommaire li { counter-increment:s; margin:0 0 8px }
+.art-sommaire a { display:flex; gap:10px; color:rgba(255,255,255,.7); text-decoration:none; font-family:'Outfit',sans-serif; font-size:14px; line-height:1.35 }
+.art-sommaire a::before { content:counter(s, decimal-leading-zero); font-family:'DM Mono',monospace; font-size:10px; color:rgba(255,207,0,.6); padding-top:3px }
+.art-sommaire a:hover { color:#fff }
+.art-auteur { display:flex; gap:12px; align-items:center; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:14px }
+.art-auteur img { width:52px; height:52px; border-radius:50%; object-fit:cover; flex-shrink:0 }
+.art-auteur p { margin:0; font-family:'Outfit',sans-serif; font-size:13px; line-height:1.45; color:rgba(255,255,255,.65) }
+.art-auteur strong { display:block; color:#fff; font-weight:600; font-size:14px }
+
+/* ── Le contenu, nouveaux et anciens articles ── */
+.art-content { font-family:'Outfit',sans-serif; font-size:17px; line-height:1.78; color:rgba(255,255,255,.8) }
+.art-content > :first-child { margin-top:0 }
+.art-content p { margin:0 0 20px }
+.art-content h2 { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(28px,3.4vw,38px); line-height:1; letter-spacing:.5px; color:#fff; margin:48px 0 16px; scroll-margin-top:84px }
+.art-content h3 { font-family:'Outfit',sans-serif; font-size:19px; font-weight:600; color:#fff; margin:30px 0 10px }
+.art-content a { color:#FFCF00; text-decoration:underline; text-decoration-color:rgba(255,207,0,.4); text-underline-offset:3px }
+.art-content a:hover { text-decoration-color:#FFCF00 }
+.art-content ul, .art-content ol { margin:0 0 20px; padding-left:22px }
+.art-content li { margin-bottom:8px }
+.art-content li::marker { color:#FFCF00 }
+.art-content strong { color:#fff; font-weight:600 }
+.art-content img { max-width:100%; height:auto; border-radius:10px; display:block }
+.art-content figure { margin:28px 0 32px }
+.art-content figcaption { font-family:'DM Mono',monospace; font-size:11px; line-height:1.5; color:rgba(255,255,255,.5); margin-top:10px; letter-spacing:.5px }
+.art-content blockquote { border-left:3px solid #FFCF00; margin:24px 0; padding:4px 0 4px 20px; color:rgba(255,255,255,.75); font-style:italic }
+.art-content table { width:100%; border-collapse:collapse; margin:24px 0; font-size:14px }
+.art-content th, .art-content td { padding:8px 12px; border:1px solid rgba(255,255,255,.1); text-align:left }
+.art-content th { background:rgba(255,207,0,.08); color:#FFCF00 }
+/* Les anciens articles WordPress portent des polices et tailles en ligne. */
+.art-content span[style] { font-family:inherit !important; font-size:inherit !important; color:inherit !important }
+
+/* À retenir */
+.art-content .art-retenir { margin:40px 0; padding:22px 24px 8px; border-radius:12px; background:rgba(255,207,0,.07); border:1px solid rgba(255,207,0,.3) }
+.art-content .art-retenir h2 { font-size:26px; margin:0 0 12px; color:#FFCF00 }
+
+/* Vidéo : la miniature d'abord, le lecteur YouTube au clic */
+.art-content .art-video { position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:20px 0 32px }
+.art-video button { all:unset; position:absolute; inset:0; cursor:pointer; display:flex; align-items:center; justify-content:center }
+.art-video button img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; opacity:.85 }
+.art-video button span { position:relative; width:72px; height:72px; border-radius:50%; background:#FFCF00; color:#000; display:flex; align-items:center; justify-content:center; font-size:26px; padding-left:5px; box-sizing:border-box; box-shadow:0 8px 30px rgba(0,0,0,.5) }
+.art-video button:focus-visible span { outline:3px solid #fff; outline-offset:4px }
+.art-video iframe { position:absolute; inset:0; width:100%; height:100%; border:0 }
+
+/* Appel à l'action */
+.art-content .art-cta { margin:40px 0; padding:26px 26px 10px; border-radius:12px; background:linear-gradient(135deg,#0A3D91,#0b1f4d); border:1px solid rgba(255,255,255,.1) }
+.art-content .art-cta-titre { font-family:'Bebas Neue',sans-serif; font-size:30px; color:#fff; margin:0 0 6px; line-height:1 }
+.art-content .art-cta-btn { display:inline-block; margin:4px 8px 12px 0; padding:12px 20px; border-radius:8px; background:#FFCF00; color:#000; text-decoration:none; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:500 }
+.art-content .art-cta-btn--ligne { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4) }
+.art-content .art-cta-btn:hover { filter:brightness(1.08) }
+
+/* Questions fréquentes */
+.art-content .art-faq details { border-top:1px solid rgba(255,255,255,.1); padding:4px 0 }
+.art-content .art-faq details:last-child { border-bottom:1px solid rgba(255,255,255,.1) }
+.art-content .art-faq summary { cursor:pointer; list-style:none; padding:14px 32px 14px 0; position:relative; color:#fff; font-weight:500 }
+.art-content .art-faq summary::-webkit-details-marker { display:none }
+.art-content .art-faq summary::after { content:'+'; position:absolute; right:4px; top:10px; font-size:22px; color:#FFCF00 }
+.art-content .art-faq details[open] summary::after { content:'−' }
+.art-content .art-faq details p { margin:0 0 16px; color:rgba(255,255,255,.72) }
+
+/* ── À lire aussi ── */
+.art-suite { max-width:1080px; margin:0 auto; padding:0 clamp(16px,5vw,48px) clamp(56px,8vw,96px); box-sizing:border-box }
+.art-suite h2 { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:32px; margin:0 0 18px }
+.art-suite-grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px }
+.art-carte { display:block; text-decoration:none; color:#fff; border-radius:10px; overflow:hidden; background:#0b1120; border:1px solid rgba(255,255,255,.07); transition:border-color .15s }
+.art-carte:hover { border-color:rgba(255,207,0,.4) }
+.art-carte-img { aspect-ratio:16/9; background:#111a33 center/cover no-repeat }
+.art-carte-txt { padding:14px 16px 18px }
+.art-carte-txt span { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,207,0,.75) }
+.art-carte-txt strong { display:block; font-family:'Outfit',sans-serif; font-weight:500; font-size:16px; line-height:1.35; margin-top:6px }
+
+/* Chargement, erreur */
+.art-attente, .art-erreur { text-align:center; padding:120px 20px; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.4) }
+.art-erreur a { color:#FFCF00 }
+
+@media (max-width:900px) {
+  .art-corps { grid-template-columns:minmax(0,1fr); gap:0 }
+  .art-cote { order:-1; margin-bottom:28px }
+  .art-cote-colle { position:static }
+  .art-auteur { display:none }
+  .art-sommaire:not([open]) { padding-bottom:6px }
+  .art-sommaire:not([open]) summary { margin-bottom:6px }
+  .art-sommaire summary::after { content:' +' }
+  .art-sommaire[open] summary::after { content:' −' }
+}

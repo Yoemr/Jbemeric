@@ -19,6 +19,9 @@ window.JBEMERIC_DATA = {
     adresse:      '475 Chemin du Bon Civet, 13400 Aubagne',
     tel:          '06 60 18 87 87',
     email:        'jbemeric@jbemeric.com',
+    // Les mêmes que la fiche Google (11 décembre 2026). Le dimanche est fermé :
+    // les dimanches de stage s'ouvrent seuls sur Google (horaires-google.js).
+    horaires:     { jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], de: '07:00', a: '19:00' },
     siret:        '39775077900035',
     association:  'Promotion Sport Auto (fondée mars 1987)',
     diplome:      'BPJEPS mention circuit et perfectionnement pilotage',
@@ -42,6 +45,24 @@ window.JBEMERIC_DATA = {
   },
 
   /* ── INTRO PALMARÈS ───────────────────────────────────────────── */
+  /* ── LES OFFRES DE JB, pour les appels à l'action ────────────────
+     Le bloc « Progresser avec JB » des articles (article.js) les lit ici.
+     Une offre n'apparaît que si sa page est ouverte au public : tant que
+     theme.css la masque (ROUTES.masquee), elle est sautée. Démasquer une
+     page suffit donc à la faire apparaître dans tous les articles. Une
+     activité nouvelle (stages voiture, track days) : une ligne de plus,
+     avec la clé de sa page dans routes.js.
+       pour : les sujets d'article où l'offre a sa place (voiture, karting).
+       Un article dit les siens par data-pour, sinon « voiture karting ». */
+  offres: [
+    { route: 'coaching', titre: 'Le coaching', texte: 'Coaching sur circuit, dans votre voiture.', pour: ['voiture'] },
+    { route: 'academie', ancre: '#adulte', titre: 'Karting adulte', texte: 'Stages de karting pour les adultes.', pour: ['karting', 'voiture'] },
+    { route: 'academie', ancre: '#enfant', titre: 'Karting enfant', texte: 'Stages de karting pour les enfants dès 7 ans.', pour: ['karting', 'voiture'] },
+    { route: 'competitionKarting', titre: 'Compétition karting', texte: 'Préparer la compétition en karting.', pour: ['karting'] },
+    { route: 'groupes', titre: 'En groupe', texte: 'Karting pour les entreprises et les colonies.', pour: ['karting'] },
+    { route: 'evenements', titre: 'Les dates', texte: 'Les prochaines dates sur circuit.', pour: ['voiture', 'karting'] },
+  ],
+
   palmaresIntro: {
     accroche: 'Le palmarès de JB EMERIC commence en 1986. Depuis, c\'est 40 ans de compétition sur dix disciplines différentes : aubagnais de naissance, pilote depuis le karting, fondateur de l\'école de pilotage JB EMERIC (1989) et président de l\'association Promotion Sport Auto.',
     citation: {
@@ -778,6 +799,20 @@ window.JBEMERIC_DATA = {
     { media: 'BFM Marseille',        titre: 'Reportage vidéo JB EMERIC', type: 'TV' },
     { media: 'Sport Mag',            titre: 'Reportage vidéo JB EMERIC', type: 'TV' },
     { media: 'Caradisiac',           titre: 'Stage de pilotage JB EMERIC en toute simplicité', url: 'https://www.caradisiac.com/Stage-de-pilotage-J-B-Emeric-en-toute-simplicite-16312.htm' }
+  ],
+
+  /* ── ILS ONT ÉTÉ FORMÉS PAR JB ───────────────────────────────────
+     Demande de Yoan, 10 décembre 2026. Une seule liste pour tout le site :
+     l'aperçu de l'Académie (palmares-une.js, data-formes) et, plus tard,
+     la section complète de la page Palmarès. Source des faits :
+     docs/chantiers/2026-12-09-rapport-anciens-eleves.md et le palmarès
+     ci-dessus. Seuls les élèves dont la formation par JB est établie.
+     Schéma : nom, phrase (une ligne), photo facultative.
+     ───────────────────────────────────────────────────────────── */
+  formes: [
+    { nom: 'Franck Martinez', phrase: 'Débutant à l\'école, vice-champion Coupe Hommell RS2 en 2001' },
+    { nom: 'Guy Landini',     phrase: 'Élève de l\'école, puis coéquipier de JB en endurance' },
+    { nom: 'Pierre Setti',    phrase: 'Élève de l\'école, puis coéquipier de JB en Porsche 911' }
   ],
 
   /* ── ÉQUIPE HISTORIQUE ────────────────────────────────────────── */

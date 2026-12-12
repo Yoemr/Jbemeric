@@ -919,6 +919,8 @@
     var next = document.getElementById('pal-lightbox-next')
     if (img) {
       img.src = cur.src
+      // Le texte alternatif suit la photo affichée (passe SEO du 11 décembre 2026).
+      img.alt = cur.caption || 'Photo du palmarès de Jean-Baptiste Emeric'
       img.style.transform = 'scale(' + lbState.zoom + ')'
       img.style.cursor = lbState.zoom === 1 ? 'zoom-in' : 'zoom-out'
     }

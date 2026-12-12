@@ -329,7 +329,10 @@ const PARCOURS = [
     page: 'index.html',
     largeur: 1300,
     action: `null`,
-    attendu: `document.querySelectorAll('#nav-root a[href*="karting"]').length >= 2 || 'les entrees karting du menu sont absentes'`,
+    // Les entrees Karting enfant et Karting adulte, par leur libelle : depuis
+    // le 11 decembre 2026 le menu n'ecrit plus les pages masquees, et l'ancien
+    // compte par adresse tombait sur Competition karting et Groupes, caches.
+    attendu: `[...document.querySelectorAll('#nav-root .nav-sub a')].filter(a => /karting (enfant|adulte)/i.test(a.textContent)).length >= 2 || 'les entrees karting du menu sont absentes'`,
   },
   {
     // Depuis D-208 : une miniature par video, le lecteur n'est pose qu'au clic.
@@ -1626,7 +1629,11 @@ const PARCOURS = [
               clic('[data-enregistrer]')
               setTimeout(function () {
                 window.__code = (document.querySelector('.g-code-grand') || {}).textContent || ''
-                fini()
+                // « Imprimer le bon » (11 decembre 2026) : visible, et demande le PDF du code.
+                var imp = document.querySelector('[data-imprimer-bon]')
+                window.__imprimerVisible = !!(imp && imp.offsetParent)
+                if (imp) imp.click()
+                setTimeout(fini, 300)
               }, 500)
             }, 500)
           }, 900)
@@ -1637,10 +1644,12 @@ const PARCOURS = [
     attendu: `(function () {
       if (!window.__bouton) return 'pas de bouton Creer un code'
       var a = (window.__envois || []).filter(function (e) { return e.url === 'avoirs' }).map(function (e) { return JSON.parse(e.corps) })
-      if (a.length !== 1) return 'attendu une demande, trouve ' + a.length
+      if (a.length !== 2) return 'attendu deux demandes (creer, imprimer), trouve ' + a.length
       var d = a[0]
       if (d.action !== 'creer-code' || Number(d.montant) !== 100 || d.pour !== 'Paul Durand' || d.nature !== 'offert') return 'demande mal formee : ' + JSON.stringify(d)
       if (window.__code !== 'JB-EEEE-FFFF') return 'le code n est pas affiche en grand : ' + window.__code
+      if (!window.__imprimerVisible) return 'pas de bouton Imprimer le bon visible'
+      if (a[1].action !== 'pdf' || a[1].code !== 'JB-EEEE-FFFF') return 'Imprimer le bon ne demande pas le PDF du code : ' + JSON.stringify(a[1])
       return true
     })()`,
   },
@@ -2156,6 +2165,82 @@ const PARCOURS = [
       if (cartes.length !== 1) return 'attendu un avis karting, trouve ' + cartes.length
       if (!/4,9/.test(resume) || !/37 avis Google/.test(resume)) return 'resume : ' + resume
       return !!document.querySelector('#avis .av--direct a[href*="maps.google"]') || 'pas de lien vers l avis d origine'
+    })()`,
+  },
+  {
+    nom: 'Mon compte, sans session : l adresse part, la page dit de regarder ses mails',
+    page: 'compte.html',
+    largeur: 1300,
+    // Fiche 2026-12-10-espace-compte-client. La fonction compte est simulee.
+    prelude: `(function () {
+      try { localStorage.removeItem('sb-fyaybxamuabawerqzuud-auth-token') } catch (e) {}
+      window.__compte = []
+      var vrai = window.fetch
+      window.fetch = function (u, o) {
+        if (String(u).indexOf('/.netlify/functions/compte') !== -1) { window.__compte.push(JSON.parse(o.body)); return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve({ ok: true }) } }) }
+        return vrai.apply(this, arguments)
+      }
+    })()`,
+    action: `new Promise(function (fini) {
+      setTimeout(function () {
+        var i = document.getElementById('cpt-email'); if (i) i.value = 'claire@exemple.fr'
+        var b = document.querySelector('#cpt-f-lien button'); if (b) b.click()
+        setTimeout(fini, 600)
+      }, 1500)
+    })`,
+    attente: 200,
+    attendu: `(function () {
+      var a = (window.__compte || []).filter(function (d) { return d.action === 'lien' })
+      if (a.length !== 1 || a[0].email !== 'claire@exemple.fr') return 'demande de lien attendue, trouve ' + JSON.stringify(window.__compte)
+      if (!/Regardez vos mails/.test(document.getElementById('cpt').textContent)) return 'la page ne dit pas de regarder ses mails'
+      var m = document.querySelector('.nav-btn-compte')
+      if (!m || !/Mon compte/.test(m.textContent)) return 'le menu n a pas l entree Mon compte'
+      return true
+    })()`,
+  },
+  {
+    nom: 'Mon compte, premiere visite : la question des mails, puis stages, avoirs et famille',
+    page: 'compte.html',
+    largeur: 1300,
+    // Une session simulee (jamais expiree), et la fonction compte simulee :
+    // premiere visite (choix des mails vide), un stage a venir, deux codes.
+    prelude: `(function () {
+      try { localStorage.setItem('sb-fyaybxamuabawerqzuud-auth-token', JSON.stringify({ access_token: 'a.b.c', refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: 4102444800,
+        user: { id: 'u1', aud: 'authenticated', email: 'claire@exemple.fr', app_metadata: {}, user_metadata: {} } })) } catch (e) {}
+      window.__compte = []
+      var donnees = { email: 'claire@exemple.fr', admin: false,
+        contact: { prenom: 'Claire', nom: 'Martin', telephone: '0655550123', enfants: [{ prenom: 'Lucas', age: 10 }], mails: null },
+        prochains: [{ id: 'i1', pilote: 'Lucas', date: '2099-12-16', formule: 'Karting enfant, la journee', lieu: 'Circuit de Trets', resume: 'Rendez-vous a 14 h 45.' }],
+        passes: [], codes: [{ code: 'JB-AAAA-BBBB', nature: 'avoir', libelle: 'Avoir du stage du 9 decembre', montant: 66, solde: 66, valable_jusqu: '2099-12-09' },
+                            { code: 'JB-CCCC-DDDD', nature: 'offert', libelle: 'Bon offert par JB', montant: 100, solde: 40, valable_jusqu: null }] }
+      var vrai = window.fetch
+      window.fetch = function (u, o) {
+        if (String(u).indexOf('/.netlify/functions/compte') !== -1) {
+          var d = JSON.parse(o.body); window.__compte.push({ corps: d, auth: (o.headers || {}).Authorization })
+          return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(d.action === 'lire' ? donnees : { ok: true }) } })
+        }
+        return vrai.apply(this, arguments)
+      }
+    })()`,
+    action: `new Promise(function (fini) {
+      setTimeout(function () {
+        window.__question = !!document.querySelector('[data-cpt-mails="oui"]')
+        var b = document.querySelector('[data-cpt-mails="oui"]'); if (b) b.click()
+        setTimeout(fini, 600)
+      }, 2000)
+    })`,
+    attente: 200,
+    attendu: `(function () {
+      var c = window.__compte || []
+      if (!c.length || c[0].auth !== 'Bearer a.b.c') return 'la lecture du compte ne porte pas la session : ' + JSON.stringify(c[0])
+      if (!window.__question) return 'la premiere visite n a pas pose la question des mails'
+      var m = c.filter(function (x) { return x.corps.action === 'modifier' })
+      if (m.length !== 1 || m[0].corps.mails !== 'oui') return 'le choix oui n est pas parti : ' + JSON.stringify(m)
+      var t = document.getElementById('cpt').textContent
+      if (!document.querySelector('.cpt-billet') || !/Circuit de Trets/.test(t)) return 'le prochain stage ne s affiche pas'
+      if (!/106 €/.test(t)) return 'le total des codes (66 + 40) n est pas affiche'
+      if (!/Lucas/.test(t) || !document.querySelector('[data-cpt-pref="oui"].on')) return 'famille ou choix des mails absents'
+      return true
     })()`,
   },
   {

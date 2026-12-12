@@ -31,8 +31,10 @@
   function ech(v) {
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   }
-  function poster(nom, corps) {
-    return fetch(FN + nom, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+  function poster(nom, corps, jeton) {
+    var h = { 'Content-Type': 'application/json' }
+    if (jeton) h.Authorization = 'Bearer ' + jeton
+    return fetch(FN + nom, { method: 'POST', headers: h, body: JSON.stringify(corps) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.erreur || 'Erreur ' + r.status); return j }) })
   }
 
@@ -91,8 +93,19 @@
     return true
   }
 
+  // La session d'une famille connectée (espace Mon compte, fiche
+  // 2026-12-10-espace-compte-client), lue là où Supabase la range. Expirée ou
+  // absente : rien, la réservation reste celle d'un visiteur.
+  function sessionFamille() {
+    try {
+      var s = JSON.parse(localStorage.getItem('sb-fyaybxamuabawerqzuud-auth-token') || 'null')
+      if (!s || !s.access_token || !(s.expires_at * 1000 > Date.now() + 30000)) return null
+      return { jeton: s.access_token, email: (s.user && s.user.email) || '' }
+    } catch (e) { return null }
+  }
+
   // Les boutons PayPal, branchés sur nos deux fonctions.
-  function boutons(boite, demande, reussite) {
+  function boutons(boite, demande, reussite, jeton) {
     var zone = boite.querySelector('.btq-paypal')
     zone.innerHTML = '<p class="btq-attente">Chargement de PayPal…</p>'
     chargerPaypal().then(function (paypal) {
@@ -100,7 +113,7 @@
       paypal.Buttons({
         style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
         onClick: function (data, actions) { return valide(boite) ? actions.resolve() : actions.reject() },
-        createOrder: function () { return poster('paiement-creer', demande()).then(function (r) { return r.orderID }) },
+        createOrder: function () { return poster('paiement-creer', demande(), jeton).then(function (r) { return r.orderID }) },
         onApprove: function (data) { return poster('paiement-valider', { orderID: data.orderID }).then(reussite) },
         onError: function (e) { message(boite, (e && e.message) || 'Le paiement n\'a pas abouti. Réessayez, ou appelez JB au 06 60 18 87 87.') },
       }).render(zone)
@@ -136,7 +149,10 @@
       '<p class="btq-message" role="alert"></p>' +
       '<button type="button" class="btq-code" hidden>Réserver avec mon code</button>' +
       '<div class="btq-paypal"></div>')
-    function demande() { return Object.assign({ quoi: 'journee', event_id: d.reserver }, lire(boite)) }
+    // Une famille connectée : sa fenêtre est remplie (enfants, adresse,
+    // téléphone) et ses avoirs et bons se déduisent seuls.
+    var fam = sessionFamille(), jeton = fam && fam.jeton
+    function demande() { var v = lire(boite); delete v.pour; return Object.assign({ quoi: 'journee', event_id: d.reserver, avec_compte: !!jeton }, v) }
     // Un code (bon cadeau ou avoir) se déduit du prix : s'il couvre tout, un
     // bouton remplace PayPal ; sinon PayPal encaisse le reste.
     var codeBtn = boite.querySelector('.btq-code')
@@ -148,15 +164,17 @@
       var code = codeChamp.value.trim()
       clearTimeout(minuteur)
       effet.hidden = true; codeBtn.hidden = true; paypalZone.hidden = false
-      if (code.length < 8) return
+      if (code.length < 8 && !jeton) return
       minuteur = setTimeout(function () {
-        poster('paiement-creer', { quoi: 'code', event_id: d.reserver, bon_code: code }).then(function (r) {
+        poster('paiement-creer', { quoi: 'code', event_id: d.reserver, bon_code: code.length >= 8 ? code : '', avec_compte: !!jeton }, jeton).then(function (r) {
           if (codeChamp.value.trim() !== code) return
+          if (!(r.deduit > 0)) return
+          var vos = (r.codes && r.codes.length > 1) ? 'Vos avoirs et bons règlent ' : 'Votre code règle '
           effet.hidden = false
           effet.className = 'btq-code-effet btq-message--ok'
           effet.textContent = r.reste > 0
-            ? 'Votre code règle ' + r.deduit + ' €. Reste à payer : ' + r.reste + ' €.'
-            : 'Votre code règle toute la journée.' + (r.solde_apres > 0 ? ' Il vous restera ' + r.solde_apres + ' € sur ce code.' : '')
+            ? vos + r.deduit + ' €. Reste à payer : ' + r.reste + ' €.'
+            : vos + 'toute la journée.' + (r.solde_apres > 0 ? ' Il vous restera ' + r.solde_apres + ' € pour la suite.' : '')
           codeBtn.hidden = r.reste > 0
           paypalZone.hidden = !(r.reste > 0)
         }).catch(function (e) {
@@ -170,14 +188,37 @@
     codeChamp.addEventListener('input', bascule); bascule()
     codeBtn.addEventListener('click', function () {
       if (!valide(boite)) return
-      poster('paiement-creer', demande()).then(function () {
+      poster('paiement-creer', demande(), jeton).then(function () {
         confirmation(boite, 'Réservation confirmée', 'Votre code règle la journée du ' + ech(d.quand || '') + '. À bientôt sur la piste.')
       }).catch(function (e) { message(boite, e.message) })
     })
     boutons(boite, demande, function () {
       confirmation(boite, 'Réservation confirmée', 'Merci, votre place est réservée pour le ' + ech(d.quand || '') + '. À bientôt sur la piste.')
-    })
+    }, jeton)
+    if (jeton) remplir(boite, fam, enfant)
     messages4x(boite)
+  }
+
+  // La fenêtre d'une famille connectée : ses coordonnées, et « Pour qui ? »
+  // avec ses enfants, qui remplit le prénom et l'âge du pilote.
+  function remplir(boite, fam, enfant) {
+    function poser(nom, v) { var i = boite.querySelector('[name=' + nom + ']'); if (i && v != null && !i.value) i.value = v }
+    poster('compte', { action: 'lire' }, fam.jeton).then(function (r) {
+      var c = r.contact || {}
+      poser('email', r.email); poser('telephone', c.telephone); poser('nom', c.nom)
+      var l = (c.enfants || []).filter(function (x) { return x && x.prenom })
+      if (!enfant || !l.length) return
+      var sel = document.createElement('label')
+      sel.className = 'btq-champ btq-pour'
+      sel.innerHTML = '<span>Pour qui ?</span><select name="pour">' + l.map(function (x, i) { return '<option value="' + i + '">' + ech(x.prenom) + (x.age ? ', ' + ech(x.age) + ' ans' : '') + '</option>' }).join('') + '<option value="">Un autre enfant</option></select>'
+      var grille = boite.querySelector('.btq-grille'); grille.insertBefore(sel, grille.firstChild)
+      function choisir() {
+        var x = l[sel.querySelector('select').value]
+        boite.querySelector('[name=prenom]').value = x ? x.prenom : ''
+        var a = boite.querySelector('[name=age]'); if (a) a.value = x && x.age ? x.age : ''
+      }
+      sel.querySelector('select').addEventListener('change', choisir); choisir()
+    }).catch(function () {})
   }
 
   // ── Offrir un bon cadeau ───────────────────────────────────────────────────

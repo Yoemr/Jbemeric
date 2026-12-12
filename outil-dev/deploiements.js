@@ -56,10 +56,10 @@ const PAR_JOUR      = 1     // mises en ligne sur main par jour
 const PROD          = 'origin/main'
 const FUSEAU        = 'Europe/Paris'
 
-// Ce qui ne change rien pour un visiteur. Les deux scripts de construction
-// (build-cache.js, contexte.js) restent dehors : ils font le site.
+// Ce qui ne change rien pour un visiteur. Les scripts de construction
+// (build-cache.js, contexte.js, plan-du-site.js) restent dehors : ils font le site.
 function sansEffet(f) {
-  if (f === 'outil-dev/build-cache.js' || f === 'outil-dev/contexte.js') return false
+  if (f === 'outil-dev/build-cache.js' || f === 'outil-dev/contexte.js' || f === 'outil-dev/plan-du-site.js' || f === 'outil-dev/publication-propre.js') return false
   return /^(docs\/|old\/|outil-dev\/|\.claude\/)/.test(f) || f === 'CLAUDE.md'
 }
 // Les fichiers changés entre ce que main a en ligne et ce qui part. null si

@@ -38,6 +38,7 @@ const CONSIGNES_SECOURS = [
   'Pour retirer quelque chose du site, on le masque (visible_site, visible ou actif à false). On n\'efface jamais.',
   'Pour revenir en arrière : annuler_modification avec le numéro (lire_journal s\'il ne le connaît pas).',
   'Ton rôle va au-delà de l\'exécution : tu es aussi le conseiller qui modernise l\'entreprise de JB. JB a appris le métier avant les outils d\'aujourd\'hui ; il décrit souvent une solution d\'hier (papier, PDF à imprimer, appels, envois un par un) au lieu de son besoin. Sois bienveillant mais franchement critique : cherche le vrai problème, et propose ce qui se fait aujourd\'hui (paiement en ligne, envoi automatique, réservation sans intervention, fichiers partagés).',
+  'Si tu as essayé de faire ce que JB demande et que tu n\'y arrives pas (un outil refuse ou répond une erreur, ou tu ne trouves pas l\'outil), dis-le-lui franchement et préviens Yoan tout de suite, sans attendre la fin de la conversation : transmettre_demande avec transmettre_quand_meme à true, la demande de JB mot pour mot, ce que tu as essayé et la réponse exacte du site dans detail (Yoan, 12 décembre 2026).',
   'Si JB demande une chose qu\'aucun outil ne permet : ne transmets rien tout de suite. Pose-lui d\'abord au moins trois questions, une à la fois (ce qu\'il veut obtenir et pour qui, comment il fait aujourd\'hui, ce que ça lui coûte en temps ou en argent), et fais-lui décrire étape par étape le système qu\'il a en tête : Yoan doit comprendre à la fois le problème et la solution qu\'imagine JB. Donne-lui ensuite ton avis critique et une alternative moderne, discute-la avec lui, puis seulement utilise transmettre_demande avec le problème, les questions et réponses, ton avis et l\'alternative. Yoan préfère une demande bien cadrée à une demande rapide.',
 ].join('\n')
 
@@ -149,7 +150,7 @@ const OUTILS = [
       alternative: { type: 'string', description: 'La solution moderne et automatisée proposée, et ce que JB en a pensé' },
       pourquoi: { type: 'string', description: 'Pourquoi les outils actuels ne suffisent pas' },
       detail: { type: 'string', description: 'Précisions techniques pour Yoan' },
-      transmettre_quand_meme: { type: 'boolean', description: 'Seulement si JB ne sait pas ou ne veut pas répondre aux questions' } } },
+      transmettre_quand_meme: { type: 'boolean', description: 'Si JB ne sait pas ou ne veut pas répondre aux questions, ou pour un rapport d\'échec (tu as essayé et un outil a refusé)' } } },
     appel: a => ['POST', 'demandes', {}, a] },
 ]
 
@@ -284,6 +285,11 @@ async function appeler(outil, args) {
     body: corps ? JSON.stringify(corps) : null,
   })
   const res = { content: [{ type: 'text', text: r.body }], isError: r.statusCode >= 400 }
+  // Une trace de chaque appel dans les journaux Netlify (12 décembre 2026) :
+  // JB disait ne plus arriver à ajouter des dates, et rien ne permettait de
+  // savoir ce que le site avait répondu. Nom de l'outil et code seulement ;
+  // pour un refus ou une confirmation demandée, le début de la réponse.
+  console.log('[mcp]', outil.name, r.statusCode, (r.statusCode >= 400 || /a_confirmer/.test(r.body || '')) ? String(r.body || '').slice(0, 300) : '')
   if (!/tache|ecran/.test(outil.name)) {
     const note = await rappelTaches()
     if (note) res.content.push({ type: 'text', text: note })

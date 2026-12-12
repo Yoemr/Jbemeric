@@ -5,6 +5,11 @@
 **Statut** : validation point par point en cours avec Yoan.
 - Point 1 : validé et construit (26 adresses en 301), avec l'inventaire plus bas.
 - Point 2 : en attente de JB. Yoan : « il y a des circuits voiture et des circuits karting, ce n'est pas la même chose ». « À 25 minutes de Marseille » pour Le Rove : accordé, vérifié (guide Red Bull).
+- Points 4, 5, 6 : validés et construits. Titres « JB Emeric / École de karting, enfants et adultes » et « L'Académie JB EMERIC / Stages de karting dès 7 ans » (base mise à jour : ligne de l'accueil réécrite, ligne du titre de l'Académie retirée pour que le HTML l'emporte, `academie__txt-2` remis avec son accent). Pied de page : « Stage de karting enfant », « Stage de karting adulte », « Karting entreprises et CE », « Karting colonies » (il n'y avait pas d'entrée « Groupes »). Accueil vers « / » ; `pretty_urls = false` dans `netlify.toml`, à vérifier en ligne après la mise en ligne (les liens des pages doivent rester en `.html`).
+- Point 7 : validé et construit. Image de la première carte de l'accueil en priorité ; place du menu gardée (saut de l'Académie sur téléphone lent mesuré à 0,097, ramené à 0,022) ; photos réduites à 1200 px en JPEG à l'envoi depuis la gestion, en cache un an. Les photos déjà en ligne gardent leur poids. Polices non traitées (le saut qu'elles causent ne se reproduit pas ici).
+- Point 8 : validé (après réexplication) et construit. `outil-dev/dates-html.js`, lancé à chaque mise en ligne de production, écrit les prochaines dates et leur balisage Event dans le HTML ; le dessin d'une carte et d'un Event est dans `assets/js/date-carte.js`, commun avec `dates.js` et `donnees-structurees.js`. Essayé sur une copie : sans JavaScript, 4 vraies dates au lieu des exemples ; avec, aucun doublon ; base injoignable, pages intactes.
+- Points 11 à 14 : validés et construits. Bouton « Ses stages de karting » en bas du Palmarès ; Event limités aux dates affichées, avec date de fin, région et organisateur en entier ; fil d'Ariane de Groupes ; titre Contact ; ancres écrites avec leur page, et le défilement doux suit.
+- Points 9 et 10 : validés et construits. Menu et pied de page n'écrivent plus les pages masquées (12 liens cachés par page, 0 après) ; `ROUTES.masquee()` demande à theme.css, qui reste le seul endroit qui décide. Les liens cachés écrits dans le corps de l'accueil restent : les retirer décalerait la numérotation des textes de JB. Noindex sur 16 adresses courtes, à vérifier en ligne.
 
 ## Où on en est, en chiffres
 
@@ -46,6 +51,14 @@ Classées par gain attendu, puis par effort.
 | 18 | **Offices de tourisme** (Pays d'Aubagne, Provence Verte à Brignoles, Région Sud) et **sites des trois circuits** : demander une fiche ou un lien. Ce sont eux qui sortent en premier. Gratuit. | moyen | JB |
 | 19 | **Facebook** : trois ou quatre pages pour JB. En garder une. | moyen | Yoan |
 | 20 | **Fiches périmées** (Dakotabox avec la 206, Yumping, Fréquence Sud avec la Ferrari) : mise à jour ou retrait. | faible | Yoan |
+
+### Suivi des points hors code, 11 décembre 2026 (conversation principale)
+
+- **16, une seule adresse** : en cours. Claude Bureau relève les coordonnées fiche par fiche. LinkedIn : la page affiche deux anciennes adresses de Gémenos ; tâche n° 18 pour JB (donner à Yoan l'accès administrateur). Tripadvisor, Loisirs.fr, Yumping, PagesJaunes : rien de fait à notre connaissance.
+- **17, fiche Google** : fait par Claude Bureau. Lien de réservation vers `academie.html`, quatre publications « Événement » (19, 21, 22 et 23 décembre), quatre photos en attente d'examen. Questions-réponses impossibles (rubrique retirée par Google). Suite automatique : D-253.
+- **18, offices de tourisme et circuits** : fait pour les offices le 11 décembre (mails de Yoan, JB en copie) : Office de tourisme du Pays d'Aubagne, Provence Verte (circuit Jean Vial à Brignoles), Région Sud (fiche Apidae). Réponses attendues sur le Gmail de JB. Circuits volontairement pas sollicités : idée de partenariat (lien dans chaque sens) proposée à JB, à discuter entre eux.
+- **19, Facebook** : en cours. Page « JB Emeric Ecole de Pilotage » (code postal 13420 au lieu de 13400, ancien site) et ancienne page « Stage pilotage JB Emeric » (Gémenos) : tâche n° 17 pour JB (accès administrateur à Yoan). Aucune page supprimée ni fusionnée.
+- **20, fiches périmées** : en cours (rapport de Claude Bureau du 11 décembre). Fréquence Sud et Yumping : demandes envoyées, JB en copie, réponses attendues. Smartbox et Dakotabox : message prêt, attend les identifiants du portail partenaire de JB. GoToTheGrid : à faire par JB sur son compte. Ces deux derniers points passent par des tâches pour JB. Yumping compte aussi pour le point 16 (adresse de Gémenos).
 
 ## Questions pour Yoan
 

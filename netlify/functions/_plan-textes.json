@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-03",
+ "genere_le": "2026-12-11",
  "pages": [
   {
    "page": "index",
@@ -16,115 +16,159 @@
      "cle": "index__s_hero-accueil__div_hero-content__h1_hero-title",
      "nature": "grand titre",
      "section": "",
-     "texte": "JB Emeric Apprendre à piloter, à tout âge"
+     "texte": "JB Emeric École de karting, enfants et adultes",
+     "verrou": true
+    },
+    {
+     "cle": "index__s_hero-accueil__div_hero-content__h1_hero-title__em",
+     "nature": "texte en italique",
+     "section": "",
+     "texte": "École de karting, enfants et adultes",
+     "verrou": true
     },
     {
      "cle": "index__s_hero-accueil__div_hero-content__p_hero-sub",
      "nature": "paragraphe",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "Karting de 4 à 84 ans, journées pour particuliers, les groupes et les entreprises. Vainqueur du Volant Palmyr 1987, JB encadre chaque journée, du briefing au dernier tour."
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-0",
      "nature": "ligne de liste",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "Diplômé d'ÉtatBPJEPS mention Circuit et karting"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-0__span_preuve-val",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "Diplômé d'État"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-0__span_preuve-txt",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "BPJEPS mention Circuit et karting"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-1",
      "nature": "ligne de liste",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "1987Vainqueur du Volant Palmyr"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-1__span_preuve-val",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "1987"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-1__span_preuve-txt",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "Vainqueur du Volant Palmyr"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-2",
      "nature": "ligne de liste",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "37 saisonsd'enseignement"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-2__span_preuve-val",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "37 saisons"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-2__span_preuve-txt",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "d'enseignement"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-3",
      "nature": "ligne de liste",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "195 €la journée, repas compris"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-3__span_preuve-val",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "195 €"
     },
     {
      "cle": "index__s_preuves__ul_preuves-liste__li-3__span_preuve-txt",
      "nature": "texte court",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "la journée, repas compris"
     },
     {
      "cle": "index__s_activites__div_vit-in__div_vit-tete__h2_vit-titre",
      "nature": "titre de section",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "Nos activités"
     },
     {
      "cle": "index__s_activites__div_vit-in__div_vit-tete__h2_vit-titre__em",
      "nature": "texte en italique",
-     "section": "JB Emeric Apprendre à piloter, à tout âge",
+     "section": "JB Emeric École de karting, enfants et adultes",
      "texte": "activités"
     },
     {
      "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-0__div_act-corps__h3_act-nom",
      "nature": "sous-titre",
      "section": "Nos activités",
-     "texte": "Karting"
+     "texte": "Karting enfant"
     },
     {
      "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-0__div_act-corps__p_act-texte",
      "nature": "paragraphe",
-     "section": "Karting",
-     "texte": "Enfants dès 7 ans et adultes. Une journée à Brignoles, 195 €."
+     "section": "Karting enfant",
+     "texte": "Dès 7 ans et 1,30 m. Une journée encadrée par JB, à Trets, au Rove ou à Brignoles. Dès 195 €."
     },
     {
      "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-0__div_act-corps__span_act-bouton",
      "nature": "texte court",
-     "section": "Karting",
-     "texte": "Réserver une journée"
+     "section": "Karting enfant",
+     "texte": "Voir les journées enfant"
+    },
+    {
+     "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-1__div_act-corps__h3_act-nom",
+     "nature": "sous-titre",
+     "section": "Karting enfant",
+     "texte": "Karting adulte"
+    },
+    {
+     "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-1__div_act-corps__p_act-texte",
+     "nature": "paragraphe",
+     "section": "Karting adulte",
+     "texte": "Débutant ou déjà pilote. Une journée pour apprendre les trajectoires et gagner en régularité. Dès 195 €."
+    },
+    {
+     "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-1__div_act-corps__span_act-bouton",
+     "nature": "texte court",
+     "section": "Karting adulte",
+     "texte": "Voir les journées adulte"
+    },
+    {
+     "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-2__div_act-corps__h3_act-nom",
+     "nature": "sous-titre",
+     "section": "Karting adulte",
+     "texte": "Groupes"
+    },
+    {
+     "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-2__div_act-corps__p_act-texte",
+     "nature": "paragraphe",
+     "section": "Groupes",
+     "texte": "Entreprises, CE, colonies. Endurance de 2 heures, 390 € par équipe."
+    },
+    {
+     "cle": "index__s_activites__div_vit-in__div_act-grille__a_act-carte-2__div_act-corps__span_act-bouton-act-bouton--blanc",
+     "nature": "texte court",
+     "section": "Groupes",
+     "texte": "Demander un devis"
     },
     {
      "cle": "index__s_appel__div_vit-appel-in-vit-in__h2_vit-appel-titre",
@@ -139,14 +183,28 @@
      "nature": "vidéo",
      "section": "",
      "description": "",
-     "adresse": "https://fyaybxamuabawerqzuud.supabase.co/storage/v1/object/public/media/uploads/1775729430057-Presentation-Jbemeric.mp4"
+     "adresse": "http://localhost:3000/assets/images/presentation-fond.mp4"
     },
     {
      "cle": "index__act-photo-karting",
      "nature": "image",
      "section": "Nos activités",
-     "description": "Jeunes pilotes en kart sur le circuit de Brignoles",
+     "description": "Jeunes pilotes en kart sur circuit",
      "adresse": "http://localhost:3000/assets/images/karting-enfant-circuit.jpg"
+    },
+    {
+     "cle": "index__act-photo-karting-adulte",
+     "nature": "image",
+     "section": "Karting enfant",
+     "description": "Départ d'une course de karting entre adultes",
+     "adresse": "http://localhost:3000/assets/images/karting-adulte-depart.jpg"
+    },
+    {
+     "cle": "index__act-photo-groupes",
+     "nature": "image",
+     "section": "Karting adulte",
+     "description": "Départ d'une course de karting entre adultes",
+     "adresse": "http://localhost:3000/assets/images/karting-adulte-depart.jpg"
     }
    ]
   },
@@ -171,541 +229,519 @@
      "cle": "academie__s_hero-academie__div_hero-content__h1_hero-title",
      "nature": "grand titre",
      "section": "",
-     "texte": "L'ACADÉMIE JB EMERIC"
+     "texte": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
+     "verrou": true
+    },
+    {
+     "cle": "academie__s_hero-academie__div_hero-content__h1_hero-title__em",
+     "nature": "texte en italique",
+     "section": "",
+     "texte": "Stages de karting dès 7 ans",
+     "verrou": true
     },
     {
      "cle": "academie__s_hero-academie__div_hero-content__p_hero-lead",
      "nature": "paragraphe",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Sur un circuit, on ne peut pas tricher. Le chrono dit ce que vous savez faire aujourd'hui. Le reste s'apprend, et c'est exactement ce qu'on est là pour faire."
     },
     {
      "cle": "academie__s_hero-academie__div_hero-content__div_hero-chips",
      "nature": "bloc de texte",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Depuis 1989 Volant Palmyr 1987 Enfants et adultes"
     },
     {
      "cle": "academie__s_hero-academie__div_hero-content__div_hero-chips__span_chip-chip-solid",
      "nature": "texte court",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Depuis 1989"
     },
     {
      "cle": "academie__s_hero-academie__div_hero-content__div_hero-chips__span_chip-0",
      "nature": "texte court",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Volant Palmyr 1987"
     },
     {
      "cle": "academie__s_hero-academie__div_hero-content__div_hero-chips__span_chip-1",
      "nature": "texte court",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Enfants et adultes"
     },
     {
-     "cle": "academie__s_parcours__div_parcours-head__div_pc-kicker",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_parcours-head__div_pc-kicker",
      "nature": "bloc de texte",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Les parcours"
     },
     {
-     "cle": "academie__s_parcours__div_parcours-head__h2_pc-title",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_parcours-head__h2_pc-title",
      "nature": "titre de section",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "Enfant ou adulte,choisissez votre journée"
     },
     {
-     "cle": "academie__s_parcours__div_parcours-head__h2_pc-title__em",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_parcours-head__h2_pc-title__em",
      "nature": "texte en italique",
-     "section": "L'ACADÉMIE JB EMERIC",
+     "section": "L'ACADÉMIE JB EMERIC Stages de karting dès 7 ans",
      "texte": "choisissez votre journée"
     },
     {
-     "cle": "academie__s_parcours__div_parcours-head__p_pc-lead",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_parcours-head__p_pc-lead",
      "nature": "paragraphe",
      "section": "Enfant ou adulte,choisissez votre journée",
      "texte": "Un enfant de sept ans et un adulte qui n'a jamais tenu un volant n'ont ni les mêmes questions ni le même rythme. Chacun a sa journée, au même tarif, sur le même circuit."
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__span_tl-badge",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__span_tl-badge",
      "nature": "texte court",
      "section": "Enfant ou adulte,choisissez votre journée",
      "texte": "Karting enfant"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__h3_tl-name",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__h3_tl-name",
      "nature": "sous-titre",
      "section": "Enfant ou adulte,choisissez votre journée",
      "texte": "Dès 7 ans"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__p_tl-desc",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__p_tl-desc",
      "nature": "paragraphe",
      "section": "Dès 7 ans",
      "texte": "Un moniteur diplômé d'État, des sessions courtes et un retour après chacune. L'enfant apprend à lire un circuit avant d'apprendre à aller vite."
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-0",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-0",
      "nature": "ligne de liste",
      "section": "Dès 7 ans",
      "texte": "À partir de 7 ans et 1,30 m"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-1",
+     "cle": "academie__voie-enfant-plus-jeune",
      "nature": "ligne de liste",
      "section": "Dès 7 ans",
      "texte": "Plus jeune : une découverte en kart électrique de 4 à 6 ans, sur demande à Aubagne"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-2",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-2",
      "nature": "ligne de liste",
      "section": "Dès 7 ans",
      "texte": "Sécurité et commandes du kart dès le premier tour"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-3",
-     "nature": "ligne de liste",
-     "section": "Dès 7 ans",
-     "texte": "Les parents peuvent assister à la journée de stage depuis les espaces réservés aux spectateurs, en bord de piste, ou confier leur enfant à l'association Promotion Sport Auto, qui en assure l'encadrement pendant toute la durée du stage. Ils viennent alors le récupérer à la fin de la journée."
-    },
-    {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-4",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-3",
      "nature": "ligne de liste",
      "section": "Dès 7 ans",
      "texte": "JB encadre lui-même, du briefing au dernier tour"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-5",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-0__div_voie-corps__ul_voie-points__li-4",
      "nature": "ligne de liste",
      "section": "Dès 7 ans",
      "texte": "Les enfants roulent entre eux, karts bridés, nombre limité en piste"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__div_voie-prix",
-     "nature": "bloc de texte",
+     "cle": "academie__voie-enfant-parents",
+     "nature": "paragraphe",
      "section": "Dès 7 ans",
-     "texte": "195 €la journée, repas du midi compris"
+     "texte": "Les parents peuvent assister à la journée de stage depuis les espaces réservés aux spectateurs, en bord de piste, ou confier leur enfant à l'association Promotion Sport Auto, qui en assure l'encadrement pendant toute la durée du stage. Ils viennent alors le récupérer à la fin de la journée."
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__div_voie-prix__span_voie-montant",
-     "nature": "texte court",
-     "section": "Dès 7 ans",
-     "texte": "195 €"
-    },
-    {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-0__div_voie-corps__div_voie-prix__span_voie-note",
-     "nature": "texte court",
-     "section": "Dès 7 ans",
-     "texte": "la journée, repas du midi compris"
-    },
-    {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__span_tl-badge",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__span_tl-badge",
      "nature": "texte court",
      "section": "Dès 7 ans",
      "texte": "Karting adulte"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__h3_tl-name",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__h3_tl-name",
      "nature": "sous-titre",
      "section": "Dès 7 ans",
      "texte": "Débutant ou déjà pilote"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__p_tl-desc",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__p_tl-desc",
      "nature": "paragraphe",
      "section": "Débutant ou déjà pilote",
      "texte": "Sept sessions par journée, la théorie et un retour après chaque roulage. JB évalue votre niveau sur les premiers tours et adapte le programme."
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-0",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-0",
      "nature": "ligne de liste",
      "section": "Débutant ou déjà pilote",
      "texte": "Cinq niveaux, du débutant au compétiteur"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-1",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-1",
      "nature": "ligne de liste",
      "section": "Débutant ou déjà pilote",
      "texte": "Freinage, regard, trajectoires, régularité"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-2",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-2",
      "nature": "ligne de liste",
      "section": "Débutant ou déjà pilote",
      "texte": "Chaque journée est indépendante, sans engagement"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-3",
+     "cle": "academie__s_parcours__div_fp-forfaits__div_voies__article_tl-step-voie-1__div_voie-corps__ul_voie-points__li-3",
      "nature": "ligne de liste",
      "section": "Débutant ou déjà pilote",
      "texte": "Le niveau Compétiteur ouvre la porte de la compétition"
     },
     {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__div_voie-prix",
-     "nature": "bloc de texte",
-     "section": "Débutant ou déjà pilote",
-     "texte": "195 €la journée, repas du midi compris"
-    },
-    {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__div_voie-prix__span_voie-montant",
-     "nature": "texte court",
-     "section": "Débutant ou déjà pilote",
-     "texte": "195 €"
-    },
-    {
-     "cle": "academie__s_parcours__div_voies__article_tl-step-voie-1__div_voie-corps__div_voie-prix__span_voie-note",
-     "nature": "texte court",
-     "section": "Débutant ou déjà pilote",
-     "texte": "la journée, repas du midi compris"
-    },
-    {
-     "cle": "academie__s_niveaux__div_prog-tete",
-     "nature": "bloc de texte",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "La progression Cinq niveaux, du premier tour à la course"
-    },
-    {
-     "cle": "academie__s_niveaux__div_prog-tete__span_prog-kicker",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "La progression"
-    },
-    {
-     "cle": "academie__s_niveaux__div_prog-tete__span_prog-titre",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Cinq niveaux, du premier tour à la course"
-    },
-    {
-     "cle": "academie__s_niveaux__div_prog-tete__span_prog-titre__em",
-     "nature": "texte en italique",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "du premier tour à la course"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0",
-     "nature": "ligne de liste",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "1 Débutant Sécurité, commandes du kart et trajectoire simple"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0__span_niv-nom",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Débutant"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0__span_niv-txt",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Sécurité, commandes du kart et trajectoire simple"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1",
-     "nature": "ligne de liste",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "2 Amateur Freinage, regard et régularité"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1__span_niv-nom",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Amateur"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1__span_niv-txt",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Freinage, regard et régularité"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2",
-     "nature": "ligne de liste",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "3 Confirmé Enchaînement des virages et maîtrise du kart"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2__span_niv-nom",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Confirmé"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2__span_niv-txt",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Enchaînement des virages et maîtrise du kart"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3",
-     "nature": "ligne de liste",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "4 Avancé Recherche de performance, dépassements et constance"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3__span_niv-nom",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Avancé"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3__span_niv-txt",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Recherche de performance, dépassements et constance"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final",
-     "nature": "ligne de liste",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "5 Compétiteur Autonomie, analyse de ses chronos, niveau compétition Porte de la compétition"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-nom",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Compétiteur"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-txt",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Autonomie, analyse de ses chronos, niveau compétition"
-    },
-    {
-     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-porte",
-     "nature": "texte court",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Porte de la compétition"
-    },
-    {
-     "cle": "academie__s_deroule__div_dr-tete__div_dr-kicker",
-     "nature": "bloc de texte",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Le déroulé"
-    },
-    {
-     "cle": "academie__s_deroule__div_dr-tete__h2_dr-titre",
-     "nature": "titre de section",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "Une journée à Brignoles"
-    },
-    {
-     "cle": "academie__s_deroule__div_dr-tete__h2_dr-titre__em",
-     "nature": "texte en italique",
-     "section": "Quand le chrono devient un objectif",
-     "texte": "à Brignoles"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-0",
-     "nature": "ligne de liste",
-     "section": "Une journée à Brignoles",
-     "texte": "10 hAccueil et lecture du circuitOn découvre la piste ensemble, à pied : points de corde, freinages, pièges."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-0__span_dr-heure",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "10 h"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-0__span_dr-nom",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Accueil et lecture du circuit"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-0__span_dr-txt",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "On découvre la piste ensemble, à pied : points de corde, freinages, pièges."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-1",
-     "nature": "ligne de liste",
-     "section": "Une journée à Brignoles",
-     "texte": "MatinThéorie et premières sessionsLes commandes, la sécurité, puis les premiers roulages en kart 4 temps."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-1__span_dr-heure",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Matin"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-1__span_dr-nom",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Théorie et premières sessions"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-1__span_dr-txt",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Les commandes, la sécurité, puis les premiers roulages en kart 4 temps."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-2",
-     "nature": "ligne de liste",
-     "section": "Une journée à Brignoles",
-     "texte": "MidiRepas du midiCompris dans la journée, avec le groupe et JB."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-2__span_dr-heure",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Midi"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-2__span_dr-nom",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Repas du midi"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-2__span_dr-txt",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Compris dans la journée, avec le groupe et JB."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-3",
-     "nature": "ligne de liste",
-     "section": "Une journée à Brignoles",
-     "texte": "Après-midiSessions et retoursJusqu'à sept sessions au total, un retour de JB après chacune."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-3__span_dr-heure",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Après-midi"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-3__span_dr-nom",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Sessions et retours"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-3__span_dr-txt",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Jusqu'à sept sessions au total, un retour de JB après chacune."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-4",
-     "nature": "ligne de liste",
-     "section": "Une journée à Brignoles",
-     "texte": "18 hBilan de la journéeCe qui a progressé, ce qu'il reste à travailler, et le niveau atteint, et remise du diplôme."
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-4__span_dr-heure",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "18 h"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-4__span_dr-nom",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Bilan de la journée"
-    },
-    {
-     "cle": "academie__s_deroule__ol_dr-etapes__li-4__span_dr-txt",
-     "nature": "texte court",
-     "section": "Une journée à Brignoles",
-     "texte": "Ce qui a progressé, ce qu'il reste à travailler, et le niveau atteint, et remise du diplôme."
-    },
-    {
-     "cle": "academie__s_deroule__p_dr-inclus",
-     "nature": "paragraphe",
-     "section": "Une journée à Brignoles",
-     "texte": "Inclus : kart 4 temps, piste, encadrement, théorie et repas. À prévoir : boissons et goûter."
-    },
-    {
      "cle": "academie__jb-kicker-formateur",
      "nature": "texte court",
-     "section": "Choisissez votre date",
+     "section": "Quand le chrono devient un objectif",
      "texte": "Le formateur"
     },
     {
      "cle": "academie__jb-name-formateur",
      "nature": "bloc de texte",
-     "section": "Choisissez votre date",
+     "section": "Quand le chrono devient un objectif",
      "texte": "Jean-Baptiste Emeric"
     },
     {
      "cle": "academie__jb-sub-formateur",
      "nature": "bloc de texte",
-     "section": "Choisissez votre date",
+     "section": "Quand le chrono devient un objectif",
      "texte": "Pilote depuis 1986 · Formateur depuis 1989"
     },
     {
      "cle": "academie__jb-quote-formateur",
      "nature": "citation",
-     "section": "Choisissez votre date",
+     "section": "Quand le chrono devient un objectif",
      "texte": "Ce que j'enseigne, je l'ai vécu en compétition. Sur la piste, sous pression, avec un chrono qui tourne."
     },
     {
-     "cle": "academie__s_palmares-academie__div_ac-pal-head__div_rubrik",
-     "nature": "bloc de texte",
-     "section": "Choisissez votre date",
-     "texte": "Palmarès · 1986 → 2026"
+     "cle": "academie__formateur-recit",
+     "nature": "paragraphe",
+     "section": "Quand le chrono devient un objectif",
+     "texte": "Depuis 1989, l'Académie a formé plusieurs centaines de pilotes, du gamin de sept ans qui découvre le Karting, jusqu'au coureur licencié FFSA qui défend ses chronos en compétition. La méthode n'a pas changé depuis le premier jour : on évalue, on corrige, on valide."
     },
     {
      "cle": "academie__s_palmares-academie__div_ac-pal-head__h2_sh",
      "nature": "titre de section",
-     "section": "Choisissez votre date",
+     "section": "Quand le chrono devient un objectif",
      "texte": "40 ans de compétition"
     },
     {
      "cle": "academie__s_palmares-academie__div_ac-pal-head__h2_sh__em",
      "nature": "texte en italique",
-     "section": "Choisissez votre date",
+     "section": "Quand le chrono devient un objectif",
      "texte": "40 ans"
     },
     {
-     "cle": "academie__s_palmares-academie__div_ac-pal-head__p_sb",
-     "nature": "paragraphe",
+     "cle": "academie__s_palmares-academie__div_ac-pal-head__div_rubrik",
+     "nature": "bloc de texte",
      "section": "40 ans de compétition",
-     "texte": "Les victoires et titres qui ont forgé la méthode."
+     "texte": "Palmarès · 1986 → 2026"
     },
     {
-     "cle": "academie__s_videos__div_ac-vid-head__div_rubrik",
+     "cle": "academie__s_parcours__div_fp-formateur__div_fm-corps__div_fm-formes__h3_fm-formes-titre",
+     "nature": "sous-titre",
+     "section": "40 ans de compétition",
+     "texte": "Ils ont été formés par JB"
+    },
+    {
+     "cle": "academie__s_parcours__div_fp-formateur__div_fm-corps__div_fm-formes__h3_fm-formes-titre__em",
+     "nature": "texte en italique",
+     "section": "40 ans de compétition",
+     "texte": "par JB"
+    },
+    {
+     "cle": "academie__s_niveaux__div_prog-tete__span_prog-kicker",
+     "nature": "texte court",
+     "section": "Ils ont été formés par JB",
+     "texte": "La progression"
+    },
+    {
+     "cle": "academie__s_niveaux__div_prog-tete__h2_prog-titre",
+     "nature": "titre de section",
+     "section": "Ils ont été formés par JB",
+     "texte": "Cinq niveaux,du premier tour à la course"
+    },
+    {
+     "cle": "academie__s_niveaux__div_prog-tete__h2_prog-titre__em",
+     "nature": "texte en italique",
+     "section": "Ils ont été formés par JB",
+     "texte": "du premier tour à la course"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0",
+     "nature": "ligne de liste",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "1DébutantSécurité, commandes du kart et trajectoire simple"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0__span_niv-corps",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "DébutantSécurité, commandes du kart et trajectoire simple"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0__span_niv-corps__span_niv-nom",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Débutant"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-0__span_niv-corps__span_niv-txt",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Sécurité, commandes du kart et trajectoire simple"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1",
+     "nature": "ligne de liste",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "2AmateurFreinage, regard et régularité"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1__span_niv-corps",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "AmateurFreinage, regard et régularité"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1__span_niv-corps__span_niv-nom",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Amateur"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-1__span_niv-corps__span_niv-txt",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Freinage, regard et régularité"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2",
+     "nature": "ligne de liste",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "3ConfirméEnchaînement des virages et maîtrise du kart"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2__span_niv-corps",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "ConfirméEnchaînement des virages et maîtrise du kart"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2__span_niv-corps__span_niv-nom",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Confirmé"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-2__span_niv-corps__span_niv-txt",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Enchaînement des virages et maîtrise du kart"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3",
+     "nature": "ligne de liste",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "4AvancéRecherche de performance, dépassements et constance"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3__span_niv-corps",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "AvancéRecherche de performance, dépassements et constance"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3__span_niv-corps__span_niv-nom",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Avancé"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-3__span_niv-corps__span_niv-txt",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Recherche de performance, dépassements et constance"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final",
+     "nature": "ligne de liste",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "5CompétiteurPorte de la compétitionAutonomie, analyse de ses chronos, niveau compétition"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-corps",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "CompétiteurPorte de la compétitionAutonomie, analyse de ses chronos, niveau compétition"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-corps__span_niv-ligne",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "CompétiteurPorte de la compétition"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-corps__span_niv-ligne__span_niv-nom",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Compétiteur"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-corps__span_niv-ligne__span_niv-porte",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Porte de la compétition"
+    },
+    {
+     "cle": "academie__s_niveaux__ol_niveaux__li_niv-niv--final__span_niv-corps__span_niv-txt",
+     "nature": "texte court",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Autonomie, analyse de ses chronos, niveau compétition"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__div_dr-tete__div_dr-kicker",
      "nature": "bloc de texte",
-     "section": "Avis pilotes",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Le déroulé"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__div_dr-tete__h2_dr-titre",
+     "nature": "titre de section",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "Une journéeà Brignoles"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__div_dr-tete__h2_dr-titre__em",
+     "nature": "texte en italique",
+     "section": "Cinq niveaux,du premier tour à la course",
+     "texte": "à Brignoles"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-0__div_dz-cadre__span_dr-heure",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "10 h"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-0__div_dz-cadre__span_dr-nom",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Accueil et lecture du circuit"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-0__span_dr-txt",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "On découvre la piste ensemble, à pied : points de corde, freinages, pièges."
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-1__div_dz-cadre__span_dr-heure",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Matin"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-1__div_dz-cadre__span_dr-nom",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Théorie et premières sessions"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-1__span_dr-txt",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Les commandes, la sécurité, puis les premiers roulages en kart 4 temps."
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-dz--pause",
+     "nature": "ligne de liste",
+     "section": "Une journéeà Brignoles",
+     "texte": "MidiRepas du midiCompris dans la journée, avec le groupe et JB."
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-dz--pause__span_dr-heure",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Midi"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-dz--pause__span_dr-nom",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Repas du midi"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-dz--pause__span_dr-txt",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Compris dans la journée, avec le groupe et JB."
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-2__div_dz-cadre__span_dr-heure",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Après-midi"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-2__div_dz-cadre__span_dr-nom",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Sessions et retours"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-2__span_dr-txt",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Jusqu'à sept sessions au total, un retour de JB après chacune."
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-3__div_dz-cadre__span_dr-heure",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "18 h"
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__ol_dr-etapes__li_dz-3__div_dz-cadre__span_dr-nom",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Bilan de la journée"
+    },
+    {
+     "cle": "academie__dr-txt-18h",
+     "nature": "texte court",
+     "section": "Une journéeà Brignoles",
+     "texte": "Ce qui a progressé, ce qu'il reste à travailler, et le niveau atteint, et remise du diplôme."
+    },
+    {
+     "cle": "academie__s_deroule__div_nj-journee__p_dr-inclus",
+     "nature": "paragraphe",
+     "section": "Une journéeà Brignoles",
+     "texte": "Inclus : kart 4 temps, piste, encadrement, théorie et repas. À prévoir : boissons et goûter."
+    },
+    {
+     "cle": "academie__s_videos__div_ac-vid-head__div__div_rubrik",
+     "nature": "bloc de texte",
+     "section": "Choisissez votre date",
      "texte": "Chaîne YouTube · JB EMERIC"
     },
     {
-     "cle": "academie__s_videos__div_ac-vid-head__h2_sh",
+     "cle": "academie__s_videos__div_ac-vid-head__div__h2_sh",
      "nature": "titre de section",
-     "section": "Avis pilotes",
+     "section": "Choisissez votre date",
      "texte": "Voir avant de s'inscrire"
     },
     {
-     "cle": "academie__s_videos__div_ac-vid-head__h2_sh__em",
+     "cle": "academie__s_videos__div_ac-vid-head__div__h2_sh__em",
      "nature": "texte en italique",
-     "section": "Avis pilotes",
+     "section": "Choisissez votre date",
      "texte": "de s'inscrire"
     },
     {
-     "cle": "academie__s_videos__div_ac-vid-head__p_sb",
+     "cle": "academie__s_videos__div_ac-vid-head__div__p_sb",
      "nature": "paragraphe",
      "section": "Voir avant de s'inscrire",
      "texte": "Journées karting et trajectoires circuit, en caméra embarquée."
-    },
-    {
-     "cle": "academie__s_videos__div_ac-vid-head__div_yt-playlists__span_yt-pl-yt-pl--exemple-0",
-     "nature": "texte court",
-     "section": "Voir avant de s'inscrire",
-     "texte": "[Playlist karting de JB]"
-    },
-    {
-     "cle": "academie__s_videos__div_ac-vid-head__div_yt-playlists__span_yt-pl-yt-pl--exemple-1",
-     "nature": "texte court",
-     "section": "Voir avant de s'inscrire",
-     "texte": "[Autre playlist de JB]"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-0__div_yt-info__div_yt-title",
@@ -735,13 +771,13 @@
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-1__div_yt-info__div_yt-title",
      "nature": "bloc de texte",
      "section": "Voir avant de s'inscrire",
-     "texte": "Soirée karting annuelle"
+     "texte": "Podium et remise des récompenses"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-1__div_yt-info__div_yt-meta",
      "nature": "bloc de texte",
      "section": "Voir avant de s'inscrire",
-     "texte": "Journée kartingKarting indoor"
+     "texte": "Journée kartingCircuit de Brignoles"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-1__div_yt-info__div_yt-meta__span-0",
@@ -753,37 +789,37 @@
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-1__div_yt-info__div_yt-meta__span-1",
      "nature": "texte court",
      "section": "Voir avant de s'inscrire",
-     "texte": "Karting indoor"
+     "texte": "Circuit de Brignoles"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-2__div_yt-info__div_yt-title",
      "nature": "bloc de texte",
      "section": "Voir avant de s'inscrire",
-     "texte": "Podium et remise des récompenses"
+     "texte": "Trajectoires en karting"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-2__div_yt-info__div_yt-meta",
      "nature": "bloc de texte",
      "section": "Voir avant de s'inscrire",
-     "texte": "Journée kartingCircuit de Brignoles"
+     "texte": "TrajectoiresCircuit d'Hyères"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-2__div_yt-info__div_yt-meta__span-0",
      "nature": "texte court",
      "section": "Voir avant de s'inscrire",
-     "texte": "Journée karting"
+     "texte": "Trajectoires"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-2__div_yt-info__div_yt-meta__span-1",
      "nature": "texte court",
      "section": "Voir avant de s'inscrire",
-     "texte": "Circuit de Brignoles"
+     "texte": "Circuit d'Hyères"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-3__div_yt-info__div_yt-title",
      "nature": "bloc de texte",
      "section": "Voir avant de s'inscrire",
-     "texte": "Trajectoires en karting"
+     "texte": "Trajectoires, tracé adulte"
     },
     {
      "cle": "academie__s_videos__div_yt-grid-yt-grid--une__div_yt-card-3__div_yt-info__div_yt-meta",
@@ -807,13 +843,7 @@
      "cle": "academie__s_resa-barre__span_resa-txt",
      "nature": "texte court",
      "section": "L'Académie JB EMERIC",
-     "texte": "Une journée de karting · 195 € repas compris"
-    },
-    {
-     "cle": "academie__s_resa-barre__span_resa-txt__strong",
-     "nature": "texte en gras",
-     "section": "L'Académie JB EMERIC",
-     "texte": "195 €"
+     "texte": "Une journée de karting, repas compris"
     }
    ],
    "images": [
@@ -839,11 +869,46 @@
      "adresse": "http://localhost:3000/assets/images/karting-adulte-depart.jpg"
     },
     {
-     "cle": "academie__s_body__div_jb-pal-wrap__div_jb-split__div_jb-img__img",
+     "cle": "academie__fm-podium",
      "nature": "image",
-     "section": "Choisissez votre date",
-     "description": "Salle de briefing École de Pilotage JB EMERIC",
-     "adresse": "https://fyaybxamuabawerqzuud.supabase.co/storage/v1/object/public/media/uploads/1777273813597-1991-podium-magny-cours.jpg"
+     "section": "Quand le chrono devient un objectif",
+     "description": "Jean-Baptiste Emeric sur le podium de Formule 3 à Magny-Cours en 1991",
+     "adresse": "http://localhost:3000/assets/images/palmares/annees/1991-podium-magny-cours.jpg"
+    },
+    {
+     "cle": "academie__fm-portrait",
+     "nature": "image",
+     "section": "Quand le chrono devient un objectif",
+     "description": "Portrait de Jean-Baptiste Emeric",
+     "adresse": "http://localhost:3000/assets/images/Jean%20Baptiste%20EMERIC.png"
+    },
+    {
+     "cle": "academie__dr-photo-10h",
+     "nature": "image",
+     "section": "Une journéeà Brignoles",
+     "description": "JB explique le tracé sur le plan de la piste",
+     "adresse": "http://localhost:3000/assets/images/jb-emeric-briefing-enfants.jpg"
+    },
+    {
+     "cle": "academie__dr-photo-matin",
+     "nature": "image",
+     "section": "Une journéeà Brignoles",
+     "description": "Jeunes pilotes au briefing",
+     "adresse": "http://localhost:3000/assets/images/briefing-karting-enfant.jpg"
+    },
+    {
+     "cle": "academie__dr-photo-apres-midi",
+     "nature": "image",
+     "section": "Une journéeà Brignoles",
+     "description": "Un kart en piste",
+     "adresse": "http://localhost:3000/assets/images/karting-challenge-auto.jpg"
+    },
+    {
+     "cle": "academie__dr-photo-18h",
+     "nature": "image",
+     "section": "Une journéeà Brignoles",
+     "description": "JB devant le plan du circuit de Brignoles avec de jeunes pilotes",
+     "adresse": "http://localhost:3000/assets/images/jb-emeric-bilan-plan-circuit.jpg"
     }
    ]
   },
@@ -964,7 +1029,7 @@
      "cle": "contact__s_contact-form__div-2__label",
      "nature": "texte",
      "section": "NOUS CONTACTER",
-     "texte": "Téléphone"
+     "texte": "Téléphone *"
     },
     {
      "cle": "contact__s_contact-form__div-3__label",
@@ -6556,6 +6621,391 @@
      "section": "Sponsors historiques",
      "description": "USAG",
      "adresse": "http://localhost:3000/assets/images/palmares/sponsors/usag.jpg"
+    }
+   ]
+  },
+  {
+   "page": "karting-groupes",
+   "fichier": "groupes/karting-groupes.html",
+   "adresse": "https://jbemeric.com/groupes/karting-groupes.html",
+   "textes": [
+    {
+     "cle": "karting-groupes__grp-hero-eyebrow",
+     "nature": "bloc de texte",
+     "section": "",
+     "texte": "Entreprises · CE · Colonies"
+    },
+    {
+     "cle": "karting-groupes__grp-hero-titre",
+     "nature": "grand titre",
+     "section": "",
+     "texte": "KARTING EN GROUPE"
+    },
+    {
+     "cle": "karting-groupes__s_grp-hero-titre__em",
+     "nature": "texte en italique",
+     "section": "",
+     "texte": "EN GROUPE"
+    },
+    {
+     "cle": "karting-groupes__grp-hero-lead",
+     "nature": "paragraphe",
+     "section": "KARTING EN GROUPE",
+     "texte": "Une journée de karting pour votre entreprise, votre comité d’entreprise ou votre colonie, à une date fixée avec vous. Jean-Baptiste Emeric encadre lui-même votre groupe. Dites-lui combien vous êtes, il vous répond avec un devis."
+    },
+    {
+     "cle": "karting-groupes__s_hero-groupes__div_hero-content__div_hero-chips",
+     "nature": "bloc de texte",
+     "section": "KARTING EN GROUPE",
+     "texte": "Depuis 1989 Diplômé d’État Sur devis"
+    },
+    {
+     "cle": "karting-groupes__grp-chip-1",
+     "nature": "texte court",
+     "section": "KARTING EN GROUPE",
+     "texte": "Depuis 1989"
+    },
+    {
+     "cle": "karting-groupes__grp-chip-2",
+     "nature": "texte court",
+     "section": "KARTING EN GROUPE",
+     "texte": "Diplômé d’État"
+    },
+    {
+     "cle": "karting-groupes__grp-chip-3",
+     "nature": "texte court",
+     "section": "KARTING EN GROUPE",
+     "texte": "Sur devis"
+    },
+    {
+     "cle": "karting-groupes__ent-video-legende",
+     "nature": "bloc de texte",
+     "section": "KARTING EN GROUPE",
+     "texte": "Soirée JB EMERIC : 25 invités pour remercier les sponsors de la saison, un orchestre pendant le buffet."
+    },
+    {
+     "cle": "karting-groupes__ent-badge",
+     "nature": "bloc de texte",
+     "section": "KARTING EN GROUPE",
+     "texte": "Entreprises et CE"
+    },
+    {
+     "cle": "karting-groupes__ent-titre",
+     "nature": "titre de section",
+     "section": "KARTING EN GROUPE",
+     "texte": "Une sortie d’équipe"
+    },
+    {
+     "cle": "karting-groupes__s_ent-titre__em",
+     "nature": "texte en italique",
+     "section": "KARTING EN GROUPE",
+     "texte": "d’équipe"
+    },
+    {
+     "cle": "karting-groupes__ent-texte",
+     "nature": "paragraphe",
+     "section": "Une sortie d’équipe",
+     "texte": "De quelques heures à la journée, ou en soirée. Un événement sur mesure, préparé par une école de pilotage : une approche technique, pédagogique et sportive."
+    },
+    {
+     "cle": "karting-groupes__ent-point-1",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "À partir de 6 personnes. JB a déjà animé un événement de 350 personnes"
+    },
+    {
+     "cle": "karting-groupes__ent-point-2",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Brignoles en plein air ; le KIP à La Penne-sur-Huveaune, couvert, idéal en soirée ; d’autres circuits pour se rapprocher de vous"
+    },
+    {
+     "cle": "karting-groupes__ent-point-3",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Selon le devis : chronométrage, podium et coupes, photos et vidéos, apéritif, buffet ou repas, salle de réception"
+    },
+    {
+     "cle": "karting-groupes__ent-point-4",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "En semaine, le week-end ou en soirée. Au-delà de 50 personnes, réservez trois mois à l’avance"
+    },
+    {
+     "cle": "karting-groupes__ent-format-1-nom",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Découverte"
+    },
+    {
+     "cle": "karting-groupes__ent-format-1-txt",
+     "nature": "paragraphe",
+     "section": "Une sortie d’équipe",
+     "texte": "Initiation au pilotage : briefing, conseils techniques, roulages chronométrés."
+    },
+    {
+     "cle": "karting-groupes__ent-format-2-nom",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Course"
+    },
+    {
+     "cle": "karting-groupes__ent-format-2-txt",
+     "nature": "paragraphe",
+     "section": "Une sortie d’équipe",
+     "texte": "Essais libres et chronométrés, grille de départ, course et classement."
+    },
+    {
+     "cle": "karting-groupes__ent-format-3-nom",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Endurance"
+    },
+    {
+     "cle": "karting-groupes__ent-format-3-txt",
+     "nature": "paragraphe",
+     "section": "Une sortie d’équipe",
+     "texte": "Par équipes : relais, stratégie et classement général."
+    },
+    {
+     "cle": "karting-groupes__ent-format-4-nom",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Animation"
+    },
+    {
+     "cle": "karting-groupes__ent-format-4-txt",
+     "nature": "paragraphe",
+     "section": "Une sortie d’équipe",
+     "texte": "Un événement à votre image, pour la convivialité, la cohésion et le dépassement de soi."
+    },
+    {
+     "cle": "karting-groupes__ent-refs-kicker",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Ils ont fait confiance à JB"
+    },
+    {
+     "cle": "karting-groupes__s_ent-refs-liste__li-0",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "BMW"
+    },
+    {
+     "cle": "karting-groupes__s_ent-refs-liste__li-1",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Société des Eaux de Marseille"
+    },
+    {
+     "cle": "karting-groupes__s_ent-refs-liste__li-2",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Gemalto"
+    },
+    {
+     "cle": "karting-groupes__s_ent-refs-liste__li-3",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Sermap"
+    },
+    {
+     "cle": "karting-groupes__s_ent-refs-liste__li-4",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Alinéa"
+    },
+    {
+     "cle": "karting-groupes__s_ent-refs-liste__li-5",
+     "nature": "ligne de liste",
+     "section": "Une sortie d’équipe",
+     "texte": "Eurocopter"
+    },
+    {
+     "cle": "karting-groupes__ent-refs-legende",
+     "nature": "paragraphe",
+     "section": "Une sortie d’équipe",
+     "texte": "Archives : une journée de pilotage pour Eurocopter, lecture des chronos et installation dans la monoplace."
+    },
+    {
+     "cle": "karting-groupes__col-video-legende",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Présentation de la piste de Poullaouen, en Bretagne. JB s’est déplacé en Bretagne avec des colonies aux étés 2023 et 2026."
+    },
+    {
+     "cle": "karting-groupes__col-badge",
+     "nature": "bloc de texte",
+     "section": "Une sortie d’équipe",
+     "texte": "Colonies et centres de loisirs"
+    },
+    {
+     "cle": "karting-groupes__col-titre",
+     "nature": "titre de section",
+     "section": "Une sortie d’équipe",
+     "texte": "Une journée pour vos jeunes"
+    },
+    {
+     "cle": "karting-groupes__s_col-titre__em",
+     "nature": "texte en italique",
+     "section": "Une sortie d’équipe",
+     "texte": "pour vos jeunes"
+    },
+    {
+     "cle": "karting-groupes__col-texte",
+     "nature": "paragraphe",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Une activité pédagogique, encadrée par un moniteur diplômé d’État. Les enfants alternent roulage et théorie : position de conduite, commandes, trajectoires, freinage, regard, anticipation, respect des consignes et lecture des chronos."
+    },
+    {
+     "cle": "karting-groupes__col-point-1",
+     "nature": "ligne de liste",
+     "section": "Une journée pour vos jeunes",
+     "texte": "À partir de 4 ans : kart électrique de 4 à 6 ans, puis kart 4 temps dès 7 ans et 1,30 m"
+    },
+    {
+     "cle": "karting-groupes__col-point-2",
+     "nature": "ligne de liste",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Six enfants par session, en groupes selon l’âge, la taille et le niveau"
+    },
+    {
+     "cle": "karting-groupes__col-point-3",
+     "nature": "ligne de liste",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Toute l’année : été, Toussaint, Noël, février, printemps, et les mercredis pour les centres de loisirs. Circuits couverts possibles"
+    },
+    {
+     "cle": "karting-groupes__col-point-4",
+     "nature": "ligne de liste",
+     "section": "Une journée pour vos jeunes",
+     "texte": "En Provence (Brignoles, Aubagne, Le Rove, Trets, Cuges-les-Pins, Hyères, Monteux) et dans toute la France"
+    },
+    {
+     "cle": "karting-groupes__col-bloc-1-nom",
+     "nature": "bloc de texte",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Qui fait quoi"
+    },
+    {
+     "cle": "karting-groupes__col-bloc-1-txt",
+     "nature": "paragraphe",
+     "section": "Une journée pour vos jeunes",
+     "texte": "JB assure l’enseignement, les briefings et l’encadrement sportif, avec les intervenants nécessaires selon l’effectif. Vos animateurs gardent l’encadrement général et la surveillance hors piste."
+    },
+    {
+     "cle": "karting-groupes__col-bloc-2-nom",
+     "nature": "bloc de texte",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Pour le directeur"
+    },
+    {
+     "cle": "karting-groupes__col-bloc-2-txt",
+     "nature": "paragraphe",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Programme détaillé, devis, diplôme de JB, attestation de responsabilité civile professionnelle, conditions de participation et consignes de sécurité."
+    },
+    {
+     "cle": "karting-groupes__col-bloc-3-nom",
+     "nature": "bloc de texte",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Ce que JB vous demande"
+    },
+    {
+     "cle": "karting-groupes__col-bloc-3-txt",
+     "nature": "paragraphe",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Les effectifs, les âges, les tailles et les éventuelles restrictions. Autorisations parentales et documents sanitaires se règlent avec le directeur."
+    },
+    {
+     "cle": "karting-groupes__grp-jb-kicker",
+     "nature": "texte court",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Qui vous encadre"
+    },
+    {
+     "cle": "karting-groupes__grp-jb-nom",
+     "nature": "bloc de texte",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Jean-Baptiste Emeric"
+    },
+    {
+     "cle": "karting-groupes__grp-jb-sub",
+     "nature": "bloc de texte",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Pilote depuis 1986 · Stages depuis 1989 · BPJEPS Sport automobile et karting"
+    },
+    {
+     "cle": "karting-groupes__formateur-recit",
+     "nature": "paragraphe",
+     "section": "Une journée pour vos jeunes",
+     "texte": "Depuis 1989, l'Académie a formé plusieurs centaines de pilotes, du gamin de sept ans qui découvre le Karting, jusqu'au coureur licencié FFSA qui défend ses chronos en compétition. La méthode n'a pas changé depuis le premier jour : on évalue, on corrige, on valide."
+    },
+    {
+     "cle": "karting-groupes__s_palmares-academie__div_ac-pal-head__h2_sh",
+     "nature": "titre de section",
+     "section": "Une journée pour vos jeunes",
+     "texte": "40 ans de compétition"
+    },
+    {
+     "cle": "karting-groupes__s_palmares-academie__div_ac-pal-head__h2_sh__em",
+     "nature": "texte en italique",
+     "section": "Une journée pour vos jeunes",
+     "texte": "40 ans"
+    },
+    {
+     "cle": "karting-groupes__s_palmares-academie__div_ac-pal-head__div_rubrik",
+     "nature": "bloc de texte",
+     "section": "40 ans de compétition",
+     "texte": "Palmarès · 1986 → 2026"
+    },
+    {
+     "cle": "karting-groupes__grp-devis-titre",
+     "nature": "titre de section",
+     "section": "40 ans de compétition",
+     "texte": "Dites-nous combien vous êtes"
+    },
+    {
+     "cle": "karting-groupes__s_grp-devis-titre__em",
+     "nature": "texte en italique",
+     "section": "40 ans de compétition",
+     "texte": "combien vous êtes"
+    },
+    {
+     "cle": "karting-groupes__grp-devis-texte",
+     "nature": "paragraphe",
+     "section": "Dites-nous combien vous êtes",
+     "texte": "JB vous répond avec une proposition pour votre groupe."
+    }
+   ],
+   "images": [
+    {
+     "cle": "karting-groupes__grp-hero-image",
+     "nature": "image",
+     "section": "",
+     "description": "Pilotes en kart alignés en deux files sur une piste extérieure, plusieurs lèvent les bras.",
+     "adresse": "http://localhost:3000/assets/images/karting-adulte-depart.jpg"
+    },
+    {
+     "cle": "karting-groupes__ent-photo-eurocopter-1",
+     "nature": "image",
+     "section": "Une sortie d’équipe",
+     "description": "Un groupe de salariés d’Eurocopter autour d’un ordinateur, devant les chronos de la journée",
+     "adresse": "http://localhost:3000/assets/images/groupe-eurocopter-chronos.webp"
+    },
+    {
+     "cle": "karting-groupes__ent-photo-eurocopter-2",
+     "nature": "image",
+     "section": "Une sortie d’équipe",
+     "description": "Un participant assis dans une monoplace écoute les conseils du moniteur, devant le panneau J.B EMERIC",
+     "adresse": "http://localhost:3000/assets/images/groupe-eurocopter-monoplace.webp"
+    },
+    {
+     "cle": "karting-groupes__grp-jb-portrait",
+     "nature": "image",
+     "section": "Une journée pour vos jeunes",
+     "description": "Portrait de Jean-Baptiste Emeric",
+     "adresse": "http://localhost:3000/assets/images/Jean%20Baptiste%20EMERIC.png"
     }
    ]
   }

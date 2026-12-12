@@ -45,7 +45,7 @@
   <div class="hero-top-line"></div>
   <div class="hero-content">
     <div class="hero-kicker">École de pilotage · Diplômé d'État · Depuis 1989</div>
-    <h1 class="hero-title">Jean-Baptiste Emeric <em>Apprendre à piloter, à tout âge</em></h1>
+    <h1 class="hero-title" data-jbe-verrou="referencement">JB Emeric <em>École de karting, enfants et adultes</em></h1>
     <p class="hero-sub">Karting pour les enfants et les adultes, journées pour les groupes et les entreprises. Vainqueur du Volant Palmyr 1987, JB encadre chaque journée, du briefing au dernier tour.</p>
     <div class="hero-btns">
       <a class="btn btn-y" href="#activites">Voir les activités</a>
@@ -75,7 +75,7 @@
     </div>
     <div class="act-grille">
       <a class="act-carte" href="academie.html#enfant">
-        <img class="act-photo" id="act-photo-karting" src="assets/images/karting-enfant-circuit.jpg" alt="Jeunes pilotes en kart sur circuit" loading="lazy" width="768" height="512">
+        <img class="act-photo" id="act-photo-karting" src="assets/images/karting-enfant-circuit.jpg" alt="Jeunes pilotes en kart sur circuit" fetchpriority="high" width="768" height="512">
         <div class="act-corps">
           <h3 class="act-nom">Karting enfant</h3>
           <p class="act-texte">Dès 7 ans et 1,30 m. Une journée encadrée par JB, à Trets, au Rove ou à Brignoles. Dès 195 €.</p>
@@ -312,7 +312,7 @@
         <div id="idx-une-cal-list">
           <div class="nl-cal-row" style="color:rgba(255,255,255,.3);font-family:'DM Mono';font-size:10px">Chargement...</div>
         </div>
-        <a href="paddock.html#events" style="font-family:'DM Mono';font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,207,0,.5);text-decoration:none;margin-top:auto">Tout le calendrier →</a>
+        <a href="evenements.html" style="font-family:'DM Mono';font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,207,0,.5);text-decoration:none;margin-top:auto">Tout le calendrier →</a>
       </div>
 
       <!-- ⑤ STATS : col 3, row 2 -->
@@ -339,7 +339,7 @@
     <div class="nl-anchors">
       <a class="nl-anchor" href="paddock.html#forum">🔧 Forum technique</a>
       <a class="nl-anchor" href="paddock.html#media">📹 Vidéos</a>
-      <a class="nl-anchor" href="paddock.html#events">📅 Calendrier</a>
+      <a class="nl-anchor" href="evenements.html">📅 Calendrier</a>
       <a class="nl-anchor" href="paddock.html#palmares">🏆 Palmarès</a>
       <a class="nl-anchor" href="paddock.html#blog">📁 Bibliothèque</a>
       <a class="nl-anchor" href="evenements.html">S'inscrire →</a>
@@ -357,6 +357,7 @@
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/hero-video.js"></script>
 <script src="assets/js/sync-mirror.js" defer></script>
+<script src="assets/js/date-carte.js"></script>
 <script src="assets/js/dates.js"></script>
 <script src="assets/js/boutique.js"></script>
 <script src="assets/js/avis.js"></script>

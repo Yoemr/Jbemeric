@@ -299,6 +299,11 @@ Sur le site d'essai, la variable `URL_SITE` vaut `ancien.jbemeric.com` : le prem
 ### 2.43 Le site d'essai suit la branche `essai`, pas `espace-compte`
 
 Seul `essai--jbemeric-site.netlify.app` est joignable depuis l'environnement de Claude (`espace-compte--…` refusé par le relais). Pour essayer un travail de `espace-compte`, le fusionner dans `essai` et pousser `essai` (gratuit).
+
+### 2.42 Un faux identifiant qui en contient un autre
+
+Banc du forum, 11 décembre 2026 : la fausse base reconnaissait le sujet par `url.includes('aaaaaaaa')`, et l'identifiant « inconnu » `bbbbbbbb-aaaa-…-aaaaaaaaaaaa` le contenait. Le cas « sujet absent » passait pour présent. Comparer l'identifiant entier (`endsWith('eq.' + id)`).
+
 ### 2.37 Une branche de page porte le travail des autres
 
 La consigne de montrer son travail par `git merge origin/essai` fait entrer dans la branche d'une page tout ce que les autres conversations ont poussé sur l'essai, validé ou non. Le 10 décembre, la branche `claude/page-groupes` portait 31 commits d'avance sur `main`, dont un aperçu provisoire de la page Compétition karting. **Règle** : une mise en ligne se fait depuis une copie de `main` (`git worktree add <dossier> -b <nom> origin/main`), où l'on reporte seulement les fichiers de la page et les retouches communes, puis audit, fumée et parcours dans cette copie.
@@ -310,6 +315,26 @@ Le 10 décembre, le cadre de devis de la page Contact (`<fieldset hidden style="
 ### 2.39 Le parcours « accordéon FAQ, Académie » échoue parfois seul
 
 Vu une fois le 10 décembre, puis vert deux fois de suite sans rien changer, et vert sur `main` intact. Un échec isolé de ce parcours se rejoue avant d'être cru.
+
+### 2.44 Un texte de la base gagne sur le HTML, même après une refonte du titre
+
+Le 11 décembre 2026, le titre de l'Académie a reçu un sous-titre (« Stages de karting dès 7 ans ») dans le HTML. La base gardait « L'ACADÉMIE JB EMERIC » sous la clé du titre : le live-editor l'a reconstruit en « L'ACADÉMIE JB <em>EMERIC</em> », sous-titre perdu. Et réécrire la base tout de suite changeait le site en ligne avant la mise en ligne du HTML. Solution retenue : retirer la ligne de la base quand son contenu est identique au HTML en ligne (rien ne change pour le visiteur), puis vérifier que l'ancienne clé `txt-N` n'est pas reprise à sa place. Pour un texte qui ne doit plus jamais venir de la base : `data-jbe-verrou`.
+
+### 2.45 Un parcours qui comptait des liens cachés
+
+`sous-menu Academie, bureau` comptait `a[href*="karting"]` dans le menu : il trouvait Compétition karting et Groupes, cachés par le style. Le jour où le menu a cessé d'écrire les pages masquées, il a échoué alors que Karting enfant et adulte étaient là. Il compte maintenant les entrées par leur libellé (contrôle négatif fait).
+
+### 2.46 Les redémarrages du conteneur arrêtent le serveur local
+
+Trois fois le 11 décembre, après un redémarrage du processus, `dev-server.js` était arrêté : 45 parcours en échec, un relevé `plan-textes.js` bloqué cinq minutes. Premier réflexe après tout redémarrage : `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`.
+
+### 2.47 Une requête SQL à plusieurs instructions échoue en entier
+
+Le 11 décembre, une expression régulière invalide (`.{0,900}` dépasse la limite de répétition de Postgres, 255) dans la dernière instruction a annulé les trois mises à jour qui la précédaient, sans le dire autrement que par l'erreur. Après une erreur, revérifier chaque modification de la même requête ; garder les lectures de contrôle dans une requête à part.
+
+### 2.48 ChatGPT ne lit pas une page rendue par JavaScript
+
+L'assistant de JB n'a pu ouvrir aucune page d'article : son outil de lecture web ne fait pas tourner le JavaScript, et le texte des articles vient de la base. Pour lui faire lire un contenu du site, passer par une action de l'assistant (`assistant.js`, `mcp.js`), jamais par un lien.
 
 ## 3. Ce qui est vérifié, ne pas revérifier
 
@@ -440,3 +465,7 @@ Les trois derniers ont besoin du serveur local, `node outil-dev/dev-server.js`.
 **Avant d'annoncer un résultat favorable** : contrôle négatif.
 
 **En fin de session** : ajouter les pièges rencontrés en section 2, mettre à jour la section 3, et rien d'autre. Ce fichier doit rester court pour rester lu.
+
+### Commentaires retirés à la construction (11 décembre 2026)
+
+Les commentaires du dépôt ne sont plus servis : `outil-dev/publication-propre.js` les retire pendant la construction Netlify. Conséquence : « Afficher le code source » sur jbemeric.com ne montre plus de commentaire, et un écart entre le dépôt et le site en ligne sur ce point est normal. Pour vérifier le nettoyage : copier le dépôt, lancer le script sur la copie, servir la copie (`PORT=3100 node outil-dev/dev-server.js` depuis la copie) et passer `JBE_BASE=http://localhost:3100 node outil-dev/parcours.js`. Le texte visible (noms dans les avis, palmarès) n'est pas concerné.

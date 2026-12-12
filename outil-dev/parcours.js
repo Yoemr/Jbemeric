@@ -329,7 +329,10 @@ const PARCOURS = [
     page: 'index.html',
     largeur: 1300,
     action: `null`,
-    attendu: `document.querySelectorAll('#nav-root a[href*="karting"]').length >= 2 || 'les entrees karting du menu sont absentes'`,
+    // Les entrees Karting enfant et Karting adulte, par leur libelle : depuis
+    // le 11 decembre 2026 le menu n'ecrit plus les pages masquees, et l'ancien
+    // compte par adresse tombait sur Competition karting et Groupes, caches.
+    attendu: `[...document.querySelectorAll('#nav-root .nav-sub a')].filter(a => /karting (enfant|adulte)/i.test(a.textContent)).length >= 2 || 'les entrees karting du menu sont absentes'`,
   },
   {
     // Depuis D-208 : une miniature par video, le lecteur n'est pose qu'au clic.

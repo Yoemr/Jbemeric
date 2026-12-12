@@ -61,3 +61,12 @@
 - Yoan : « il est peut-être temps de créer un espace compte client ». Le choix de la publicité s'y ferait à la connexion. Nouvelle page : à cadrer avec Yoan avant tout code (CLAUDE.md §3).
 - JB a une grosse base de données Access qu'il aimerait lier au site. Gros travail. Premier pas proposé : recevoir le fichier, en faire l'inventaire (tables, nombre de fiches, champs), puis décider ce qui passe dans le site. La table `contacts` de cette fiche est pensée pour la recevoir.
 - La fiche reste en attente tant que ces deux points ne sont pas cadrés.
+
+## Anciens clients de 2014 (11 décembre 2026)
+
+Yoan : « range-les, on s'en occupe plus tard ». Exports de la base Access de JB, envoyés en décembre 2014 pour un import SendinBlue, retrouvés dans la boîte hotmail de Yoan par Claude Bureau et transférés sur son Gmail.
+
+- **Où ils sont** : Gmail de Yoan, libellé « JB EMERIC/Base clients 2014 », 7 mails. Aucune donnée dans le dépôt, qui est public.
+- **Ce qu'ils contiennent** : 1 249 adresses mail uniques (nom, prénom, sexe) ; 3 466 numéros uniques, dont 3 272 portables (nom, prénom, sexe, sans mail) ; 7 personnes seulement dans les deux listes ; 13 numéros illisibles. Rien sur les enfants ni les stages faits. Deux pièces jointes du 10/12/2014 (00:26 et 01:53) sont identiques ; les trois réponses de Yoan de 2014 reprennent les mêmes listes.
+- **Prête à les recevoir** : table `anciens_clients` (mail, téléphone, nom, prénom, sexe, fichier d'origine), lisible par l'administrateur seul, à part de `contacts` (`outil-dev/migrations/2026-12-11-anciens-clients.sql`, appliquée). Vide : l'import se fera avec ce chantier, par un script qui lit les pièces jointes et écrit avec la clé de service.
+- **À décider avec Yoan** : un seul mail de reprise de contact avec désinscription facile avant tout envoi (ces personnes n'ont rien reçu depuis 2014) ; pas de SMS publicitaire sans accord préalable ; demander à JB le fichier Access le plus récent.

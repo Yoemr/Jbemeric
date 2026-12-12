@@ -31,7 +31,16 @@ exports.handler = async () => {
     const depuis = new Date(Date.now() - 6 * 3600 * 1000).toISOString()
     const rappels = await B.sb('events?essai=eq.false&rappel_le=gte.' + depuis + '&select=id,type,date_event').catch(() => []) || []
     for (const r of rappels) { const d = await M.famillesDe(r.id).catch(() => null); r.n = d ? d.familles.length : 0; r.lieu = d ? d.lieu : '' }
-    if (!messages.length && !resas.length && !clotures.length) return { statusCode: 200, body: 'rien à signaler' }
+    // Le forum du Paddock, ouvert à tous (D-247) : ce que les visiteurs ont
+    // écrit depuis hier, sauf JB lui-même (Yoan, 11 décembre 2026).
+    const forum = (await B.sb('forum_threads?created_at=gte.' + hier + '&author_name=neq.JB%20EMERIC&select=title,author_name').catch(() => []) || [])
+      .concat(await B.sb('forum_replies?created_at=gte.' + hier + '&is_jb=eq.false&select=author_name,content').catch(() => []) || [])
+    // Les tâches de Yoan créées depuis hier : plus de mail à chaque tâche, tout
+    // passe ici (Yoan, 11 décembre 2026). Les autres tâches encore à faire
+    // sont seulement comptées.
+    const taches = await B.sb('taches_jb?essai=eq.false&statut=eq.a_faire&select=titre,duree,cree_le&order=cree_le.asc').catch(() => []) || []
+    const nouvelles = taches.filter(t => t.cree_le >= hier), autres = taches.length - nouvelles.length
+    if (!messages.length && !resas.length && !clotures.length && !forum.length && !nouvelles.length) return { statusCode: 200, body: 'rien à signaler' }
 
     const p = t => '<p style="font-size:15px;line-height:1.6">' + t + '</p>'
     let corps = p('Bonsoir,')
@@ -57,8 +66,22 @@ exports.handler = async () => {
     if (rappels.length) {
       corps += p(rappels.map(r => 'Rappel parti à ' + r.n + ' famille' + (r.n > 1 ? 's' : '') + ' pour le stage de demain' + (r.lieu ? ' (' + E.ech(r.lieu) + ')' : '') + '.').join('<br>'))
     }
+    if (forum.length) {
+      corps += p('<b>Forum : ' + forum.length + ' nouveau' + (forum.length > 1 ? 'x' : '') + ' message' + (forum.length > 1 ? 's' : '') + ' depuis hier</b>' +
+        ' (déjà en ligne ; pour en retirer un : tableau de bord, Forum ou Réponses, décocher « Afficher sur le site ») :') +
+        '<ul style="font-size:15px;line-height:1.6">' + forum.map(f =>
+          '<li>' + E.ech(f.author_name || '') + ' : « ' + E.ech(String(f.title || f.content || '').slice(0, 100)) + ' »</li>').join('') + '</ul>' +
+        p('<a href="https://jbemeric.com/paddock.html#forum" style="color:#0A3D91">Voir le forum</a>')
+    }
+    if (nouvelles.length) {
+      corps += p('<b>Yoan a besoin de vous : ' + (nouvelles.length > 1 ? nouvelles.length + ' nouvelles tâches' : 'une nouvelle tâche') + '</b>' +
+        (autres > 0 ? ' (et ' + autres + ' autre' + (autres > 1 ? 's' : '') + ' qui attend' + (autres > 1 ? 'ent' : '') + ' encore)' : '') + ' :') +
+        '<ul style="font-size:15px;line-height:1.6">' + nouvelles.map(t =>
+          '<li>' + E.ech(t.titre) + (t.duree ? ' (' + E.ech(t.duree) + ')' : '') + '</li>').join('') + '</ul>' +
+        p('Ouvrez ChatGPT et écrivez simplement : <b>mes tâches</b>. Votre assistant vous montre la liste ; vous choisissez, et il fait le travail pour vous. Il vous rendra la main seulement si un site vous demande votre mot de passe ou un code.')
+    }
     corps += p('<a href="https://jbemeric.com/admin/gestion.html" style="color:#0A3D91">Ouvrir le tableau de bord</a>')
-    const objet = 'JB EMERIC, à traiter : ' + [messages.length ? messages.length + ' message' + (messages.length > 1 ? 's' : '') : '', resas.length ? resas.length + ' réservation' + (resas.length > 1 ? 's' : '') : '', clotures.length ? clotures.length + ' stage' + (clotures.length > 1 ? 's' : '') + ' à clôturer' : ''].filter(Boolean).join(', ')
+    const objet = 'JB EMERIC, à traiter : ' + [messages.length ? messages.length + ' message' + (messages.length > 1 ? 's' : '') : '', resas.length ? resas.length + ' réservation' + (resas.length > 1 ? 's' : '') : '', clotures.length ? clotures.length + ' stage' + (clotures.length > 1 ? 's' : '') + ' à clôturer' : '', forum.length ? forum.length + ' message' + (forum.length > 1 ? 's' : '') + ' au forum' : '', nouvelles.length ? nouvelles.length + ' tâche' + (nouvelles.length > 1 ? 's' : '') + ' de Yoan' : ''].filter(Boolean).join(', ')
     const r = await E.sansRisque(() => E.rappel(a, objet, corps))
     return { statusCode: 200, body: r }
   } catch (e) {

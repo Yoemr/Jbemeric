@@ -31,6 +31,7 @@ const CAT_MAP = {
   regl:     { label:'Réglages',      cls:'cat-regl',     icon:'⚙' },
   coaching: { label:'Coaching',      cls:'cat-coaching', icon:'🎯' },
   actu:     { label:'Actualités',    cls:'cat-actu',     icon:'📣' },
+  archives: { label:'Archives',      cls:'cat-archives', icon:'📜' },
 }
 
 function getFilteredDocs() {
@@ -95,6 +96,14 @@ window.filterLibTag = function(btn, tag) {
 }
 window.loadMoreDocs = function() { _libPage++; renderLib() }
 
+// Le forum est ouvert à tous (Yoan, 11 décembre 2026) : tout ce qu'un visiteur
+// a écrit passe par ech() avant d'entrer dans la page.
+function ech(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+}
+function paragraphes(v) { return ech(v).replace(/\n/g, '<br>') }
+
 // ═══════════════════════════════════════════════════════════════════
 //  FORUM : RENDU LISTE
 // ═══════════════════════════════════════════════════════════════════
@@ -120,13 +129,12 @@ function renderForumList() {
   if (!list) return
 
   if (!posts.length) {
-    list.innerHTML = '<div style="padding:32px;text-align:center;color:rgba(255,255,255,.3);font-family:DM Mono,monospace;font-size:10px">Aucun sujet dans cette cat&#233;gorie</div>'
+    list.innerHTML = '<div style="padding:32px;text-align:center;color:rgba(255,255,255,.3);font-family:DM Mono,monospace;font-size:10px">' + (DEMO_POSTS.length ? 'Aucun sujet dans cette cat&#233;gorie' : 'Aucun sujet pour l\'instant. Lancez le premier avec « Nouveau sujet ».') + '</div>'
     return
   }
 
   list.innerHTML = posts.map(function(p) {
     var ft2 = FTAG_MAP[p.tag] || { label: p.tag, cls: 'fb-meca' }
-    var pd2 = typeof p.id === 'string' ? '"' + p.id + '"' : p.id
     var pinIcon = p.pinned ? '<span style="font-size:11px;margin-right:4px">&#128204;</span>' : ''
     var isJBPost = p.posts && p.posts.length > 0 && p.posts[0].jb
     var authorStyle = isJBPost
@@ -138,17 +146,17 @@ function renderForumList() {
 
     return (
       '<div class="forum-row' + (p.pinned ? ' pinned' : '') + '" ' +
-           'data-post-id="' + p.id + '" onclick="openDiscussion(' + pd2 + ')">' +
+           'data-post-id="' + ech(p.id) + '" onclick="openDiscussion(this.dataset.postId)">' +
         '<div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0">' +
           '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
             pinIcon +
             '<span class="ftag-badge ' + ft2.cls + '">' + ft2.label + '</span>' +
             repBadge +
           '</div>' +
-          '<div class="forum-row-title">' + p.title + '</div>' +
-          (p.preview ? '<div class="forum-row-preview">' + p.preview + '</div>' : '') +
+          '<div class="forum-row-title">' + ech(p.title) + '</div>' +
+          (p.preview ? '<div class="forum-row-preview">' + ech(p.preview) + '</div>' : '') +
           '<div style="font-family:DM Mono,monospace;font-size:9px;' + authorStyle + '">' +
-            (isJBPost ? '&#11088; ' : '') + p.author + ' &middot; ' + p.date +
+            (isJBPost ? '&#11088; ' : '') + ech(p.author) + ' &middot; ' + p.date +
           '</div>' +
         '</div>' +
       '</div>'
@@ -191,7 +199,7 @@ window.openDiscussion = async function(postId) {
       '<span class="ftag-badge ' + ft3.cls + '">' + ft3.label + '</span>' +
     '</div>' +
     '<div style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)">' +
-      '<div style="font-family:Bebas Neue,sans-serif;font-size:clamp(20px,3.5vw,32px);color:#fff;line-height:1.05;margin-bottom:6px">' + post.title + '</div>' +
+      '<div style="font-family:Bebas Neue,sans-serif;font-size:clamp(20px,3.5vw,32px);color:#fff;line-height:1.05;margin-bottom:6px">' + ech(post.title) + '</div>' +
       '<div style="font-family:DM Mono,monospace;font-size:9px;color:rgba(255,255,255,.35)">' +
         post.replies + ' réponse' + (post.replies > 1 ? 's' : '') + ' · ' + post.date +
       '</div>' +
@@ -201,6 +209,9 @@ window.openDiscussion = async function(postId) {
     '<div id="new-posts-area"></div>'
 
   disc.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  var rn = document.getElementById('reply-nom')
+  if (rn && !rn.value) rn.value = prenomRetenu()
+  dire('reply-dit', '')
 
   // Charger les vraies replies Supabase
   var SB = 'https://fyaybxamuabawerqzuud.supabase.co/rest/v1/'
@@ -240,13 +251,9 @@ window.openDiscussion = async function(postId) {
         })
       }
 
-      // Zone de réponse
-      if (newArea) {
-        newArea.innerHTML =
-          '<div class="reply-area">' +
-            '<textarea id="reply-input" class="reply-input" placeholder="Votre réponse..." rows="3"></textarea>' +
-            '<button class="forum-reply-btn" onclick="submitReply()">Envoyer</button>' +
-          '</div>'
+      if (!replies || !replies.length) {
+        var vide = '<div style="padding:24px;text-align:center;color:rgba(255,255,255,.3);font-family:DM Mono,monospace;font-size:10px">Aucune réponse pour l\'instant.</div>'
+        if (newArea) newArea.insertAdjacentHTML('beforebegin', vide)
       }
     })
     .catch(function(e) {
@@ -266,15 +273,15 @@ function renderPost(p) {
   return (
     '<div class="forum-post">' +
       '<div class="fp-author">' +
-        '<div class="fp-av" style="' + avStyle + '">' + p.initials + '</div>' +
+        '<div class="fp-av" style="' + avStyle + '">' + ech(p.initials) + '</div>' +
         '<div style="flex:1;min-width:0">' +
           jbB +
-          '<div class="fp-name" style="' + (p.jb ? 'color:#FFCF00' : '') + '">' + p.author + '</div>' +
+          '<div class="fp-name" style="' + (p.jb ? 'color:#FFCF00' : '') + '">' + ech(p.author) + '</div>' +
           '<div class="fp-role' + (p.jb ? ' coach' : '') + '">' + p.role + '</div>' +
         '</div>' +
         '<div class="fp-time">' + p.date + '</div>' +
       '</div>' +
-      '<div class="fp-content">' + p.content + '</div>' +
+      '<div class="fp-content">' + paragraphes(p.content) + '</div>' +
     '</div>'
   )
 }
@@ -287,109 +294,81 @@ window.closeDiscussion = function() {
   if (ri) ri.value = ''
 }
 
-window.submitReply = async function() {
-  var input = document.getElementById('reply-input')
-  var text  = (input.value || '').trim()
-  if (!text) return
-
-  var btn = document.querySelector('.forum-reply-btn')
-  if (btn) { btn.disabled = true; btn.textContent = 'Envoi…' }
-
-  // Envoyer dans Supabase forum_replies
-  var threadId = _currentPost ? _currentPost.id : null
-  var authorName = 'Pilote'
-
-  // Essayer de récupérer le nom de l'utilisateur connecté
+// Écrire : tout passe par la fonction forum (anti-robot, clé de service).
+function dire(id, texte, erreur) {
+  var el = document.getElementById(id)
+  if (!el) return
+  el.textContent = texte || ''
+  el.classList.toggle('err', !!erreur)
+}
+function valeur(id) { var el = document.getElementById(id); return el ? el.value.trim() : '' }
+function prenomRetenu(v) {
+  try { if (v) localStorage.setItem('jbe-forum-nom', v); else return localStorage.getItem('jbe-forum-nom') || '' } catch (e) { return '' }
+}
+async function envoyer(corps) {
+  var h = { 'Content-Type': 'application/json' }
+  // JB connecté : sa session part avec le message, la fonction le reconnaît.
   try {
-    var sessR = await fetch(SB_URL + '/auth/v1/user', {
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-    })
-    if (sessR.ok) {
-      var userData = await sessR.json()
-      if (userData && userData.user_metadata) {
-        authorName = (userData.user_metadata.prenom || '') + ' ' + (userData.user_metadata.nom || '')
-        authorName = authorName.trim() || userData.email || 'Pilote'
-      }
-    }
-  } catch(e) {}
+    var ses = JSON.parse(localStorage.getItem('sb-fyaybxamuabawerqzuud-auth-token') || 'null')
+    if (ses && ses.access_token && ses.expires_at * 1000 > Date.now()) h.Authorization = 'Bearer ' + ses.access_token
+  } catch (e) {}
+  var r = await fetch('/.netlify/functions/forum', { method: 'POST', headers: h, body: JSON.stringify(corps) })
+  var d = {}
+  try { d = await r.json() } catch (e) {}
+  if (!r.ok || !d.ok) throw new Error(d.erreur || 'Le forum ne répond pas pour le moment.')
+  return d
+}
 
-  // Insérer la réponse
-  if (threadId) {
-    try {
-      await fetch(SB_URL + '/rest/v1/forum_replies', {
-        method: 'POST',
-        headers: Object.assign({}, SB_H, { 'Prefer': 'return=minimal' }),
-        body: JSON.stringify({
-          thread_id:   threadId,
-          author_name: authorName,
-          content:     text,
-          is_jb:       false
-        })
-      })
-    } catch(e) { console.warn('[Forum reply]', e.message) }
-  }
-
-  // Afficher localement immédiatement
+window.submitReply = async function() {
+  if (!_currentPost) return
+  var nom = valeur('reply-nom'), texte = valeur('reply-input')
+  if (nom.length < 2) return dire('reply-dit', 'Indiquez votre prénom.', true)
+  if (!texte) return dire('reply-dit', 'Écrivez votre réponse.', true)
+  dire('reply-dit', 'Envoi…')
+  try {
+    await envoyer({ quoi: 'reponse', sujet: _currentPost.id, nom: nom, texte: texte, site_web: valeur('reply-site') })
+  } catch (e) { return dire('reply-dit', e.message, true) }
+  prenomRetenu(nom)
   var area = document.getElementById('new-posts-area')
   if (area) {
     area.insertAdjacentHTML('beforeend', renderPost({
-      author: authorName, initials: authorName.substring(0,2).toUpperCase(),
-      role: 'Pilote', roleClass: '', date: 'à l\'instant', jb: false, content: text
+      author: nom, initials: nom.substring(0, 2).toUpperCase(),
+      role: 'Pilote', date: 'à l\'instant', jb: false, content: texte
     }))
-    var last = area.lastElementChild
-    if (last) last.scrollIntoView({ behavior:'smooth', block:'nearest' })
   }
-
-  input.value = ''
-  if (_currentPost) _currentPost.replies++
-  if (btn) { btn.disabled = false; btn.textContent = 'Envoyer →' }
+  document.getElementById('reply-input').value = ''
+  _currentPost.replies++
+  dire('reply-dit', 'Réponse publiée.')
 }
 
 window.openNewThread = function() {
-  var modal = document.getElementById('new-thread-modal')
-  if (modal) {
-    modal.style.display = 'flex'
-  } else {
-    window.toast && window.toast('Connectez-vous pour poster un sujet', 'info')
-  }
+  var f = document.getElementById('forum-nouveau')
+  if (!f) return
+  f.hidden = false
+  var n = document.getElementById('nt-nom')
+  if (n && !n.value) n.value = prenomRetenu()
+  dire('nt-dit', '')
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  ;(n && !n.value ? n : document.getElementById('nt-titre')).focus()
 }
-
-window.closeNewThread = function() {
-  var modal = document.getElementById('new-thread-modal')
-  if (modal) modal.style.display = 'none'
+window.fermerSujet = function() {
+  var f = document.getElementById('forum-nouveau')
+  if (f) f.hidden = true
 }
-
-window.submitNewThread = async function() {
-  var title   = (document.getElementById('nt-title')  || {}).value || ''
-  var tag     = (document.getElementById('nt-tag')    || {}).value || 'meca'
-  var content = (document.getElementById('nt-content')|| {}).value || ''
-  if (!title || !content) {
-    window.toast && window.toast('Titre et contenu obligatoires', 'info')
-    return
-  }
+window.envoyerSujet = async function() {
+  var nom = valeur('nt-nom'), titre = valeur('nt-titre'), texte = valeur('nt-texte')
+  if (nom.length < 2 || !titre || !texte) return dire('nt-dit', 'Prénom, titre et message sont nécessaires.', true)
+  dire('nt-dit', 'Envoi…')
   try {
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
-    const sb = createClient('https://fyaybxamuabawerqzuud.supabase.co', 'sb_publishable_9XPoYkZmVACEtI6UfPRhYg_3RAfWXFD')
-    const { data: { session } } = await sb.auth.getSession()
-    if (!session) {
-      window.toast && window.toast('Connectez-vous pour poster', 'info')
-      return
-    }
-    const meta = session.user.user_metadata || {}
-    const authorName = (meta.prenom || '') + ' ' + (meta.nom || session.user.email)
-    const { error } = await sb.from('forum_threads').insert({
-      title, tag, content,
-      author_id:   session.user.id,
-      author_name: authorName.trim()
-    })
-    if (error) throw error
-    window.toast && window.toast('Sujet publié !', 'ok')
-    window.closeNewThread()
-    // Recharger la page après 1s pour voir le nouveau thread
-    setTimeout(function() { location.reload() }, 1000)
-  } catch(e) {
-    window.toast && window.toast('Erreur: ' + e.message, 'err')
-  }
+    await envoyer({ quoi: 'sujet', nom: nom, titre: titre, tag: valeur('nt-tag'), texte: texte, site_web: valeur('nt-site') })
+  } catch (e) { return dire('nt-dit', e.message, true) }
+  prenomRetenu(nom)
+  dire('nt-dit', 'Sujet publié.')
+  document.getElementById('nt-titre').value = ''
+  document.getElementById('nt-texte').value = ''
+  await loadFromSupabase()
+  renderForumList()
+  setTimeout(window.fermerSujet, 1500)
 }
 
 window.loadMorePosts = function() {

@@ -6,6 +6,61 @@ Du plus récent au plus ancien. Une décision par entrée, avec sa raison.
 
 ---
 
+## 11 décembre 2026, tous les anciens articles réécrits
+
+### D-256, Tout l'ancien contenu est réécrit ; JB garde, corrige ou cache avec son assistant
+
+Yoan : « tout ce que tu peux réécrire, fais-le », et JB décide ensuite de garder et corriger, cacher ou supprimer. 27 articles affichés sont dans la nouvelle mise en forme (fiche `2026-12-11-reecriture-articles`), 7 réécrits restent cachés pour JB, les sources sans rien de durable restent cachées (calendriers, annonces, vœux). Les choix de JB de la tâche 20 sont appliqués (10 gardés, 6 masqués). Prix, dates et offres datées sont retirés des textes et posés en questions à JB (tâche 19). L'assistant ChatGPT de JB ne sait pas ouvrir une page d'article, dont le texte s'affiche par programme : il lit maintenant les articles par une table `articles` (`assistant.js`, outil `lire_ligne` dans `mcp.js`), corrige, cache ; il ne supprime pas, il cache et le dit à Yoan. Fusions renvoyées en 301 dans `_redirects`.
+
+---
+
+## 11 décembre 2026, un seul mail par jour pour JB
+
+### D-255, Les tâches de Yoan arrivent dans le mail du soir
+
+Yoan : « mon père reçoit trop de mails ». Une tâche créée (`_taches.js`) n'envoie plus de mail à JB ; ses nouvelles tâches du jour sont listées dans le mail du soir (`resume-quotidien.js`, 18 h à Gémenos), avec le nombre de celles qui attendent encore et le rappel « écrivez : mes tâches ». Sur le site d'essai, Yoan reçoit encore un mail par tâche. Essayé avec des données fictives : deux tâches du jour listées, une ancienne comptée ; aucune tâche nouvelle et rien d'autre, aucun mail.
+
+## 11 décembre 2026, réécriture des articles
+
+### D-254, Une adresse par article, une nouvelle page d'article, un pilote
+
+Fiche `docs/chantiers/2026-12-11-reecriture-articles.md`. Yoan : tout réécrire, photos, référencement, aspect professionnel ; Claude écrit, JB relit ; photos de l'ancien WordPress ; doublons fusionnés ; pilote « Le transfert de charge ». Chaque article a maintenant son adresse (`/paddock/articles/<adresse>`, réécriture dans `_redirects`) : avant, Google ne voyait qu'une page pour tous. Page refaite (`article.css`, `article.js`), données Article, fil d'Ariane et FAQPage. Pilote caché en base, en attente de l'avis de Yoan.
+
+## 11 décembre 2026, publications Google
+
+### D-253, Le site publie chaque date de stage sur la fiche Google
+
+Accord de Yoan après les quatre publications faites à la main par Claude Bureau. Fonction planifiée `publications-google` (4 h 20 UTC, production seulement), travail dans `_publications.js` : chaque date karting ouverte (Open) des 60 prochains jours reçoit une publication « Événement » (titre « Karting enfant, Circuit du Rove », heure de rendez-vous ou 10 h, fin 18 h, bouton Réserver vers `academie.html#dates`) ; une publication du site dont la date a disparu, est complète ou annulée est retirée. Est « du site » tout Événement dont le bouton mène à `jbemeric.com/academie.html`, donc les quatre faites à la main sont reconnues et ne sont pas doublées. Les autres publications ne sont jamais touchées, les passées restent. Aperçu sans écriture : `GET assistant google/publications`. API Google My Business v4 (`localPosts`), même jeton que les horaires. Banc local fait (doublon, retrait, publication étrangère, date passée) ; **l'appel réel n'est essayable qu'en production** : si l'aperçu répond « API non activée », il faut activer « Google My Business API » dans le projet Google Cloud.
+
+## 11 décembre 2026, reprise des anciens contenus
+
+### D-251, L'ancien blog unblog entre dans les Articles, rubrique Archives
+
+Fiche `docs/chantiers/2026-12-11-reprise-anciens-contenus.md`. Yoan veut tout rassembler sur le site. Google ne connaît aucun ancien forum ; question posée à JB (tâche 16). Le blog `emericjb.unblog.fr` n'existe plus : Claude Bureau a recopié ses copies archive.org dans un Google Docs privé de Yoan (archive.org est refusé à Claude Code). 47 articles (2012 à 2018, dont 5 extraits) rangés dans `docs`, rubrique `archives`, date d'origine, adresse d'origine dans `keywords`, tirets cadratins remplacés. Yoan a choisi d'en publier 18 : vie de l'école (Téléthons, Ladies Driver, club Promotion Sport Auto, Franck Martinez), courses de JB en 2013, conseils de pilotage, salaire des moniteurs. Les 29 autres restent cachés (offres et prix de l'époque, Mitjet à vendre, litige d'assurance, extraits). Dans les 18 : anciens blocs de coordonnées retirés (fax, SIRET, Gmail personnel, adresse de Gémenos), ancien fixe remplacé par le portable. Import par une table de passage, supprimée aussitôt. Les 29 sujets du forum, copies des articles du blog, sont cachés.
+
+## 11 décembre 2026, code source propre
+
+### D-250, Les commentaires ne partent plus en ligne
+
+Yoan : dans Chrome, le code source montrait nos commentaires de travail (dates, décisions, noms, échanges). `outil-dev/publication-propre.js`, dernière étape de la construction Netlify (les trois commandes de `netlify.toml`), retire les commentaires des `.html`, `.css` et `.js` servis, et des `<script>` et `<style>` en ligne, sur la copie de construction. Le dépôt garde ses commentaires. Sans dépendance ; hors de Netlify il exige un dossier de copie. Contrôles du 11 décembre sur une copie : arbre TypeScript identique avant et après pour 68 fichiers JS et HTML (contrôle négatif : une lettre changée est vue), 24 feuilles identiques une fois commentaires et blancs retirés, mêmes résultats de `parcours.js` qu'avant nettoyage, 183 Ko retirés. Échec de construction si un fichier JS ne se lit plus.
+
+## 11 décembre 2026, référencement Google
+
+### D-249, Référencement : anciennes adresses en 301, titres karting verrouillés, dates écrites dans le HTML
+
+Fiche `docs/chantiers/2026-12-11-referencement-google.md`, audit par cinq agents, validée point par point par Yoan. Construit : 26 anciennes adresses WordPress karting et générales en 301 vers les pages neuves (`_redirects`), avec l'inventaire de ce qu'elles contenaient dans la fiche ; « karting » dans les grands titres de l'accueil et de l'Académie, et ces titres verrouillés (`data-jbe-verrou` : le mode édition ne les ouvre pas, la base ne les remplace pas, l'assistant refuse, demande de Yoan « JB proof ») ; libellés karting du pied de page ; une seule adresse par page (`pretty_urls = false`, accueil en « / ») ; menu et pied de page n'écrivent plus les pages masquées (`ROUTES.masquee()` interroge theme.css) ; noindex des adresses courtes ; vitesse (image prioritaire, place du menu, photos réduites à 1200 px à l'envoi) ; dates de stage écrites dans le HTML à chaque mise en ligne (`outil-dev/dates-html.js`, dessin commun `assets/js/date-carte.js`) ; Event complétés et limités aux dates affichées ; bouton du Palmarès vers l'Académie ; titre de la page Contact ; ancres écrites avec leur page. Pas de page par date (D-108 abandonné pour le karting). En attente de JB : les circuits et prix (point 2), les réponses de la FAQ (point 3).
+
+## 11 décembre 2026, menu
+
+### D-248, « Académie karting » regroupe les groupes ; le menu Groupes disparaît
+
+Yoan. Sous-menu dans l'ordre : Karting enfant, Karting adulte, Compétition karting, Entreprises et CE, Colonies et centres de loisirs (`assets/js/nav.js`). « Vers la Compétition » (voiture) sort de l'académie et ira avec les chantiers voiture. Les entrées dont la page est masquée restent invisibles : demain, seuls Karting enfant et Karting adulte s'affichent. Vérifié à 1024 px.
+## 11 décembre 2026, Paddock
+
+### D-247, Le Paddock garde sa une ; forum ouvert à tous ; vidéos de la chaîne
+
+Fiche `docs/chantiers/2026-12-11-paddock.md`. Yoan : Paddock et Événements montrent tous deux « À la une », d'un seul code (écrit par le chantier Événements), avec un habillage différent ; « le paddock est un hub social ». En attendant ce module, `paddock-une.js` lit la base comme `dates.js` (à venir, ni annulé ni clos, circuits à part : la jointure rendait une erreur 400 et la une n'avait jamais rien affiché). Retirés : l'agenda écrit à la main, le pavé « En chiffres », la BMW 325i HTCC de la une. Forum ouvert à tous sans compte (« c'est l'intérêt ») : écriture par la fonction `forum` (clé de service, champ piège, liens refusés, nom « JB EMERIC » réservé à JB connecté, qui reçoit l'étoile), plus d'écriture directe en base ; JB retire un sujet ou une réponse depuis la gestion (onglets Forum et Réponses). Vidéos : `videos-youtube?tout=1`, toute la chaîne. Menu Paddock : « Calendrier 2026 » devient « À la une ». Suite, réponses de Yoan : des 29 sujets d'avril 2026 (repris des anciens sites de JB, que Yoan veut tous transférer), les 6 qui parlent du Challenge ou de la BMW HTCC sont cachés (`visible` à faux, rien d'effacé), les tirets cadratins des 23 autres remplacés ; bandeau « Archives : sujets repris des anciens sites de JB » ; les messages du forum de la veille entrent dans le mail du soir de JB.
+
 ## 11 décembre 2026, mails aux familles et bon cadeau en PDF
 
 ### D-246, Rappel la veille, avis le lendemain, bon cadeau joint en PDF
@@ -26,9 +81,10 @@ Constat sur le rapport Search Console : l'ancien sitemap `jbemeric.com/sitemap_i
 
 ## 11 décembre 2026, horaires Google
 
-### D-243, Les dimanches de stage s'ouvrent seuls sur la fiche Google
+### D-252, Les dimanches de stage s'ouvrent seuls sur la fiche Google
 
 Demande de Yoan (relayée de Claude Bureau). Horaires standards de la fiche : lundi à samedi 7 h à 19 h, dimanche fermé. La fonction planifiée `horaires-google` (4 h UTC, production seulement) lit les dates confirmées (Open, Full) des 120 prochains jours, garde les dimanches, et les écrit en horaires exceptionnels aux heures du samedi. Google remplace toute la liste à chaque envoi : elle relit l'existant et renvoie tout ce qui a été saisi à la main (fermetures, fériés). Un jour fermé à la main l'emporte sur un stage. Un dimanche ouvert dont le stage a disparu est retiré. « En préparation » n'ouvre rien. Aperçu sans écriture : `GET assistant google/horaires`. Accès Google commun avec les avis dans `_google.js`.
+
 ## 10 décembre 2026, page Groupes
 
 ### D-243, Page Groupes refaite courte et remise dans le site ; devis de groupe sur la page Contact

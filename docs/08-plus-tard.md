@@ -180,3 +180,10 @@ Trois comptes jamais confirmés, adresses Gmail à points (`x.y.z…@gmail.com`)
 ## Boîtes mail : quitter l'ancien serveur (11 décembre 2026)
 
 Certificat de la messagerie Plesk valable jusqu'au 3 mars 2027. Deux boîtes selon Yoan : celle de JB (jbemeric@) et celle de Jessica Emeric. Google Workspace : environ 8 € HT par mois et par boîte. OVH Zimbra Starter : 0,36 € TTC par mois et par boîte, domaine déjà chez OVH. Recommandation : Zimbra chez OVH. À décider par Yoan avant février 2027, migration avec l'informaticien ou par Claude Bureau.
+
+## Anciens contenus de JB non repris (11 décembre 2026)
+
+Source : le Google Docs privé de Yoan « Anciens contenus JB, archive.org » (copies archive.org de l'ancien blog unblog). Fiche `docs/chantiers/2026-12-11-reprise-anciens-contenus.md`.
+- **Les 15 pages fixes du blog unblog** (Présentation, L'équipe, Palmarès, Nos voitures, Nos circuits, Partenaires, Association des Pilotes, Journées Circuit, Nos prestations, Particuliers, Promotions Noël 2012 ; Entreprises et Compétition vides) : matière pour la page de JB et le palmarès.
+- **La page du club JB EMERIC sur pilotedudimanche.net** (texte recopié dans le même document) : idem.
+- **« Le rallye de Monte Carlo »** (2020, survol en hélicoptère) : en base, caché, l'offre était « temporairement suspendue ».

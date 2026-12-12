@@ -119,6 +119,21 @@ const TABLES = {
     lire: 'id,nom,region,type,pays,photo,photo_credit', ecrire: ['nom', 'region', 'type', 'pays', 'photo', 'photo_credit'], creer: true, argent: [], tri: 'nom.asc',
     nommer: l => 'le circuit ' + l.nom,
   },
+  // Les articles du Paddock (11 décembre 2026, demande de Yoan) : ChatGPT ne
+  // sait pas ouvrir les pages d'article, dont le texte s'affiche par
+  // programme. JB les relit ici, les corrige ou les cache. La liste ne
+  // donne pas le texte (trop long) : lire_ligne le donne, article par article.
+  articles: {
+    table: 'docs', titre: 'les articles du Paddock', une: 'l\'article',
+    base: 'type=eq.article&slug=not.is.null',
+    lire: 'id,slug,title,category,visible,published_at,intro',
+    lireUne: 'id,slug,title,category,visible,published_at,intro,content',
+    ecrire: ['title', 'intro', 'content', 'visible'],
+    creer: false, argent: [], masquer: 'visible', tri: 'published_at.desc.nullslast',
+    page: SITE + '/paddock/articles.html',
+    enrichir: l => Object.assign(l, { adresse: SITE + '/paddock/articles/' + l.slug }),
+    nommer: l => 'l\'article « ' + court(l.title, 70) + ' »',
+  },
   // Les modèles de dates (fiche 2026-12-05-tableau-de-bord-application) : une
   // date créée avec modele_id en reçoit une copie (voir creer).
   modeles: {
@@ -168,6 +183,7 @@ const CHAMP = {
   actif: 'l\'activation', bon_cadeau: 'la vente en bon cadeau', ordre: 'la position', statut: 'le statut',
   notes: 'les notes', montant: 'le montant payé', event_id: 'le stage', telephone: 'le téléphone', prenom: 'le prénom', age: 'l\'âge', email: 'l\'adresse mail', user_name: 'le nom complet', valable_jusqu: 'la date limite', beneficiaire: 'le bénéficiaire',
   message: 'le message', question: 'la question', reponse: 'la réponse', tags: 'les pages où elle apparaît',
+  title: 'le titre', intro: 'le résumé', content: 'le texte de l\'article',
   visible: 'l\'affichage sur le site', auteur: 'l\'auteur', contexte: 'le contexte', texte: 'le texte', note: 'la note',
 }
 
@@ -196,6 +212,8 @@ function val(k, v) {
   if (v && typeof v === 'object' && !Array.isArray(v)) {
     return Object.keys(v).map(n => n + (n === '1' ? ' enfant ' : ' enfants ') + v[n] + ' €').join(', ')
   }
+  // Un texte long (un article) : le début seulement, le journal garde tout.
+  if (typeof v === 'string' && v.length > 400) return court(v.replace(/<[^>]+>/g, ' '), 400)
   if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:/.test(v)) {
     return new Date(v).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
   }
@@ -289,6 +307,9 @@ async function modifierTexte(corps) {
   const el = elementDe(cle)
   const p = pageDe(cle)
   if (!el || !p || el.nature === 'image' || el.nature === 'vidéo') return rep(404, { erreur: 'Ce texte n\'existe pas. Lisez d\'abord la page avec /pages/{page} pour trouver la bonne référence (cle).' })
+  // Les grands titres qui portent les mots cherchés sur Google sont
+  // verrouillés (data-jbe-verrou, 11 décembre 2026, demande de Yoan).
+  if (el.verrou) return rep(403, { erreur: 'Ce texte sert au référencement Google (les mots que les gens tapent pour trouver JB). Il ne se modifie pas d\'ici : demandez à Yoan.' })
   const texte = B.texte(corps.texte, 5000)
   if (!texte) return rep(400, { erreur: 'Le nouveau texte est vide. Pour retirer un texte, demandez à Yoan.' })
   const db = await contenusDe(p.page)
@@ -357,7 +378,9 @@ async function remplacerImage(corps) {
 function def(nom) {
   const d = TABLES[nom]
   if (!d) return null
-  return Object.assign({}, d, { filtre: d.essai ? 'essai=eq.' + B.config().essai : '' })
+  // base : ce que la table montre toujours (les articles parmi les documents).
+  const filtre = [d.essai ? 'essai=eq.' + B.config().essai : '', d.base || ''].filter(Boolean).join('&')
+  return Object.assign({}, d, { filtre })
 }
 function nettoyer(d, valeurs) {
   const v = {}
@@ -378,7 +401,17 @@ async function lister(nom, q) {
 }
 
 async function lireLigne(d, id) {
-  return (await B.sb(d.table + '?id=eq.' + encodeURIComponent(id) + (d.filtre ? '&' + d.filtre : '') + '&select=' + d.lire.replace(/,events\([^)]*\)/, '')))[0] || null
+  return (await B.sb(d.table + '?id=eq.' + encodeURIComponent(id) + (d.filtre ? '&' + d.filtre : '') + '&select=' + (d.lireUne || d.lire).replace(/,events\([^)]*\)/, '')))[0] || null
+}
+
+// Une ligne en entier, avec ce que la liste ne donne pas (le texte d'un article).
+async function lireUneLigne(nom, id) {
+  const d = def(nom)
+  if (!d) return rep(404, { erreur: 'Table inconnue. Tables possibles : ' + Object.keys(TABLES).join(', ') })
+  let l = await lireLigne(d, id)
+  if (!l) return rep(404, { erreur: 'Ligne introuvable.' })
+  if (d.enrichir) l = d.enrichir(l)
+  return rep(200, { table: nom, titre: d.titre, ligne: l })
 }
 
 // La date créée suit la formule, comme dans le tableau de bord.
@@ -908,6 +941,7 @@ exports.handler = async (event) => {
     if (p[0] === 'textes' && m === 'POST') return await modifierTexte(corps)
     if (p[0] === 'images' && m === 'POST') return await remplacerImage(corps)
     if (p[0] === 'photos' && m === 'POST') return await photo(corps)
+    if (p[0] === 'tableau' && p[1] && p[2] && m === 'GET') return await lireUneLigne(p[1], p[2])
     if (p[0] === 'tableau' && p[1] && m === 'GET') return await lister(p[1], q)
     if (p[0] === 'tableau' && p[1] && !p[2] && m === 'POST') return await creer(p[1], corps)
     if (p[0] === 'tableau' && p[1] && p[2] && (m === 'PATCH' || m === 'POST')) return await modifier(p[1], p[2], corps)
@@ -925,6 +959,9 @@ exports.handler = async (event) => {
     if (p[0] === 'codes' && !p[1] && m === 'POST') return await creerCodeMain(corps)
     // Horaires Google des dimanches de stage : GET montre, POST envoie (_horaires.js).
     if (p[0] === 'google' && p[1] === 'horaires' && (m === 'GET' || m === 'POST')) return B.reponse(200, await require('./_horaires').synchroniser(m === 'POST'))
+    // Les publications « Événement » de la fiche Google (11 décembre 2026) :
+    // GET montre ce qui serait publié ou retiré, POST le fait.
+    if (p[0] === 'google' && p[1] === 'publications' && (m === 'GET' || m === 'POST')) return B.reponse(200, await require('./_publications').synchroniser(m === 'POST'))
     if (p[0] === 'ecran' && p[1] === 'geste' && m === 'POST') return await ecranGeste(corps)
     if (p[0] === 'ecran' && p[1] && m === 'GET') return await ecranLire(p[1], q)
     return rep(404, { erreur: 'Action inconnue.' })

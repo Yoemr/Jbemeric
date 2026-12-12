@@ -76,3 +76,14 @@ Le lien d'un événement hors catégorie réutilise `lien_organisateur`, le titr
 
 - Combien d'événements « À la une » montre-t-elle ? Proposition : 4 sur la page, 3 sur l'accueil.
 - Le bouton « je viens » et le compteur de dates (docs/08, section C) restent hors de cette fiche.
+
+## Avancement, 12 décembre 2026
+
+Maquette validée par Yoan (« la maquette me va, construis la page »). Maquette en ligne : https://claude.ai/artifact/NQHvJZA7AfeNbtA5JGGgta, à supprimer.
+
+- **Base** : les quatre colonnes, plus un déclencheur qui donne sa rubrique à toute date saisie sans (karting si le type le dit, voiture sinon) et des contraintes sur les valeurs (`outil-dev/migrations/2026-12-12-evenements-rubriques.sql`). Lignes existantes : 8 karting, 13 voiture.
+- **Code commun** : `date-carte.js` choisit par rubrique et `aussi_sur`, dessine le lieu libre, la période et le lien d'un événement sans prix, et la vue « une ». `dates.js`, `dates-essai` et `dates-html` lisent les mêmes colonnes et gardent un événement en cours jusqu'à sa date de fin. Contrôle : mêmes dates qu'avant sur l'Académie et l'accueil, témoin cassé vu.
+- **live-editor** : les photos des cartes de dates ne sont plus numérotées. Sans ça, l'ancienne vidéo de la page (`track__img-1`) remplaçait la photo de la première carte.
+- **La page** réécrite (`evenements.html`, `evenements.css`) ; l'avis et la FAQ voiture sont partis. Le parcours du hub remplace les six de l'ancien calendrier (contrôle négatif fait deux fois).
+- **Site d'essai** : trois événements hors catégorie marqués essai (offre, salon, course affichée aussi en karting), invisibles du public.
+- Reste : l'Agenda et l'assistant (étape 4), « À la une » sur l'accueil (étape 5, accord de Yoan au moment de la poser), la remise dans le site (étape 6).

@@ -91,7 +91,7 @@ const PRELUDE_HUB = `(function () {
   var tout = [
     { id:'h3', date_event:'2099-03-01', type:'Course entre eleves', status:'Open', prix:90, nb_places:12, nb_inscrits:0, circuit_id:null, rubrique:'autre', aussi_sur:['karting'], lieu:'Circuit de test', resume:'Deux manches.' },
     { id:'h1', date_event:'2099-01-10', type:'Karting enfant, la journee', status:'Open', prix:195, nb_places:6, nb_inscrits:0, circuit_id:null, rubrique:'karting', aussi_sur:[] },
-    { id:'h4', date_event:'2099-04-02', date_fin:'2099-04-03', type:'Salon', status:'Open', prix:null, circuit_id:null, rubrique:'autre', aussi_sur:[], lieu:'Parc des expositions', lien_organisateur:'https://exemple.test/salon', resume:'JB sur le stand.' },
+    { id:'h4', date_event:'2099-04-02', date_fin:'2099-04-03', type:'Salon', status:'Open', prix:null, nb_places:10, nb_inscrits:0, circuit_id:null, rubrique:'autre', aussi_sur:[], lieu:'Parc des expositions', lien_organisateur:'https://exemple.test/salon', resume:'JB sur le stand.' },
     { id:'h2', date_event:'2099-02-05', type:'Karting adulte, la journee', status:'Open', prix:195, nb_places:6, nb_inscrits:0, circuit_id:null, rubrique:'karting', aussi_sur:[] },
     { id:'h0', date_event:'2099-02-01', date_fin:'2099-02-28', type:'Offre du mois', status:'Open', prix:null, circuit_id:null, rubrique:'autre', aussi_sur:[], lieu:'En ligne' }
   ]
@@ -412,6 +412,7 @@ const PARCOURS = [
       if (!document.getElementById('voiture').hidden) return 'la section Voiture s affiche sans date a venir'
       var salon = document.querySelectorAll('#hors-categorie .date-carte')[2]
       if (salon.querySelector('[data-reserver]')) return 'le salon sans prix porte un bouton Reserver'
+      if (salon.querySelector('.date-places')) return 'le salon sans prix affiche une jauge de places'
       var lien = salon.querySelector('.date-cta')
       if (!lien || lien.getAttribute('href') !== 'https://exemple.test/salon') return 'le salon ne mene pas a son lien'
       if (salon.querySelector('.date-lieu').textContent !== 'Parc des expositions') return 'le lieu libre du salon manque'

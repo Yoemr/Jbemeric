@@ -74,7 +74,10 @@
     var c = circuits[e.circuit_id] || {}
     // Un événement hors des circuits (salon, offre) porte son lieu en texte.
     var lieu = c.nom || e.lieu || ''
-    var places = (e.nb_places > 0) ? Math.max(0, e.nb_places - (e.nb_inscrits || 0)) : null
+    // Un événement hors catégorie sans prix (salon, offre) ne se réserve pas :
+    // pas de jauge, même si la colonne nb_places garde sa valeur par défaut.
+    var sansPlaces = e.rubrique === 'autre' && !e.prix
+    var places = (!sansPlaces && e.nb_places > 0) ? Math.max(0, e.nb_places - (e.nb_inscrits || 0)) : null
     var complet = places === 0
     var contact = (racine.ROUTES && racine.ROUTES.contact) || '/admin/legal/contact.html'
     var jauge = (e.nb_places > 0) ? Math.round(100 * Math.min(e.nb_places, e.nb_inscrits || 0) / e.nb_places) : null

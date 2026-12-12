@@ -4,6 +4,10 @@
    tour des programmes, archives de JB) et ne doit rien changer ailleurs.
    Dessinée sur 1440 px de large : entre 700 et 1440 px, competition-karting.js
    réduit le bloc .ck à l'échelle (zoom) ; en dessous, la version téléphone. */
+/* Base de page, la même que academie.css et groupes.css. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#04060f;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{text-decoration:none;color:inherit}
 .ck{--y:#FFCF00;--n:#0a1a4a;--k:#08080a;--r:#e10600}
 .ck{margin:0;overflow-x:hidden;background:var(--k);color:#fff;font-family:Barlow,sans-serif}
 .ck .ecran{position:relative;width:100%;height:900px;overflow:hidden}
@@ -126,7 +130,7 @@
 .ck .photo{position:relative;width:100%;height:360px;clip-path:polygon(0 0,100% 0,100% 100%,0 88%)}
 .ck .livree1,.ck .livree2{display:none}
 .ck .gauche{position:relative;left:auto;top:auto;width:auto;padding:28px 20px 0;gap:18px}
-.ck h1{font-size:40px}
+.ck h1{font-size:34px}
 .ck .bande{margin-left:-20px;padding:4px 26px 6px 20px}
 .ck .lead{font-size:16px}
 .ck .tour{position:relative;left:auto;bottom:auto;width:auto;margin:24px 12px 0}

@@ -336,6 +336,10 @@ Le 11 décembre, une expression régulière invalide (`.{0,900}` dépasse la lim
 
 L'assistant de JB n'a pu ouvrir aucune page d'article : son outil de lecture web ne fait pas tourner le JavaScript, et le texte des articles vient de la base. Pour lui faire lire un contenu du site, passer par une action de l'assistant (`assistant.js`, `mcp.js`), jamais par un lien.
 
+### 2.49 Une page sans remise à zéro garde la marge du navigateur
+
+Le 12 décembre, la nouvelle page Compétition karting montrait une bande blanche de 8 px à gauche, menu compris : chaque page charge sa propre base (`*{margin:0}` dans `academie.css`, `groupes.css`…), `theme.css` et `nav.css` n'en ont pas. Une feuille de page neuve doit reprendre cette base en tête.
+
 ## 3. Ce qui est vérifié, ne pas revérifier
 
 Établi entre le 4 et le 8 août 2026. Recalculable par l'audit sauf mention contraire.

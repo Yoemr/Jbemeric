@@ -693,33 +693,10 @@ const PARCOURS = [
       return true
     })()`,
   },
-  {
-    nom: 'FAQ, une sous-page de l Academie recoit les questions du parent',
-    page: 'academie/competition-karting.html',   // la page enfant est entree dans l'Academie le 30 novembre 2026
-    largeur: 1300,
-    // Regle donnee par Yoan le 9 aout 2026 : le tag se cree sur la page ou on
-    // insere la FAQ, pas pour les sous-pages, ce sont les memes questions. Les
-    // trois pages de l'Academie portent donc « academie » et rien d'autre.
-    //
-    // Ce parcours garde cette decision : si quelqu'un rendait a une sous-page
-    // un tag a elle, elle cesserait de recevoir les questions du parent et ce
-    // parcours le dirait.
-    prelude: PRELUDE_FAQ,
-    action: `null`,
-    attente: 2000,
-    attendu: `(function () {
-      var bloc = document.querySelector('[data-faq]')
-      if (!bloc) return 'la page ne declare aucun tag de FAQ'
-      var tag = bloc.getAttribute('data-faq')
-      if (tag !== 'academie') return 'la sous-page porte un tag a elle : ' + tag
-      var qs = [].map.call(bloc.querySelectorAll('.fq-q'), function (e) { return e.textContent.trim() })
-      if (qs.indexOf('Question tag academie') === -1)
-        return 'les questions de l Academie n arrivent pas ici : ' + qs.join(' | ')
-      if (qs.indexOf('Question tag coaching') !== -1)
-        return 'une question d une autre page s affiche : ' + qs.join(' | ')
-      return true
-    })()`,
-  },
+  // « FAQ, une sous-page de l Academie recoit les questions du parent » :
+  // retire le 12 decembre 2026. Sa seule page, Competition karting, a ete
+  // refaite sans FAQ (fiche 2026-12-06-page-competition-karting).
+
   {
     nom: 'veille, chaque ligne porte les verbes de son etat',
     page: 'admin/gestion.html',
